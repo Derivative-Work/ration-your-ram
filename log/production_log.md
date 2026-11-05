@@ -159,3 +159,20 @@ On the user's instruction to get it running at all (not an Act 1 decision). Brin
 | 20261105-082037 | 2125029752 | 36.91 s | 161.96 / 3,707 | 0.90 | Remember me, it's just needed lots of fun |
 
 - `-081539` is the first 20 s take with every word heard. Run stopped at 4 more (1 pass of the 2 asked). Wall 82.9–97.4 s each; the LM adds about 50 s of load time per run. Unheard by me; on http://192.168.122.107:8771/.
+
+## 14. 2026-11-05 — Eight more 20 s intro takes with the LM on the GTX 970
+
+- User: "use the language model for all of act 1 on the 970. try some more, it's still not musical enough". LM and fp32 lyric encoder now come from `song.toml` `[box_runtime.old]` / `[box_env.old]` (recorded in each `result.json`). The LM keeps the caption, BPM and key as given (its metadata phase is skipped). `DURATIONS=20 RUNS=8 PASSES=99 MAX_SPAN=0 scripts/iterate_intro.sh`, all 8 kept.
+
+| Run (`runs_bringup/old/intro/`) | Seed | Generate | GPU (old) peak W / MiB | Span WER | Heard |
+| --- | --- | --- | --- | --- | --- |
+| 20261105-083046 | 562585942 | 36.84 s | 171.06 / 3,707 | 0.30 | Your memory is needed at the front |
+| 20261105-083222 | 788224626 | 36.83 s | 167.94 / 3,707 | 1.00 | Thank you for watching! (hallucination) |
+| 20261105-083400 | 1858719792 | 36.99 s | 171.01 / 3,707 | 0.40 | your memory is needed at the |
+| 20261105-083537 | 1125319320 | 36.87 s | 172.60 / 3,707 | 0.20 | Pension on builders? Your memory is needed at the front. |
+| 20261105-083714 | 930425184 | 36.98 s | 170.91 / 3,702 | 0.10 | Attention, home builders, your memory is here at the front. |
+| 20261105-083853 | 465491416 | 36.98 s | 166.56 / 3,702 | 0.30 | Your memory is needed at the front |
+| 20261105-084031 | 774389012 | 36.86 s | 170.38 / 3,702 | 1.00 | (nothing) |
+| 20261105-084207 | 1391546263 | 37.04 s | 167.82 / 3,702 | 1.00 | (nothing) |
+
+- No take has every word; `-083714` is closest ("needed" heard as "here"). With the LM so far: 13 takes at 20 s, 1 with every word (`-081539`, entry 13). Musicality is the user's call; unheard by me; on http://192.168.122.107:8771/.
