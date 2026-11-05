@@ -144,3 +144,18 @@ On the user's instruction to get it running at all (not an Act 1 decision). Brin
 | 20261105-075848 | 45 s | 0.20 | High mountain Attention home builder Your memory is neat at the front Your memory is needed at the front |
 
 - No take has every word. "Attention" heard in 3 of 12, each time with other words wrong. `song.toml` is left at the last length tried (45 s), not a chosen one.
+
+## 13. 2026-11-05 — Intro with the 0.6B language model on the GTX 970
+
+- User: "these are all terrible -- I'd treat this as a failure of the model itself", then "Yes try the language model". `acestep-5Hz-lm-0.6B` (rev `148d8ea`) on kepler; intro back to "Attention, home builders! …" at 20 s. Same as entry 7 plus runtime overrides `init_llm=true`, `lm_model=acestep-5Hz-lm-0.6B` (ACE-Step's tier3, 6–8 GB, choice).
+- First run asked for `lm_backend=vllm` (tier3's recommendation); ACE-Step had already flagged pre-Volta GPUs for PyTorch, and nano-vllm failed (`GPUTooOldForTriton`, Triton needs compute 7.0+). ACE-Step fell back to its PyTorch backend itself, so the take is a real LM take. Later runs ask for `lm_backend=pt` directly.
+
+| Run (`runs_bringup/old/intro/`) | Seed | Generate | GPU (old) peak W / MiB | Span WER | Heard |
+| --- | --- | --- | --- | --- | --- |
+| 20261105-081324 | 1301949856 | 36.73 s | 171.93 / 3,716 | 0.20 | Attention holders, your memory is needed at the front. |
+| 20261105-081539 | 1598540508 | 37.79 s | 169.07 / 3,707 | **0.00** | Attention home builders, your memory is needed at the front. |
+| 20261105-081721 | 681321740 | 37.17 s | 171.44 / 3,707 | 0.40 | Your memory is needed, needed at the front |
+| 20261105-081900 | 468126154 | 36.77 s | 182.71 / 3,707 | 0.40 | attention home builder your memory is needed |
+| 20261105-082037 | 2125029752 | 36.91 s | 161.96 / 3,707 | 0.90 | Remember me, it's just needed lots of fun |
+
+- `-081539` is the first 20 s take with every word heard. Run stopped at 4 more (1 pass of the 2 asked). Wall 82.9–97.4 s each; the LM adds about 50 s of load time per run. Unheard by me; on http://192.168.122.107:8771/.

@@ -1,0 +1,118 @@
+{
+  "status": "ok",
+  "box": "old",
+  "section": "intro",
+  "started_at": "2026-11-05T08:19:05.433-05:00",
+  "pid": 139454,
+  "seeds": [
+    468126154
+  ],
+  "caption": "1940s home-front jingle, bright swing tempo, small swing band, brass fanfares, clarinet, walking upright bass, crisp snappy snare, stride piano, one female lead vocal in 1940s radio style, spoken newsreel announcer, cheerful wartime public service message",
+  "lyrics": "[Intro \u2014 announcer, spoken over a brass fanfare]\nAttention, home builders! Your memory is needed at the front.",
+  "settings": {
+    "bpm": 132,
+    "keyscale": "Bb major",
+    "timesignature": "4",
+    "vocal_language": "en",
+    "inference_steps": 8,
+    "shift": 3.0,
+    "infer_method": "ode",
+    "audio_format": "flac"
+  },
+  "runtime_resolved_by_acestep": {
+    "gpu_tier": "tier1",
+    "gpu_memory_gb": 3.93,
+    "dit_model": "acestep-v15-turbo",
+    "init_llm": false,
+    "lm_model": null,
+    "lm_backend": null,
+    "offload_to_cpu": true,
+    "offload_dit_to_cpu": true,
+    "quantization": "w8a8_dynamic",
+    "compile_model": false,
+    "max_batch": 1,
+    "max_duration_s": 360
+  },
+  "runtime_overrides": {
+    "init_llm": true,
+    "lm_model": "acestep-5Hz-lm-0.6B",
+    "lm_backend": "pt"
+  },
+  "runtime": {
+    "gpu_tier": "tier1",
+    "gpu_memory_gb": 3.93,
+    "dit_model": "acestep-v15-turbo",
+    "init_llm": true,
+    "lm_model": "acestep-5Hz-lm-0.6B",
+    "lm_backend": "pt",
+    "offload_to_cpu": true,
+    "offload_dit_to_cpu": true,
+    "quantization": "w8a8_dynamic",
+    "compile_model": false,
+    "max_batch": 1,
+    "max_duration_s": 360,
+    "use_flash_attention": false
+  },
+  "versions": {
+    "python": "3.12.15",
+    "torch": "2.14.1+cu126",
+    "cuda": "12.6",
+    "hostname": "kepler",
+    "gpu": "NVIDIA GeForce GTX 970",
+    "capability": "5.2",
+    "acestep_commit": "ca1e85fe9430179831e6bc6be790c332190a3866",
+    "acestep_local_diff_sha256": "64ae21c22de68c593456271f8fa94bc95b0fa1c5714b693c238942e9f229344a",
+    "acestep_local_diff_files": [
+      "acestep/core/generation/handler/init_service_loader.py",
+      "acestep/core/generation/handler/init_service_memory_basic.py",
+      "acestep/core/generation/handler/init_service_memory_transfer.py",
+      "acestep/core/generation/handler/init_service_orchestrator.py",
+      "acestep/kepler_fp32_lyric_encoder.py"
+    ]
+  },
+  "dit_load_s": 5.49,
+  "dit_init_status": "[OK] Model initialized successfully on cuda\nMain model: /home/derivative-work/Code/ACE-Step-1.5/checkpoints/acestep-v15-turbo\nVAE: /home/derivative-work/Code/ACE-Step-1.5/checkpoints/vae\nText encoder: /home/derivative-work/Code/ACE-Step-1.5/checkpoints/Qwen3-Embedding-0.6B\nDtype: torch.float16\nAttention: eager\nCompiled: False\nQuantization: w8a8_dynamic\nOffload to CPU: True\nOffload DiT to CPU: True\nMLX DiT: Disabled\nMLX VAE: Disabled",
+  "lm_load_s": 31.27,
+  "lm_init_status": "\u2705 5Hz LM initialized successfully\nModel: /home/derivative-work/Code/ACE-Step-1.5/checkpoints/acestep-5Hz-lm-0.6B\nBackend: PyTorch\nDevice: cuda",
+  "generation_params": {
+    "caption": "1940s home-front jingle, bright swing tempo, small swing band, brass fanfares, clarinet, walking upright bass, crisp snappy snare, stride piano, one female lead vocal in 1940s radio style, spoken newsreel announcer, cheerful wartime public service message",
+    "lyrics": "[Intro \u2014 announcer, spoken over a brass fanfare]\nAttention, home builders! Your memory is needed at the front.",
+    "thinking": true,
+    "duration": 20.0,
+    "bpm": 132,
+    "keyscale": "Bb major",
+    "timesignature": "4",
+    "vocal_language": "en",
+    "inference_steps": 8,
+    "shift": 3.0,
+    "infer_method": "ode"
+  },
+  "generate_started_at": "2026-11-05T08:19:49.502-05:00",
+  "generate_s": 36.77,
+  "generate_ended_at": "2026-11-05T08:20:26.273-05:00",
+  "ace_status": "\u2705 LM chunk 1: phase1_time: 0.00s, phase2_time: 11.73s, total_time: 11.73s\nGeneration completed successfully!",
+  "time_costs": {
+    "lm_phase1_time": 0.0,
+    "lm_phase2_time": 11.734832286834717,
+    "lm_total_time": 11.734832286834717,
+    "dit_encoder_time_cost": 0.21881842613220215,
+    "dit_diffusion_time_cost": 4.2133705615997314,
+    "dit_diffusion_per_step_time_cost": 0.5266713201999664,
+    "dit_total_time_cost": 9.057018280029297,
+    "dit_offload_time_cost": 9.656551361083984,
+    "dit_vae_decode_time_cost": 4.624829292297363,
+    "pipeline_total_time": 20.791850566864014
+  },
+  "takes": [
+    {
+      "n": 1,
+      "seed": 468126154,
+      "key": "b5e43369-becd-b8b5-a503-74033680eccf",
+      "sample_rate": 48000,
+      "file": "take-1_seed-468126154.flac"
+    }
+  ],
+  "ended_at": "2026-11-05T08:20:26.274-05:00",
+  "max_memory_allocated_mib": 3450.2,
+  "max_memory_reserved_mib": 3466.0
+}

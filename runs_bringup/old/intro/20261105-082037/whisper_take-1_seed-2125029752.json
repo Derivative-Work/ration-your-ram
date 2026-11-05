@@ -1,0 +1,70 @@
+{
+ "model": "large-v3",
+ "faster_whisper": "1.2.1",
+ "device": "cpu int8",
+ "prompt": null,
+ "take": "take-1_seed-2125029752.flac",
+ "reference": "Attention, home builders! Your memory is needed at the front.",
+ "hypothesis": "Remember me, it's just needed lots of fun",
+ "wer": 0.9,
+ "segments": [
+  {
+   "start": 9.18,
+   "end": 13.38,
+   "text": "Remember me, it's just needed lots of fun",
+   "no_speech_prob": 0.497,
+   "avg_logprob": -0.589,
+   "words": [
+    {
+     "w": "Remember",
+     "start": 9.18,
+     "end": 10.2,
+     "p": 0.139
+    },
+    {
+     "w": "me,",
+     "start": 10.2,
+     "end": 10.72,
+     "p": 0.96
+    },
+    {
+     "w": "it's",
+     "start": 10.72,
+     "end": 11.22,
+     "p": 0.729
+    },
+    {
+     "w": "just",
+     "start": 11.22,
+     "end": 11.28,
+     "p": 0.992
+    },
+    {
+     "w": "needed",
+     "start": 11.28,
+     "end": 12.0,
+     "p": 0.568
+    },
+    {
+     "w": "lots",
+     "start": 12.0,
+     "end": 12.54,
+     "p": 0.58
+    },
+    {
+     "w": "of",
+     "start": 12.54,
+     "end": 12.96,
+     "p": 0.964
+    },
+    {
+     "w": "fun",
+     "start": 12.96,
+     "end": 13.38,
+     "p": 0.982
+    }
+   ]
+  }
+ ],
+ "span_wer": 0.9
+}

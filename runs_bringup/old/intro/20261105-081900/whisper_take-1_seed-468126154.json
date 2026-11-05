@@ -1,0 +1,64 @@
+{
+ "model": "large-v3",
+ "faster_whisper": "1.2.1",
+ "device": "cpu int8",
+ "prompt": null,
+ "take": "take-1_seed-468126154.flac",
+ "reference": "Attention, home builders! Your memory is needed at the front.",
+ "hypothesis": "attention home builder your memory is needed",
+ "wer": 0.4,
+ "segments": [
+  {
+   "start": 2.42,
+   "end": 8.74,
+   "text": "attention home builder your memory is needed",
+   "no_speech_prob": 0.554,
+   "avg_logprob": -0.453,
+   "words": [
+    {
+     "w": "attention",
+     "start": 2.42,
+     "end": 3.82,
+     "p": 0.064
+    },
+    {
+     "w": "home",
+     "start": 3.82,
+     "end": 4.62,
+     "p": 0.849
+    },
+    {
+     "w": "builder",
+     "start": 4.62,
+     "end": 5.16,
+     "p": 0.535
+    },
+    {
+     "w": "your",
+     "start": 5.16,
+     "end": 6.7,
+     "p": 0.795
+    },
+    {
+     "w": "memory",
+     "start": 6.7,
+     "end": 7.3,
+     "p": 0.998
+    },
+    {
+     "w": "is",
+     "start": 7.3,
+     "end": 8.32,
+     "p": 0.989
+    },
+    {
+     "w": "needed",
+     "start": 8.32,
+     "end": 8.74,
+     "p": 0.978
+    }
+   ]
+  }
+ ],
+ "span_wer": 0.4
+}

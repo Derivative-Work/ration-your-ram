@@ -1,0 +1,70 @@
+{
+ "model": "large-v3",
+ "faster_whisper": "1.2.1",
+ "device": "cpu int8",
+ "prompt": null,
+ "take": "take-1_seed-681321740.flac",
+ "reference": "Attention, home builders! Your memory is needed at the front.",
+ "hypothesis": "Your memory is needed, needed at the front",
+ "wer": 0.4,
+ "segments": [
+  {
+   "start": 6.28,
+   "end": 10.66,
+   "text": "Your memory is needed, needed at the front",
+   "no_speech_prob": 0.42,
+   "avg_logprob": -0.35,
+   "words": [
+    {
+     "w": "Your",
+     "start": 6.28,
+     "end": 7.36,
+     "p": 0.496
+    },
+    {
+     "w": "memory",
+     "start": 7.36,
+     "end": 7.96,
+     "p": 0.945
+    },
+    {
+     "w": "is",
+     "start": 7.96,
+     "end": 8.3,
+     "p": 0.916
+    },
+    {
+     "w": "needed,",
+     "start": 8.3,
+     "end": 8.68,
+     "p": 0.951
+    },
+    {
+     "w": "needed",
+     "start": 8.68,
+     "end": 9.32,
+     "p": 0.429
+    },
+    {
+     "w": "at",
+     "start": 9.32,
+     "end": 9.86,
+     "p": 0.963
+    },
+    {
+     "w": "the",
+     "start": 9.86,
+     "end": 10.12,
+     "p": 0.982
+    },
+    {
+     "w": "front",
+     "start": 10.12,
+     "end": 10.66,
+     "p": 0.909
+    }
+   ]
+  }
+ ],
+ "span_wer": 0.4
+}
