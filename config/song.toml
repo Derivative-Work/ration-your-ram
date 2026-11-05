@@ -37,6 +37,18 @@ audio_format = "flac"
 inference_steps = 50
 guidance_scale = 7.0
 
+# Old box (GTX 970) departures from ACE-Step's own tier1 defaults, user-approved, 2026-11-05 (production log 7, 13).
+# "use the language model for all of act 1 on the 970": the 0.6B LM as ACE-Step's tier3 (6-8 GB) config loads it,
+# on the PyTorch backend ACE-Step picks for pre-Volta GPUs (nano-vllm needs Triton, compute 7.0+).
+[box_runtime.old]
+init_llm = true
+lm_model = "acestep-5Hz-lm-0.6B"
+lm_backend = "pt"
+
+# Patch 04 (patches/kepler-acestep-04-fp32-lyric-encoder.patch): lyric encoder in fp32, else fp16 overflow -> NaN.
+[box_env.old]
+ACESTEP_FP32_LYRIC_ENCODER = "1"
+
 [takes]
 old = 1   # first output only
 new = 4   # seeds per batch

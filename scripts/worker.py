@@ -9,7 +9,9 @@ scripts/gen.py calls this on both boxes. Don't run it by hand for real takes: ge
 
 Runtime settings (offload, quantization, LM, backend) are not chosen here. They are resolved the way ACE-Step's
 own launcher (acestep/acestep_v15_pipeline.py) resolves them for the detected GPU, so each box runs what a
-normal user of that card gets out of the box. They're printed and saved in result.json.
+normal user of that card gets out of the box. They're printed and saved in result.json. The exceptions are
+user-approved and recorded: [box_runtime.<box>] and --runtime-override replace resolved settings, and
+[box_env.<box>] sets environment variables before ACE-Step is imported.
 
 Nothing is retried, caught and worked around, or lowered. If ACE-Step fails, the real error is printed,
 recorded in result.json, and the process exits non-zero.
@@ -155,10 +157,17 @@ def main():
         settings = dict(cfg["settings"]) | dict(cfg.get("box_settings", {}).get(args.box, {}))
         result.update(seeds=seeds, caption=cfg["caption"], lyrics=lyrics, settings=settings)
 
+        box_env = {k: str(v) for k, v in cfg.get("box_env", {}).get(args.box, {}).items()}
+        if box_env:
+            os.environ.update(box_env)
+            result["box_env"] = box_env
         # Importing the launcher module applies the same environment setup as the launcher (.env, audio backend).
         import acestep.acestep_v15_pipeline  # noqa: F401
         runtime = resolve_runtime(cfg["models"][args.box], cfg["models"]["lm"])
-        overrides = {}
+        overrides = dict(cfg.get("box_runtime", {}).get(args.box, {}))
+        for k in overrides:
+            if k not in runtime:
+                raise ValueError(f"unknown runtime setting {k!r} in [box_runtime.{args.box}]")
         for kv in args.runtime_override:
             k, _, v = kv.partition("=")
             if k not in runtime:
