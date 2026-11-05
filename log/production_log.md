@@ -76,7 +76,7 @@ On the user's instruction to get it running at all (not an Act 1 decision). Brin
 ## 8. 2026-11-05 — Postfilter (music-deslop M6f) runs on the GTX 970
 
 - Kepler: `~/Code/music-deslop` (existing clone at `2469907` = origin; the new box's two later commits are doc notes only) on a new **local** branch `kepler-maxwell`, commit `a6cf579`, not pushed (user: don't update the remote yet). Copy in `patches/kepler-music-deslop-01-maxwell-streaming.patch`. venv: Python 3.12, torch 2.14.1+cu126 via the same overrides as ACE-Step. Weights `m6f_10k.safetensors` copied from the new box to `~/Code/music-deslop-data/release/`; sha256 `8ec6156d…` matches.
-- Unmodified code on the 970 → `runs_aux/postfilter-baseline/20261105-050331`: `CUDA out of memory. Tried to allocate 3.70 GiB` in attention. Each 8 s chunk has 6,400 tokens with full attention; bf16 is emulated on sm_52, and the fallback attention builds the whole matrix (about 0.9 GB per chunk × default batch 4).
+- Unmodified code on the 970 → `runs_aux/postfilter-baseline/20261105-050423`: `CUDA out of memory. Tried to allocate 3.70 GiB` in attention. Each 8 s chunk has 6,400 tokens with full attention; bf16 is emulated on sm_52, and the fallback attention builds the whole matrix (about 0.9 GB per chunk × default batch 4).
 - Change (`postfilter/infer.py` only):
   - `--dtype auto`: bf16 on compute 8.0+, float32 otherwise.
   - `--batch auto`: fits the free VRAM from the measurements below.
@@ -89,7 +89,7 @@ On the user's instruction to get it running at all (not an Act 1 decision). Brin
 | postfilter-5090-original/… | 5090, unmodified code | 38 s | 6.4 s | 538.9 / 4,906 |
 | postfilter-5090-kepler-branch/… | 5090, branch defaults (bf16, batch 4) | 38 s | 5.2 s | 541.7 / 4,830 |
 | postfilter-970/20261105-050845 | 970, fp32, batch 2 | 272 s | 753.8 s | 172.0 / 2,031 |
-| postfilter-970/(latest) | 970, fp32, batch auto = 3 | 38 s | 120.2 s | 171.8 / 2,871 |
+| postfilter-970/20261105-052207 | 970, fp32, batch auto = 3 | 38 s | 120.2 s | 171.8 / 2,871 |
 
 - 5090 output with the branch's defaults is **bit-identical** to the unmodified code. On the 970 (fp32) vs the 5090 (bf16), the change is −50.6 vs −50.2 dBFS against −15.5 dBFS input; the two outputs differ by −67.0 dBFS, 17 dB below the change. Batch 1 vs 3 on the 970: ≤ 4 LSB at 24 bit.
 - 970 throughput is 2.8–3.5 s per second of audio at 100% GPU utilization. A 3-minute master would take roughly 8–10 minutes on the 970. That's an extrapolation from these runs, not a measurement: the real number comes from the M2 run.
