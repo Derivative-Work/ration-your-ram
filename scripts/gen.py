@@ -14,12 +14,15 @@ seconds before the worker starts until a few seconds after it ends. A run folder
     config.toml         the exact config used (sha256 in run.json)
     result.json         the worker's own record: runtime settings, versions, timings, seeds, error if any
     worker.log          everything the worker printed (what the terminal showed)
+    terminal.cast       the whole terminal session of the run, timestamped (asciinema v2), so the screen can
+                        be rebuilt in post with its real text and real timing
     gpu_old.csv gpu_new.csv ups.csv
     take-<n>_seed-<seed>.flac, raw/
 The harness never retries, never changes settings after a failure and never picks a take. Choices come only
 from takes.json, which only the review page writes.
 """
 import argparse
+import codecs
 import csv
 import datetime as dt
 import hashlib
@@ -82,8 +85,41 @@ def section_runs(runs_dir, box, section):
     return out
 
 
+class Cast:
+    """Timestamped copy of everything the harness puts on the terminal during a run (asciinema v2 format).
+
+    The header's "timestamp" is the Unix time of the first event, so the OS clock overlay can be rebuilt."""
+    f = None
+
+    @classmethod
+    def start(cls, path):
+        size = shutil.get_terminal_size((120, 40))
+        cls.t0 = time.time()
+        cls.dec = codecs.getincrementaldecoder("utf-8")(errors="replace")
+        cls.f = open(path, "w", encoding="utf-8")
+        cls.f.write(json.dumps({"version": 2, "width": size.columns, "height": size.lines, "timestamp": cls.t0,
+                                "env": {"TERM": os.environ.get("TERM", ""), "TZ": "America/New_York"},
+                                "title": " ".join(sys.argv)}) + "\n")
+
+    @classmethod
+    def out(cls, data):
+        if cls.f is None:
+            return
+        text = cls.dec.decode(data) if isinstance(data, bytes) else data
+        if text:
+            cls.f.write(json.dumps([round(time.time() - cls.t0, 6), "o", text]) + "\n")
+            cls.f.flush()
+
+    @classmethod
+    def stop(cls):
+        if cls.f is not None:
+            cls.f.close()
+            cls.f = None
+
+
 def say(msg=""):
     print(msg, flush=True)
+    Cast.out(msg.replace("\n", "\r\n") + "\r\n")
 
 
 # ---- logging subprocesses ---------------------------------------------------
@@ -190,6 +226,7 @@ def stream(cmd, log_path):
                     break
                 sys.stdout.buffer.write(chunk)
                 sys.stdout.buffer.flush()
+                Cast.out(chunk)
                 log.write(chunk)
                 log.flush()
         except KeyboardInterrupt:
@@ -239,6 +276,8 @@ def do_run(args, box, section_id, seeds, kind, guard, extra_worker=(), fulfills=
            "dry_run": args.dry_run, "guard": guard, "fulfills": fulfills, "src_take": src_take, "command": sys.argv,
            "created_at": iso(now())}
     (run_dir / "run.json").write_text(json.dumps(run, indent=2))
+    Cast.start(run_dir / "terminal.cast")
+    Cast.out("$ " + shlex.join(["scripts/gen.py", *sys.argv[1:]]) + "\r\n")
 
     cfg = load_config(cfg_path)
     model = cfg["models"][box]
@@ -305,8 +344,10 @@ def do_run(args, box, section_id, seeds, kind, guard, extra_worker=(), fulfills=
         if run["error"]:
             say(f"error     {run['error']}")
         say(f"GPU ({box})  {g['energy_wh']} Wh   peak {g['peak_power_w']} W   peak mem {g['peak_mem_mib']} MiB")
-        say(f"UPS       {e['ups']['energy_wh']} Wh   peak {e['ups']['peak_power_w']} W   {' '.join(e['ups']['statuses'])}")
+        say(f"UPS       {e['ups']['energy_wh']} Wh   peak {e['ups']['peak_power_w']} W   {' '.join(e['ups']['statuses'])}"
+            + ("   (new box only; kepler is not on the UPS)" if box == "old" else ""))
         say("=" * 78)
+        Cast.stop()
     return 0 if run["status"] in ("ok", "dry_run") else 1
 
 

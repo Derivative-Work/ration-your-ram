@@ -8,8 +8,10 @@ Both run Ubuntu 26.04.1 with the same kernel. Clocks are NTP-synced and both are
 | CPU / RAM | Ryzen 9 9950X3D (24 vCPU, 38 GB to VM) | i7-5820K, 6C/12T, 30 GB DDR3 |
 | GPU | RTX 5090, 32 GB, driver 595.99.02 | GTX 970, 4 GB (3.5 + 0.5), sm_52, driver 580.178.04 |
 | PyTorch | 2.10.0+cu128 (ACE-Step's lockfile, `uv sync`) | 2.14.1+cu126, torchvision 0.29.1, torchaudio 2.11.0 |
-| DiT models | `acestep-v15-turbo`, `acestep-v15-xl-turbo`, `acestep-v15-xl-sft` | `acestep-v15-turbo` |
-| Shared | `acestep-5Hz-lm-1.7B`, `Qwen3-Embedding-0.6B`, `vae` | same (rsynced from the new box) |
+| DiT models | `acestep-v15-xl-sft` (used), `acestep-v15-xl-turbo`, `acestep-v15-turbo` | `acestep-v15-turbo` |
+| LM | `acestep-5Hz-lm-4B` (used), `acestep-5Hz-lm-1.7B` | `acestep-5Hz-lm-1.7B` (tier1 loads none) |
+| Shared | `Qwen3-Embedding-0.6B`, `vae` | same (rsynced from the new box) |
+| Power logging | UPS (apcupsd on the VM host) + nvidia-smi | nvidia-smi only: no UPS (separate circuit), no wattmeter |
 
 ## Old box install
 
@@ -47,4 +49,5 @@ Known differences on the old box:
 ## Logging
 
 - GPU: `nvidia-smi --query-gpu=timestamp,utilization.gpu,memory.used,power.draw --format=csv -l 1`. This works on both boxes.
-- UPS: `scripts/ups_log.py`. The APC UPS is plugged into the VM host, so the VM can't see it over USB. The script reads it over the network from apcupsd (NIS, port 3551) or NUT (port 3493) on the host, `192.168.122.1` by default.
+- Terminal: `terminal.cast` in each run folder (asciinema v2, timestamped), since the screen can't be filmed.
+- UPS: `scripts/ups_log.py`. It covers the new box only; kepler is on another circuit with no UPS. The APC UPS is plugged into the VM host, so the VM can't see it over USB. The script reads it over the network from apcupsd (NIS, port 3551) or NUT (port 3493) on the host, `192.168.122.1` by default.

@@ -8,3 +8,11 @@ Append-only. Every action the human takes, in their words where possible.
 - **UPS daemon:** set up apcupsd on the VM host, then fixed its NISIP so the VM can reach port 3551.
 - **Go-ahead:** "make sure to record when doing runs. go ahead with the run harness and review page"
 - **Planning chat:** "IIRC there's a style prompt in the planning chat, which you'll have to record for the process anyway" (https://claude.ai/share/3588a54a-23af-401d-bf68-9a867eb73a79).
+
+## 2026-11-05
+
+- **Filming:** "The cameras are not going to have the desired effect because the screen does not stay on unfortunately. Just log it so we can make the effect in post." The M0 old-box attempt runs unfilmed; every run now also writes `terminal.cast` (the terminal, timestamped) so the screen and clock overlay can be rebuilt in post from the real text.
+- **Style prompt:** "The style prompt is fine." (Taken to cover the proposed 132 BPM, Bb major, 4/4 as well.)
+- **New-box model:** "Let's use whatever the best possible model runs on the new box, which should generate every section outside act 1."
+- **Power:** "Kepler does not have a UPS and they are on different circuits (otherwise it would trip all the time). No wattmeter unfortunately, so we're only using the GPU log there."
+- **Postfilter:** "The postfilter has already been trained for a while now. It peaked at 850W per the UPS." (music-deslop M6f, trained on the 5090 box Oct 14–18; per its model card about 1 h 50 min + 1 h on one RTX 5090. The 850 W peak is the user's UPS reading; no log file of it is in this repo.)

@@ -145,7 +145,7 @@ def main():
             raise ValueError(f"no section {args.section!r} in {args.config}")
         seeds = [int(s) for s in args.seeds.split(",")]
         lyrics = build_lyrics(cfg, section)
-        settings = dict(cfg["settings"])
+        settings = dict(cfg["settings"]) | dict(cfg.get("box_settings", {}).get(args.box, {}))
         result.update(seeds=seeds, caption=cfg["caption"], lyrics=lyrics, settings=settings)
 
         # Importing the launcher module applies the same environment setup as the launcher (.env, audio backend).
