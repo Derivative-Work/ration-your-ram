@@ -1,0 +1,49 @@
+device NVIDIA GeForce GTX 970, dtype torch.float32, batch 2, 272.0 s
+  chunks 2/69
+  chunks 4/69
+  chunks 6/69
+  chunks 8/69
+  chunks 10/69
+  chunks 12/69
+  chunks 14/69
+  chunks 16/69
+  chunks 18/69
+  chunks 20/69
+  chunks 22/69
+  chunks 24/69
+  chunks 26/69
+  chunks 28/69
+  chunks 30/69
+  chunks 32/69
+  chunks 34/69
+  chunks 36/69
+  chunks 38/69
+  chunks 40/69
+  chunks 42/69
+  chunks 44/69
+  chunks 46/69
+  chunks 48/69
+  chunks 50/69
+  chunks 52/69
+  chunks 54/69
+  chunks 56/69
+  chunks 58/69
+  chunks 60/69
+  chunks 62/69
+  chunks 64/69
+  chunks 66/69
+  chunks 68/69
+  chunks 69/69
+  fallback 0:36.1-0:43.4: model output was noisy there, faded to 13% of its change
+  fallback 1:12.4-1:14.8: model output was noisy there, faded to 91% of its change
+  fallback 1:16.3-1:24.6: model output was noisy there, passed through unprocessed
+  fallback 1:37.4-1:40.3: model output was noisy there, faded to 90% of its change
+  fallback 1:50.5-1:53.1: model output was noisy there, faded to 87% of its change
+  fallback 2:23.0-2:29.9: model output was noisy there, faded to 16% of its change
+  fallback 2:33.3-2:47.1: model output was noisy there, passed through unprocessed
+  fallback 3:01.8-3:13.6: model output was noisy there, passed through unprocessed
+  fallback 3:16.7-3:20.4: model output was noisy there, faded to 68% of its change
+  fallback 3:22.9-3:28.3: model output was noisy there, passed through unprocessed
+  fallback 3:34.7-4:11.0: model output was noisy there, passed through unprocessed
+/home/derivative-work/ration-your-ram-runs/postfilter/in/long_test.wav -> /home/derivative-work/ration-your-ram-runs/postfilter/out/long_test_970_b2.wav (272.0 s, strength 1.0, latent null)
+Connection to 192.168.0.103 closed.

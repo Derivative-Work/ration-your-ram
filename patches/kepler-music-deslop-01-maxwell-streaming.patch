@@ -1,0 +1,175 @@
+From a6cf5794bf1766b40c1322d64cc0f8622bba11e4 Mon Sep 17 00:00:00 2001
+From: Albert Armea <claude-ai@albertarmea.com>
+Date: Thu, 5 Nov 2026 06:14:12 -0500
+Subject: [PATCH] Inference on pre-Ampere GPUs: auto dtype, auto batch,
+ CPU-side accumulator (GTX 970)
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01U1tVYn2Z7wTcFCzMBZznj1
+---
+ ...-11-05 0520 maxwell-streaming-inference.md | 25 +++++++
+ postfilter/infer.py                           | 65 +++++++++++++++++--
+ 2 files changed, 83 insertions(+), 7 deletions(-)
+ create mode 100644 docs/ai-history/2026-11-05 0520 maxwell-streaming-inference.md
+
+diff --git a/docs/ai-history/2026-11-05 0520 maxwell-streaming-inference.md b/docs/ai-history/2026-11-05 0520 maxwell-streaming-inference.md
+new file mode 100644
+index 0000000..4cf8a09
+--- /dev/null
++++ b/docs/ai-history/2026-11-05 0520 maxwell-streaming-inference.md	
+@@ -0,0 +1,25 @@
++# Inference on a GTX 970 (Maxwell, 4 GB): dtype, batch and streaming
++
++Local branch `kepler-maxwell` on the old box (not pushed). For ration-your-ram Act 3: the release model restores
++the 5090 master on the GTX 970.
++
++**Problem.** Unmodified `postfilter.infer` on the 970 (torch 2.14.1+cu126, the last Maxwell build) failed at once:
++`CUDA out of memory. Tried to allocate 3.70 GiB` in `F.scaled_dot_product_attention`. An 8 s chunk is 200 x 32 =
++6,400 tokens with full attention; bf16 autocast is emulated on sm_52, and attention falls back to a kernel that
++builds the whole attention matrix, about 0.9 GB per chunk, so the default batch of 4 needs 3.7 GB.
++
++**Changes (`postfilter/infer.py` only).**
++- `--dtype auto|bf16|fp16|fp32`: auto = bf16 on compute 8.0+, float32 elsewhere.
++- `--batch N|auto`: auto fits the free VRAM (measured: float32 on the 970, 0.27 GB fixed + 0.8 GB per chunk;
++  bf16 on the 5090, about 0.9 GB per chunk). The default stays 4.
++- Streaming: the cross-fade accumulator is in system RAM; only the current batch of chunks is on the GPU, so VRAM
++  doesn't grow with track length. Per-batch progress lines.
++
++**Checks** (in ration-your-ram `runs_aux/`, every run logged with nvidia-smi):
++- RTX 5090, defaults (bf16, batch 4), 38 s ACE-Step take: output **bit-identical** to the unmodified code.
++- GTX 970, float32: 38 s in 131.8 s at batch 1 (1,221 MiB peak), 120.2 s at batch 3 = auto (2,871 MiB);
++  272 s in 753.8 s at batch 2 (2,031 MiB). Peak util 100%, GPU peak about 172-174 W.
++- 970 float32 vs 5090 bf16: the change itself is -50.6 / -50.2 dBFS (input -15.5 dBFS); the two outputs differ by
++  -67.0 dBFS, 17 dB below the change. Batch 1 vs batch 3 on the 970: at most 4 LSB at 24 bit (-153.6 dBFS).
++- The 272 s test had one fallback passage (3:34.7-4:11.0, passed through), inside a 120 s take generated on the
++  970 itself, not in the 5090 takes.
+diff --git a/postfilter/infer.py b/postfilter/infer.py
+index e360693..91dc633 100644
+--- a/postfilter/infer.py
++++ b/postfilter/infer.py
+@@ -29,6 +29,12 @@ The chain (defaults = the release settings, `m6f_step0010000_t0_lp18_dp_cut1.5_s
+    some 18-20 kHz content), the change fades out over 0.5 s and the input passes through. Each such passage is
+    printed with its times.
+ 6. `--strength` scales the total change: output = input + strength x (chain output - input).
++
++Memory: the track stays in system RAM; only the current batch of chunks is on the GPU, and the cross-faded output
++accumulates in RAM, so VRAM use doesn't grow with track length. `--batch` sets chunks per forward pass (`auto` picks
++the largest that fits the free VRAM). `--dtype auto` uses bf16 autocast where the GPU has native bf16 (compute 8.0+)
++and float32 elsewhere: on older cards (e.g. a GTX 970) bf16 is emulated and attention falls back to a kernel that
++materialises the full 6,400 x 6,400 attention matrix per chunk, which doesn't fit 4 GB at the default batch.
+ """
+ 
+ import argparse
+@@ -88,6 +94,34 @@ def load_vae(device: torch.device | str):
+     return AutoencoderOobleck.from_pretrained(VAE_REPO, subfolder="vae", torch_dtype=torch.float32).to(device).eval()
+ 
+ 
++def resolve_dtype(name: str, device: torch.device) -> torch.dtype | None:
++    """Autocast dtype for the model pass: None = no autocast (float32)."""
++    if name == "fp32":
++        return None
++    if name == "bf16":
++        return torch.bfloat16
++    if name == "fp16":
++        return torch.float16
++    if device.type == "cuda" and torch.cuda.get_device_capability(device)[0] >= 8:
++        return torch.bfloat16
++    return None if device.type == "cuda" else torch.bfloat16
++
++
++def resolve_batch(batch: str | int, device: torch.device, dtype: torch.dtype | None) -> int:
++    """Chunks per forward pass. `auto`: as many as fit the free VRAM with a 25% margin, max 8.
++
++    Measured (nvidia-smi peak over idle): float32 on a GTX 970, 1.07 GB at batch 1 and 1.88 GB at batch 2, so about
++    0.27 GB fixed + 0.8 GB per chunk; bf16 on an RTX 5090, 3.7 GB at batch 4 (about 0.9 GB per chunk, fixed part
++    included)."""
++    if batch != "auto":
++        return int(batch)
++    if device.type != "cuda":
++        return 4
++    fixed_gb, per_chunk_gb = (0.3, 0.8) if dtype is None else (0.0, 0.9)
++    free = torch.cuda.mem_get_info(device)[0] / 2**30
++    return max(1, min(8, int((free - fixed_gb) / (1.25 * per_chunk_gb))))
++
++
+ @torch.no_grad()
+ def restore(
+     model: UNetGenerator,
+@@ -98,6 +132,8 @@ def restore(
+     device: torch.device = torch.device("cuda"),
+     batch: int = 8,
+     in_lowpass: float | None = None,
++    dtype: torch.dtype | None = torch.bfloat16,
++    progress=None,
+ ) -> np.ndarray:
+     """(2, T) float at 48 kHz -> (2, T). `latents` (64, ceil(T / 1920)) or `vae` enables latent conditioning.
+     `in_lowpass` (Hz): restore the lowpassed input and add the lowpassed change to the original (module docstring)."""
+@@ -107,7 +143,7 @@ def restore(
+         # the change is band-limited too: given the lowpassed input, the model invents a top octave of its own
+         # (residual -13 to -15 dB re the original at 18-20 kHz, -3 to -8 dB above 20 kHz), heard as digital noise
+         # following the voice (sanding-the-truth 2:57)
+-        d = restore(model, xl, strength, latents, vae, device, batch) - xl
++        d = restore(model, xl, strength, latents, vae, device, batch, dtype=dtype, progress=progress) - xl
+         return x + signal.sosfiltfilt(sos, d, axis=-1).astype(np.float32)
+     t = x.shape[1]
+     # Pad by half a chunk at the front so the first samples get a full cross-fade partner, and to a whole
+@@ -121,7 +157,8 @@ def restore(
+         k = min(latents.shape[1], (total - CHUNK_HOP) // VAE_HOP)
+         lp[:, CHUNK_HOP // VAE_HOP : CHUNK_HOP // VAE_HOP + k] = latents[:, :k]
+     win = torch.hann_window(CHUNK, periodic=True, device=device)
+-    out = torch.zeros(2, total, device=device)
++    # The accumulator lives in system RAM: only the current batch of chunks is ever on the GPU (streaming).
++    out = torch.zeros(2, total)
+     starts = [i * CHUNK_HOP for i in range(n_chunks)]
+     for b0 in range(0, len(starts), batch):
+         ss = starts[b0 : b0 + batch]
+@@ -133,11 +170,14 @@ def restore(
+             latent = vae.encode(xb.to(vae.device)).latent_dist.mean.to(device)
+         if latent is not None:
+             use = torch.ones(len(ss), dtype=torch.bool, device=device)
+-        with torch.autocast(device.type, torch.bfloat16):
++        with torch.autocast(device.type, dtype or torch.float32, enabled=dtype is not None):
+             yb = model(xb, latent, use, strength=strength).float()
++        yb = (yb * win).cpu()
+         for s, y in zip(ss, yb):
+-            out[:, s : s + CHUNK] += y * win
+-    return out[:, CHUNK_HOP : CHUNK_HOP + t].cpu().numpy()
++            out[:, s : s + CHUNK] += y
++        if progress:
++            progress(min(b0 + batch, len(starts)), len(starts))
++    return out[:, CHUNK_HOP : CHUNK_HOP + t].numpy()
+ 
+ 
+ def write_wav(path: Path | str, y: np.ndarray, log=print) -> None:
+@@ -161,7 +201,9 @@ def main() -> None:
+                          "null embedding on the track evaluated)")
+     ap.add_argument("--source", default="ace-step", choices=list(DEFAULT_STRENGTH))
+     ap.add_argument("--strength", type=float)
+-    ap.add_argument("--batch", type=int, default=4, help="8 s chunks per forward pass")
++    ap.add_argument("--batch", default="4", help="8 s chunks per forward pass, or auto (fit the free VRAM)")
++    ap.add_argument("--dtype", default="auto", choices=["auto", "bf16", "fp16", "fp32"],
++                    help="model-pass autocast; auto = bf16 on compute 8.0+ GPUs, else float32")
+     ap.add_argument("--noise-scale", type=float, default=0.0, help="flow models: sampling temperature")
+     ap.add_argument("--energy-match", choices=["none", "up", "full"], help="flow models: override the checkpoint's")
+     ap.add_argument("--in-lowpass", type=float, default=18000.0, help="Hz, 0 = off")
+@@ -188,7 +230,16 @@ def main() -> None:
+             raise SystemExit("--vae-latents needs --source ace-step and a latent-conditioned model")
+         vae = load_vae(device)
+     x = load(args.inp)
+-    y = restore(model, x, 1.0, latents, vae, device, batch=args.batch, in_lowpass=args.in_lowpass or None)
++    dtype = resolve_dtype(args.dtype, device)
++    batch = resolve_batch(args.batch, device, dtype)
++    print(f"device {torch.cuda.get_device_name(device) if device.type == 'cuda' else device}, "
++          f"dtype {dtype or torch.float32}, batch {batch}, {x.shape[1] / SR:.1f} s", flush=True)
++
++    def progress(done, total):
++        print(f"  chunks {done}/{total}", flush=True)
++
++    y = restore(model, x, 1.0, latents, vae, device, batch=batch, in_lowpass=args.in_lowpass or None, dtype=dtype,
++                progress=progress)
+     y = postprocess(x, y, depump_on=not args.no_depump, max_cut_db=args.max_cut or None,
+                     smooth_oct=args.smooth_oct, smooth_frames=args.smooth_frames,
+                     fallback=None if args.no_fallback else tuple(args.fallback), log=print)
+-- 
+2.53.0
+

@@ -1,0 +1,10 @@
+{"version": 2, "width": 120, "height": 40, "timestamp": 1793873282.9012928, "env": {"TERM": "tmux-256color", "TZ": "America/New_York"}, "title": "scripts/logged.py --box new --label postfilter-5090-original --note unmodified music-deslop 68441e2 (code = 2469907), defaults, 38 s input -- cd ~/Code/music-deslop && .venv/bin/python -m postfilter.infer --in /home/antiai-aiclub/Projects/ration-your-ram/archive/unplanned_runs/new/verse1/20261104-225701/take-1_seed-512274738.flac --out /tmp/claude-1000/-home-antiai-aiclub-Projects-ration-your-ram/3811d6d5-4504-4c4d-ac68-4b4ce052a20e/scratchpad/pf_orig.wav --ckpt /home/antiai-aiclub/Code/music-deslop-data/release/m6f_10k.safetensors --source ace-step"}
+[7.3e-05, "o", "==============================================================================\r\n"]
+[0.000104, "o", "LOGGED RUN   NEW BOX   postfilter-5090-original\r\n"]
+[0.000111, "o", "$ cd ~/Code/music-deslop && .venv/bin/python -m postfilter.infer --in /home/antiai-aiclub/Projects/ration-your-ram/archive/unplanned_runs/new/verse1/20261104-225701/take-1_seed-512274738.flac --out /tmp/claude-1000/-home-antiai-aiclub-Projects-ration-your-ram/3811d6d5-4504-4c4d-ac68-4b4ce052a20e/scratchpad/pf_orig.wav --ckpt /home/antiai-aiclub/Code/music-deslop-data/release/m6f_10k.safetensors --source ace-step\r\n"]
+[0.000146, "o", "run dir   runs_aux/postfilter-5090-original/20261105-050802\r\n"]
+[0.000159, "o", "==============================================================================\r\n"]
+[8.710665, "o", "/home/antiai-aiclub/Projects/ration-your-ram/archive/unplanned_runs/new/verse1/20261104-225701/take-1_seed-512274738.flac -> /tmp/claude-1000/-home-antiai-aiclub-Projects-ration-your-ram/3811d6d5-4504-4c4d-ac68-4b4ce052a20e/scratchpad/pf_orig.wav (38.0 s, strength 1.0, latent null)\n"]
+[13.069827, "o", "==============================================================================\r\n"]
+[13.069857, "o", "EXIT 0   wall 6.4 s   GPU (new) 0.333 Wh   peak 538.88 W   peak mem 4906.0 MiB   peak util 100.0 %\r\n"]
+[13.069876, "o", "==============================================================================\r\n"]

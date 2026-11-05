@@ -1,0 +1,7 @@
+device NVIDIA GeForce GTX 970, dtype torch.float32, batch 3, 38.0 s
+  chunks 3/11
+  chunks 6/11
+  chunks 9/11
+  chunks 11/11
+/home/derivative-work/ration-your-ram-runs/postfilter/in/verse1_take1.flac -> /home/derivative-work/ration-your-ram-runs/postfilter/out/verse1_take1_970_auto.wav (38.0 s, strength 1.0, latent null)
+Connection to 192.168.0.103 closed.

@@ -72,3 +72,25 @@ On the user's instruction to get it running at all (not an Act 1 decision). Brin
   4. `04-fp32-lyric-encoder`: opt-in; each lyric-encoder layer is cast to fp32 only while it runs.
 - Take: 120.0 s (ACE-Step's fallback when there's no LM to pick a duration; the intro is one line). RMS −15.7 to −22.1 dBFS per 10 s, so it's audio, not silence or noise; unheard by me. On the bring-up review page, http://192.168.122.107:8771/.
 - Not a take for Act 1: the user decides between branch 1 and 2 next.
+
+## 8. 2026-11-05 — Postfilter (music-deslop M6f) runs on the GTX 970
+
+- Kepler: `~/Code/music-deslop` (existing clone at `2469907` = origin; the new box's two later commits are doc notes only) on a new **local** branch `kepler-maxwell`, commit `a6cf579`, not pushed (user: don't update the remote yet). Copy in `patches/kepler-music-deslop-01-maxwell-streaming.patch`. venv: Python 3.12, torch 2.14.1+cu126 via the same overrides as ACE-Step. Weights `m6f_10k.safetensors` copied from the new box to `~/Code/music-deslop-data/release/`; sha256 `8ec6156d…` matches.
+- Unmodified code on the 970 → `runs_aux/postfilter-baseline/20261105-050331`: `CUDA out of memory. Tried to allocate 3.70 GiB` in attention. Each 8 s chunk has 6,400 tokens with full attention; bf16 is emulated on sm_52, and the fallback attention builds the whole matrix (about 0.9 GB per chunk × default batch 4).
+- Change (`postfilter/infer.py` only):
+  - `--dtype auto`: bf16 on compute 8.0+, float32 otherwise.
+  - `--batch auto`: fits the free VRAM from the measurements below.
+  - Streaming: the output accumulator lives in system RAM, so only the current batch of chunks is on the GPU and VRAM doesn't grow with track length.
+- Results (test inputs: archived unplanned verse1 take 1, 38 s; a 272 s file of those 4 takes plus the bring-up intro take; test use only):
+
+| Run (`runs_aux/`) | Box, settings | Input | Wall | GPU peak W / MiB |
+| --- | --- | --- | --- | --- |
+| postfilter-970/20261105-050529 | 970, fp32, batch 1 | 38 s | 131.8 s | 173.8 / 1,221 |
+| postfilter-5090-original/… | 5090, unmodified code | 38 s | 6.4 s | 538.9 / 4,906 |
+| postfilter-5090-kepler-branch/… | 5090, branch defaults (bf16, batch 4) | 38 s | 5.2 s | 541.7 / 4,830 |
+| postfilter-970/20261105-050845 | 970, fp32, batch 2 | 272 s | 753.8 s | 172.0 / 2,031 |
+| postfilter-970/(latest) | 970, fp32, batch auto = 3 | 38 s | 120.2 s | 171.8 / 2,871 |
+
+- 5090 output with the branch's defaults is **bit-identical** to the unmodified code. On the 970 (fp32) vs the 5090 (bf16), the change is −50.6 vs −50.2 dBFS against −15.5 dBFS input; the two outputs differ by −67.0 dBFS, 17 dB below the change. Batch 1 vs 3 on the 970: ≤ 4 LSB at 24 bit.
+- 970 throughput is 2.8–3.5 s per second of audio at 100% GPU utilization. A 3-minute master would take roughly 8–10 minutes on the 970. That's an extrapolation from these runs, not a measurement: the real number comes from the M2 run.
+- One unlogged GPU touch: a `resolve_batch` check (CUDA init + free-memory query, no compute) ran on kepler outside `logged.py`.
