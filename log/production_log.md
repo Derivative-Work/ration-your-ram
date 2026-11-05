@@ -50,3 +50,25 @@ Append-only. One entry per generation, training, render or analysis step.
   `RuntimeError: Cannot set version_counter for inference tensor`
 - Where: `init_service_offload_context._load_model_context` → `_recursive_to_device`. `model.to()` raised NotImplementedError ("AffineQuantizedTensor on older torch"), and ACE-Step fell back to moving parameters one by one. → `_move_quantized_param` → torchao `LinearActivationQuantizedTensor` (w8a8_dynamic) → fails inside inference mode.
 - Context: this path (CPU offload of a w8a8-quantized DiT) is what ACE-Step picks for a 4 GB pre-Volta card, and only the old box takes it. It runs on torch 2.14 + torchao 0.16, a pairing torchao flags as incompatible. torch 2.14 is the last release with Maxwell builds. So it follows from the 970, but through software versions, not a VRAM or speed limit. No retry, no setting change; waiting on the user.
+
+## 7. 2026-11-05 — Old-box bring-up: ACE-Step now generates on the GTX 970 (4 patches)
+
+On the user's instruction to get it running at all (not an Act 1 decision). Bring-up runs go to `runs_bringup/` (same logging as `runs/`; the two Act 1 runs in `runs/` are untouched). Diagnostics that aren't song runs go through the new `scripts/logged.py` into `runs_aux/`. Harness additions, all user-approved only and recorded in `run.json`/`result.json`: `--runtime KEY=VALUE` (override one of ACE-Step's resolved settings) and `--env KEY=VALUE`. `result.json` now records the sha256 and file list of any local ACE-Step diff. Kepler's run outputs now land in `~/ration-your-ram-runs/` outside its checkout (the earlier copies were moved there after checking they matched these byte for byte).
+
+| Run (`runs_bringup/old/intro/`) | Change | Result | Wall / generate | GPU peak W / MiB |
+| --- | --- | --- | --- | --- |
+| 20261105-044846 | `offload_dit_to_cpu=false` | OOM at load: the fp16 DiT goes to the GPU before quantization | 10.7 s / — | 55.0 / 4,026 |
+| 20261105-045003 | defaults + patch 01 | same `version_counter` error (patch 01 never reached) | 20.9 / 6.0 | 51.7 / 1,402 |
+| 20261105-045103 | + patch 02 | **8 diffusion steps ran**, latents all NaN | 125.3 / 108.9 | 133.2 / 3,728 |
+| 20261105-045357 | + patch 03, `ACESTEP_DTYPE=float32` | OOM moving the fp32 DiT to the GPU | 24.2 / 7.1 | 59.7 / 4,009 |
+| 20261105-045446 | `quantization=int8_weight_only` | NaN latents again | 68.1 / 51.5 | 141.3 / 4,013 |
+| 20261105-050019 | defaults + patch 04, `ACESTEP_FP32_LYRIC_ENCODER=1` | **OK: one 120.0 s take**, seed 1044320026 | 111.5 / 96.9 | 163.7 / 3,925 |
+
+- `runs_aux/diag-nan/20261105-045714` (`scripts/diag_nan.py`): the first non-finite output is `model.encoder.lyric_encoder.layers.7.mlp.down_proj`. The residual stream reaches 61,088 and the MLP output overflows fp16 (max 65,504). Pre-Ampere cards get fp16 because they have no bf16.
+- Patches on kepler's ACE-Step (`patches/`, applied there only; the new box is unpatched):
+  1. `01-quantized-offload-move`: move quantized params outside inference mode.
+  2. `02-detect-w8a8-quantized`: ACE-Step only recognized `AffineQuantizedTensor`, but `w8a8_dynamic` (its default below compute 7.0) gives `LinearActivationQuantizedTensor`. So the offload move to the GPU always failed on such cards.
+  3. `03-honor-acestep-dtype`: ACE-Step's NaN hint says to set `ACESTEP_DTYPE=float32`, but nothing read it.
+  4. `04-fp32-lyric-encoder`: opt-in; each lyric-encoder layer is cast to fp32 only while it runs.
+- Take: 120.0 s (ACE-Step's fallback when there's no LM to pick a duration; the intro is one line). RMS −15.7 to −22.1 dBFS per 10 s, so it's audio, not silence or noise; unheard by me. On the bring-up review page, http://192.168.122.107:8771/.
+- Not a take for Act 1: the user decides between branch 1 and 2 next.

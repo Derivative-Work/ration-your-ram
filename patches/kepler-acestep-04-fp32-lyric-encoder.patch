@@ -1,0 +1,69 @@
+diff --git a/acestep/core/generation/handler/init_service_loader.py b/acestep/core/generation/handler/init_service_loader.py
+index 040c5ce..c4f5bdc 100644
+--- a/acestep/core/generation/handler/init_service_loader.py
++++ b/acestep/core/generation/handler/init_service_loader.py
+@@ -111,6 +111,9 @@ class InitServiceLoaderMixin(InitServiceLoaderComponentsMixin):
+ 
+         quantize_(self.model, quant_config, filter_fn=_dit_filter_fn)
+         logger.info(f"[initialize_service] DiT quantized with: {quantization}")
++        # Kepler patch (ration-your-ram): opt-in float32 lyric encoder (see acestep/kepler_fp32_lyric_encoder.py).
++        from acestep.kepler_fp32_lyric_encoder import maybe_apply
++        maybe_apply(self.model, self.dtype)
+ 
+     def _load_main_model_from_checkpoint(
+         self,
+diff --git a/acestep/kepler_fp32_lyric_encoder.py b/acestep/kepler_fp32_lyric_encoder.py
+new file mode 100644
+index 0000000..7bb8a16
+--- /dev/null
++++ b/acestep/kepler_fp32_lyric_encoder.py
+@@ -0,0 +1,49 @@
++"""Kepler patch (ration-your-ram): run the DiT lyric encoder in float32, one layer at a time.
++
++On pre-Ampere GPUs ACE-Step runs the DiT in float16. In the 2B turbo lyric encoder the residual stream passes
++60k by layer 7 and the MLP output overflows float16 (max 65504), so every latent becomes NaN. Converting the
++whole condition encoder to float32 does not fit a 4 GB card next to the decoder, so each encoder layer is cast
++to float32 only while it runs and the residual stream stays float32 until the final norm, whose output goes back
++to the model dtype. Opt-in: ACESTEP_FP32_LYRIC_ENCODER=1.
++"""
++import os
++
++import torch
++from loguru import logger
++
++
++def _to32(x):
++    return x.float() if torch.is_tensor(x) and x.is_floating_point() else x
++
++
++def _pre(module, args, kwargs):
++    with torch.inference_mode(False):
++        module.float()
++    return tuple(_to32(a) for a in args), {k: _to32(v) for k, v in kwargs.items()}
++
++
++def _post_keep32(module, args, kwargs, out):
++    with torch.inference_mode(False):
++        module.to(module._kepler_dtype)
++    return out
++
++
++def _post_norm(module, args, kwargs, out):
++    with torch.inference_mode(False):
++        module.to(module._kepler_dtype)
++    return out.to(module._kepler_dtype)
++
++
++def maybe_apply(model, dtype):
++    if os.environ.get("ACESTEP_FP32_LYRIC_ENCODER", "") != "1" or dtype == torch.float32:
++        return False
++    enc = model.encoder.lyric_encoder
++    for layer in enc.layers:
++        layer._kepler_dtype = dtype
++        layer.register_forward_pre_hook(_pre, with_kwargs=True)
++        layer.register_forward_hook(_post_keep32, with_kwargs=True)
++    enc.norm._kepler_dtype = dtype
++    enc.norm.register_forward_pre_hook(_pre, with_kwargs=True)
++    enc.norm.register_forward_hook(_post_norm, with_kwargs=True)
++    logger.info(f"[kepler] lyric encoder: {len(enc.layers)} layers + norm run in float32 per layer (model dtype {dtype})")
++    return True

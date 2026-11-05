@@ -1,0 +1,39 @@
+{
+  "label": "diag-nan",
+  "box": "old",
+  "command": "cd ~/Code/ACE-Step-1.5 && PYTHONUNBUFFERED=1 .venv/bin/python ~/Projects/ration-your-ram/scripts/diag_nan.py --config ~/Projects/ration-your-ram/config/song.toml --section intro --box old",
+  "note": "bring-up: find first non-finite module, ACE-Step defaults + patches 01-03 (w8a8, fp16)",
+  "created_at": "2026-11-05T04:57:14.497-05:00",
+  "started_at": "2026-11-05T04:57:17.498-05:00",
+  "ended_at": "2026-11-05T04:59:18.751-05:00",
+  "exit_code": 0,
+  "wall_s": 121.25,
+  "energy": {
+    "window": [
+      "2026-11-05T04:57:17.498-05:00",
+      "2026-11-05T04:59:18.751-05:00"
+    ],
+    "gpu_old": {
+      "energy_wh": 2.749,
+      "samples": 121,
+      "peak_power_w": 167.85,
+      "peak_mem_mib": 3728.0,
+      "peak_util_pct": 100.0
+    },
+    "gpu_new": {
+      "energy_wh": 0.721,
+      "samples": 122,
+      "peak_power_w": 25.93,
+      "peak_mem_mib": 1099.0,
+      "peak_util_pct": 22.0
+    },
+    "ups": {
+      "energy_wh": 4.398,
+      "samples": 122,
+      "peak_power_w": 153.0,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  }
+}
