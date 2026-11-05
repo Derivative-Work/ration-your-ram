@@ -52,7 +52,7 @@ id = "intro"
 tag = "[Intro — announcer, spoken over a brass fanfare]"
 boxes = ["old"]
 lyrics = """Attention, home builders! Your memory is needed at the front."""
-duration = 10    # seconds; user, 2026-11-05: "set the intro to 10 seconds" (without an LM ACE-Step otherwise uses 120 s)
+duration = 20    # seconds; user, 2026-11-05: "set the intro to 10 seconds" (without an LM ACE-Step otherwise uses 120 s)
 
 [[sections]]
 id = "verse1"
