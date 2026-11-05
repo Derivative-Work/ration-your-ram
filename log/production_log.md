@@ -42,3 +42,11 @@ Append-only. One entry per generation, training, render or analysis step.
 - Error: `RuntimeError: Failed to find C compiler. Please specify via CC environment variable or set triton.knobs.build.impl.`
 - Where: the Qwen3 text encoder's rotary embedding (`conditioning_embed.infer_text_embeddings`) → torch 2.14's native op router (`torch/_native/ops/bmm_outer_product/triton_impl.py`) sends a batched matmul to a Triton kernel → Triton compiles its CUDA driver helper with the system C compiler → kepler has none (`which gcc cc clang` empty). The new box has `/usr/bin/gcc`.
 - So this is a gap in my old-box install (missing compiler), not the GTX 970 struggling. The toy-MLP check in entry 1 didn't reach this path. Per the rules: no retry, no workaround; waiting on the user.
+
+## 6. 2026-11-05 — M0: old box intro, second run (user-approved) — FAILED
+
+- After the user installed build-essential on kepler: `scripts/gen.py run old intro --user-approved "It's installed, try again"` → `runs/old/intro/20261105-044215`, seed 940312593. Wall 24.47 s, generation failed after 7.78 s. GPU (970) peak 48.63 W, peak memory 1,445 MiB, 0.222 Wh.
+- This time Triton compiled its helper (gcc warnings in `worker.log`), and the text and lyric embeddings finished. The text encoder was offloaded to the CPU, then ACE-Step moved the DiT onto the GPU for diffusion and failed:
+  `RuntimeError: Cannot set version_counter for inference tensor`
+- Where: `init_service_offload_context._load_model_context` → `_recursive_to_device`. `model.to()` raised NotImplementedError ("AffineQuantizedTensor on older torch"), and ACE-Step fell back to moving parameters one by one. → `_move_quantized_param` → torchao `LinearActivationQuantizedTensor` (w8a8_dynamic) → fails inside inference mode.
+- Context: this path (CPU offload of a w8a8-quantized DiT) is what ACE-Step picks for a 4 GB pre-Volta card, and only the old box takes it. It runs on torch 2.14 + torchao 0.16, a pairing torchao flags as incompatible. torch 2.14 is the last release with Maxwell builds. So it follows from the 970, but through software versions, not a VRAM or speed limit. No retry, no setting change; waiting on the user.

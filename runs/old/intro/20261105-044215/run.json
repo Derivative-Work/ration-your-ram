@@ -1,0 +1,90 @@
+{
+  "run_id": "old/intro/20261105-044215",
+  "box": "old",
+  "section": "intro",
+  "kind": "batch",
+  "seeds": [
+    940312593
+  ],
+  "config": "config/song.toml",
+  "config_sha256": "7007cb94ae34b7f6f0817adbb6ae0a289501f87ebf8afe3257e8938581480a5d",
+  "dry_run": false,
+  "guard": "user approved: It's installed, try again",
+  "fulfills": null,
+  "src_take": null,
+  "command": [
+    "scripts/gen.py",
+    "run",
+    "old",
+    "intro",
+    "--user-approved",
+    "It's installed, try again"
+  ],
+  "created_at": "2026-11-05T04:42:15.000-05:00",
+  "worker_started_at": "2026-11-05T04:42:19.606-05:00",
+  "worker_ended_at": "2026-11-05T04:42:44.076-05:00",
+  "worker_exit_code": 1,
+  "fetched_from_old": true,
+  "status": "failed",
+  "error": "RuntimeError: generate_music failed: Cannot set version_counter for inference tensor",
+  "wall_s": 24.47,
+  "generate_s": 7.78,
+  "energy_worker": {
+    "window": [
+      "2026-11-05T04:42:19.606-05:00",
+      "2026-11-05T04:42:44.076-05:00"
+    ],
+    "gpu_old": {
+      "energy_wh": 0.222,
+      "samples": 25,
+      "peak_power_w": 48.63,
+      "peak_mem_mib": 1445.0,
+      "peak_util_pct": 17.0
+    },
+    "gpu_new": {
+      "energy_wh": 0.106,
+      "samples": 25,
+      "peak_power_w": 16.85,
+      "peak_mem_mib": 1099.0,
+      "peak_util_pct": 8.0
+    },
+    "ups": {
+      "energy_wh": 0.85,
+      "samples": 25,
+      "peak_power_w": 144.0,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  },
+  "energy_generate": {
+    "window": [
+      "2026-11-05T04:42:34.802-05:00",
+      "2026-11-05T04:42:42.586-05:00"
+    ],
+    "gpu_old": {
+      "energy_wh": 0.088,
+      "samples": 8,
+      "peak_power_w": 48.63,
+      "peak_mem_mib": 1445.0,
+      "peak_util_pct": 17.0
+    },
+    "gpu_new": {
+      "energy_wh": 0.026,
+      "samples": 7,
+      "peak_power_w": 16.67,
+      "peak_mem_mib": 1099.0,
+      "peak_util_pct": 8.0
+    },
+    "ups": {
+      "energy_wh": 0.223,
+      "samples": 7,
+      "peak_power_w": 144.0,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  },
+  "takes": [],
+  "finished_at": "2026-11-05T04:42:48.078-05:00"
+}
