@@ -1,0 +1,97 @@
+{
+  "run_id": "old/intro/20261105-045357",
+  "box": "old",
+  "section": "intro",
+  "kind": "batch",
+  "seeds": [
+    380439181
+  ],
+  "config": "config/song.toml",
+  "config_sha256": "7007cb94ae34b7f6f0817adbb6ae0a289501f87ebf8afe3257e8938581480a5d",
+  "dry_run": false,
+  "env": [
+    "ACESTEP_DTYPE=float32"
+  ],
+  "guard": "user approved: Let's at least get it running at all on kepler (ACE-Step patches 01-03, float32); env ['ACESTEP_DTYPE=float32']",
+  "fulfills": null,
+  "src_take": null,
+  "command": [
+    "scripts/gen.py",
+    "--runs-dir",
+    "runs_bringup",
+    "run",
+    "old",
+    "intro",
+    "--env",
+    "ACESTEP_DTYPE=float32",
+    "--user-approved",
+    "Let's at least get it running at all on kepler (ACE-Step patches 01-03, float32)"
+  ],
+  "created_at": "2026-11-05T04:53:57.723-05:00",
+  "worker_started_at": "2026-11-05T04:54:02.418-05:00",
+  "worker_ended_at": "2026-11-05T04:54:26.654-05:00",
+  "worker_exit_code": 1,
+  "fetched_from_old": true,
+  "status": "failed",
+  "error": "RuntimeError: generate_music failed: CUDA out of memory. Tried to allocate 20.00 MiB. GPU 0 has a total capacity of 3.93 GiB of which 18.25 MiB is free. Process 4595 has 61.75 MiB memory in use. Including non-PyTorch memory, this process has 3.76 GiB memory in use. Of the allocated memory 3.64 GiB is allocated by PyTorch, and 50.19 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)",
+  "wall_s": 24.24,
+  "generate_s": 7.13,
+  "energy_worker": {
+    "window": [
+      "2026-11-05T04:54:02.418-05:00",
+      "2026-11-05T04:54:26.654-05:00"
+    ],
+    "gpu_old": {
+      "energy_wh": 0.249,
+      "samples": 24,
+      "peak_power_w": 59.68,
+      "peak_mem_mib": 4009.0,
+      "peak_util_pct": 56.0
+    },
+    "gpu_new": {
+      "energy_wh": 0.147,
+      "samples": 25,
+      "peak_power_w": 24.44,
+      "peak_mem_mib": 1099.0,
+      "peak_util_pct": 22.0
+    },
+    "ups": {
+      "energy_wh": 0.846,
+      "samples": 25,
+      "peak_power_w": 144.0,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  },
+  "energy_generate": {
+    "window": [
+      "2026-11-05T04:54:18.077-05:00",
+      "2026-11-05T04:54:25.207-05:00"
+    ],
+    "gpu_old": {
+      "energy_wh": 0.092,
+      "samples": 7,
+      "peak_power_w": 59.68,
+      "peak_mem_mib": 2619.0,
+      "peak_util_pct": 56.0
+    },
+    "gpu_new": {
+      "energy_wh": 0.037,
+      "samples": 7,
+      "peak_power_w": 23.42,
+      "peak_mem_mib": 1099.0,
+      "peak_util_pct": 7.0
+    },
+    "ups": {
+      "energy_wh": 0.21,
+      "samples": 7,
+      "peak_power_w": 126.0,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  },
+  "takes": [],
+  "finished_at": "2026-11-05T04:54:30.787-05:00"
+}

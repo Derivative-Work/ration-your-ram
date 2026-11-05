@@ -1,0 +1,235 @@
+Loaded configuration from /home/derivative-work/Code/ACE-Step-1.5/.env.example (fallback)
+[32m2026-11-05 04:54:04.202[0m | [34m[1mDEBUG   [0m | [36macestep.core.generation.handler.init_service_memory_basic[0m:[36m_apply_malloc_mmap_threshold[0m:[36m50[0m - [34m[1m[memory] Set M_MMAP_THRESHOLD=131072 for immediate OS reclaim of large frees[0m
+Skipping import of cpp extensions due to incompatible torch version 2.14.1+cu126 for torchao version 0.16.0+cu126             Please see https://github.com/pytorch/ao/issues/2919 for more info
+[32m2026-11-05 04:54:08.580[0m | [33m[1mWARNING [0m | [36macestep.training.trainer[0m:[36m<module>[0m:[36m40[0m - [33m[1mbitsandbytes not installed. Using standard AdamW.[0m
+[32m2026-11-05 04:54:10.010[0m | [1mINFO    [0m | [36macestep.gpu_config[0m:[36mget_gpu_memory_gb[0m:[36m578[0m - [1mCUDA GPU detected: NVIDIA GeForce GTX 970 (3.9 GB)[0m
+[32m2026-11-05 04:54:10.010[0m | [1mINFO    [0m | [36macestep.gpu_config[0m:[36m_apply_lm_backend_compatibility_overrides[0m:[36m276[0m - [1mLegacy CUDA GPU detected (pre-Volta compute capability): forcing 5Hz LM backend recommendation to PyTorch.[0m
+
+=== 2026-11-05T04:54:10.023-05:00  OLD BOX  NVIDIA GeForce GTX 970  section=intro  seeds=[380439181]
+config   /home/derivative-work/Projects/ration-your-ram/config/song.toml
+gpu_tier           tier1
+gpu_memory_gb      3.93
+dit_model          acestep-v15-turbo
+init_llm           False
+lm_model           None
+lm_backend         None
+offload_to_cpu     True
+offload_dit_to_cpu True
+quantization       w8a8_dynamic
+compile_model      False
+max_batch          1
+max_duration_s     360
+caption  1940s home-front jingle, bright swing tempo, small swing band, brass fanfares, clarinet, walking upright bass, crisp snappy snare, stride piano, one female lead vocal in 1940s radio style, spoken newsreel announcer, cheerful wartime public service message
+lyrics
+  [Intro — announcer, spoken over a brass fanfare]
+  Attention, home builders! Your memory is needed at the front.
+
+=== 2026-11-05T04:54:10.023-05:00  loading DiT acestep-v15-turbo
+[32m2026-11-05 04:54:10.023[0m | [1mINFO    [0m | [36macestep.core.generation.handler.init_service_catalog[0m:[36mis_flash_attention_available[0m:[36m61[0m - [1m[is_flash_attention_available] GPU compute capability 5.x < 8.0 (pre-Ampere) — FlashAttention not supported, will use SDPA instead.[0m
+[32m2026-11-05 04:54:10.023[0m | [1mINFO    [0m | [36macestep.core.generation.handler.init_service_orchestrator[0m:[36minitialize_service[0m:[36m95[0m - [1m[initialize_service] ACESTEP_DTYPE set: using dtype=torch.float32[0m
+[32m2026-11-05 04:54:10.100[0m | [1mINFO    [0m | [36macestep.core.generation.handler.init_service_loader[0m:[36m_load_main_model_from_checkpoint[0m:[36m151[0m - [1m[initialize_service] Pre-Ampere CUDA detected: using eager attention for float16 numerical stability.[0m
+[32m2026-11-05 04:54:10.101[0m | [1mINFO    [0m | [36macestep.core.generation.handler.init_service_loader[0m:[36m_load_main_model_from_checkpoint[0m:[36m174[0m - [1m[initialize_service] Attempting to load model with attention implementation: eager[0m
+[32m2026-11-05 04:54:15.129[0m | [1mINFO    [0m | [36macestep.core.generation.handler.init_service_loader[0m:[36m_apply_dit_quantization[0m:[36m113[0m - [1m[initialize_service] DiT quantized with: w8a8_dynamic[0m
+There are modules in AutoencoderOobleck that should be kept in float32: []. Casting directly with `to()` can lead to inconsistent results; set `torch_dtype` in `from_pretrained()` instead to keep these modules in float32.
+[OK] Model initialized successfully on cuda
+Main model: /home/derivative-work/Code/ACE-Step-1.5/checkpoints/acestep-v15-turbo
+VAE: /home/derivative-work/Code/ACE-Step-1.5/checkpoints/vae
+Text encoder: /home/derivative-work/Code/ACE-Step-1.5/checkpoints/Qwen3-Embedding-0.6B
+Dtype: torch.float32
+Attention: eager
+Compiled: False
+Quantization: w8a8_dynamic
+Offload to CPU: True
+Offload DiT to CPU: True
+MLX DiT: Disabled
+MLX VAE: Disabled
+
+=== 2026-11-05T04:54:18.077-05:00  generating 1 take(s)
+[32m2026-11-05 04:54:18.077[0m | [1mINFO    [0m | [36macestep.inference[0m:[36mgenerate_music[0m:[36m662[0m - [1m[generate_music] LLM usage decision: thinking=False, use_cot_caption=True, use_cot_language=True, use_cot_metas=True, need_lm_for_cot=True, llm_initialized=False, use_lm=False[0m
+[32m2026-11-05 04:54:18.077[0m | [1mINFO    [0m | [36macestep.core.generation.handler.generate_music[0m:[36mgenerate_music[0m:[36m313[0m - [1m[generate_music] Turbo model detected: overriding guidance_scale 7.0 -> 1.0 (turbo does not use CFG).[0m
+[32m2026-11-05 04:54:18.078[0m | [1mINFO    [0m | [36macestep.core.generation.handler.generate_music[0m:[36mgenerate_music[0m:[36m329[0m - [1m[generate_music] Starting generation...[0m
+[32m2026-11-05 04:54:18.078[0m | [1mINFO    [0m | [36macestep.core.generation.handler.generate_music[0m:[36mgenerate_music[0m:[36m332[0m - [1m[generate_music] Preparing inputs...[0m
+[32m2026-11-05 04:54:18.080[0m | [33m[1mWARNING [0m | [36macestep.core.generation.handler.padding_utils[0m:[36mprepare_padding_info[0m:[36m82[0m - [33m[1m[padding] No valid audio_duration provided (got None); using fallback duration 120s.[0m
+[32m2026-11-05 04:54:18.377[0m | [34m[1mDEBUG   [0m | [36macestep.core.generation.handler.generate_music[0m:[36m_vram_preflight_check[0m:[36m133[0m - [34m[1m[generate_music] VRAM pre-flight: skipping check (offload_to_cpu=True, models loaded one-at-a-time)[0m
+[32m2026-11-05 04:54:18.407[0m | [1mINFO    [0m | [36macestep.core.generation.handler.init_service_offload_context[0m:[36m_load_model_context[0m:[36m41[0m - [1m[_load_model_context] Loading vae to cuda (RSS: 8875 MB)[0m
+There are modules in AutoencoderOobleck that should be kept in float32: []. Casting directly with `to()` can lead to inconsistent results; set `torch_dtype` in `from_pretrained()` instead to keep these modules in float32.
+[32m2026-11-05 04:54:18.823[0m | [1mINFO    [0m | [36macestep.core.generation.handler.init_service_offload_context[0m:[36m_load_model_context[0m:[36m58[0m - [1m[_load_model_context] Loaded vae to cuda in 0.1678s (RSS: 8875 -> 8215 MB, delta: -660 MB)[0m
+[32m2026-11-05 04:54:18.847[0m | [1mINFO    [0m | [36macestep.core.generation.handler.init_service_offload_context[0m:[36m_load_model_context[0m:[36m67[0m - [1m[_load_model_context] Offloading vae to CPU (RSS: 8247 MB)[0m
+There are modules in AutoencoderOobleck that should be kept in float32: []. Casting directly with `to()` can lead to inconsistent results; set `torch_dtype` in `from_pretrained()` instead to keep these modules in float32.
+[32m2026-11-05 04:54:19.407[0m | [1mINFO    [0m | [36macestep.core.generation.handler.init_service_offload_context[0m:[36m_load_model_context[0m:[36m83[0m - [1m[_load_model_context] Offloaded vae to CPU in 0.3120s (RSS: 8247 -> 8892 MB, delta: +645 MB)[0m
+[32m2026-11-05 04:54:19.442[0m | [1mINFO    [0m | [36macestep.core.generation.handler.conditioning_text[0m:[36m_prepare_text_conditioning_inputs[0m:[36m119[0m - [1m
+======================================================================[0m
+[32m2026-11-05 04:54:19.442[0m | [1mINFO    [0m | [36macestep.core.generation.handler.conditioning_text[0m:[36m_prepare_text_conditioning_inputs[0m:[36m120[0m - [1m🔍 [DEBUG] DiT TEXT ENCODER INPUT (Inference)[0m
+[32m2026-11-05 04:54:19.442[0m | [1mINFO    [0m | [36macestep.core.generation.handler.conditioning_text[0m:[36m_prepare_text_conditioning_inputs[0m:[36m121[0m - [1m======================================================================[0m
+[32m2026-11-05 04:54:19.442[0m | [1mINFO    [0m | [36macestep.core.generation.handler.conditioning_text[0m:[36m_prepare_text_conditioning_inputs[0m:[36m122[0m - [1mtext_prompt:
+# Instruction
+Fill the audio semantic mask based on the given conditions:
+
+# Caption
+1940s home-front jingle, bright swing tempo, small swing band, brass fanfares, clarinet, walking upright bass, crisp snappy snare, stride piano, one female lead vocal in 1940s radio style, spoken newsreel announcer, cheerful wartime public service message
+
+# Metas
+- bpm: 132
+- timesignature: 4
+- keyscale: Bb major
+- duration: 30 seconds
+<|endoftext|>
+[0m
+[32m2026-11-05 04:54:19.442[0m | [1mINFO    [0m | [36macestep.core.generation.handler.conditioning_text[0m:[36m_prepare_text_conditioning_inputs[0m:[36m123[0m - [1m======================================================================[0m
+[32m2026-11-05 04:54:19.442[0m | [1mINFO    [0m | [36macestep.core.generation.handler.conditioning_text[0m:[36m_prepare_text_conditioning_inputs[0m:[36m124[0m - [1mlyrics_text:
+# Languages
+en
+
+# Lyric
+[Intro — announcer, spoken over a brass fanfare]
+Attention, home builders! Your memory is needed at the front.<|endoftext|>[0m
+[32m2026-11-05 04:54:19.442[0m | [1mINFO    [0m | [36macestep.core.generation.handler.conditioning_text[0m:[36m_prepare_text_conditioning_inputs[0m:[36m125[0m - [1m======================================================================
+[0m
+[32m2026-11-05 04:54:19.451[0m | [1mINFO    [0m | [36macestep.core.generation.handler.init_service_offload_context[0m:[36m_load_model_context[0m:[36m41[0m - [1m[_load_model_context] Loading vae to cuda (RSS: 8855 MB)[0m
+There are modules in AutoencoderOobleck that should be kept in float32: []. Casting directly with `to()` can lead to inconsistent results; set `torch_dtype` in `from_pretrained()` instead to keep these modules in float32.
+[32m2026-11-05 04:54:19.850[0m | [1mINFO    [0m | [36macestep.core.generation.handler.init_service_offload_context[0m:[36m_load_model_context[0m:[36m58[0m - [1m[_load_model_context] Loaded vae to cuda in 0.1758s (RSS: 8855 -> 8212 MB, delta: -643 MB)[0m
+[32m2026-11-05 04:54:19.865[0m | [1mINFO    [0m | [36macestep.core.generation.handler.init_service_offload_context[0m:[36m_load_model_context[0m:[36m67[0m - [1m[_load_model_context] Offloading vae to CPU (RSS: 8234 MB)[0m
+There are modules in AutoencoderOobleck that should be kept in float32: []. Casting directly with `to()` can lead to inconsistent results; set `torch_dtype` in `from_pretrained()` instead to keep these modules in float32.
+[32m2026-11-05 04:54:20.424[0m | [1mINFO    [0m | [36macestep.core.generation.handler.init_service_offload_context[0m:[36m_load_model_context[0m:[36m83[0m - [1m[_load_model_context] Offloaded vae to CPU in 0.3147s (RSS: 8234 -> 8878 MB, delta: +644 MB)[0m
+[32m2026-11-05 04:54:20.425[0m | [1mINFO    [0m | [36macestep.core.generation.handler.conditioning_embed[0m:[36mpreprocess_batch[0m:[36m110[0m - [1m[preprocess_batch] Inferring prompt embeddings...[0m
+[32m2026-11-05 04:54:20.425[0m | [1mINFO    [0m | [36macestep.core.generation.handler.init_service_offload_context[0m:[36m_load_model_context[0m:[36m41[0m - [1m[_load_model_context] Loading text_encoder to cuda (RSS: 8878 MB)[0m
+[32m2026-11-05 04:54:21.046[0m | [1mINFO    [0m | [36macestep.core.generation.handler.init_service_offload_context[0m:[36m_load_model_context[0m:[36m58[0m - [1m[_load_model_context] Loaded text_encoder to cuda in 0.3948s (RSS: 8878 -> 6605 MB, delta: -2273 MB)[0m
+[32m2026-11-05 04:54:22.842[0m | [1mINFO    [0m | [36macestep.core.generation.handler.conditioning_embed[0m:[36mpreprocess_batch[0m:[36m113[0m - [1m[preprocess_batch] Inferring lyric embeddings...[0m
+[32m2026-11-05 04:54:22.842[0m | [1mINFO    [0m | [36macestep.core.generation.handler.init_service_offload_context[0m:[36m_load_model_context[0m:[36m67[0m - [1m[_load_model_context] Offloading text_encoder to CPU (RSS: 6770 MB)[0m
+[32m2026-11-05 04:54:24.399[0m | [1mINFO    [0m | [36macestep.core.generation.handler.init_service_offload_context[0m:[36m_load_model_context[0m:[36m83[0m - [1m[_load_model_context] Offloaded text_encoder to CPU in 1.2012s (RSS: 6770 -> 9043 MB, delta: +2273 MB)[0m
+[32m2026-11-05 04:54:24.400[0m | [1mINFO    [0m | [36macestep.core.generation.handler.service_generate_execute[0m:[36m_execute_service_generate_diffusion[0m:[36m173[0m - [1m[service_generate] Generating audio... (DiT backend: PyTorch (cuda))[0m
+[32m2026-11-05 04:54:24.400[0m | [1mINFO    [0m | [36macestep.core.generation.handler.init_service_offload_context[0m:[36m_load_model_context[0m:[36m41[0m - [1m[_load_model_context] Loading model to cuda (RSS: 9043 MB)[0m
+[32m2026-11-05 04:54:24.410[0m | [1mINFO    [0m | [36macestep.core.generation.handler.init_service_memory_transfer[0m:[36m_recursive_to_device[0m:[36m94[0m - [1m[_recursive_to_device] model.to() raised NotImplementedError (AffineQuantizedTensor on older torch). Moving parameters individually.[0m
+[W1105 04:54:25.382534850 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 19136512, total: 4222615552).
+[W1105 04:54:25.382629140 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 19136512, total: 4222615552).
+[32m2026-11-05 04:54:25.151[0m | [31m[1mERROR   [0m | [36macestep.core.generation.handler.generate_music[0m:[36mgenerate_music[0m:[36m522[0m - [31m[1m[generate_music] Generation failed[0m
+[33m[1mTraceback (most recent call last):[0m
+
+  File "[32m/home/derivative-work/Projects/ration-your-ram/scripts/[0m[32m[1mworker.py[0m", line [33m280[0m, in [35m<module>[0m
+    [1mmain[0m[1m([0m[1m)[0m
+    [36m└ [0m[36m[1m<function main at 0x78ea03fd0c20>[0m
+
+  File "[32m/home/derivative-work/Projects/ration-your-ram/scripts/[0m[32m[1mworker.py[0m", line [33m235[0m, in [35mmain[0m
+    [1mres[0m [35m[1m=[0m [1mgenerate_music[0m[1m([0m[1mdit[0m[1m,[0m [1mllm[0m[1m,[0m [1mgp[0m[1m,[0m [1mgc[0m[1m,[0m [1msave_dir[0m[35m[1m=[0m[1mraw_dir[0m[1m)[0m
+    [36m      │              │    │    │   │            └ [0m[36m[1m'/home/derivative-work/Projects/ration-your-ram/runs_bringup/old/intro/20261105-045357/raw'[0m
+    [36m      │              │    │    │   └ [0m[36m[1mGenerationConfig(batch_size=1, allow_lm_batch=False, use_random_seed=False, seeds=[380439181], lm_batch_chunk_size=8, constra...[0m
+    [36m      │              │    │    └ [0m[36m[1mGenerationParams(task_type='text2music', instruction='Fill the audio semantic mask based on the given conditions:', reference...[0m
+    [36m      │              │    └ [0m[36m[1m<acestep.llm_inference.LLMHandler object at 0x78ea03fd9160>[0m
+    [36m      │              └ [0m[36m[1m<acestep.handler.AceStepHandler object at 0x78e8e1cda480>[0m
+    [36m      └ [0m[36m[1m<function generate_music at 0x78e8a3d3ae80>[0m
+
+  File "[32m/home/derivative-work/Code/ACE-Step-1.5/acestep/[0m[32m[1minference.py[0m", line [33m916[0m, in [35mgenerate_music[0m
+    [1mresult[0m [35m[1m=[0m [1mdit_handler[0m[35m[1m.[0m[1mgenerate_music[0m[1m([0m[35m[1m**[0m[1mfiltered_generate_kwargs[0m[1m)[0m
+    [36m         │           │                └ [0m[36m[1m{'captions': '1940s home-front jingle, bright swing tempo, small swing band, brass fanfares, clarinet, walking upright bass, ...[0m
+    [36m         │           └ [0m[36m[1m<function GenerateMusicMixin.generate_music at 0x78e8e4245120>[0m
+    [36m         └ [0m[36m[1m<acestep.handler.AceStepHandler object at 0x78e8e1cda480>[0m
+
+> File "[32m/home/derivative-work/Code/ACE-Step-1.5/acestep/core/generation/handler/[0m[32m[1mgenerate_music.py[0m", line [33m424[0m, in [35mgenerate_music[0m
+    [1mservice_run[0m [35m[1m=[0m [1mself[0m[35m[1m.[0m[1m_run_generate_music_service_with_progress[0m[1m([0m
+    [36m              │    └ [0m[36m[1m<function GenerateMusicExecuteMixin._run_generate_music_service_with_progress at 0x78e8e42454e0>[0m
+    [36m              └ [0m[36m[1m<acestep.handler.AceStepHandler object at 0x78e8e1cda480>[0m
+
+  File "[32m/home/derivative-work/Code/ACE-Step-1.5/acestep/core/generation/handler/[0m[32m[1mgenerate_music_execute.py[0m", line [33m160[0m, in [35m_run_generate_music_service_with_progress[0m
+    [35m[1mraise[0m [1m_error[0m[1m[[0m[36m"exc"[0m[1m][0m
+    [36m      └ [0m[36m[1m{'exc': OutOfMemoryError('CUDA out of memory. Tried to allocate 20.00 MiB. GPU 0 has a total capacity of 3.93 GiB of which 18...[0m
+
+  File "[32m/home/derivative-work/Code/ACE-Step-1.5/acestep/core/generation/handler/[0m[32m[1mgenerate_music_execute.py[0m", line [33m79[0m, in [35m_service_target[0m
+    [1m_result[0m[1m[[0m[36m"outputs"[0m[1m][0m [35m[1m=[0m [1mself[0m[35m[1m.[0m[1mservice_generate[0m[1m([0m
+    [36m│                    │    └ [0m[36m[1m<function ServiceGenerateMixin.service_generate at 0x78e8e1c93880>[0m
+    [36m│                    └ [0m[36m[1m<acestep.handler.AceStepHandler object at 0x78e8e1cda480>[0m
+    [36m└ [0m[36m[1m{}[0m
+
+  File "/home/derivative-work/Code/ACE-Step-1.5/.venv/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           │     │       └ {'captions': ['1940s home-front jingle, bright swing tempo, small swing band, brass fanfares, clarinet, walking upright bass,...
+           │     └ (<acestep.handler.AceStepHandler object at 0x78e8e1cda480>,)
+           └ <function ServiceGenerateMixin.service_generate at 0x78e8e1c937e0>
+
+  File "[32m/home/derivative-work/Code/ACE-Step-1.5/acestep/core/generation/handler/[0m[32m[1mservice_generate.py[0m", line [33m170[0m, in [35mservice_generate[0m
+    [1mself[0m[35m[1m.[0m[1m_execute_service_generate_diffusion[0m[1m([0m
+    [36m│    └ [0m[36m[1m<function ServiceGenerateExecuteMixin._execute_service_generate_diffusion at 0x78e8e1c93380>[0m
+    [36m└ [0m[36m[1m<acestep.handler.AceStepHandler object at 0x78e8e1cda480>[0m
+
+  File "[32m/home/derivative-work/Code/ACE-Step-1.5/acestep/core/generation/handler/[0m[32m[1mservice_generate_execute.py[0m", line [33m175[0m, in [35m_execute_service_generate_diffusion[0m
+    [35m[1mwith[0m [1mself[0m[35m[1m.[0m[1m_load_model_context[0m[1m([0m[36m"model"[0m[1m)[0m[1m:[0m
+    [36m     │    └ [0m[36m[1m<function InitServiceOffloadContextMixin._load_model_context at 0x78e8e427cc20>[0m
+    [36m     └ [0m[36m[1m<acestep.handler.AceStepHandler object at 0x78e8e1cda480>[0m
+
+  File "/home/derivative-work/.local/share/uv/python/cpython-3.12.15-linux-x86_64-gnu/lib/python3.12/contextlib.py", line 137, in __enter__
+    return next(self.gen)
+                │    └ <generator object InitServiceOffloadContextMixin._load_model_context at 0x78e8988758b0>
+                └ <contextlib._GeneratorContextManager object at 0x78e8989b8c50>
+
+  File "[32m/home/derivative-work/Code/ACE-Step-1.5/acestep/core/generation/handler/[0m[32m[1minit_service_offload_context.py[0m", line [33m47[0m, in [35m_load_model_context[0m
+    [1mself[0m[35m[1m.[0m[1m_recursive_to_device[0m[1m([0m[1mmodel[0m[1m,[0m [1mself[0m[35m[1m.[0m[1mdevice[0m[1m,[0m [1mself[0m[35m[1m.[0m[1mdtype[0m[1m)[0m
+    [36m│    │                    │      │    │       │    └ [0m[36m[1mtorch.float32[0m
+    [36m│    │                    │      │    │       └ [0m[36m[1m<acestep.handler.AceStepHandler object at 0x78e8e1cda480>[0m
+    [36m│    │                    │      │    └ [0m[36m[1m'cuda'[0m
+    [36m│    │                    │      └ [0m[36m[1m<acestep.handler.AceStepHandler object at 0x78e8e1cda480>[0m
+    [36m│    │                    └ [0m[36m[1mAceStepConditionGenerationModel([0m
+    [36m│    │                      [0m[36m[1m  (decoder): AceStepDiTModel([0m
+    [36m│    │                      [0m[36m[1m    (rotary_emb): Qwen3RotaryEmbedding()[0m
+    [36m│    │                      [0m[36m[1m    (layers): ModuleL...[0m
+    [36m│    └ [0m[36m[1m<function InitServiceMemoryTransferMixin._recursive_to_device at 0x78e8e427cae0>[0m
+    [36m└ [0m[36m[1m<acestep.handler.AceStepHandler object at 0x78e8e1cda480>[0m
+
+  File "[32m/home/derivative-work/Code/ACE-Step-1.5/acestep/core/generation/handler/[0m[32m[1minit_service_memory_transfer.py[0m", line [33m105[0m, in [35m_recursive_to_device[0m
+    [1mself[0m[35m[1m.[0m[1m_move_module_recursive[0m[1m([0m[1mmodel[0m[1m,[0m [1mtarget_device[0m[1m,[0m [1mdtype[0m[1m)[0m
+    [36m│    │                      │      │              └ [0m[36m[1mtorch.float32[0m
+    [36m│    │                      │      └ [0m[36m[1mdevice(type='cuda')[0m
+    [36m│    │                      └ [0m[36m[1mAceStepConditionGenerationModel([0m
+    [36m│    │                        [0m[36m[1m  (decoder): AceStepDiTModel([0m
+    [36m│    │                        [0m[36m[1m    (rotary_emb): Qwen3RotaryEmbedding()[0m
+    [36m│    │                        [0m[36m[1m    (layers): ModuleL...[0m
+    [36m│    └ [0m[36m[1m<function InitServiceMemoryTransferMixin._move_module_recursive at 0x78e8e427c9a0>[0m
+    [36m└ [0m[36m[1m<acestep.handler.AceStepHandler object at 0x78e8e1cda480>[0m
+
+  File "[32m/home/derivative-work/Code/ACE-Step-1.5/acestep/core/generation/handler/[0m[32m[1minit_service_memory_transfer.py[0m", line [33m47[0m, in [35m_move_module_recursive[0m
+    [1mself[0m[35m[1m.[0m[1m_move_module_recursive[0m[1m([0m[1mchild[0m[1m,[0m [1mtarget_device[0m[1m,[0m [1mdtype[0m[1m,[0m [1mvisited[0m[1m)[0m
+    [36m│    │                      │      │              │      └ [0m[36m[1m{132940515500032, 132940515506176, 132940513134592, 132940513140736, 132940513146880, 132940444207104, 132940444213248, 13294...[0m
+    [36m│    │                      │      │              └ [0m[36m[1mtorch.float32[0m
+    [36m│    │                      │      └ [0m[36m[1mdevice(type='cuda')[0m
+    [36m│    │                      └ [0m[36m[1mAceStepConditionEncoder([0m
+    [36m│    │                        [0m[36m[1m  (text_projector): Linear(in_features=1024, out_features=2048, bias=False)[0m
+    [36m│    │                        [0m[36m[1m  (lyric_encoder): AceSt...[0m
+    [36m│    └ [0m[36m[1m<function InitServiceMemoryTransferMixin._move_module_recursive at 0x78e8e427c9a0>[0m
+    [36m└ [0m[36m[1m<acestep.handler.AceStepHandler object at 0x78e8e1cda480>[0m
+
+  File "[32m/home/derivative-work/Code/ACE-Step-1.5/acestep/core/generation/handler/[0m[32m[1minit_service_memory_transfer.py[0m", line [33m47[0m, in [35m_move_module_recursive[0m
+    [1mself[0m[35m[1m.[0m[1m_move_module_recursive[0m[1m([0m[1mchild[0m[1m,[0m [1mtarget_device[0m[1m,[0m [1mdtype[0m[1m,[0m [1mvisited[0m[1m)[0m
+    [36m│    │                      │      │              │      └ [0m[36m[1m{132940515500032, 132940515506176, 132940513134592, 132940513140736, 132940513146880, 132940444207104, 132940444213248, 13294...[0m
+    [36m│    │                      │      │              └ [0m[36m[1mtorch.float32[0m
+    [36m│    │                      │      └ [0m[36m[1mdevice(type='cuda')[0m
+    [36m│    │                      └ [0m[36m[1mAceStepTimbreEncoder([0m
+    [36m│    │                        [0m[36m[1m  (embed_tokens): Linear(in_features=64, out_features=2048, bias=True)[0m
+    [36m│    │                        [0m[36m[1m  (norm): Qwen3RMSNorm((2048,), ...[0m
+    [36m│    └ [0m[36m[1m<function InitServiceMemoryTransferMixin._move_module_recursive at 0x78e8e427c9a0>[0m
+    [36m└ [0m[36m[1m<acestep.handler.AceStepHandler object at 0x78e8e1cda480>[0m
+
+  File "[32m/home/derivative-work/Code/ACE-Step-1.5/acestep/core/generation/handler/[0m[32m[1minit_service_memory_transfer.py[0m", line [33m47[0m, in [35m_move_module_recursive[0m
+    [1mself[0m[35m[1m.[0m[1m_move_module_recursive[0m[1m([0m[1mchild[0m[1m,[0m [1mtarget_device[0m[1m,[0m [1mdtype[0m[1m,[0m [1mvisited[0m[1m)[0m
+    [36m│    │                      │      │              │      └ [0m[36m[1m{132940515500032, 132940515506176, 132940513134592, 132940513140736, 132940513146880, 132940444207104, 132940444213248, 13294...[0m
+    [36m│    │                      │      │              └ [0m[36m[1mtorch.float32[0m
+    [36m│    │                      │      └ [0m[36m[1mdevice(type='cuda')[0m
+    [36m│    │                      └ [0m[36m[1mModuleList([0m
+    [36m│    │                        [0m[36m[1m  (0-3): 4 x AceStepEncoderLayer([0m
+    [36m│    │                        [0m[36m[1m    (self_attn): AceStepAttention([0m
+    [36m│    │                        [0m[36m[1m      (q_proj): Linear(in_features=2048, out...[0m
+    [36m│    └ [0m[36m[1m<function InitServiceMemoryTransferMixin._move_module_recursive at 0x78e8e427c9a0>[0m
+    [36m└ [0m[36m[1m<acestep.handler.AceStepHandler object at 0x78e8e1cda480>[0m
+  [Previous line repeated 3 more times]
+
+  File "[32m/home/derivative-work/Code/ACE-Step-1.5/acestep/core/generation/handler/[0m[32m[1minit_service_memory_transfer.py[0m", line [33m34[0m, in [35m_move_module_recursive[0m
+    [1mnew_data[0m [35m[1m=[0m [1mparam[0m[35m[1m.[0m[1mdata[0m[35m[1m.[0m[1mto[0m[1m([0m[1mtarget_device[0m[1m)[0m
+    [36m           │     │       └ [0m[36m[1mdevice(type='cuda')[0m
+    [36m           │     └ [0m[36m[1m<attribute 'data' of 'torch._C.TensorBase' objects>[0m
+    [36m           └ [0m[36m[1mParameter containing:[0m
+    [36m             [0m[36m[1mtensor([[-0.0564,  0.0216, -0.0369,  ...,  0.0898, -0.0029, -0.0530],[0m
+    [36m             [0m[36m[1m        [-0.0175,  0.0066,  0.009...[0m
+
+[31m[1mtorch.OutOfMemoryError[0m:[1m CUDA out of memory. Tried to allocate 20.00 MiB. GPU 0 has a total capacity of 3.93 GiB of which 18.25 MiB is free. Process 4595 has 61.75 MiB memory in use. Including non-PyTorch memory, this process has 3.76 GiB memory in use. Of the allocated memory 3.64 GiB is allocated by PyTorch, and 50.19 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)[0m
+Traceback (most recent call last):
+  File "/home/derivative-work/Projects/ration-your-ram/scripts/worker.py", line 241, in main
+    raise RuntimeError(f"generate_music failed: {res.error}")
+RuntimeError: generate_music failed: CUDA out of memory. Tried to allocate 20.00 MiB. GPU 0 has a total capacity of 3.93 GiB of which 18.25 MiB is free. Process 4595 has 61.75 MiB memory in use. Including non-PyTorch memory, this process has 3.76 GiB memory in use. Of the allocated memory 3.64 GiB is allocated by PyTorch, and 50.19 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+Connection to 192.168.0.103 closed.

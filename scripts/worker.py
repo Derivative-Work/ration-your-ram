@@ -18,6 +18,7 @@ Writes into --out: result.json (always, also on failure), take-<n>_seed-<seed>.<
 """
 import argparse
 import datetime as dt
+import hashlib
 import json
 import os
 import platform
@@ -109,6 +110,10 @@ def versions():
     try:
         out["acestep_commit"] = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True,
                                                check=True).stdout.strip()
+        diff = subprocess.run(["git", "diff", "HEAD"], capture_output=True, check=True).stdout
+        out["acestep_local_diff_sha256"] = hashlib.sha256(diff).hexdigest() if diff else None
+        out["acestep_local_diff_files"] = subprocess.run(["git", "diff", "--name-only", "HEAD"], capture_output=True,
+                                                         text=True, check=True).stdout.split()
     except Exception:
         out["acestep_commit"] = None
     return out
@@ -125,6 +130,8 @@ def main():
     ap.add_argument("--src-audio", help="repaint: source take")
     ap.add_argument("--repaint-start", type=float)
     ap.add_argument("--repaint-end", type=float)
+    ap.add_argument("--runtime-override", action="append", default=[], metavar="KEY=VALUE",
+                    help="replace one resolved runtime setting (user-approved only; recorded in result.json)")
     args = ap.parse_args()
 
     os.makedirs(args.out, exist_ok=True)
@@ -151,6 +158,16 @@ def main():
         # Importing the launcher module applies the same environment setup as the launcher (.env, audio backend).
         import acestep.acestep_v15_pipeline  # noqa: F401
         runtime = resolve_runtime(cfg["models"][args.box], cfg["models"]["lm"])
+        overrides = {}
+        for kv in args.runtime_override:
+            k, _, v = kv.partition("=")
+            if k not in runtime:
+                raise ValueError(f"unknown runtime setting {k!r}")
+            overrides[k] = {"true": True, "false": False, "none": None}.get(v.lower(), v)
+        if overrides:
+            result["runtime_resolved_by_acestep"] = dict(runtime)
+            result["runtime_overrides"] = overrides
+            runtime.update(overrides)
         result["runtime"] = runtime
         result["versions"] = versions()
         save()

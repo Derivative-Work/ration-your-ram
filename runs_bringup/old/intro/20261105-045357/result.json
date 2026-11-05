@@ -1,0 +1,77 @@
+{
+  "status": "failed",
+  "box": "old",
+  "section": "intro",
+  "started_at": "2026-11-05T04:54:02.839-05:00",
+  "pid": 96619,
+  "seeds": [
+    380439181
+  ],
+  "caption": "1940s home-front jingle, bright swing tempo, small swing band, brass fanfares, clarinet, walking upright bass, crisp snappy snare, stride piano, one female lead vocal in 1940s radio style, spoken newsreel announcer, cheerful wartime public service message",
+  "lyrics": "[Intro \u2014 announcer, spoken over a brass fanfare]\nAttention, home builders! Your memory is needed at the front.",
+  "settings": {
+    "bpm": 132,
+    "keyscale": "Bb major",
+    "timesignature": "4",
+    "vocal_language": "en",
+    "inference_steps": 8,
+    "shift": 3.0,
+    "infer_method": "ode",
+    "audio_format": "flac"
+  },
+  "runtime": {
+    "gpu_tier": "tier1",
+    "gpu_memory_gb": 3.93,
+    "dit_model": "acestep-v15-turbo",
+    "init_llm": false,
+    "lm_model": null,
+    "lm_backend": null,
+    "offload_to_cpu": true,
+    "offload_dit_to_cpu": true,
+    "quantization": "w8a8_dynamic",
+    "compile_model": false,
+    "max_batch": 1,
+    "max_duration_s": 360,
+    "use_flash_attention": false
+  },
+  "versions": {
+    "python": "3.12.15",
+    "torch": "2.14.1+cu126",
+    "cuda": "12.6",
+    "hostname": "kepler",
+    "gpu": "NVIDIA GeForce GTX 970",
+    "capability": "5.2",
+    "acestep_commit": "ca1e85fe9430179831e6bc6be790c332190a3866",
+    "acestep_local_diff_sha256": "b598292a715b147fd106b7731e370389a0cd69d1f74b35b360737bc704564718",
+    "acestep_local_diff_files": [
+      "acestep/core/generation/handler/init_service_memory_basic.py",
+      "acestep/core/generation/handler/init_service_memory_transfer.py",
+      "acestep/core/generation/handler/init_service_orchestrator.py"
+    ]
+  },
+  "dit_load_s": 8.05,
+  "dit_init_status": "[OK] Model initialized successfully on cuda\nMain model: /home/derivative-work/Code/ACE-Step-1.5/checkpoints/acestep-v15-turbo\nVAE: /home/derivative-work/Code/ACE-Step-1.5/checkpoints/vae\nText encoder: /home/derivative-work/Code/ACE-Step-1.5/checkpoints/Qwen3-Embedding-0.6B\nDtype: torch.float32\nAttention: eager\nCompiled: False\nQuantization: w8a8_dynamic\nOffload to CPU: True\nOffload DiT to CPU: True\nMLX DiT: Disabled\nMLX VAE: Disabled",
+  "generation_params": {
+    "caption": "1940s home-front jingle, bright swing tempo, small swing band, brass fanfares, clarinet, walking upright bass, crisp snappy snare, stride piano, one female lead vocal in 1940s radio style, spoken newsreel announcer, cheerful wartime public service message",
+    "lyrics": "[Intro \u2014 announcer, spoken over a brass fanfare]\nAttention, home builders! Your memory is needed at the front.",
+    "thinking": false,
+    "duration": -1.0,
+    "bpm": 132,
+    "keyscale": "Bb major",
+    "timesignature": "4",
+    "vocal_language": "en",
+    "inference_steps": 8,
+    "shift": 3.0,
+    "infer_method": "ode"
+  },
+  "generate_started_at": "2026-11-05T04:54:18.077-05:00",
+  "generate_s": 7.13,
+  "generate_ended_at": "2026-11-05T04:54:25.207-05:00",
+  "ace_status": "Error: CUDA out of memory. Tried to allocate 20.00 MiB. GPU 0 has a total capacity of 3.93 GiB of which 18.25 MiB is free. Process 4595 has 61.75 MiB memory in use. Including non-PyTorch memory, this process has 3.76 GiB memory in use. Of the allocated memory 3.64 GiB is allocated by PyTorch, and 50.19 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)\nTraceback (most recent call last):\n  File \"/home/derivative-work/Code/ACE-Step-1.5/acestep/core/generation/handler/generate_music.py\", line 424, in generate_music\n    service_run = self._run_generate_music_service_with_progress(\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/derivative-work/Code/ACE-Step-1.5/acestep/core/generation/handler/generate_music_execute.py\", line 160, in _run_generate_music_service_with_progress\n    raise _error[\"exc\"]\n  File \"/home/derivative-work/Code/ACE-Step-1.5/acestep/core/generation/handler/generate_music_execute.py\", line 79, in _service_target\n    _result[\"outputs\"] = self.service_generate(\n                         ^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/derivative-work/Code/ACE-Step-1.5/.venv/lib/python3.12/site-packages/torch/utils/_contextlib.py\", line 124, in decorate_context\n    return func(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/derivative-work/Code/ACE-Step-1.5/acestep/core/generation/handler/service_generate.py\", line 170, in service_generate\n    self._execute_service_generate_diffusion(\n  File \"/home/derivative-work/Code/ACE-Step-1.5/acestep/core/generation/handler/service_generate_execute.py\", line 175, in _execute_service_generate_diffusion\n    with self._load_model_context(\"model\"):\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/derivative-work/.local/share/uv/python/cpython-3.12.15-linux-x86_64-gnu/lib/python3.12/contextlib.py\", line 137, in __enter__\n    return next(self.gen)\n           ^^^^^^^^^^^^^^\n  File \"/home/derivative-work/Code/ACE-Step-1.5/acestep/core/generation/handler/init_service_offload_context.py\", line 47, in _load_model_context\n    self._recursive_to_device(model, self.device, self.dtype)\n  File \"/home/derivative-work/Code/ACE-Step-1.5/acestep/core/generation/handler/init_service_memory_transfer.py\", line 105, in _recursive_to_device\n    self._move_module_recursive(model, target_device, dtype)\n  File \"/home/derivative-work/Code/ACE-Step-1.5/acestep/core/generation/handler/init_service_memory_transfer.py\", line 47, in _move_module_recursive\n    self._move_module_recursive(child, target_device, dtype, visited)\n  File \"/home/derivative-work/Code/ACE-Step-1.5/acestep/core/generation/handler/init_service_memory_transfer.py\", line 47, in _move_module_recursive\n    self._move_module_recursive(child, target_device, dtype, visited)\n  File \"/home/derivative-work/Code/ACE-Step-1.5/acestep/core/generation/handler/init_service_memory_transfer.py\", line 47, in _move_module_recursive\n    self._move_module_recursive(child, target_device, dtype, visited)\n  [Previous line repeated 3 more times]\n  File \"/home/derivative-work/Code/ACE-Step-1.5/acestep/core/generation/handler/init_service_memory_transfer.py\", line 34, in _move_module_recursive\n    new_data = param.data.to(target_device)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\ntorch.OutOfMemoryError: CUDA out of memory. Tried to allocate 20.00 MiB. GPU 0 has a total capacity of 3.93 GiB of which 18.25 MiB is free. Process 4595 has 61.75 MiB memory in use. Including non-PyTorch memory, this process has 3.76 GiB memory in use. Of the allocated memory 3.64 GiB is allocated by PyTorch, and 50.19 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)\n",
+  "time_costs": null,
+  "error": "RuntimeError: generate_music failed: CUDA out of memory. Tried to allocate 20.00 MiB. GPU 0 has a total capacity of 3.93 GiB of which 18.25 MiB is free. Process 4595 has 61.75 MiB memory in use. Including non-PyTorch memory, this process has 3.76 GiB memory in use. Of the allocated memory 3.64 GiB is allocated by PyTorch, and 50.19 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)",
+  "traceback": "Traceback (most recent call last):\n  File \"/home/derivative-work/Projects/ration-your-ram/scripts/worker.py\", line 241, in main\n    raise RuntimeError(f\"generate_music failed: {res.error}\")\nRuntimeError: generate_music failed: CUDA out of memory. Tried to allocate 20.00 MiB. GPU 0 has a total capacity of 3.93 GiB of which 18.25 MiB is free. Process 4595 has 61.75 MiB memory in use. Including non-PyTorch memory, this process has 3.76 GiB memory in use. Of the allocated memory 3.64 GiB is allocated by PyTorch, and 50.19 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)\n",
+  "ended_at": "2026-11-05T04:54:25.208-05:00",
+  "max_memory_allocated_mib": 3727.8,
+  "max_memory_reserved_mib": 3778.0
+}

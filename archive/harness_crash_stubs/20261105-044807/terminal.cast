@@ -1,0 +1,7 @@
+{"version": 2, "width": 120, "height": 40, "timestamp": 1793872087.6991642, "env": {"TERM": "tmux-256color", "TZ": "America/New_York"}, "title": "scripts/gen.py --runs-dir runs_bringup run old intro --runtime offload_dit_to_cpu=false --user-approved Let's at least get it running at all on kepler --dry-run"}
+[8e-05, "o", "$ scripts/gen.py --runs-dir runs_bringup run old intro --runtime offload_dit_to_cpu=false --user-approved 'Let'\"'\"'s at least get it running at all on kepler' --dry-run\r\n"]
+[0.000733, "o", "==============================================================================\r\n"]
+[0.000759, "o", "RATION YOUR RAM   OLD BOX (GTX 970, kepler)\r\n"]
+[0.000782, "o", "section   intro    batch    takes 1    seeds [1618430840]\r\n"]
+[0.000806, "o", "config    config/song.toml  sha256 7007cb94ae34b7f6\r\n"]
+[0.000831, "o", "model     acestep-v15-turbo\r\n"]

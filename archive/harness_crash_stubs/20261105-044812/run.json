@@ -1,0 +1,29 @@
+{
+  "run_id": "old/intro/20261105-044812",
+  "box": "old",
+  "section": "intro",
+  "kind": "batch",
+  "seeds": [
+    2102109863
+  ],
+  "config": "config/song.toml",
+  "config_sha256": "7007cb94ae34b7f6f0817adbb6ae0a289501f87ebf8afe3257e8938581480a5d",
+  "dry_run": true,
+  "guard": "first run of this section; runtime overrides ['offload_dit_to_cpu=false']; user approved: x",
+  "fulfills": null,
+  "src_take": null,
+  "command": [
+    "scripts/gen.py",
+    "--runs-dir",
+    "runs_bringup",
+    "run",
+    "old",
+    "intro",
+    "--runtime",
+    "offload_dit_to_cpu=false",
+    "--user-approved",
+    "x",
+    "--dry-run"
+  ],
+  "created_at": "2026-11-05T04:48:12.199-05:00"
+}

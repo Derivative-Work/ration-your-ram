@@ -1,0 +1,66 @@
+{
+  "run_id": "old/intro/20261105-044846",
+  "box": "old",
+  "section": "intro",
+  "kind": "batch",
+  "seeds": [
+    1792615973
+  ],
+  "config": "config/song.toml",
+  "config_sha256": "7007cb94ae34b7f6f0817adbb6ae0a289501f87ebf8afe3257e8938581480a5d",
+  "dry_run": false,
+  "guard": "first run of this section; runtime overrides ['offload_dit_to_cpu=false']; user approved: Let's at least get it running at all on kepler",
+  "fulfills": null,
+  "src_take": null,
+  "command": [
+    "scripts/gen.py",
+    "--runs-dir",
+    "runs_bringup",
+    "run",
+    "old",
+    "intro",
+    "--runtime",
+    "offload_dit_to_cpu=false",
+    "--user-approved",
+    "Let's at least get it running at all on kepler"
+  ],
+  "created_at": "2026-11-05T04:48:46.599-05:00",
+  "worker_started_at": "2026-11-05T04:48:51.306-05:00",
+  "worker_ended_at": "2026-11-05T04:49:01.965-05:00",
+  "worker_exit_code": 1,
+  "fetched_from_old": true,
+  "status": "failed",
+  "error": "RuntimeError: DiT initialization failed: Error initializing model: CUDA out of memory. Tried to allocate 20.00 MiB. GPU 0 has a total capacity of 3.93 GiB of which 1.25 MiB is free. Process 4595 has 61.75 MiB memory in use. Including non-PyTorch memory, this process has 3.78 GiB memory in use. Of the allocated memory 3.71 GiB is allocated by PyTorch, and 6.69 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)\n\nTraceback:\nTraceback (most recent call last):\n  File \"/home/derivative-work/Code/ACE-Step-1.5/acestep/core/generation/handler/init_service_orchestrator.py\", line 156, in initialize_service\n    self._load_main_model_from_checkpoint(\n  File \"/home/derivative-work/Code/ACE-Step-1.5/acestep/core/generation/handler/init_service_loader.py\", line 201, in _load_main_model_from_checkpoint\n    self.model = self.model.to(device).to(self.dtype)\n                 ^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/derivative-work/Code/ACE-Step-1.5/.venv/lib/python3.12/site-packages/transformers/modeling_utils.py\", line 4343, in to\n    return super().to(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/derivative-work/Code/ACE-Step-1.5/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py\", line 1388, in to\n    return self._apply(convert)\n           ^^^^^^^^^^^^^^^^^^^^\n  File \"/home/derivative-work/Code/ACE-Step-1.5/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py\", line 933, in _apply\n    module._apply(fn)\n  File \"/home/derivative-work/Code/ACE-Step-1.5/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py\", line 933, in _apply\n    module._apply(fn)\n  File \"/home/derivative-work/Code/ACE-Step-1.5/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py\", line 933, in _apply\n    module._apply(fn)\n  [Previous line repeated 3 more times]\n  File \"/home/derivative-work/Code/ACE-Step-1.5/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py\", line 966, in _apply\n    param_applied = fn(param)\n                    ^^^^^^^^^\n  File \"/home/derivative-work/Code/ACE-Step-1.5/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py\", line 1374, in convert\n    return t.to(\n           ^^^^^\ntorch.OutOfMemoryError: CUDA out of memory. Tried to allocate 20.00 MiB. GPU 0 has a total capacity of 3.93 GiB of which 1.25 MiB is free. Process 4595 has 61.75 MiB memory in use. Including non-PyTorch memory, this process has 3.78 GiB memory in use. Of the allocated memory 3.71 GiB is allocated by PyTorch, and 6.69 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)\n",
+  "wall_s": 10.66,
+  "generate_s": null,
+  "energy_worker": {
+    "window": [
+      "2026-11-05T04:48:51.306-05:00",
+      "2026-11-05T04:49:01.965-05:00"
+    ],
+    "gpu_old": {
+      "energy_wh": 0.064,
+      "samples": 11,
+      "peak_power_w": 55.04,
+      "peak_mem_mib": 4026.0,
+      "peak_util_pct": 57.0
+    },
+    "gpu_new": {
+      "energy_wh": 0.054,
+      "samples": 11,
+      "peak_power_w": 20.02,
+      "peak_mem_mib": 1099.0,
+      "peak_util_pct": 22.0
+    },
+    "ups": {
+      "energy_wh": 0.373,
+      "samples": 11,
+      "peak_power_w": 135.0,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  },
+  "takes": [],
+  "finished_at": "2026-11-05T04:49:05.690-05:00"
+}

@@ -1,0 +1,94 @@
+{
+  "status": "failed",
+  "box": "old",
+  "section": "intro",
+  "started_at": "2026-11-05T04:54:51.498-05:00",
+  "pid": 97119,
+  "seeds": [
+    2108155499
+  ],
+  "caption": "1940s home-front jingle, bright swing tempo, small swing band, brass fanfares, clarinet, walking upright bass, crisp snappy snare, stride piano, one female lead vocal in 1940s radio style, spoken newsreel announcer, cheerful wartime public service message",
+  "lyrics": "[Intro \u2014 announcer, spoken over a brass fanfare]\nAttention, home builders! Your memory is needed at the front.",
+  "settings": {
+    "bpm": 132,
+    "keyscale": "Bb major",
+    "timesignature": "4",
+    "vocal_language": "en",
+    "inference_steps": 8,
+    "shift": 3.0,
+    "infer_method": "ode",
+    "audio_format": "flac"
+  },
+  "runtime_resolved_by_acestep": {
+    "gpu_tier": "tier1",
+    "gpu_memory_gb": 3.93,
+    "dit_model": "acestep-v15-turbo",
+    "init_llm": false,
+    "lm_model": null,
+    "lm_backend": null,
+    "offload_to_cpu": true,
+    "offload_dit_to_cpu": true,
+    "quantization": "w8a8_dynamic",
+    "compile_model": false,
+    "max_batch": 1,
+    "max_duration_s": 360
+  },
+  "runtime_overrides": {
+    "quantization": "int8_weight_only"
+  },
+  "runtime": {
+    "gpu_tier": "tier1",
+    "gpu_memory_gb": 3.93,
+    "dit_model": "acestep-v15-turbo",
+    "init_llm": false,
+    "lm_model": null,
+    "lm_backend": null,
+    "offload_to_cpu": true,
+    "offload_dit_to_cpu": true,
+    "quantization": "int8_weight_only",
+    "compile_model": false,
+    "max_batch": 1,
+    "max_duration_s": 360,
+    "use_flash_attention": false
+  },
+  "versions": {
+    "python": "3.12.15",
+    "torch": "2.14.1+cu126",
+    "cuda": "12.6",
+    "hostname": "kepler",
+    "gpu": "NVIDIA GeForce GTX 970",
+    "capability": "5.2",
+    "acestep_commit": "ca1e85fe9430179831e6bc6be790c332190a3866",
+    "acestep_local_diff_sha256": "b598292a715b147fd106b7731e370389a0cd69d1f74b35b360737bc704564718",
+    "acestep_local_diff_files": [
+      "acestep/core/generation/handler/init_service_memory_basic.py",
+      "acestep/core/generation/handler/init_service_memory_transfer.py",
+      "acestep/core/generation/handler/init_service_orchestrator.py"
+    ]
+  },
+  "dit_load_s": 5.99,
+  "dit_init_status": "[OK] Model initialized successfully on cuda\nMain model: /home/derivative-work/Code/ACE-Step-1.5/checkpoints/acestep-v15-turbo\nVAE: /home/derivative-work/Code/ACE-Step-1.5/checkpoints/vae\nText encoder: /home/derivative-work/Code/ACE-Step-1.5/checkpoints/Qwen3-Embedding-0.6B\nDtype: torch.float16\nAttention: eager\nCompiled: False\nQuantization: int8_weight_only\nOffload to CPU: True\nOffload DiT to CPU: True\nMLX DiT: Disabled\nMLX VAE: Disabled",
+  "generation_params": {
+    "caption": "1940s home-front jingle, bright swing tempo, small swing band, brass fanfares, clarinet, walking upright bass, crisp snappy snare, stride piano, one female lead vocal in 1940s radio style, spoken newsreel announcer, cheerful wartime public service message",
+    "lyrics": "[Intro \u2014 announcer, spoken over a brass fanfare]\nAttention, home builders! Your memory is needed at the front.",
+    "thinking": false,
+    "duration": -1.0,
+    "bpm": 132,
+    "keyscale": "Bb major",
+    "timesignature": "4",
+    "vocal_language": "en",
+    "inference_steps": 8,
+    "shift": 3.0,
+    "infer_method": "ode"
+  },
+  "generate_started_at": "2026-11-05T04:55:06.249-05:00",
+  "generate_s": 51.47,
+  "generate_ended_at": "2026-11-05T04:55:57.723-05:00",
+  "ace_status": "Error: Generation produced NaN or Inf latents (shape=[1, 3000, 64], dtype=torch.float16, device=cuda:0, nan=192000, inf=0).\nCommon causes and fixes:\n  1. LoRA/adapter trained on an older model version \u2014 retrain or update the adapter.\n  2. Checkpoint/config mismatch \u2014 verify model checkpoints match this release.\n  3. Unsupported quantization/backend \u2014 try running with --backend pt.\n  4. CPU offload left parameters on wrong device \u2014 restart and regenerate.\n  5. Float16 overflow on pre-Ampere GPU \u2014 set ACESTEP_DTYPE=float32.\nTraceback (most recent call last):\n  File \"/home/derivative-work/Code/ACE-Step-1.5/acestep/core/generation/handler/generate_music.py\", line 465, in generate_music\n    pred_latents, time_costs = self._prepare_generate_music_decode_state(\n                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/derivative-work/Code/ACE-Step-1.5/acestep/core/generation/handler/generate_music_decode.py\", line 81, in _prepare_generate_music_decode_state\n    raise RuntimeError(\"\\n\".join(hints))\nRuntimeError: Generation produced NaN or Inf latents (shape=[1, 3000, 64], dtype=torch.float16, device=cuda:0, nan=192000, inf=0).\nCommon causes and fixes:\n  1. LoRA/adapter trained on an older model version \u2014 retrain or update the adapter.\n  2. Checkpoint/config mismatch \u2014 verify model checkpoints match this release.\n  3. Unsupported quantization/backend \u2014 try running with --backend pt.\n  4. CPU offload left parameters on wrong device \u2014 restart and regenerate.\n  5. Float16 overflow on pre-Ampere GPU \u2014 set ACESTEP_DTYPE=float32.\n",
+  "time_costs": null,
+  "error": "RuntimeError: generate_music failed: Generation produced NaN or Inf latents (shape=[1, 3000, 64], dtype=torch.float16, device=cuda:0, nan=192000, inf=0).\nCommon causes and fixes:\n  1. LoRA/adapter trained on an older model version \u2014 retrain or update the adapter.\n  2. Checkpoint/config mismatch \u2014 verify model checkpoints match this release.\n  3. Unsupported quantization/backend \u2014 try running with --backend pt.\n  4. CPU offload left parameters on wrong device \u2014 restart and regenerate.\n  5. Float16 overflow on pre-Ampere GPU \u2014 set ACESTEP_DTYPE=float32.",
+  "traceback": "Traceback (most recent call last):\n  File \"/home/derivative-work/Projects/ration-your-ram/scripts/worker.py\", line 241, in main\n    raise RuntimeError(f\"generate_music failed: {res.error}\")\nRuntimeError: generate_music failed: Generation produced NaN or Inf latents (shape=[1, 3000, 64], dtype=torch.float16, device=cuda:0, nan=192000, inf=0).\nCommon causes and fixes:\n  1. LoRA/adapter trained on an older model version \u2014 retrain or update the adapter.\n  2. Checkpoint/config mismatch \u2014 verify model checkpoints match this release.\n  3. Unsupported quantization/backend \u2014 try running with --backend pt.\n  4. CPU offload left parameters on wrong device \u2014 restart and regenerate.\n  5. Float16 overflow on pre-Ampere GPU \u2014 set ACESTEP_DTYPE=float32.\n",
+  "ended_at": "2026-11-05T04:55:57.723-05:00",
+  "max_memory_allocated_mib": 3456.8,
+  "max_memory_reserved_mib": 3778.0
+}

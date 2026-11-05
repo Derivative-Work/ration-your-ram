@@ -1,0 +1,16 @@
+diff --git a/acestep/core/generation/handler/init_service_orchestrator.py b/acestep/core/generation/handler/init_service_orchestrator.py
+index 4b03224..e04c2ae 100644
+--- a/acestep/core/generation/handler/init_service_orchestrator.py
++++ b/acestep/core/generation/handler/init_service_orchestrator.py
+@@ -88,6 +88,11 @@ class InitServiceOrchestratorMixin:
+                     f"[initialize_service] ROCm/HIP device detected: using dtype={self.dtype} "
+                     "(set ACESTEP_ROCM_DTYPE=bfloat16 or float16 to override)"
+                 )
++            elif resolved_device == "cuda" and os.environ.get("ACESTEP_DTYPE", "").strip().lower() in _ROCM_DTYPE_MAP:
++                # Kepler patch (ration-your-ram): honor ACESTEP_DTYPE, which ACE-Step's own NaN hint tells
++                # pre-Ampere users to set but nothing read.
++                self.dtype = _ROCM_DTYPE_MAP[os.environ["ACESTEP_DTYPE"].strip().lower()]
++                logger.info(f"[initialize_service] ACESTEP_DTYPE set: using dtype={self.dtype}")
+             elif resolved_device == "cuda":
+                 if gpu_config.cuda_supports_bfloat16():
+                     self.dtype = torch.bfloat16

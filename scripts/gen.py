@@ -236,16 +236,17 @@ def stream(cmd, log_path):
         return p.wait()
 
 
-def worker_cmd(box, cfg_path, section, seeds, out_dir, dry_run, extra=()):
+def worker_cmd(box, cfg_path, section, seeds, out_dir, dry_run, extra=(), env=()):
     args = ["--config", cfg_path, "--box", box, "--section", section,
             "--seeds", ",".join(map(str, seeds)), "--out", out_dir, *extra]
     if dry_run:
         args.append("--dry-run")
+    envs = "".join(shlex.quote(kv) + " " for kv in env)
     if box == "new":
         home = os.path.expanduser
-        return ["bash", "-c", f"cd {home(ACESTEP)} && PYTHONUNBUFFERED=1 exec .venv/bin/python "
+        return ["bash", "-c", f"cd {home(ACESTEP)} && {envs}PYTHONUNBUFFERED=1 exec .venv/bin/python "
                 + shlex.join([str(REPO / "scripts/worker.py"), *args])]
-    remote = (f"cd {ACESTEP} && PYTHONUNBUFFERED=1 exec .venv/bin/python {REMOTE_REPO}/scripts/worker.py "
+    remote = (f"cd {ACESTEP} && {envs}PYTHONUNBUFFERED=1 exec .venv/bin/python {REMOTE_REPO}/scripts/worker.py "
               + " ".join(a if a.startswith("~") else shlex.quote(a) for a in args))
     # -tt so Ctrl-C reaches the remote worker; output still streams.
     return ["ssh", "-tt", "-o", "BatchMode=yes", OLD_HOST, remote]
@@ -273,7 +274,7 @@ def do_run(args, box, section_id, seeds, kind, guard, extra_worker=(), fulfills=
     cfg_sha = sha256(cfg_path)
     run = {"run_id": str(run_dir.relative_to(args.runs_dir)), "box": box, "section": section_id, "kind": kind,
            "seeds": seeds, "config": str(cfg_path.relative_to(REPO)), "config_sha256": cfg_sha,
-           "dry_run": args.dry_run, "guard": guard, "fulfills": fulfills, "src_take": src_take, "command": sys.argv,
+           "dry_run": args.dry_run, "env": list(args.env), "guard": guard, "fulfills": fulfills, "src_take": src_take, "command": sys.argv,
            "created_at": iso(now())}
     (run_dir / "run.json").write_text(json.dumps(run, indent=2))
     Cast.start(run_dir / "terminal.cast")
@@ -293,9 +294,9 @@ def do_run(args, box, section_id, seeds, kind, guard, extra_worker=(), fulfills=
     if box == "old":
         remote_cfg = sync_to_old(cfg_path)
         out_dir = f"{REMOTE_REPO}/{run_dir.relative_to(REPO)}"
-        cmd = worker_cmd(box, remote_cfg, section_id, seeds, out_dir, args.dry_run, extra_worker)
+        cmd = worker_cmd(box, remote_cfg, section_id, seeds, out_dir, args.dry_run, extra_worker, args.env)
     else:
-        cmd = worker_cmd(box, str(cfg_path), section_id, seeds, str(run_dir), args.dry_run, extra_worker)
+        cmd = worker_cmd(box, str(cfg_path), section_id, seeds, str(run_dir), args.dry_run, extra_worker, args.env)
     (run_dir / "worker.log").write_bytes(b"")
 
     run["worker_started_at"] = run["worker_ended_at"] = iso(now())
@@ -396,8 +397,18 @@ def cmd_run(args):
         else:
             n = int(cfg["takes"]["new"])
             guard = "first batch" if not prior else f"user approved: {args.user_approved}"
+    if args.env and not args.user_approved:
+        raise SystemExit("--env changes how ACE-Step runs: only with --user-approved")
+    if args.env:
+        guard += f"; env {args.env}"
+    if args.runtime and not args.user_approved:
+        raise SystemExit("--runtime changes ACE-Step's own settings for this GPU: only with --user-approved")
+    extra = [a for kv in args.runtime for a in ("--runtime-override", kv)]
+    if args.runtime:
+        guard += f"; runtime overrides {args.runtime}" + ("" if "user approved" in guard
+                                                            else f"; user approved: {args.user_approved}")
     seeds = [secrets.randbelow(2**31 - 1) + 1 for _ in range(n)]
-    return do_run(args, args.box, args.section, seeds, "batch", guard, fulfills=fulfills)
+    return do_run(args, args.box, args.section, seeds, "batch", guard, extra_worker=extra, fulfills=fulfills)
 
 
 def cmd_repaint(args):
@@ -447,15 +458,21 @@ def main():
     r.add_argument("section")
     r.add_argument("--more", action="store_true", help="new box: run the open more-takes request")
     r.add_argument("--user-approved", metavar="QUOTE", help="the user's words authorizing a re-run")
+    r.add_argument("--runtime", action="append", default=[], metavar="KEY=VALUE",
+                   help="override one of ACE-Step's resolved runtime settings (needs --user-approved)")
+    r.add_argument("--env", action="append", default=[], metavar="KEY=VALUE",
+                   help="environment for the worker, e.g. ACESTEP_DTYPE=float32 (needs --user-approved)")
     r.add_argument("--dry-run", action="store_true")
     p = sub.add_parser("repaint")
     p.add_argument("request")
     p.add_argument("--dry-run", action="store_true")
+    p.set_defaults(env=[])
     s = sub.add_parser("status")
     s.set_defaults(dry_run=False)
     args = ap.parse_args()
     if args.runs_dir is None:
         args.runs_dir = str(REPO / ("runs_dry" if getattr(args, "dry_run", False) else "runs"))
+    args.runs_dir = str(Path(args.runs_dir).resolve())
     Path(args.runs_dir).mkdir(exist_ok=True)
     sys.exit({"run": cmd_run, "repaint": cmd_repaint, "status": cmd_status}[args.cmd](args) or 0)
 

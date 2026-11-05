@@ -1,0 +1,16 @@
+diff --git a/acestep/core/generation/handler/init_service_memory_basic.py b/acestep/core/generation/handler/init_service_memory_basic.py
+index b83fa52..8e242e3 100644
+--- a/acestep/core/generation/handler/init_service_memory_basic.py
++++ b/acestep/core/generation/handler/init_service_memory_basic.py
+@@ -136,6 +136,11 @@ class InitServiceMemoryBasicMixin:
+         """True if ``t`` is a torchao AffineQuantizedTensor."""
+         if t is None:
+             return False
++        # Kepler patch (ration-your-ram): w8a8_dynamic (the default for pre-Volta GPUs) wraps weights in torchao
++        # LinearActivationQuantizedTensor, not AffineQuantizedTensor; treat any torchao tensor subclass that can
++        # map over its data as quantized so offload moves take the quantized path.
++        if hasattr(t, "_apply_fn_to_data"):
++            return True
+         cls = self._get_affine_quantized_tensor_class()
+         if cls is None:
+             return False
