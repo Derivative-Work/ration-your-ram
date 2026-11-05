@@ -4,12 +4,23 @@
     "verse1": {
       "chosen": null,
       "rejected": [
-        "new/verse1/20261105-163448/take-3_seed-1619871426.flac"
+        "new/verse1/20261105-163448/take-3_seed-1619871426.flac",
+        "new/verse1/20261105-163448/take-1_seed-862043063.flac",
+        "new/verse1/20261105-163448/take-4_seed-640925524.flac",
+        "new/verse1/20261105-163448/take-2_seed-1144292849.flac"
       ],
       "notes": {
-        "new/verse1/20261105-163448/take-3_seed-1619871426.flac": "no singing whatsoever"
+        "new/verse1/20261105-163448/take-3_seed-1619871426.flac": "no singing whatsoever",
+        "new/verse1/20261105-163448/take-1_seed-862043063.flac": "a cappella intro",
+        "new/verse1/20261105-163448/take-4_seed-640925524.flac": "inconsistent melody and harmony",
+        "new/verse1/20261105-163448/take-2_seed-1144292849.flac": "inconsistent melody and harmony"
       },
-      "more_takes": null,
+      "more_takes": {
+        "id": "mt-20261105-163836",
+        "count": 4,
+        "note": "",
+        "requested_at": "2026-11-05T16:38:36-05:00"
+      },
       "repaints": []
     }
   },
@@ -26,7 +37,53 @@
       "action": "reject",
       "section": "verse1",
       "take": "new/verse1/20261105-163448/take-3_seed-1619871426.flac"
+    },
+    {
+      "at": "2026-11-05T16:37:36-05:00",
+      "action": "note",
+      "section": "verse1",
+      "take": "new/verse1/20261105-163448/take-1_seed-862043063.flac",
+      "note": "a cappella intro"
+    },
+    {
+      "at": "2026-11-05T16:37:36-05:00",
+      "action": "reject",
+      "section": "verse1",
+      "take": "new/verse1/20261105-163448/take-1_seed-862043063.flac"
+    },
+    {
+      "at": "2026-11-05T16:38:36-05:00",
+      "action": "more_takes",
+      "section": "verse1",
+      "count": "4",
+      "note": ""
+    },
+    {
+      "at": "2026-11-05T16:40:58-05:00",
+      "action": "note",
+      "section": "verse1",
+      "take": "new/verse1/20261105-163448/take-4_seed-640925524.flac",
+      "note": "inconsistent melody and harmony"
+    },
+    {
+      "at": "2026-11-05T16:40:59-05:00",
+      "action": "note",
+      "section": "verse1",
+      "take": "new/verse1/20261105-163448/take-2_seed-1144292849.flac",
+      "note": "inconsistent melody and harmony"
+    },
+    {
+      "at": "2026-11-05T16:41:00-05:00",
+      "action": "reject",
+      "section": "verse1",
+      "take": "new/verse1/20261105-163448/take-4_seed-640925524.flac"
+    },
+    {
+      "at": "2026-11-05T16:41:01-05:00",
+      "action": "reject",
+      "section": "verse1",
+      "take": "new/verse1/20261105-163448/take-2_seed-1144292849.flac"
     }
   ],
-  "updated_at": "2026-11-05T16:36:39-05:00"
+  "updated_at": "2026-11-05T16:41:01-05:00"
 }
