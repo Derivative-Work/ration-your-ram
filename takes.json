@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "sections": {
+    "verse1": {
+      "chosen": null,
+      "rejected": [
+        "new/verse1/20261105-163448/take-3_seed-1619871426.flac"
+      ],
+      "notes": {
+        "new/verse1/20261105-163448/take-3_seed-1619871426.flac": "no singing whatsoever"
+      },
+      "more_takes": null,
+      "repaints": []
+    }
+  },
+  "history": [
+    {
+      "at": "2026-11-05T16:36:39-05:00",
+      "action": "note",
+      "section": "verse1",
+      "take": "new/verse1/20261105-163448/take-3_seed-1619871426.flac",
+      "note": "no singing whatsoever"
+    },
+    {
+      "at": "2026-11-05T16:36:39-05:00",
+      "action": "reject",
+      "section": "verse1",
+      "take": "new/verse1/20261105-163448/take-3_seed-1619871426.flac"
+    }
+  ],
+  "updated_at": "2026-11-05T16:36:39-05:00"
+}
