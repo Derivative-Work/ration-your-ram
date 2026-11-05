@@ -11,7 +11,7 @@ RUNS=${RUNS:-4}; PASSES=${PASSES:-1}; MAX_SPAN=${MAX_SPAN:-0.10}; passed=0
 TRAILER=$'\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01U1tVYn2Z7wTcFCzMBZznj1'
 for dur in ${DURATIONS:-20 30 45 60}; do
   if ! grep -q "^duration = $dur " config/song.toml; then
-  sed -i -E "/^lyrics = \"\"\"Attention, home builders!/{n;s/^duration = [0-9]+ /duration = $dur /}" config/song.toml
+  sed -i -E "/^lyrics = \"\"\"Attention/{n;s/^duration = [0-9]+ /duration = $dur /}" config/song.toml
   grep -n '^duration' config/song.toml | head -1
   git add config/song.toml
   git commit -qm "Intro duration $dur s (Whisper iteration)$TRAILER" && git push -q

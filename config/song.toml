@@ -51,7 +51,7 @@ new = 4   # seeds per batch
 id = "intro"
 tag = "[Intro — announcer, spoken over a brass fanfare]"
 boxes = ["old"]
-lyrics = """Attention, home builders! Your memory is needed at the front."""
+lyrics = """Attention! Home builders! Your memory is needed at the front."""   # punctuation: user, 2026-11-05 "try the punctuation" (was "Attention, home builders!")
 duration = 20    # seconds; user: "set the intro to 10 seconds", then "it might need to be longer ... iterating until you can actually hear it with whisper"; 20 s is the first length Whisper heard
 
 [[sections]]
