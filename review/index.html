@@ -17,6 +17,7 @@
   header { background: var(--ink); color: var(--cream); padding: 18px 24px 14px; border-bottom: 6px solid var(--red); }
   header h1 { margin: 0; font: 700 34px/1 var(--head); letter-spacing: .06em; text-transform: uppercase; }
   header p { margin: 6px 0 0; color: var(--buff); }
+  header .quality { display: inline-block; margin-top: 8px; color: var(--cream); font-size: 13px; cursor: pointer; }
   main { max-width: 1400px; margin: 0 auto; padding: 20px 24px 60px; }
   .summary { display: flex; gap: 24px; flex-wrap: wrap; margin-bottom: 18px; }
   .summary b { font: 700 22px var(--head); }
@@ -73,6 +74,7 @@
 <header>
   <h1>Ration Your RAM · Take Review</h1>
   <p>Every take is chosen here, by hand. Choices save to takes.json; the harness only reads it.</p>
+  <label class="quality"><input type="checkbox" id="lossless"> Lossless (FLAC, as generated) — off: AAC 128 kbps preview</label>
 </header>
 <main>
   <div class="summary" id="summary"></div>
@@ -140,8 +142,8 @@ function takeCard(t, r, sec, ch, locked) {
         <button class="primary" data-a="repaint">Request repaint</button></div>
     </div>`;
   return `<div class="take ${chosen ? "chosen" : ""} ${rejected ? "rejected" : ""}" data-take="${esc(t.id)}" data-sec="${esc(sec.id)}">
-    ${stamp}<canvas class="wave" data-url="${esc(t.url)}"></canvas>
-    <audio controls preload="metadata" src="${esc(t.url)}"></audio>${controls}</div>`;
+    ${stamp}<canvas class="wave" data-url="${esc(src(t))}"></canvas>
+    <audio controls preload="metadata" src="${esc(src(t))}"></audio>${controls}</div>`;
 }
 
 function render() {
@@ -187,6 +189,20 @@ function render() {
     </section>`;
   }).join("");
   document.querySelectorAll("canvas.wave").forEach(setupWave);
+}
+
+// ---- audio quality: AAC 128 kbps preview by default, lossless FLAC on request (kept per browser) ------------
+let lossless = false;
+try { lossless = localStorage.getItem("lossless") === "1"; } catch (e) {}
+const src = t => (lossless || !t.preview_url) ? t.url : t.preview_url;
+document.addEventListener("DOMContentLoaded", () => {
+  const box = document.getElementById("lossless"); box.checked = lossless;
+  box.addEventListener("change", () => setLossless(box.checked));
+});
+function setLossless(on) {
+  lossless = on;
+  try { localStorage.setItem("lossless", on ? "1" : "0"); } catch (e) {}
+  if (state) render();
 }
 
 // ---- waveforms -------------------------------------------------------------

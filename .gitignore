@@ -23,3 +23,6 @@ __pycache__/
 .venv/
 node_modules/
 out/
+
+# Review page AAC previews (scripts/review_server.py), regenerated on demand
+review_cache/

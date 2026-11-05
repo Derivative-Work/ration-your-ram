@@ -8,14 +8,20 @@ The user's clicks are the only writer of takes.json (choose, reject, notes, more
 Every click is also appended to takes.json's "history". The harness only reads takes.json. Old-box runs are
 shown locked ("first output") and can't be chosen or rejected.
 
-Stdlib only. Serves review/index.html, GET /api/state, POST /api/action and the audio under runs/.
+Stdlib only (plus the ffmpeg binary). Serves review/index.html, GET /api/state, POST /api/action and the audio
+under runs/: /media/<take> is the take as generated (lossless FLAC); /preview/<take> is a 128 kbps AAC copy for
+listening over a slow link, made by ffmpeg on first request and cached in review_cache/ (gitignored, outside the
+run folders, keyed by the take's path, size and mtime). The page plays and draws waveforms from the preview by
+default; its "Lossless" switch uses /media/ instead.
 """
 import argparse
 import datetime as dt
+import hashlib
 import json
 import mimetypes
 import os
 import re
+import subprocess
 import sys
 import threading
 import tomllib
@@ -27,6 +33,29 @@ from urllib.parse import unquote, urlparse
 REPO = Path(__file__).resolve().parent.parent
 LOCK = threading.Lock()
 mimetypes.add_type("audio/flac", ".flac")
+mimetypes.add_type("audio/mp4", ".m4a")
+CACHE = REPO / "review_cache"
+PREVIEW_ARGS = ["-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart"]  # ffmpeg's native AAC encoder
+ENCODERS = threading.BoundedSemaphore(4)   # the page asks for every waveform at once
+FILE_LOCKS: dict = {}
+
+
+def preview_of(src: Path) -> Path:
+    """The 128 kbps AAC copy of src, transcoding it on first use. Never writes into the run folder."""
+    st = src.stat()
+    key = hashlib.sha256(f"{src}|{st.st_size}|{st.st_mtime_ns}|{PREVIEW_ARGS}".encode()).hexdigest()[:24]
+    out = CACHE / f"{key}.m4a"
+    with LOCK:
+        flock = FILE_LOCKS.setdefault(key, threading.Lock())
+    with flock:
+        if not out.exists():
+            CACHE.mkdir(exist_ok=True)
+            tmp = out.with_suffix(f".tmp{threading.get_ident()}.m4a")
+            with ENCODERS:
+                subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", str(src), "-vn", *PREVIEW_ARGS,
+                                str(tmp)], check=True, timeout=600)
+            os.replace(tmp, out)
+    return out
 
 
 def now():
@@ -65,7 +94,8 @@ class State:
             for t in r.get("takes") or res.get("takes") or []:
                 if t.get("file"):
                     rel = f"{r['run_id']}/{t['file']}"
-                    takes.append({"id": rel, "seed": t.get("seed"), "n": t.get("n"), "url": "/media/" + rel})
+                    takes.append({"id": rel, "seed": t.get("seed"), "n": t.get("n"), "url": "/media/" + rel,
+                                  "preview_url": "/preview/" + rel})
             e = r.get("energy_generate") or r.get("energy_worker") or {}
             out.append({
                 "run_id": r.get("run_id"), "kind": r.get("kind"), "status": r.get("status", "running"),
@@ -181,13 +211,20 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(200, self.state.snapshot())
         if path.startswith("/media/"):
             return self._media(path[len("/media/"):])
+        if path.startswith("/preview/"):
+            return self._media(path[len("/preview/"):], preview=True)
         self._send(404, {"error": "not found"})
 
-    def _media(self, rel):
+    def _media(self, rel, preview=False):
         base = self.state.runs.resolve()
         f = (base / rel).resolve()
         if base not in f.parents or not f.is_file():
             return self._send(404, {"error": "not found"})
+        if preview:
+            try:
+                f = preview_of(f)
+            except (subprocess.SubprocessError, OSError) as e:
+                return self._send(500, {"error": f"preview transcode failed: {e}"})
         size = f.stat().st_size
         ctype = mimetypes.guess_type(f.name)[0] or "application/octet-stream"
         start, end = 0, size - 1
@@ -206,6 +243,7 @@ class Handler(BaseHTTPRequestHandler):
             self.send_response(200)
         self.send_header("Content-Type", ctype)
         self.send_header("Accept-Ranges", "bytes")
+        self.send_header("Cache-Control", "private, max-age=86400")   # takes are never overwritten
         self.send_header("Content-Length", str(end - start + 1))
         self.end_headers()
         with open(f, "rb") as fh:
