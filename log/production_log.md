@@ -224,3 +224,10 @@ On the user's instruction to get it running at all (not an Act 1 decision). Brin
 | 20261105-093741 | 478311189 | 156.85 s | 109.61 s | 169.36 / 3,708 | 3.230 Wh | **0.00** | attention home builders your memory is needed at the front |
 
 - 1 of 4 with every word, 2 more off by one word. Generate 109.3–109.6 s vs 119.5–119.8 s with w8a8 (entry 16). Unheard by me; on http://192.168.122.107:8771/.
+
+## 19. 2026-11-05 — M0 decision; the 970's Act 1 intro, first output
+
+- User chose option 1, "Freeze, first output", "After the intro" (`log/human_interventions.md`). The old box sings only the intro; Verse 1, Chorus, Verse 2 and Verse 3 move to the new box in `config/song.toml`; `chorus_attempted` is on hold (cut). Brief updated (Claude Doc and `docs/brief.md`): model line, S04, S05, S19, S22, S23, the M0 result paragraph (replaces "If M0 changes the outcome"), box notes in the lyrics.
+- Settings frozen as `config/song.toml` stood: `acestep-v15-sft`, 50 steps, guidance 7.0, LM 0.6B on pt, ACE-Step's own `w8a8_dynamic` (the `int8_weight_only` of entry 18 was a per-run override, not in the config), patches 01–06 on kepler (06 inactive under w8a8), 20 s.
+- `scripts/gen.py run old intro --user-approved "…"` → `runs/old/intro/20261105-105703`, the third old-box intro run in `runs/` after the two stock failures (041819, 044215). Unfilmed (terminal in `terminal.cast`). Seed 1228559104. OK: one take, wall 165.57 s, generate 119.43 s. GPU (old) peak 177.67 W, 3,707.0 MiB, 100% util, 3.985 Wh over the worker; UPS (new box only) peak 207.0 W, 6.54 Wh.
+- Whisper (`scripts/intelligibility.py`, CPU, no prompt): WER 0.00, span 0.00, heard "Attention home builders, your memory is needed at the front." First output, no choice made: it is the Act 1 intro unless the user rejects it. Unheard by me; on http://192.168.122.107:8770/ (old-box takes are locked there as first output).

@@ -1,0 +1,99 @@
+{
+  "run_id": "old/intro/20261105-105703",
+  "box": "old",
+  "section": "intro",
+  "kind": "batch",
+  "seeds": [
+    1228559104
+  ],
+  "config": "config/song.toml",
+  "config_sha256": "d63428c148c73eaa6fbb4dc51be47f9dce9ab3e71833c3f16bb34979e2880d5f",
+  "dry_run": false,
+  "env": [],
+  "guard": "user approved: Let's go with option 1 / Freeze, first output / After the intro (M0 decision; settings as frozen in song.toml, patches 01-06 on kepler)",
+  "fulfills": null,
+  "src_take": null,
+  "command": [
+    "scripts/gen.py",
+    "run",
+    "old",
+    "intro",
+    "--user-approved",
+    "Let's go with option 1 / Freeze, first output / After the intro (M0 decision; settings as frozen in song.toml, patches 01-06 on kepler)"
+  ],
+  "created_at": "2026-11-05T10:57:03.763-05:00",
+  "worker_started_at": "2026-11-05T10:57:08.332-05:00",
+  "worker_ended_at": "2026-11-05T10:59:53.900-05:00",
+  "worker_exit_code": 0,
+  "fetched_from_old": true,
+  "status": "ok",
+  "error": null,
+  "wall_s": 165.57,
+  "generate_s": 119.43,
+  "energy_worker": {
+    "window": [
+      "2026-11-05T10:57:08.332-05:00",
+      "2026-11-05T10:59:53.900-05:00"
+    ],
+    "gpu_old": {
+      "energy_wh": 3.985,
+      "samples": 165,
+      "peak_power_w": 177.67,
+      "peak_mem_mib": 3707.0,
+      "peak_util_pct": 100.0
+    },
+    "gpu_new": {
+      "energy_wh": 1.143,
+      "samples": 166,
+      "peak_power_w": 64.14,
+      "peak_mem_mib": 1530.0,
+      "peak_util_pct": 44.0
+    },
+    "ups": {
+      "energy_wh": 6.54,
+      "samples": 166,
+      "peak_power_w": 207.0,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  },
+  "energy_generate": {
+    "window": [
+      "2026-11-05T10:57:52.746-05:00",
+      "2026-11-05T10:59:52.176-05:00"
+    ],
+    "gpu_old": {
+      "energy_wh": 3.632,
+      "samples": 119,
+      "peak_power_w": 177.67,
+      "peak_mem_mib": 3707.0,
+      "peak_util_pct": 100.0
+    },
+    "gpu_new": {
+      "energy_wh": 0.751,
+      "samples": 119,
+      "peak_power_w": 61.88,
+      "peak_mem_mib": 1530.0,
+      "peak_util_pct": 44.0
+    },
+    "ups": {
+      "energy_wh": 4.577,
+      "samples": 119,
+      "peak_power_w": 207.0,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  },
+  "takes": [
+    {
+      "n": 1,
+      "seed": 1228559104,
+      "key": "9cd51e71-0632-87f0-63d2-e7085f22cccb",
+      "sample_rate": 48000,
+      "file": "take-1_seed-1228559104.flac"
+    }
+  ],
+  "finished_at": "2026-11-05T10:59:58.175-05:00"
+}

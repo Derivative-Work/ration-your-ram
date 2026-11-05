@@ -27,7 +27,7 @@ The old box's struggle is the honesty of the piece, so nothing about it may be s
 
 **Generation rules**
 
-- **Claude Code drives ACE-Step on both boxes** through ACE-Step's own Python API or command line, from one shared config file holding the style prompt, lyrics and settings. The same file is used on both machines and shown on screen once. Model: 2B turbo on the old box, XL on the new box.
+- **Claude Code drives ACE-Step on both boxes** through ACE-Step's own Python API or command line, from one shared config file holding the style prompt, lyrics and settings. The same file is used on both machines and shown on screen once. Model: XL SFT with the 4B language model on the new box. On the old box, 2B SFT with the 0.6B language model and six fp16 patches; this replaced 2B turbo at M0, after the stock setup failed (production log 5–19).
 - **Old box: one run per section, first output only,** failures included. Claude Code records what happens and does not retry, lower settings or work around an error there unless the user says so. Never trigger an error with settings nobody would use.
 - **New box: Claude Code generates a batch of takes per section** (start with 4 seeds) and then stops. The user chooses takes in the review page; Claude Code never picks a take itself. Repaints happen only when the user asks for them in the review page, and are disclosed. The take count goes in the end card.
 - **The script follows the 970 test result** (M0). If the old box behaves differently from the shot list's assumption, the affected shots change, not the footage.
@@ -103,29 +103,29 @@ From the song draft, plus the mender verse (Verse 4) proposed on Oct 13, which i
 [Intro — announcer, spoken over a brass fanfare]   (old box)
 Attention, home builders! Your memory is needed at the front.
 
-[Verse 1]   (old box)
+[Verse 1]   (new box)
 The foundries work the whole night through, the fabs have gone to war,
 They're stacking memory to the sky for servers by the score.
 So Mother's patching up the case and Father's dusting fans,
 We'll all make do with what we've got — it's part of someone's plans.
 
-[Chorus]   (old box)
+[Chorus]   (new box)
 Ration your RAM, darling, ration your RAM,
 Close all your tabs like a good citizen can.
 The server needs it more than you —
 Who's it serving? No one knew —
 So ration your RAM, darling, ration your RAM.
 
-[Verse 2 — the old card]   (old box)
+[Verse 2 — the old card]   (new box)
 My card was sold with four whole gigs, a promise on the box,
 But half a gig ran slow as tar — I learned to count my blocks.
 My CPU's twelve winters old, it's never asked for more,
 It hums along on DDR3 like it's 1944.
 
-[Chorus, attempted]   (old box — expected to fail here)
+[Chorus, attempted]   (cut at M0: the old box sings only the intro)
 Ration your RAM, darling, ration your —
 
-[Verse 3 — the shop]   (old box if it survives, else new box)
+[Verse 3 — the shop]   (new box)
 I went down to the corner shop to buy a single stick,
 The price had doubled twice since spring, the shelves were bare and slick.
 The clerk just tipped his hat at me and said, "Now don't you fret,
@@ -179,8 +179,8 @@ Cues are lyric lines or real events; the timing map resolves them to frames. Bla
 
 | ID | Cue | Picture | Source |
 | --- | --- | --- | --- |
-| S04 | Brass fanfare | The old box powers on; real POST screen | C |
-| S05 | "Attention, home builders!" | Claude Code's terminal on the old box launches the first run from the shared config, clock overlay visible | S |
+| S04 | Fans only | The old box powers on; real POST screen | C |
+| S05 | Fans only | Claude Code's terminal on the old box launches the first run from the shared config, clock overlay visible. It is stock ACE-Step and fails before any audio (runs/old/intro/20261105-041819) | S |
 | S06 | "Your memory is needed at the front" | Newsreel: chips marching up a ramp into a freight car bound for a windowless hall | V |
 | S07 | "The foundries work the whole night through" | Newsreel: a generic fab at night, no logos | V |
 | S08 | "stacking memory to the sky for servers by the score" | Poster graphic: memory chips stacking into a skyscraper with a server-rack crown; a caption gives the server share of DRAM demand from the sources file | G |
@@ -209,7 +209,7 @@ Cues are lyric lines or real events; the timing map resolves them to frames. Bla
 
 | ID | Cue | Picture | Source |
 | --- | --- | --- | --- |
-| S19 | "Ration your RAM, darling, ration your —" | The audio cuts dead. Hard cut to the real error or log, full frame, held at least 3 s; the VRAM dial pinned, from the CSV | A + S + G |
+| S19 | The first run's error | Hard cut to the real errors, full frame, each held at least 3 s: no C compiler (041819), then, with gcc installed, "Cannot set version_counter for inference tensor" (044215). The VRAM dial reads from the CSV; it was not pinned | A + S + G |
 | S20 | Silence | Fans only. Slow push-in on the settlement check on the corkboard | C |
 | S21 | Silence continues | Card: "What this check buys today" over a sliver of a DDR5 stick, price from the sources file | G |
 
@@ -217,10 +217,10 @@ Cues are lyric lines or real events; the timing map resolves them to frames. Bla
 
 | ID | Cue | Picture | Source |
 | --- | --- | --- | --- |
-| S22 | The thin, patched chorus | Time-lapse: cold coffee cups pile up and the window goes dark, then light, with the real clock overlay. Cut in the editor timeline showing the chorus stitched from fragments | C + S |
-| S23 | Patched chorus ends | Claude Code's terminal switches its target to the new box, naming the same config file. The 5090's retail box sits on a pantry shelf between tins and sugar, half under a tea towel | C |
+| S22 | The bring-up | Time-lapse with the real clock overlay as cold coffee cups pile up: the real bring-up runs in runs_bringup/old/intro (58 runs, 51 with audio), patches 01–06 landing in the git log, and snatches of the garbled takes with what Whisper heard. Bring-up takes are footage here, never song audio | C + S |
+| S23 | The 970's intro, first output, with S06 over its second line | The terminal runs the intro once with the settings frozen at M0 (runs/old/intro, third run) and it plays as generated, captioned with what was actually sung. Then Claude Code's terminal switches its target to the new box, naming the same config file. The 5090's retail box sits on a pantry shelf between tins and sugar, half under a tea towel | C |
 
-**If M0 changes the outcome:** CPU fallback turns S19–S22 into an overnight crawl with no hard error; "won't run at all" puts the real unsupported-device message at S19 and moves the attempted chorus to the CPU; "works, just slowly" drops S19–S21 and keeps S22 as the time-lapse.
+**M0 result (Nov 5).** Stock ACE-Step on the 970 failed twice before any audio. It ran only after six patches and a switch to 2B SFT with the 0.6B language model, and none of the 58 bring-up runs gave a take the user judged viable. The bring-up becomes the story, and the old box sings only the intro. Act 1 runs S01–S05, S19–S21 (the stock failures), S22 (the bring-up), then S23 (the 970's one first-output intro). The new box sings from Verse 1, and S07–S18 keep their pictures. The attempted chorus is cut.
 
 ## Shot list: Acts 2 and 3, the new box and the mender
 
