@@ -21,7 +21,7 @@ for dur in ${DURATIONS:-20 30 45 60}; do
     echo "=== duration $dur s, run $i/$RUNS"
     # shellcheck disable=SC2086  # EXTRA: more gen.py flags, e.g. "--runtime init_llm=true"
     scripts/gen.py --runs-dir runs_bringup run old intro ${EXTRA:-} \
-      --user-approved "$QUOTE (intro $dur s, run $i/$RUNS; patches 01-04; song.toml [box_runtime.old] [box_env.old])" 2>&1 | tail -5
+      --user-approved "$QUOTE (intro $dur s, run $i/$RUNS; patches 01-06; song.toml [box_runtime.old] [box_env.old])" 2>&1 | tail -5
     rd=$(ls -d runs_bringup/old/intro/2026* | tail -1)
     .venv/bin/python -I scripts/intelligibility.py "$rd" 2>&1 | grep -v -i warning | tee "$rd/../.last_score"
     span=$(python3 -c "import json,glob;print(min(json.load(open(f))['span_wer'] for f in glob.glob('$rd/whisper_*.json')))")
