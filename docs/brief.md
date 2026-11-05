@@ -220,6 +220,18 @@ Cues are lyric lines or real events; the timing map resolves them to frames. Bla
 | S22 | The bring-up | Time-lapse with the real clock overlay as cold coffee cups pile up: the real bring-up runs in runs_bringup/old/intro (58 runs, 51 with audio), patches 01–06 landing in the git log, and snatches of the garbled takes with what Whisper heard. Bring-up takes are footage here, never song audio | C + S |
 | S23 | The 970's intro, first output, with S06 over its second line | The terminal runs the intro once with the settings frozen at M0 (runs/old/intro, third run) and it plays as generated, captioned with what was actually sung. Then Claude Code's terminal switches its target to the new box, naming the same config file. The 5090's retail box sits on a pantry shelf between tins and sugar, half under a tea towel | C |
 
+**S22 in detail: one beat per fix, each followed by the real result it unlocked.** The order is the production log's (entries 5–18). Each beat shows the real diff or config change in the terminal, a short leaflet-style title card (G) that says what it does, then a few seconds of that stage's own takes, captioned with what Whisper heard. The audio runs from silence to noise to nearly the words.
+
+1. Patches 01–02 (quantized weights could not move to the GPU): 8 diffusion steps run, but the latents are all NaN, so silence.
+2. Patch 03 (honor `ACESTEP_DTYPE=float32`, as ACE-Step's own hint says): out of memory moving the fp32 model to the 4 GB card.
+3. Patch 04 (lyric encoder in fp32), with the overflow gauge: the first audio, a 120 s take that isn't music, though Whisper hears the line in it twice.
+4. Length and punctuation, 10–45 s (entries 9–12): Whisper never hears the whole line.
+5. The 0.6B language model (entries 13–14): the whole line heard in 1 of 13 takes.
+6. The SFT model: NaN again, until patch 05 (decoder in fp32), with the gauge a second time; then the whole line in 2 of 4 takes.
+7. Patch 06 (the other compression mode): it runs, and the whole line is heard in 1 of 4 takes.
+
+**The overflow gauge (G).** The 970 has no bf16, so it runs in fp16, whose largest number is 65,504. A period pressure gauge with that red line: the needle reaches 61,088 in the lyric encoder before its MLP overflows, and 65,693 in the SFT decoder (`runs_aux` diagnostics; production log 7 and 15). Past the line it shows NaN. After the patch, the dial is swapped for one with a larger scale (fp32). Every reading comes from the diagnostic logs.
+
 **M0 result (Nov 5).** Stock ACE-Step on the 970 failed twice before any audio. It ran only after six patches and a switch to 2B SFT with the 0.6B language model, and none of the 58 bring-up runs gave a take the user judged viable. The bring-up becomes the story, and the old box sings only the intro. Act 1 runs S01–S05, S19–S21 (the stock failures), S22 (the bring-up), then S23 (the 970's one first-output intro). The new box sings from Verse 1, and S07–S18 keep their pictures. The attempted chorus is cut.
 
 ## Shot list: Acts 2 and 3, the new box and the mender
