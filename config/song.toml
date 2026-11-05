@@ -58,6 +58,14 @@ ACESTEP_FP32_DECODER_RESIDUAL = "1"
 # when quantization = int8_weight_only (ACE-Step's own pick for this card is w8a8_dynamic).
 ACESTEP_FP32_INT8WO_INPUT = "1"
 
+# Musical consistency (user, 2026-11-05: "let's go with option 1"). New-box sections are generated in song order;
+# each batch after the first gets the previous new-box section's chosen take (takes.json) as ACE-Step's
+# reference_audio, its text2music style guide (ACE-Step samples 3 x 10 s of it; there is no strength setting for
+# it in text2music: audio_cover_strength only acts in cover/remix). gen.py refuses a section until the one before
+# it has a chosen take. The first new-box section is the anchor and has no reference.
+[consistency]
+reference_previous_chosen = true
+
 [takes]
 old = 1   # first output only
 new = 4   # seeds per batch

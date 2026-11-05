@@ -1,0 +1,237 @@
+Loaded configuration from /home/antiai-aiclub/Code/ACE-Step-1.5/.env.example (fallback)
+2026-11-05 16:32:58.611 | DEBUG    | acestep.core.generation.handler.init_service_memory_basic:_apply_malloc_mmap_threshold:50 - [memory] Set M_MMAP_THRESHOLD=131072 for immediate OS reclaim of large frees
+2026-11-05 16:33:01.013 | WARNING  | acestep.training.trainer:<module>:40 - bitsandbytes not installed. Using standard AdamW.
+2026-11-05 16:33:01.794 | INFO     | acestep.gpu_config:get_gpu_memory_gb:578 - CUDA GPU detected: NVIDIA GeForce RTX 5090 (31.4 GB)
+
+=== 2026-11-05T16:33:01.802-05:00  NEW BOX  NVIDIA GeForce RTX 5090  section=verse1  seeds=[1]
+config   /home/antiai-aiclub/Projects/ration-your-ram/config/song.toml
+gpu_tier           unlimited
+gpu_memory_gb      31.36
+dit_model          acestep-v15-xl-sft
+init_llm           True
+lm_model           acestep-5Hz-lm-4B
+lm_backend         vllm
+offload_to_cpu     False
+offload_dit_to_cpu False
+quantization       None
+compile_model      False
+max_batch          8
+max_duration_s     600
+caption  1940s home-front jingle, bright swing tempo, small swing band, brass fanfares, clarinet, walking upright bass, crisp snappy snare, stride piano, one female lead vocal in 1940s radio style, spoken newsreel announcer, cheerful wartime public service message
+lyrics
+  [Verse 1]
+  The foundries work the whole night through, the fabs have gone to war,
+  They're stacking memory to the sky for servers by the score.
+  So Mother's patching up the case and Father's dusting fans,
+  We'll all make do with what we've got — it's part of someone's plans.
+
+=== 2026-11-05T16:33:01.803-05:00  loading DiT acestep-v15-xl-sft
+2026-11-05 16:33:01.884 | INFO     | acestep.core.generation.handler.init_service_loader:_load_main_model_from_checkpoint:174 - [initialize_service] Attempting to load model with attention implementation: sdpa
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:01<00:03,  1.02s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:02<00:02,  1.02s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:03<00:01,  1.14s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:04<00:00,  1.28s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:04<00:00,  1.20s/it]
+[OK] Model initialized successfully on cuda
+Main model: /home/antiai-aiclub/Code/ACE-Step-1.5/checkpoints/acestep-v15-xl-sft
+VAE: /home/antiai-aiclub/Code/ACE-Step-1.5/checkpoints/vae
+Text encoder: /home/antiai-aiclub/Code/ACE-Step-1.5/checkpoints/Qwen3-Embedding-0.6B
+Dtype: torch.bfloat16
+Attention: sdpa
+Compiled: False
+Quantization: Disabled
+Offload to CPU: False
+Offload DiT to CPU: False
+MLX DiT: Disabled
+MLX VAE: Disabled
+
+=== 2026-11-05T16:33:10.007-05:00  loading LM acestep-5Hz-lm-4B (vllm)
+2026-11-05 16:33:10.193 | INFO     | acestep.llm_inference:initialize:609 - loading 5Hz LM tokenizer... it may take 80~90s
+2026-11-05 16:33:19.514 | INFO     | acestep.llm_inference:initialize:613 - 5Hz LM tokenizer loaded successfully in 9.32 seconds
+2026-11-05 16:33:19.515 | INFO     | acestep.llm_inference:initialize:618 - Initializing constrained decoding processor...
+2026-11-05 16:33:19.515 | INFO     | acestep.llm_inference:initialize:624 - Setting constrained decoding max_duration to 600s based on GPU config (tier: unlimited)
+2026-11-05 16:33:20.060 | DEBUG    | acestep.constrained_logits_processor:_precompute_audio_code_tokens:577 - Found 1535 audio code tokens with values outside valid range [0, 63999]
+2026-11-05 16:33:22.122 | INFO     | acestep.llm_inference:initialize:632 - Constrained processor initialized in 2.61 seconds
+2026-11-05 16:33:22.123 | INFO     | acestep.llm_inference:initialize:659 - flash_attn not installed: disabling CUDA graph capture for nano-vllm (SDPA fallback uses .item() calls in paged-cache decode that are incompatible with CUDA graph capture)
+2026-11-05 16:33:22.123 | INFO     | acestep.gpu_config:get_gpu_memory_gb:578 - CUDA GPU detected: NVIDIA GeForce RTX 5090 (31.4 GB)
+2026-11-05 16:33:22.761 | INFO     | acestep.gpu_config:get_lm_gpu_memory_ratio:1057 - [get_lm_gpu_memory_ratio] model=4B, free=17.82GB, current_usage=10.77GB, lm_target=9.90GB, usable_for_lm=9.90GB, ratio=0.659
+2026-11-05 16:33:22.761 | INFO     | acestep.llm_inference:get_gpu_memory_utilization:211 - Adaptive LM memory allocation: model=/home/antiai-aiclub/Code/ACE-Step-1.5/checkpoints/acestep-5Hz-lm-4B, target=8.0GB, ratio=0.659, total_gpu=31.4GB
+2026-11-05 16:33:22.761 | INFO     | acestep.llm_inference:_initialize_5hz_lm_vllm:824 - Initializing 5Hz LM with model: /home/antiai-aiclub/Code/ACE-Step-1.5/checkpoints/acestep-5Hz-lm-4B, enforce_eager: True, tensor_parallel_size: 1, max_model_len: 4096, gpu_memory_utilization: 0.659
+`torch_dtype` is deprecated! Use `dtype` instead!
+[nanovllm] KV cache allocated: 57 blocks × 256 tokens = 14592 tokens capacity, 2.00 GB (free: 10.12 GB, used: 18.65 GB, target: 20.67 GB, block: 36.00 MB, post_kv_free: 8.11 GB)
+2026-11-05 16:33:26.825 | INFO     | acestep.llm_inference:_initialize_5hz_lm_vllm:854 - 5Hz LM initialized successfully in 4.06 seconds
+2026-11-05 16:33:26.826 | INFO     | acestep.llm_inference:initialize:749 - 5Hz LM status message: ✅ 5Hz LM initialized successfully
+Model: /home/antiai-aiclub/Code/ACE-Step-1.5/checkpoints/acestep-5Hz-lm-4B
+Device: NVIDIA GeForce RTX 5090
+GPU Memory Utilization: 0.659
+Low GPU Memory Mode: False
+✅ 5Hz LM initialized successfully
+Model: /home/antiai-aiclub/Code/ACE-Step-1.5/checkpoints/acestep-5Hz-lm-4B
+Device: NVIDIA GeForce RTX 5090
+GPU Memory Utilization: 0.659
+Low GPU Memory Mode: False
+
+=== 2026-11-05T16:33:26.826-05:00  generating 1 take(s)
+2026-11-05 16:33:26.826 | INFO     | acestep.inference:generate_music:662 - [generate_music] LLM usage decision: thinking=True, use_cot_caption=True, use_cot_language=True, use_cot_metas=True, need_lm_for_cot=True, llm_initialized=True, use_lm=True
+2026-11-05 16:33:26.826 | INFO     | acestep.inference:generate_music:720 - LM chunk 1/1 (infer_type=llm_dit) (size: 1, seeds: [1])
+2026-11-05 16:33:26.826 | INFO     | acestep.llm_inference:generate_with_stop_condition:1371 - Phase 1: Generating CoT metadata...
+2026-11-05 16:33:26.835 | INFO     | acestep.llm_inference:generate_with_stop_condition:1377 - generate_with_stop_condition: formatted_prompt=<|im_start|>system
+# Instruction
+Generate audio semantic tokens based on the given conditions:
+
+<|im_end|>
+<|im_start|>user
+# Caption
+1940s home-front jingle, bright swing tempo, small swing band, brass fanfares, clarinet, walking upright bass, crisp snappy snare, stride piano, one female lead vocal in 1940s radio style, spoken newsreel announcer, cheerful wartime public service message
+
+# Lyric
+[Verse 1]
+The foundries work the whole night through, the fabs have gone to war,
+They're stacking memory to the sky for servers by the score.
+So Mother's patching up the case and Father's dusting fans,
+We'll all make do with what we've got — it's part of someone's plans.
+<|im_end|>
+<|im_start|>assistant
+
+Generating:   0%|          | 0/1 [00:00<?, ?it/s]In file included from /home/antiai-aiclub/.local/share/uv/python/cpython-3.12.15-linux-x86_64-gnu/include/python3.12/Python.h:12,
+                 from /tmp/tmpz78bywe9/__triton_launcher.c:7:
+/home/antiai-aiclub/.local/share/uv/python/cpython-3.12.15-linux-x86_64-gnu/include/python3.12/pyconfig.h:1877:9: warning: ‘_POSIX_C_SOURCE’ redefined
+ 1877 | #define _POSIX_C_SOURCE 200809L
+      |         ^~~~~~~~~~~~~~~
+In file included from /usr/include/x86_64-linux-gnu/bits/libc-header-start.h:33,
+                 from /usr/include/stdlib.h:26,
+                 from /home/antiai-aiclub/Code/ACE-Step-1.5/.venv/lib/python3.12/site-packages/triton/backends/nvidia/include/cuda.h:56,
+                 from /tmp/tmpz78bywe9/__triton_launcher.c:2:
+/usr/include/features.h:319:10: note: this is the location of the previous definition
+  319 | # define _POSIX_C_SOURCE        202405L
+      |          ^~~~~~~~~~~~~~~
+Generating:   0%|          | 0/1 [00:00<?, ?it/s, Prefill=239tok/s, Decode=0tok/s]Generating:   0%|          | 0/1 [00:01<?, ?it/s, Prefill=239tok/s, Decode=1tok/s]Generating:   0%|          | 0/1 [00:01<?, ?it/s, Prefill=239tok/s, Decode=59tok/s]Generating:   0%|          | 0/1 [00:01<?, ?it/s, Prefill=239tok/s, Decode=60tok/s]Generating:   0%|          | 0/1 [00:01<?, ?it/s, Prefill=239tok/s, Decode=60tok/s]Generating:   0%|          | 0/1 [00:01<?, ?it/s, Prefill=239tok/s, Decode=61tok/s]Generating:   0%|          | 0/1 [00:01<?, ?it/s, Prefill=239tok/s, Decode=60tok/s]Generating:   0%|          | 0/1 [00:01<?, ?it/s, Prefill=239tok/s, Decode=62tok/s]Generating:   0%|          | 0/1 [00:01<?, ?it/s, Prefill=239tok/s, Decode=58tok/s]Generating:   0%|          | 0/1 [00:01<?, ?it/s, Prefill=239tok/s, Decode=57tok/s]Generating:   0%|          | 0/1 [00:01<?, ?it/s, Prefill=239tok/s, Decode=58tok/s]Generating:   0%|          | 0/1 [00:01<?, ?it/s, Prefill=239tok/s, Decode=57tok/s]Generating:   0%|          | 0/1 [00:01<?, ?it/s, Prefill=239tok/s, Decode=59tok/s]Generating:   0%|          | 0/1 [00:01<?, ?it/s, Prefill=239tok/s, Decode=58tok/s]Generating:   0%|          | 0/1 [00:01<?, ?it/s, Prefill=239tok/s, Decode=60tok/s]Generating:   0%|          | 0/1 [00:01<?, ?it/s, Prefill=239tok/s, Decode=61tok/s]Generating:   0%|          | 0/1 [00:01<?, ?it/s, Prefill=239tok/s, Decode=61tok/s]Generating:   0%|          | 0/1 [00:01<?, ?it/s, Prefill=239tok/s, Decode=60tok/s]Generating:   0%|          | 0/1 [00:01<?, ?it/s, Prefill=239tok/s, Decode=60tok/s]Generating:   0%|          | 0/1 [00:02<?, ?it/s, Prefill=239tok/s, Decode=61tok/s]Generating:   0%|          | 0/1 [00:02<?, ?it/s, Prefill=239tok/s, Decode=60tok/s]Generating:   0%|          | 0/1 [00:02<?, ?it/s, Prefill=239tok/s, Decode=61tok/s]Generating:   0%|          | 0/1 [00:02<?, ?it/s, Prefill=239tok/s, Decode=61tok/s]Generating:   0%|          | 0/1 [00:02<?, ?it/s, Prefill=239tok/s, Decode=59tok/s]Generating:   0%|          | 0/1 [00:02<?, ?it/s, Prefill=239tok/s, Decode=61tok/s]Generating:   0%|          | 0/1 [00:02<?, ?it/s, Prefill=239tok/s, Decode=61tok/s]Generating:   0%|          | 0/1 [00:02<?, ?it/s, Prefill=239tok/s, Decode=61tok/s]Generating:   0%|          | 0/1 [00:02<?, ?it/s, Prefill=239tok/s, Decode=56tok/s]Generating:   0%|          | 0/1 [00:02<?, ?it/s, Prefill=239tok/s, Decode=60tok/s]Generating:   0%|          | 0/1 [00:02<?, ?it/s, Prefill=239tok/s, Decode=44tok/s]Generating:   0%|          | 0/1 [00:02<?, ?it/s, Prefill=239tok/s, Decode=54tok/s]Generating:   0%|          | 0/1 [00:02<?, ?it/s, Prefill=239tok/s, Decode=54tok/s]Generating:   0%|          | 0/1 [00:02<?, ?it/s, Prefill=239tok/s, Decode=58tok/s]Generating:   0%|          | 0/1 [00:02<?, ?it/s, Prefill=239tok/s, Decode=59tok/s]Generating:   0%|          | 0/1 [00:02<?, ?it/s, Prefill=239tok/s, Decode=60tok/s]Generating:   0%|          | 0/1 [00:02<?, ?it/s, Prefill=239tok/s, Decode=59tok/s]Generating:   0%|          | 0/1 [00:02<?, ?it/s, Prefill=239tok/s, Decode=60tok/s]Generating:   0%|          | 0/1 [00:02<?, ?it/s, Prefill=239tok/s, Decode=56tok/s]Generating:   0%|          | 0/1 [00:02<?, ?it/s, Prefill=239tok/s, Decode=58tok/s]Generating:   0%|          | 0/1 [00:02<?, ?it/s, Prefill=239tok/s, Decode=59tok/s]Generating:   0%|          | 0/1 [00:02<?, ?it/s, Prefill=239tok/s, Decode=59tok/s]Generating:   0%|          | 0/1 [00:02<?, ?it/s, Prefill=239tok/s, Decode=59tok/s]Generating:   0%|          | 0/1 [00:02<?, ?it/s, Prefill=239tok/s, Decode=60tok/s]Generating:   0%|          | 0/1 [00:02<?, ?it/s, Prefill=239tok/s, Decode=60tok/s]Generating:   0%|          | 0/1 [00:02<?, ?it/s, Prefill=239tok/s, Decode=57tok/s]Generating:   0%|          | 0/1 [00:02<?, ?it/s, Prefill=239tok/s, Decode=57tok/s]Generating:   0%|          | 0/1 [00:02<?, ?it/s, Prefill=239tok/s, Decode=59tok/s]Generating:   0%|          | 0/1 [00:02<?, ?it/s, Prefill=239tok/s, Decode=59tok/s]Generating:   0%|          | 0/1 [00:02<?, ?it/s, Prefill=239tok/s, Decode=59tok/s]Generating:   0%|          | 0/1 [00:02<?, ?it/s, Prefill=239tok/s, Decode=59tok/s]Generating:   0%|          | 0/1 [00:02<?, ?it/s, Prefill=239tok/s, Decode=57tok/s]Generating:   0%|          | 0/1 [00:02<?, ?it/s, Prefill=239tok/s, Decode=59tok/s]Generating:   0%|          | 0/1 [00:02<?, ?it/s, Prefill=239tok/s, Decode=59tok/s]Generating:   0%|          | 0/1 [00:02<?, ?it/s, Prefill=239tok/s, Decode=60tok/s]Generating:   0%|          | 0/1 [00:02<?, ?it/s, Prefill=239tok/s, Decode=60tok/s]Generating:   0%|          | 0/1 [00:02<?, ?it/s, Prefill=239tok/s, Decode=60tok/s]Generating:   0%|          | 0/1 [00:02<?, ?it/s, Prefill=239tok/s, Decode=56tok/s]Generating:   0%|          | 0/1 [00:02<?, ?it/s, Prefill=239tok/s, Decode=58tok/s]Generating:   0%|          | 0/1 [00:02<?, ?it/s, Prefill=239tok/s, Decode=59tok/s]Generating:   0%|          | 0/1 [00:02<?, ?it/s, Prefill=239tok/s, Decode=60tok/s]Generating:   0%|          | 0/1 [00:02<?, ?it/s, Prefill=239tok/s, Decode=60tok/s]Generating:   0%|          | 0/1 [00:02<?, ?it/s, Prefill=239tok/s, Decode=60tok/s]Generating:   0%|          | 0/1 [00:02<?, ?it/s, Prefill=239tok/s, Decode=61tok/s]Generating:   0%|          | 0/1 [00:02<?, ?it/s, Prefill=239tok/s, Decode=56tok/s]Generating:   0%|          | 0/1 [00:02<?, ?it/s, Prefill=239tok/s, Decode=58tok/s]Generating:   0%|          | 0/1 [00:02<?, ?it/s, Prefill=239tok/s, Decode=59tok/s]Generating:   0%|          | 0/1 [00:02<?, ?it/s, Prefill=239tok/s, Decode=60tok/s]Generating:   0%|          | 0/1 [00:02<?, ?it/s, Prefill=239tok/s, Decode=61tok/s]Generating:   0%|          | 0/1 [00:02<?, ?it/s, Prefill=239tok/s, Decode=59tok/s]Generating:   0%|          | 0/1 [00:02<?, ?it/s, Prefill=239tok/s, Decode=57tok/s]Generating:   0%|          | 0/1 [00:02<?, ?it/s, Prefill=239tok/s, Decode=59tok/s]Generating:   0%|          | 0/1 [00:02<?, ?it/s, Prefill=239tok/s, Decode=59tok/s]Generating:   0%|          | 0/1 [00:02<?, ?it/s, Prefill=239tok/s, Decode=59tok/s]Generating:   0%|          | 0/1 [00:02<?, ?it/s, Prefill=239tok/s, Decode=60tok/s]Generating:   0%|          | 0/1 [00:02<?, ?it/s, Prefill=239tok/s, Decode=60tok/s]Generating:   0%|          | 0/1 [00:02<?, ?it/s, Prefill=239tok/s, Decode=60tok/s]Generating:   0%|          | 0/1 [00:02<?, ?it/s, Prefill=239tok/s, Decode=60tok/s]Generating:   0%|          | 0/1 [00:02<?, ?it/s, Prefill=239tok/s, Decode=60tok/s]Generating:   0%|          | 0/1 [00:03<?, ?it/s, Prefill=239tok/s, Decode=60tok/s]Generating:   0%|          | 0/1 [00:03<?, ?it/s, Prefill=239tok/s, Decode=60tok/s]Generating:   0%|          | 0/1 [00:03<?, ?it/s, Prefill=239tok/s, Decode=60tok/s]Generating:   0%|          | 0/1 [00:03<?, ?it/s, Prefill=239tok/s, Decode=60tok/s]Generating:   0%|          | 0/1 [00:03<?, ?it/s, Prefill=239tok/s, Decode=58tok/s]Generating:   0%|          | 0/1 [00:03<?, ?it/s, Prefill=239tok/s, Decode=57tok/s]Generating:   0%|          | 0/1 [00:03<?, ?it/s, Prefill=239tok/s, Decode=57tok/s]Generating:   0%|          | 0/1 [00:03<?, ?it/s, Prefill=239tok/s, Decode=55tok/s]Generating:   0%|          | 0/1 [00:03<?, ?it/s, Prefill=239tok/s, Decode=55tok/s]Generating:   0%|          | 0/1 [00:03<?, ?it/s, Prefill=239tok/s, Decode=58tok/s]Generating:   0%|          | 0/1 [00:03<?, ?it/s, Prefill=239tok/s, Decode=59tok/s]Generating:   0%|          | 0/1 [00:03<?, ?it/s, Prefill=239tok/s, Decode=56tok/s]Generating:   0%|          | 0/1 [00:03<?, ?it/s, Prefill=239tok/s, Decode=55tok/s]Generating:   0%|          | 0/1 [00:03<?, ?it/s, Prefill=239tok/s, Decode=58tok/s]Generating:   0%|          | 0/1 [00:03<?, ?it/s, Prefill=239tok/s, Decode=60tok/s]Generating:   0%|          | 0/1 [00:03<?, ?it/s, Prefill=239tok/s, Decode=60tok/s]Generating:   0%|          | 0/1 [00:03<?, ?it/s, Prefill=239tok/s, Decode=60tok/s]Generating:   0%|          | 0/1 [00:03<?, ?it/s, Prefill=239tok/s, Decode=57tok/s]Generating:   0%|          | 0/1 [00:03<?, ?it/s, Prefill=239tok/s, Decode=57tok/s]Generating:   0%|          | 0/1 [00:03<?, ?it/s, Prefill=239tok/s, Decode=57tok/s]Generating:   0%|          | 0/1 [00:03<?, ?it/s, Prefill=239tok/s, Decode=58tok/s]Generating:   0%|          | 0/1 [00:03<?, ?it/s, Prefill=239tok/s, Decode=57tok/s]Generating:   0%|          | 0/1 [00:03<?, ?it/s, Prefill=239tok/s, Decode=57tok/s]Generating:   0%|          | 0/1 [00:03<?, ?it/s, Prefill=239tok/s, Decode=60tok/s]Generating:   0%|          | 0/1 [00:03<?, ?it/s, Prefill=239tok/s, Decode=59tok/s]Generating:   0%|          | 0/1 [00:03<?, ?it/s, Prefill=239tok/s, Decode=58tok/s]Generating:   0%|          | 0/1 [00:03<?, ?it/s, Prefill=239tok/s, Decode=59tok/s]Generating:   0%|          | 0/1 [00:03<?, ?it/s, Prefill=239tok/s, Decode=59tok/s]Generating:   0%|          | 0/1 [00:03<?, ?it/s, Prefill=239tok/s, Decode=60tok/s]Generating:   0%|          | 0/1 [00:03<?, ?it/s, Prefill=239tok/s, Decode=61tok/s]Generating:   0%|          | 0/1 [00:03<?, ?it/s, Prefill=239tok/s, Decode=60tok/s]Generating:   0%|          | 0/1 [00:03<?, ?it/s, Prefill=239tok/s, Decode=57tok/s]Generating:   0%|          | 0/1 [00:03<?, ?it/s, Prefill=239tok/s, Decode=59tok/s]Generating:   0%|          | 0/1 [00:03<?, ?it/s, Prefill=239tok/s, Decode=60tok/s]Generating:   0%|          | 0/1 [00:03<?, ?it/s, Prefill=239tok/s, Decode=59tok/s]Generating:   0%|          | 0/1 [00:03<?, ?it/s, Prefill=239tok/s, Decode=60tok/s]Generating:   0%|          | 0/1 [00:03<?, ?it/s, Prefill=239tok/s, Decode=60tok/s]Generating:   0%|          | 0/1 [00:03<?, ?it/s, Prefill=239tok/s, Decode=60tok/s]Generating:   0%|          | 0/1 [00:03<?, ?it/s, Prefill=239tok/s, Decode=57tok/s]Generating:   0%|          | 0/1 [00:03<?, ?it/s, Prefill=239tok/s, Decode=59tok/s]Generating:   0%|          | 0/1 [00:03<?, ?it/s, Prefill=239tok/s, Decode=59tok/s]Generating:   0%|          | 0/1 [00:03<?, ?it/s, Prefill=239tok/s, Decode=60tok/s]Generating:   0%|          | 0/1 [00:03<?, ?it/s, Prefill=239tok/s, Decode=60tok/s]Generating:   0%|          | 0/1 [00:03<?, ?it/s, Prefill=239tok/s, Decode=57tok/s]Generating:   0%|          | 0/1 [00:03<?, ?it/s, Prefill=239tok/s, Decode=56tok/s]Generating:   0%|          | 0/1 [00:03<?, ?it/s, Prefill=239tok/s, Decode=59tok/s]Generating:   0%|          | 0/1 [00:03<?, ?it/s, Prefill=239tok/s, Decode=60tok/s]Generating:   0%|          | 0/1 [00:03<?, ?it/s, Prefill=239tok/s, Decode=60tok/s]Generating:   0%|          | 0/1 [00:03<?, ?it/s, Prefill=239tok/s, Decode=61tok/s]Generating:   0%|          | 0/1 [00:03<?, ?it/s, Prefill=239tok/s, Decode=60tok/s]Generating:   0%|          | 0/1 [00:03<?, ?it/s, Prefill=239tok/s, Decode=60tok/s]Generating:   0%|          | 0/1 [00:03<?, ?it/s, Prefill=239tok/s, Decode=55tok/s]Generating:   0%|          | 0/1 [00:03<?, ?it/s, Prefill=239tok/s, Decode=58tok/s]Generating:   0%|          | 0/1 [00:03<?, ?it/s, Prefill=239tok/s, Decode=60tok/s]Generating:   0%|          | 0/1 [00:03<?, ?it/s, Prefill=239tok/s, Decode=60tok/s]Generating:   0%|          | 0/1 [00:03<?, ?it/s, Prefill=239tok/s, Decode=60tok/s]Generating:   0%|          | 0/1 [00:03<?, ?it/s, Prefill=239tok/s, Decode=61tok/s]Generating:   0%|          | 0/1 [00:03<?, ?it/s, Prefill=239tok/s, Decode=61tok/s]Generating:   0%|          | 0/1 [00:03<?, ?it/s, Prefill=239tok/s, Decode=60tok/s]Generating: 100%|██████████| 1/1 [00:03<00:00,  3.99s/it, Prefill=239tok/s, Decode=60tok/s]Generating: 100%|██████████| 1/1 [00:03<00:00,  3.99s/it, Prefill=239tok/s, Decode=60tok/s]
+2026-11-05 16:33:30.826 | DEBUG    | acestep.llm_inference:parse_lm_output:2813 - Debug output text: <think>
+bpm: 132
+caption: An upbeat, jaunty swing jingle driven by a lively brass section featuring
+  trumpets and trombones, a walking upright bass line, and a brisk swing drum rhythm.
+  A clear, theatrical female lead vocal delivers the lyrics with energetic enunciation.
+  The track begins with a brief, spirited brass fanfare before transitioning into
+  the main vocal section. It concludes with a spoken-word outro delivered with a playful,
+  almost conspiratorial tone over a final, sharp brass sting.
+duration: 24
+keyscale: Bb major
+language: en
+timesignature: 4
+<|im_end|>
+2026-11-05 16:33:30.826 | INFO     | acestep.llm_inference:generate_with_stop_condition:1422 - Phase 1 completed in 4.00s. Generated metadata: ['bpm', 'caption', 'duration', 'keyscale', 'language', 'timesignature']
+2026-11-05 16:33:30.826 | INFO     | acestep.llm_inference:generate_with_stop_condition:1441 - Using CoT-generated duration (24.0s) as Phase 2 target_duration (original was None/unset)
+2026-11-05 16:33:30.827 | INFO     | acestep.llm_inference:generate_with_stop_condition:1482 - Phase 2: Generating audio codes...
+2026-11-05 16:33:30.828 | INFO     | acestep.llm_inference:generate_with_stop_condition:1490 - generate_with_stop_condition: formatted_prompt_with_cot=<|im_start|>system
+# Instruction
+Generate audio semantic tokens based on the given conditions:
+
+<|im_end|>
+<|im_start|>user
+# Caption
+1940s home-front jingle, bright swing tempo, small swing band, brass fanfares, clarinet, walking upright bass, crisp snappy snare, stride piano, one female lead vocal in 1940s radio style, spoken newsreel announcer, cheerful wartime public service message
+
+# Lyric
+[Verse 1]
+The foundries work the whole night through, the fabs have gone to war,
+They're stacking memory to the sky for servers by the score.
+So Mother's patching up the case and Father's dusting fans,
+We'll all make do with what we've got — it's part of someone's plans.
+<|im_end|>
+<|im_start|>assistant
+<think>
+bpm: 132
+caption: An upbeat, jaunty swing jingle driven by a lively brass section featuring
+  trumpets and trombones, a walking upright bass line, and a brisk swing drum rhythm.
+  A clear, theatrical female lead vocal delivers the lyrics with energetic enunciation.
+  The track begins with a brief, spirited brass fanfare before transitioning into
+  the main vocal section. It concludes with a spoken-word outro delivered with a playful,
+  almost conspiratorial tone over a final, sharp brass sting.
+duration: 24
+keyscale: Bb major
+language: en
+timesignature: 4
+</think>
+
+
+2026-11-05 16:33:30.829 | INFO     | acestep.llm_inference:_build_unconditional_prompt:395 - CFG unconditional prompt (phase=codes, is_batch=False, negative_prompt='NO USER INPUT'):
+<|im_start|>system
+# Instruction
+Generate audio semantic tokens based on the given conditions:
+
+<|im_end|>
+<|im_start|>user
+NO USER INPUT<|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+
+
+Generating:   0%|          | 0/1 [00:00<?, ?it/s]Generating:   0%|          | 0/1 [00:00<?, ?it/s, Prefill=1057tok/s, Decode=0tok/s]Generating:   0%|          | 0/1 [00:00<?, ?it/s, Prefill=1057tok/s, Decode=39tok/s]Generating:   0%|          | 0/1 [00:00<?, ?it/s, Prefill=1057tok/s, Decode=47tok/s]Generating:   0%|          | 0/1 [00:00<?, ?it/s, Prefill=1057tok/s, Decode=48tok/s]Generating:   0%|          | 0/1 [00:00<?, ?it/s, Prefill=1057tok/s, Decode=50tok/s]Generating:   0%|          | 0/1 [00:00<?, ?it/s, Prefill=1057tok/s, Decode=48tok/s]Generating:   0%|          | 0/1 [00:00<?, ?it/s, Prefill=1057tok/s, Decode=49tok/s]Generating:   0%|          | 0/1 [00:00<?, ?it/s, Prefill=1057tok/s, Decode=51tok/s]Generating:   0%|          | 0/1 [00:00<?, ?it/s, Prefill=1057tok/s, Decode=50tok/s]Generating:   0%|          | 0/1 [00:00<?, ?it/s, Prefill=1057tok/s, Decode=48tok/s]Generating:   0%|          | 0/1 [00:00<?, ?it/s, Prefill=1057tok/s, Decode=45tok/s]Generating:   0%|          | 0/1 [00:00<?, ?it/s, Prefill=1057tok/s, Decode=46tok/s]Generating:   0%|          | 0/1 [00:00<?, ?it/s, Prefill=1057tok/s, Decode=48tok/s]Generating:   0%|          | 0/1 [00:00<?, ?it/s, Prefill=1057tok/s, Decode=48tok/s]Generating:   0%|          | 0/1 [00:00<?, ?it/s, Prefill=1057tok/s, Decode=50tok/s]Generating:   0%|          | 0/1 [00:00<?, ?it/s, Prefill=1057tok/s, Decode=49tok/s]Generating:   0%|          | 0/1 [00:00<?, ?it/s, Prefill=1057tok/s, Decode=49tok/s]Generating:   0%|          | 0/1 [00:00<?, ?it/s, Prefill=1057tok/s, Decode=47tok/s]Generating:   0%|          | 0/1 [00:00<?, ?it/s, Prefill=1057tok/s, Decode=48tok/s]Generating:   0%|          | 0/1 [00:00<?, ?it/s, Prefill=1057tok/s, Decode=49tok/s]Generating:   0%|          | 0/1 [00:00<?, ?it/s, Prefill=1057tok/s, Decode=49tok/s]Generating:   0%|          | 0/1 [00:00<?, ?it/s, Prefill=1057tok/s, Decode=50tok/s]Generating:   0%|          | 0/1 [00:00<?, ?it/s, Prefill=1057tok/s, Decode=46tok/s]Generating:   0%|          | 0/1 [00:00<?, ?it/s, Prefill=1057tok/s, Decode=47tok/s]Generating:   0%|          | 0/1 [00:00<?, ?it/s, Prefill=1057tok/s, Decode=49tok/s]Generating:   0%|          | 0/1 [00:00<?, ?it/s, Prefill=1057tok/s, Decode=49tok/s]Generating:   0%|          | 0/1 [00:00<?, ?it/s, Prefill=1057tok/s, Decode=47tok/s]Generating:   0%|          | 0/1 [00:00<?, ?it/s, Prefill=1057tok/s, Decode=45tok/s]Generating:   0%|          | 0/1 [00:00<?, ?it/s, Prefill=1057tok/s, Decode=48tok/s]Generating:   0%|          | 0/1 [00:00<?, ?it/s, Prefill=1057tok/s, Decode=48tok/s]Generating:   0%|          | 0/1 [00:00<?, ?it/s, Prefill=1057tok/s, Decode=49tok/s]Generating:   0%|          | 0/1 [00:00<?, ?it/s, Prefill=1057tok/s, Decode=47tok/s]Generating:   0%|          | 0/1 [00:00<?, ?it/s, Prefill=1057tok/s, Decode=47tok/s]Generating:   0%|          | 0/1 [00:01<?, ?it/s, Prefill=1057tok/s, Decode=48tok/s]Generating:   0%|          | 0/1 [00:01<?, ?it/s, Prefill=1057tok/s, Decode=49tok/s]Generating:   0%|          | 0/1 [00:01<?, ?it/s, Prefill=1057tok/s, Decode=49tok/s]Generating:   0%|          | 0/1 [00:01<?, ?it/s, Prefill=1057tok/s, Decode=50tok/s]Generating:   0%|          | 0/1 [00:01<?, ?it/s, Prefill=1057tok/s, Decode=49tok/s]Generating:   0%|          | 0/1 [00:01<?, ?it/s, Prefill=1057tok/s, Decode=49tok/s]Generating:   0%|          | 0/1 [00:01<?, ?it/s, Prefill=1057tok/s, Decode=46tok/s]Generating:   0%|          | 0/1 [00:01<?, ?it/s, Prefill=1057tok/s, Decode=46tok/s]Generating:   0%|          | 0/1 [00:01<?, ?it/s, Prefill=1057tok/s, Decode=49tok/s]Generating:   0%|          | 0/1 [00:01<?, ?it/s, Prefill=1057tok/s, Decode=49tok/s]Generating:   0%|          | 0/1 [00:01<?, ?it/s, Prefill=1057tok/s, Decode=49tok/s]Generating:   0%|          | 0/1 [00:01<?, ?it/s, Prefill=1057tok/s, Decode=46tok/s]Generating:   0%|          | 0/1 [00:01<?, ?it/s, Prefill=1057tok/s, Decode=47tok/s]Generating:   0%|          | 0/1 [00:01<?, ?it/s, Prefill=1057tok/s, Decode=48tok/s]Generating:   0%|          | 0/1 [00:01<?, ?it/s, Prefill=1057tok/s, Decode=48tok/s]Generating:   0%|          | 0/1 [00:01<?, ?it/s, Prefill=1057tok/s, Decode=48tok/s]Generating:   0%|          | 0/1 [00:01<?, ?it/s, Prefill=1057tok/s, Decode=46tok/s]Generating:   0%|          | 0/1 [00:01<?, ?it/s, Prefill=1057tok/s, Decode=48tok/s]Generating:   0%|          | 0/1 [00:01<?, ?it/s, Prefill=1057tok/s, Decode=47tok/s]Generating:   0%|          | 0/1 [00:01<?, ?it/s, Prefill=1057tok/s, Decode=48tok/s]Generating:   0%|          | 0/1 [00:01<?, ?it/s, Prefill=1057tok/s, Decode=49tok/s]Generating:   0%|          | 0/1 [00:01<?, ?it/s, Prefill=1057tok/s, Decode=47tok/s]Generating:   0%|          | 0/1 [00:01<?, ?it/s, Prefill=1057tok/s, Decode=48tok/s]Generating:   0%|          | 0/1 [00:01<?, ?it/s, Prefill=1057tok/s, Decode=48tok/s]Generating:   0%|          | 0/1 [00:01<?, ?it/s, Prefill=1057tok/s, Decode=49tok/s]Generating:   0%|          | 0/1 [00:01<?, ?it/s, Prefill=1057tok/s, Decode=49tok/s]Generating:   0%|          | 0/1 [00:01<?, ?it/s, Prefill=1057tok/s, Decode=47tok/s]Generating:   0%|          | 0/1 [00:01<?, ?it/s, Prefill=1057tok/s, Decode=45tok/s]Generating:   0%|          | 0/1 [00:01<?, ?it/s, Prefill=1057tok/s, Decode=47tok/s]Generating:   0%|          | 0/1 [00:01<?, ?it/s, Prefill=1057tok/s, Decode=48tok/s]Generating:   0%|          | 0/1 [00:01<?, ?it/s, Prefill=1057tok/s, Decode=49tok/s]Generating:   0%|          | 0/1 [00:01<?, ?it/s, Prefill=1057tok/s, Decode=48tok/s]Generating:   0%|          | 0/1 [00:01<?, ?it/s, Prefill=1057tok/s, Decode=48tok/s]Generating:   0%|          | 0/1 [00:01<?, ?it/s, Prefill=1057tok/s, Decode=48tok/s]Generating:   0%|          | 0/1 [00:01<?, ?it/s, Prefill=1057tok/s, Decode=49tok/s]Generating:   0%|          | 0/1 [00:01<?, ?it/s, Prefill=1057tok/s, Decode=49tok/s]Generating:   0%|          | 0/1 [00:01<?, ?it/s, Prefill=1057tok/s, Decode=50tok/s]Generating:   0%|          | 0/1 [00:01<?, ?it/s, Prefill=1057tok/s, Decode=49tok/s]Generating:   0%|          | 0/1 [00:01<?, ?it/s, Prefill=1057tok/s, Decode=47tok/s]Generating:   0%|          | 0/1 [00:01<?, ?it/s, Prefill=1057tok/s, Decode=47tok/s]Generating:   0%|          | 0/1 [00:01<?, ?it/s, Prefill=1057tok/s, Decode=49tok/s]Generating:   0%|          | 0/1 [00:01<?, ?it/s, Prefill=1057tok/s, Decode=49tok/s]Generating:   0%|          | 0/1 [00:01<?, ?it/s, Prefill=1057tok/s, Decode=49tok/s]Generating:   0%|          | 0/1 [00:01<?, ?it/s, Prefill=1057tok/s, Decode=48tok/s]Generating:   0%|          | 0/1 [00:01<?, ?it/s, Prefill=1057tok/s, Decode=49tok/s]Generating:   0%|          | 0/1 [00:01<?, ?it/s, Prefill=1057tok/s, Decode=49tok/s]Generating:   0%|          | 0/1 [00:01<?, ?it/s, Prefill=1057tok/s, Decode=50tok/s]Generating:   0%|          | 0/1 [00:01<?, ?it/s, Prefill=1057tok/s, Decode=49tok/s]Generating:   0%|          | 0/1 [00:02<?, ?it/s, Prefill=1057tok/s, Decode=49tok/s]Generating:   0%|          | 0/1 [00:02<?, ?it/s, Prefill=1057tok/s, Decode=49tok/s]Generating:   0%|          | 0/1 [00:02<?, ?it/s, Prefill=1057tok/s, Decode=50tok/s]Generating:   0%|          | 0/1 [00:02<?, ?it/s, Prefill=1057tok/s, Decode=49tok/s]Generating:   0%|          | 0/1 [00:02<?, ?it/s, Prefill=1057tok/s, Decode=50tok/s]Generating:   0%|          | 0/1 [00:02<?, ?it/s, Prefill=1057tok/s, Decode=50tok/s]Generating:   0%|          | 0/1 [00:02<?, ?it/s, Prefill=1057tok/s, Decode=47tok/s]Generating:   0%|          | 0/1 [00:02<?, ?it/s, Prefill=1057tok/s, Decode=47tok/s]Generating:   0%|          | 0/1 [00:02<?, ?it/s, Prefill=1057tok/s, Decode=49tok/s]Generating:   0%|          | 0/1 [00:02<?, ?it/s, Prefill=1057tok/s, Decode=46tok/s]Generating:   0%|          | 0/1 [00:02<?, ?it/s, Prefill=1057tok/s, Decode=47tok/s]Generating:   0%|          | 0/1 [00:02<?, ?it/s, Prefill=1057tok/s, Decode=47tok/s]Generating:   0%|          | 0/1 [00:02<?, ?it/s, Prefill=1057tok/s, Decode=48tok/s]Generating:   0%|          | 0/1 [00:02<?, ?it/s, Prefill=1057tok/s, Decode=48tok/s]Generating:   0%|          | 0/1 [00:02<?, ?it/s, Prefill=1057tok/s, Decode=49tok/s]Generating:   0%|          | 0/1 [00:02<?, ?it/s, Prefill=1057tok/s, Decode=50tok/s]Generating:   0%|          | 0/1 [00:02<?, ?it/s, Prefill=1057tok/s, Decode=48tok/s]Generating:   0%|          | 0/1 [00:02<?, ?it/s, Prefill=1057tok/s, Decode=46tok/s]Generating:   0%|          | 0/1 [00:02<?, ?it/s, Prefill=1057tok/s, Decode=47tok/s]Generating:   0%|          | 0/1 [00:02<?, ?it/s, Prefill=1057tok/s, Decode=46tok/s]Generating:   0%|          | 0/1 [00:02<?, ?it/s, Prefill=1057tok/s, Decode=45tok/s]Generating:   0%|          | 0/1 [00:02<?, ?it/s, Prefill=1057tok/s, Decode=48tok/s]Generating:   0%|          | 0/1 [00:02<?, ?it/s, Prefill=1057tok/s, Decode=49tok/s]Generating:   0%|          | 0/1 [00:02<?, ?it/s, Prefill=1057tok/s, Decode=50tok/s]Generating:   0%|          | 0/1 [00:02<?, ?it/s, Prefill=1057tok/s, Decode=49tok/s]Generating:   0%|          | 0/1 [00:02<?, ?it/s, Prefill=1057tok/s, Decode=48tok/s]Generating:   0%|          | 0/1 [00:02<?, ?it/s, Prefill=1057tok/s, Decode=49tok/s]Generating:   0%|          | 0/1 [00:02<?, ?it/s, Prefill=1057tok/s, Decode=48tok/s]Generating:   0%|          | 0/1 [00:02<?, ?it/s, Prefill=1057tok/s, Decode=47tok/s]Generating:   0%|          | 0/1 [00:02<?, ?it/s, Prefill=1057tok/s, Decode=48tok/s]Generating:   0%|          | 0/1 [00:02<?, ?it/s, Prefill=1057tok/s, Decode=50tok/s]Generating:   0%|          | 0/1 [00:02<?, ?it/s, Prefill=1057tok/s, Decode=50tok/s]Generating:   0%|          | 0/1 [00:02<?, ?it/s, Prefill=1057tok/s, Decode=50tok/s]Generating:   0%|          | 0/1 [00:02<?, ?it/s, Prefill=1057tok/s, Decode=47tok/s]Generating:   0%|          | 0/1 [00:02<?, ?it/s, Prefill=1057tok/s, Decode=48tok/s]Generating:   0%|          | 0/1 [00:02<?, ?it/s, Prefill=1057tok/s, Decode=48tok/s]Generating:   0%|          | 0/1 [00:02<?, ?it/s, Prefill=1057tok/s, Decode=49tok/s]Generating:   0%|          | 0/1 [00:02<?, ?it/s, Prefill=1057tok/s, Decode=49tok/s]Generating:   0%|          | 0/1 [00:02<?, ?it/s, Prefill=1057tok/s, Decode=48tok/s]Generating:   0%|          | 0/1 [00:02<?, ?it/s, Prefill=1057tok/s, Decode=47tok/s]Generating: 100%|██████████| 1/1 [00:02<00:00,  2.81s/it, Prefill=1057tok/s, Decode=47tok/s]Generating: 100%|██████████| 1/1 [00:02<00:00,  2.81s/it, Prefill=1057tok/s, Decode=47tok/s]
+2026-11-05 16:33:33.636 | DEBUG    | acestep.llm_inference:parse_lm_output:2813 - Debug output text: <|audio_code_26184|><|audio_code_15271|><|audio_code_191|><|audio_code_59707|><|audio_code_26172|><|audio_code_25704|><|audio_code_46239|><|audio_code_38922|><|audio_code_1694|><|audio_code_52860|><|audio_code_2527|><|audio_code_36783|><|audio_code_16122|><|audio_code_4610|><|audio_code_14290|><|audio_code_3375|><|audio_code_54407|><|audio_code_50887|><|audio_code_56259|><|audio_code_8151|><|audio_code_39038|><|audio_code_9040|><|audio_code_34872|><|audio_code_21824|><|audio_code_14551|><|audio_code_13308|><|audio_code_4616|><|audio_code_15674|><|audio_code_6599|><|audio_code_52759|><|audio_code_38713|><|audio_code_7176|><|audio_code_23540|><|audio_code_2206|><|audio_code_12814|><|audio_code_13380|><|audio_code_451|><|audio_code_21104|><|audio_code_5894|><|audio_code_48125|><|audio_code_58399|><|audio_code_17237|><|audio_code_50995|><|audio_code_41626|><|audio_code_26143|><|audio_code_12247|><|audio_code_49606|><|audio_code_38647|><|audio_code_41659|><|audio_code_33855|><|audio_code_28699|><|audio_code_23519|><|audio_code_8943|><|audio_code_9199|><|audio_code_39877|><|audio_code_2823|><|audio_code_840|><|audio_code_514|><|audio_code_31830|><|audio_code_26124|><|audio_code_26321|><|audio_code_12581|><|audio_code_12694|><|audio_code_20998|><|audio_code_24014|><|audio_code_7207|><|audio_code_22544|><|audio_code_6247|><|audio_code_36423|><|audio_code_14807|><|audio_code_11839|><|audio_code_57527|><|audio_code_52936|><|audio_code_21460|><|audio_code_2570|><|audio_code_59907|><|audio_code_1026|><|audio_code_4657|><|audio_code_56804|><|audio_code_1587|><|audio_code_62123|><|audio_code_47624|><|audio_code_4618|><|audio_code_52737|><|audio_code_33322|><|audio_code_33898|><|audio_code_62651|><|audio_code_62779|><|audio_code_49468|><|audio_code_33588|><|audio_code_7620|><|audio_code_36294|><|audio_code_59854|><|audio_code_471|><|audio_code_58535|><|audio_code_41182|><|audio_code_63143|><|audio_code_53387|><|audio_code_14603|><|audio_code_41855|><|audio_code_18581|><|audio_code_15860|><|audio_code_3742|><|audio_code_4543|><|audio_code_38158|><|audio_code_5582|><|audio_code_63484|><|audio_code_2533|><|audio_code_37367|><|audio_code_34364|><|audio_code_35855|><|audio_code_35847|><|audio_code_35847|><|audio_code_35847|><|audio_code_35847|><|audio_code_35847|><|audio_code_35847|><|audio_code_27815|><|audio_code_35855|><|audio_code_35847|><|im_end|>
+2026-11-05 16:33:33.636 | INFO     | acestep.llm_inference:generate_with_stop_condition:1650 - Phase 2 completed in 2.81s. Generated 120 audio codes
+2026-11-05 16:33:33.636 | INFO     | acestep.core.generation.handler.generate_music:generate_music:329 - [generate_music] Starting generation...
+2026-11-05 16:33:33.636 | INFO     | acestep.core.generation.handler.generate_music:generate_music:332 - [generate_music] Preparing inputs...
+2026-11-05 16:33:33.636 | INFO     | acestep.core.generation.handler.generate_music_request:_prepare_reference_and_source_audio:137 - [generate_music] Processing reference audio...
+2026-11-05 16:33:33.651 | DEBUG    | acestep.core.generation.handler.io_audio:process_reference_audio:136 - [process_reference_audio] Reference audio shape: torch.Size([2, 960000])
+2026-11-05 16:33:33.651 | DEBUG    | acestep.core.generation.handler.io_audio:process_reference_audio:139 - [process_reference_audio] Reference audio sample rate: 48000
+2026-11-05 16:33:33.651 | DEBUG    | acestep.core.generation.handler.io_audio:process_reference_audio:140 - [process_reference_audio] Reference audio duration: 20.000000 seconds
+2026-11-05 16:33:33.655 | INFO     | acestep.core.generation.handler.generate_music_request:_prepare_reference_and_source_audio:204 - [generate_music] cover task: no src_audio but audio codes provided, proceeding with codes
+2026-11-05 16:33:34.005 | INFO     | acestep.core.generation.handler.generate_music:_vram_preflight_check:157 - [generate_music] VRAM pre-flight: 8.59 GB free, ~1.50 GB needed (batch=1, duration=24s, mode=xl_base).
+2026-11-05 16:33:34.008 | INFO     | acestep.core.generation.handler.conditioning_target:_prepare_target_latents_and_wavs:78 - [generate_music] Decoding audio codes for item 0...
+2026-11-05 16:33:34.178 | INFO     | acestep.core.generation.handler.conditioning_text:_prepare_precomputed_lm_hints:31 - [generate_music] Decoding audio codes for LM hints for item 0...
+2026-11-05 16:33:34.181 | INFO     | acestep.core.generation.handler.conditioning_text:_prepare_text_conditioning_inputs:119 - 
+======================================================================
+2026-11-05 16:33:34.181 | INFO     | acestep.core.generation.handler.conditioning_text:_prepare_text_conditioning_inputs:120 - 🔍 [DEBUG] DiT TEXT ENCODER INPUT (Inference)
+2026-11-05 16:33:34.181 | INFO     | acestep.core.generation.handler.conditioning_text:_prepare_text_conditioning_inputs:121 - ======================================================================
+2026-11-05 16:33:34.181 | INFO     | acestep.core.generation.handler.conditioning_text:_prepare_text_conditioning_inputs:122 - text_prompt:
+# Instruction
+Generate audio semantic tokens based on the given conditions:
+
+# Caption
+An upbeat, jaunty swing jingle driven by a lively brass section featuring trumpets and trombones, a walking upright bass line, and a brisk swing drum rhythm. A clear, theatrical female lead vocal delivers the lyrics with energetic enunciation. The track begins with a brief, spirited brass fanfare before transitioning into the main vocal section. It concludes with a spoken-word outro delivered with a playful, almost conspiratorial tone over a final, sharp brass sting.
+
+# Metas
+- bpm: 132
+- timesignature: 4
+- keyscale: Bb major
+- duration: 24 seconds
+<|endoftext|>
+
+2026-11-05 16:33:34.181 | INFO     | acestep.core.generation.handler.conditioning_text:_prepare_text_conditioning_inputs:123 - ======================================================================
+2026-11-05 16:33:34.181 | INFO     | acestep.core.generation.handler.conditioning_text:_prepare_text_conditioning_inputs:124 - lyrics_text:
+# Languages
+en
+
+# Lyric
+[Verse 1]
+The foundries work the whole night through, the fabs have gone to war,
+They're stacking memory to the sky for servers by the score.
+So Mother's patching up the case and Father's dusting fans,
+We'll all make do with what we've got — it's part of someone's plans.<|endoftext|>
+2026-11-05 16:33:34.181 | INFO     | acestep.core.generation.handler.conditioning_text:_prepare_text_conditioning_inputs:125 - ======================================================================
+
+2026-11-05 16:33:34.195 | INFO     | acestep.gpu_config:get_gpu_memory_gb:578 - CUDA GPU detected: NVIDIA GeForce RTX 5090 (31.4 GB)
+2026-11-05 16:33:34.379 | INFO     | acestep.core.generation.handler.conditioning_embed:preprocess_batch:110 - [preprocess_batch] Inferring prompt embeddings...
+2026-11-05 16:33:34.405 | INFO     | acestep.core.generation.handler.conditioning_embed:preprocess_batch:113 - [preprocess_batch] Inferring lyric embeddings...
+2026-11-05 16:33:34.405 | INFO     | acestep.core.generation.handler.service_generate_execute:_execute_service_generate_diffusion:173 - [service_generate] Generating audio... (DiT backend: PyTorch (cuda))
+Using precomputed LM hints
+2026-11-05 16:33:34.452 | INFO     | acestep.core.generation.handler.service_generate_execute:_execute_service_generate_diffusion:276 - [service_generate] DiT diffusion via PyTorch (cuda)...
+Using precomputed LM hints
+  0%|          | 0/50 [00:00<?, ?it/s]  2%|▏         | 1/50 [00:00<00:05,  9.35it/s]  6%|▌         | 3/50 [00:00<00:03, 14.57it/s] 10%|█         | 5/50 [00:00<00:02, 16.18it/s] 14%|█▍        | 7/50 [00:00<00:02, 16.99it/s] 18%|█▊        | 9/50 [00:00<00:02, 17.44it/s] 22%|██▏       | 11/50 [00:00<00:02, 17.67it/s] 26%|██▌       | 13/50 [00:00<00:02, 17.82it/s] 30%|███       | 15/50 [00:00<00:01, 17.93it/s] 34%|███▍      | 17/50 [00:00<00:01, 18.02it/s] 38%|███▊      | 19/50 [00:01<00:01, 18.06it/s] 42%|████▏     | 21/50 [00:01<00:01, 18.08it/s] 46%|████▌     | 23/50 [00:01<00:01, 18.13it/s] 50%|█████     | 25/50 [00:01<00:01, 18.17it/s] 54%|█████▍    | 27/50 [00:01<00:01, 18.21it/s] 58%|█████▊    | 29/50 [00:01<00:01, 18.16it/s] 62%|██████▏   | 31/50 [00:01<00:01, 18.16it/s] 66%|██████▌   | 33/50 [00:01<00:00, 18.13it/s] 70%|███████   | 35/50 [00:01<00:00, 18.18it/s] 74%|███████▍  | 37/50 [00:02<00:00, 18.18it/s] 78%|███████▊  | 39/50 [00:02<00:00, 18.21it/s] 82%|████████▏ | 41/50 [00:02<00:00, 18.23it/s] 86%|████████▌ | 43/50 [00:02<00:00, 18.21it/s] 90%|█████████ | 45/50 [00:02<00:00, 18.17it/s] 94%|█████████▍| 47/50 [00:02<00:00, 18.17it/s] 98%|█████████▊| 49/50 [00:02<00:00, 18.48it/s]100%|██████████| 50/50 [00:02<00:00, 17.91it/s]
+2026-11-05 16:33:37.254 | INFO     | acestep.core.generation.handler.generate_music_decode:_prepare_generate_music_decode_state:42 - [generate_music] Model generation completed. Decoding latents...
+2026-11-05 16:33:37.264 | DEBUG    | acestep.core.generation.handler.generate_music_decode:_prepare_generate_music_decode_state:64 - [generate_music] pred_latents: torch.Size([1, 600, 64]), dtype=torch.bfloat16
+2026-11-05 16:33:37.264 | DEBUG    | acestep.core.generation.handler.generate_music_decode:_prepare_generate_music_decode_state:65 - [generate_music] time_costs: {'encoder_time_cost': 0.008356094360351562, 'diffusion_time_cost': 2.792811393737793, 'diffusion_per_step_time_cost': 0.05585622787475586, 'total_time_cost': 2.8011674880981445, 'offload_time_cost': 0.0}
+2026-11-05 16:33:37.265 | INFO     | acestep.core.generation.handler.generate_music_decode:_decode_generate_music_pred_latents:127 - [generate_music] Decoding latents with VAE...
+2026-11-05 16:33:37.271 | DEBUG    | acestep.core.generation.handler.generate_music_decode:_decode_generate_music_pred_latents:136 - [generate_music] Before VAE decode: allocated=20.83GB, max=22.74GB
+2026-11-05 16:33:37.271 | INFO     | acestep.core.generation.handler.generate_music_decode:_decode_generate_music_pred_latents:154 - [generate_music] Effective free VRAM before VAE decode: 8.40 GB
+2026-11-05 16:33:37.272 | INFO     | acestep.core.generation.handler.generate_music_decode:_decode_generate_music_pred_latents:172 - [generate_music] Using tiled VAE decode to reduce VRAM usage...
+2026-11-05 16:33:37.272 | DEBUG    | acestep.core.generation.handler.memory_utils:_get_auto_decode_chunk_size:108 - [_get_auto_decode_chunk_size] Effective free VRAM: 8.40 GB
+2026-11-05 16:33:37.272 | DEBUG    | acestep.core.generation.handler.memory_utils:_should_offload_wav_to_cpu:131 - [_should_offload_wav_to_cpu] Effective free VRAM: 8.40 GB
+2026-11-05 16:33:37.272 | INFO     | acestep.core.generation.handler.vae_decode:tiled_decode:56 - [tiled_decode] chunk_size=128, offload_wav_to_cpu=True, latents_shape=torch.Size([1, 64, 600])
+2026-11-05 16:33:37.272 | WARNING  | acestep.core.generation.handler.vae_decode_chunks:_tiled_decode_inner:39 - [tiled_decode] Reduced overlap from 64 to 32 for chunk_size=128
+2026-11-05 16:33:37.450 | DEBUG    | acestep.core.generation.handler.generate_music_decode:_decode_generate_music_pred_latents:193 - [generate_music] After VAE decode: allocated=20.99GB, max=22.74GB
+2026-11-05 16:33:37.799 | INFO     | acestep.core.generation.handler.generate_music_payload:_build_generate_music_success_payload:38 - [generate_music] VAE decode completed. Preparing audio tensors...
+2026-11-05 16:33:37.799 | INFO     | acestep.core.generation.handler.generate_music_payload:_build_generate_music_success_payload:50 - [generate_music] Done! Generated 1 audio tensors.
+2026-11-05 16:33:38.161 | INFO     | acestep.inference:generate_music:1002 - [Normalization] Audio 0 BEFORE: Peak=0.9688, Target=-1.0dB
+2026-11-05 16:33:38.164 | INFO     | acestep.inference:generate_music:1007 - [Normalization] Audio 0 AFTER: Peak=0.8913
+2026-11-05 16:33:38.335 | DEBUG    | acestep.audio_utils:save_audio:319 - [AudioSaver] Saved audio to /home/antiai-aiclub/Projects/ration-your-ram/runs_aux/ref-audio-test-out/20261105-163254/raw/a3942c34-39de-6347-c269-f32cbeeea9ec.flac (flac, 48000Hz)
+
+=== 2026-11-05T16:33:38.336-05:00  done: 1 take(s) in 11.51 s

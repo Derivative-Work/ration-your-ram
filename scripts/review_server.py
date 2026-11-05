@@ -105,7 +105,7 @@ class State:
                 "gpu_peak_w": (e.get(f"gpu_{box}") or {}).get("peak_power_w"),
                 "ups_wh": (e.get("ups") or {}).get("energy_wh"), "ups_peak_w": (e.get("ups") or {}).get("peak_power_w"),
                 "model": (res.get("runtime") or {}).get("dit_model"), "takes": takes,
-                "src_take": r.get("src_take"),
+                "src_take": r.get("src_take"), "reference_take": r.get("reference_take"),
             })
         return out
 

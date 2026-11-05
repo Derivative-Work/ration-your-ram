@@ -266,7 +266,31 @@ def sync_to_old(cfg_path):
     return f"{REMOTE_REPO}/{rel_cfg}"
 
 
-def do_run(args, box, section_id, seeds, kind, guard, extra_worker=(), fulfills=None, src_take=None):
+def reference_for(cfg, runs_dir, section_id):
+    """[consistency]: the previous new-box section's chosen take, as a take id, or None for the first section.
+
+    Song order is config order; sections not on the new box are skipped. Refuses while the previous section has
+    no chosen take (or is on hold), so the chain is followed in order and only the user's choices feed it.
+    """
+    if not cfg.get("consistency", {}).get("reference_previous_chosen"):
+        return None
+    new_secs = [s for s in cfg["sections"] if "new" in s.get("boxes", [])]
+    i = next(i for i, s in enumerate(new_secs) if s["id"] == section_id)
+    if i == 0:
+        return None
+    prev = new_secs[i - 1]
+    chosen = load_takes(runs_dir).get("sections", {}).get(prev["id"], {}).get("chosen")
+    if not chosen:
+        why = f" (on hold: {prev['hold']})" if prev.get("hold") else ""
+        raise SystemExit(f"{section_id!r} is generated with the previous section's chosen take as reference audio "
+                         f"([consistency]); {prev['id']!r} has no chosen take in takes.json yet{why}")
+    if not (Path(runs_dir) / chosen).is_file():
+        raise SystemExit(f"chosen take for {prev['id']!r} not found: {chosen}")
+    return chosen
+
+
+def do_run(args, box, section_id, seeds, kind, guard, extra_worker=(), fulfills=None, src_take=None,
+           reference_take=None):
     cfg_path = Path(args.config).resolve()
     stamp = now().strftime("%Y%m%d-%H%M%S")
     run_dir = Path(args.runs_dir) / box / section_id / (stamp + ("-repaint" if kind == "repaint" else ""))
@@ -275,7 +299,7 @@ def do_run(args, box, section_id, seeds, kind, guard, extra_worker=(), fulfills=
     cfg_sha = sha256(cfg_path)
     run = {"run_id": str(run_dir.relative_to(args.runs_dir)), "box": box, "section": section_id, "kind": kind,
            "seeds": seeds, "config": str(cfg_path.relative_to(REPO)), "config_sha256": cfg_sha,
-           "dry_run": args.dry_run, "env": list(args.env), "guard": guard, "fulfills": fulfills, "src_take": src_take, "command": sys.argv,
+           "dry_run": args.dry_run, "env": list(args.env), "guard": guard, "fulfills": fulfills, "src_take": src_take, "reference_take": reference_take, "command": sys.argv,
            "created_at": iso(now())}
     (run_dir / "run.json").write_text(json.dumps(run, indent=2))
     Cast.start(run_dir / "terminal.cast")
@@ -290,6 +314,8 @@ def do_run(args, box, section_id, seeds, kind, guard, extra_worker=(), fulfills=
     say(f"model     {model}")
     say(f"run dir   {run_dir.relative_to(REPO)}")
     say(f"guard     {guard}")
+    if reference_take:
+        say(f"reference {reference_take}  (previous section's chosen take, ACE-Step reference_audio)")
     say("=" * 78)
 
     if box == "old":
@@ -414,8 +440,12 @@ def cmd_run(args):
     if args.runtime:
         guard += f"; runtime overrides {args.runtime}" + ("" if "user approved" in guard
                                                             else f"; user approved: {args.user_approved}")
+    reference = None if (off_box or args.box != "new") else reference_for(cfg, args.runs_dir, args.section)
+    if reference:
+        extra += ["--reference-audio", str((Path(args.runs_dir) / reference).resolve())]
     seeds = [secrets.randbelow(2**31 - 1) + 1 for _ in range(n)]
-    return do_run(args, args.box, args.section, seeds, "batch", guard, extra_worker=extra, fulfills=fulfills)
+    return do_run(args, args.box, args.section, seeds, "batch", guard, extra_worker=extra, fulfills=fulfills,
+                  reference_take=reference)
 
 
 def cmd_repaint(args):
@@ -438,8 +468,13 @@ def cmd_repaint(args):
         raise SystemExit(f"take {src} not found")
     seeds = [secrets.randbelow(2**31 - 1) + 1 for _ in range(int(rq.get("count", 1)))]
     extra = ["--src-audio", str(src.resolve()), "--repaint-start", str(rq["start"]), "--repaint-end", str(rq["end"])]
+    # A repaint keeps the reference its source take was made with, so the patch matches the take around it.
+    src_run = json.loads((src.parent / "run.json").read_text())
+    reference = src_run.get("reference_take")
+    if reference:
+        extra += ["--reference-audio", str((Path(args.runs_dir) / reference).resolve())]
     return do_run(args, "new", sec_id, seeds, "repaint", f"repaint request {rq['id']}: {rq.get('note', '')}",
-                  extra_worker=extra, fulfills=rq["id"], src_take=rq["take"])
+                  extra_worker=extra, fulfills=rq["id"], src_take=rq["take"], reference_take=reference)
 
 
 def cmd_status(args):

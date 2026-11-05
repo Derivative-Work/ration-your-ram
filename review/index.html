@@ -116,6 +116,7 @@ function runMeta(r, box) {
   const kind = r.kind === "repaint" ? `REPAINT of ${esc((r.src_take || "").split("/").pop())}` : "BATCH";
   return `<div class="meta"><span><b>${kind}</b> ${esc(r.run_id)}</span>
     <span>model ${esc(r.model || "—")}</span>
+    ${r.reference_take ? `<span>reference ${esc(r.reference_take.split("/").slice(1).join("/"))}</span>` : ""}
     <span>generate ${fmt(r.generate_s, "s")}</span><span>wall ${fmt(r.wall_s, "s")}</span>
     <span>GPU ${fmt(r.gpu_wh, "Wh", 2)} (peak ${fmt(r.gpu_peak_w, "W", 0)})</span>
     <span>UPS ${fmt(r.ups_wh, "Wh", 2)} (peak ${fmt(r.ups_peak_w, "W", 0)})</span>

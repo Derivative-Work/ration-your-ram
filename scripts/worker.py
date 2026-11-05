@@ -130,6 +130,7 @@ def main():
     ap.add_argument("--out", required=True)
     ap.add_argument("--dry-run", action="store_true", help="resolve and print everything, load no models")
     ap.add_argument("--src-audio", help="repaint: source take")
+    ap.add_argument("--reference-audio", help="ACE-Step reference_audio (style guide): the previous section's chosen take")
     ap.add_argument("--repaint-start", type=float)
     ap.add_argument("--repaint-end", type=float)
     ap.add_argument("--runtime-override", action="append", default=[], metavar="KEY=VALUE",
@@ -229,6 +230,8 @@ def main():
         params = dict(caption=cfg["caption"], lyrics=lyrics, thinking=runtime["init_llm"],
                       duration=float(section.get("duration", -1)), **settings)
         params.pop("audio_format")
+        if args.reference_audio:
+            params["reference_audio"] = args.reference_audio
         if args.src_audio:
             params.update(task_type="repaint", src_audio=args.src_audio, repainting_start=args.repaint_start,
                           repainting_end=args.repaint_end, chunk_mask_mode="explicit")
