@@ -1,0 +1,39 @@
+{
+  "label": "diag-nan-sft",
+  "box": "old",
+  "command": "cd ~/Code/ACE-Step-1.5 && ACESTEP_FP32_LYRIC_ENCODER=1 PYTHONUNBUFFERED=1 .venv/bin/python ~/Projects/ration-your-ram/scripts/diag_nan.py --config ~/Projects/ration-your-ram/config/song.toml --section intro --box old",
+  "note": "acestep-v15-sft NaN latents on the 970 (user: 'Yes try the model'); locate first non-finite module",
+  "created_at": "2026-11-05T08:55:18.971-05:00",
+  "started_at": "2026-11-05T08:55:21.972-05:00",
+  "ended_at": "2026-11-05T08:56:31.801-05:00",
+  "exit_code": 0,
+  "wall_s": 69.83,
+  "energy": {
+    "window": [
+      "2026-11-05T08:55:21.972-05:00",
+      "2026-11-05T08:56:31.801-05:00"
+    ],
+    "gpu_old": {
+      "energy_wh": 2.165,
+      "samples": 70,
+      "peak_power_w": 167.91,
+      "peak_mem_mib": 3559.0,
+      "peak_util_pct": 100.0
+    },
+    "gpu_new": {
+      "energy_wh": 0.569,
+      "samples": 70,
+      "peak_power_w": 67.89,
+      "peak_mem_mib": 1505.0,
+      "peak_util_pct": 29.0
+    },
+    "ups": {
+      "energy_wh": 2.965,
+      "samples": 69,
+      "peak_power_w": 216.0,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  }
+}

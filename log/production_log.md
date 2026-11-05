@@ -176,3 +176,15 @@ On the user's instruction to get it running at all (not an Act 1 decision). Brin
 | 20261105-084207 | 1391546263 | 37.04 s | 167.82 / 3,702 | 1.00 | (nothing) |
 
 - No take has every word; `-083714` is closest ("needed" heard as "here"). With the LM so far: 13 takes at 20 s, 1 with every word (`-081539`, entry 13). Musicality is the user's call; unheard by me; on http://192.168.122.107:8771/.
+
+## 15. 2026-11-05 — acestep-v15-sft on the GTX 970: NaN, then patch 05
+
+- User: "Yes try the model". `acestep-v15-sft` (rev `c410d24`, 4.5 GB) on kepler; `song.toml` `models.old = "acestep-v15-sft"`, `[box_settings.old]` 50 steps, guidance 7.0 (ACE-Step's UI settings for SFT). LM 0.6B and patches 01–04 as before.
+- Test run `runs_bringup/old/intro/20261105-085241`: fits (GPU peak 3,702 MiB) but `Generation produced NaN or Inf latents`.
+- `runs_aux/diag-nan-sft/` (`scripts/diag_nan.py`, no LM, not a take), three runs:
+  1. Unpatched: first non-finite output is `model.decoder.layers.20` (input absmax 6,440); layer 21 then sees 64,640 and inf. All of layer 20's submodules stay finite, so the overflow is in the residual adds between them.
+  2. Patch 05 v1 (residual stream in fp32, Linear inputs back to fp16): still NaN; layer 21's input reaches 65,693 (past fp16's 65,504), plus inf from the fp16 gate multiplies.
+  3. Patch 05 v2 (Linear outputs also fp32): **no non-finite module**, generation OK; wall 172.79 s with the diagnostic hooks, GPU peak 164.27 W / 3,549 MiB.
+- Side test `runs_aux/q8-fp32-input/`: a w8a8 Linear on the 970 only takes fp16 input ("mat1 and mat2 must have the same dtype"), so the int8 weights can't run in fp32 the way patch 04 does it.
+- Patch 05: `patches/kepler-acestep-05-fp32-decoder-residual.patch`, kepler only, opt-in `ACESTEP_FP32_DECODER_RESIDUAL=1`, now in `[box_env.old]`. No extra weights on the GPU.
+- Not done: an unlogged `chmod`-less call of `scripts/logged.py` failed with "Permission denied" before running anything (no GPU use).

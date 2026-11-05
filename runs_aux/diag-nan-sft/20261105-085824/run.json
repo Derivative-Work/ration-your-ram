@@ -1,0 +1,39 @@
+{
+  "label": "diag-nan-sft",
+  "box": "old",
+  "command": "cd ~/Code/ACE-Step-1.5 && ACESTEP_FP32_LYRIC_ENCODER=1 ACESTEP_FP32_DECODER_RESIDUAL=1 PYTHONUNBUFFERED=1 .venv/bin/python ~/Projects/ration-your-ram/scripts/diag_nan.py --config ~/Projects/ration-your-ram/config/song.toml --section intro --box old",
+  "note": "acestep-v15-sft with patch 05 (fp32 decoder residual): check for non-finite modules",
+  "created_at": "2026-11-05T08:58:24.870-05:00",
+  "started_at": "2026-11-05T08:58:27.871-05:00",
+  "ended_at": "2026-11-05T08:59:34.053-05:00",
+  "exit_code": 0,
+  "wall_s": 66.18,
+  "energy": {
+    "window": [
+      "2026-11-05T08:58:27.871-05:00",
+      "2026-11-05T08:59:34.053-05:00"
+    ],
+    "gpu_old": {
+      "energy_wh": 2.164,
+      "samples": 66,
+      "peak_power_w": 168.98,
+      "peak_mem_mib": 3559.0,
+      "peak_util_pct": 100.0
+    },
+    "gpu_new": {
+      "energy_wh": 0.525,
+      "samples": 67,
+      "peak_power_w": 55.79,
+      "peak_mem_mib": 1505.0,
+      "peak_util_pct": 32.0
+    },
+    "ups": {
+      "energy_wh": 2.79,
+      "samples": 67,
+      "peak_power_w": 207.0,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  }
+}

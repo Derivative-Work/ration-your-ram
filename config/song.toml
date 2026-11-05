@@ -52,6 +52,8 @@ lm_backend = "pt"
 # Patch 04 (patches/kepler-acestep-04-fp32-lyric-encoder.patch): lyric encoder in fp32, else fp16 overflow -> NaN.
 [box_env.old]
 ACESTEP_FP32_LYRIC_ENCODER = "1"
+# Patch 05 (patches/kepler-acestep-05-fp32-decoder-residual.patch): the SFT decoder's residual stream in fp32.
+ACESTEP_FP32_DECODER_RESIDUAL = "1"
 
 [takes]
 old = 1   # first output only

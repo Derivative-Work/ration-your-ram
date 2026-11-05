@@ -1,0 +1,12 @@
+Skipping import of cpp extensions due to incompatible torch version 2.14.1+cu126 for torchao version 0.16.0+cu126             Please see https://github.com/pytorch/ao/issues/2919 for more info
+[32m2026-11-05 08:57:35.091[0m | [34m[1mDEBUG   [0m | [36macestep.core.generation.handler.init_service_memory_basic[0m:[36m_apply_malloc_mmap_threshold[0m:[36m50[0m - [34m[1m[memory] Set M_MMAP_THRESHOLD=131072 for immediate OS reclaim of large frees[0m
+[32m2026-11-05 08:57:38.015[0m | [33m[1mWARNING [0m | [36macestep.training.trainer[0m:[36m<module>[0m:[36m40[0m - [33m[1mbitsandbytes not installed. Using standard AdamW.[0m
+['if quantization == "w8a8_dynamic":', 'from torchao.quantization import Int8DynamicActivationInt8WeightConfig, MappingType', 'return Int8DynamicActivationInt8WeightConfig(act_mapping_type=MappingType.ASYMMETRIC)']
+LinearActivationQuantizedTensor torch.float16
+/tmp/q32.py:13: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  y16 = m(x.half()); print("fp16 in ->", y16.dtype, float(y16.abs().max()))
+fp16 in -> torch.float16 682.0
+fp32 in ERR RuntimeError mat1 and mat2 must have the same dtype, but got Float and Half
+big ERR mat1 and mat2 must have the same dtype, but got Float and Half
+Connection to 192.168.0.103 closed.

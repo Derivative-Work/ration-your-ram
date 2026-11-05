@@ -1,0 +1,66 @@
+--- a/acestep/core/generation/handler/init_service_loader.py
++++ b/acestep/core/generation/handler/init_service_loader.py
+@@ -114,6 +114,9 @@
+         # Kepler patch (ration-your-ram): opt-in float32 lyric encoder (see acestep/kepler_fp32_lyric_encoder.py).
+         from acestep.kepler_fp32_lyric_encoder import maybe_apply
+         maybe_apply(self.model, self.dtype)
++        # Kepler patch (ration-your-ram): opt-in float32 decoder residual stream (acestep/kepler_fp32_decoder_residual.py).
++        from acestep.kepler_fp32_decoder_residual import maybe_apply as maybe_apply_decoder
++        maybe_apply_decoder(self.model, self.dtype)
+ 
+     def _load_main_model_from_checkpoint(
+         self,
+--- /dev/null
++++ b/acestep/kepler_fp32_decoder_residual.py
+@@ -0,0 +1,51 @@
++"""Kepler patch (ration-your-ram): keep the DiT decoder's residual stream in float32.
++
++On pre-Ampere GPUs ACE-Step runs the DiT in float16. With the 2B SFT model at 50 steps and guidance 7.0, the
++decoder's residual stream passes float16's max (65504) after layer 20 on the GTX 970, so every latent becomes NaN.
++Every submodule of that layer stays finite: the overflow is in the residual adds and gate multiplies between them. The decoder's Linear weights are
++int8 (w8a8_dynamic) and only accept float16 input, so the weights stay as they are: the residual stream entering
++each decoder layer is cast to float32 (the layer's .type_as(hidden_states) calls then keep the norms and adds in
++float32), every Linear inside the layers gets its input cast back to the model dtype and returns float32 (so the
++gate multiplies and attention run in float32 too), and the output projection gets the model dtype again. No extra weights on the GPU. Opt-in: ACESTEP_FP32_DECODER_RESIDUAL=1.
++"""
++import os
++
++import torch
++from loguru import logger
++
++
++def _layer_pre(module, args, kwargs):
++    if args and torch.is_tensor(args[0]) and args[0].is_floating_point():
++        return (args[0].float(),) + tuple(args[1:]), kwargs
++    if "hidden_states" in kwargs:
++        kwargs = dict(kwargs, hidden_states=kwargs["hidden_states"].float())
++    return args, kwargs
++
++
++def _make_cast_pre(dtype):
++    def pre(module, args):
++        return tuple(a.to(dtype) if torch.is_tensor(a) and a.is_floating_point() else a for a in args)
++    return pre
++
++
++def _lin_post(module, args, out):
++    return out.float() if torch.is_tensor(out) and out.is_floating_point() else out
++
++
++def maybe_apply(model, dtype):
++    if os.environ.get("ACESTEP_FP32_DECODER_RESIDUAL", "") != "1" or dtype == torch.float32:
++        return False
++    dec = model.decoder
++    cast = _make_cast_pre(dtype)
++    n_lin = 0
++    for layer in dec.layers:
++        layer.register_forward_pre_hook(_layer_pre, with_kwargs=True)
++        for m in layer.modules():
++            if isinstance(m, torch.nn.Linear):
++                m.register_forward_pre_hook(cast)
++                m.register_forward_hook(_lin_post)
++                n_lin += 1
++    dec.proj_out.register_forward_pre_hook(cast)
++    logger.info(f"[kepler] decoder: residual stream in float32 across {len(dec.layers)} layers, "
++                f"{n_lin} Linears take {dtype} in and give float32 out, proj_out takes {dtype}")
++    return True
