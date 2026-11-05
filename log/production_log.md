@@ -211,3 +211,16 @@ On the user's instruction to get it running at all (not an Act 1 decision). Brin
 - `runs_aux/q8wo-fp32-input/`: toy int8 weight-only 2048×2048 Linear, input ×60: fp16 in → inf; fp32 in → finite, max error 0.51 of 144 vs the unquantized fp32 layer. torchao's weight-only path multiplies by the unscaled int8 values in the input dtype.
 - Patch 06 (`patches/kepler-acestep-06-fp32-int8wo-input.patch`, opt-in `ACESTEP_FP32_INT8WO_INPUT=1`, now in `[box_env.old]`, acts only with `int8_weight_only`): the 271 quantized Linears get fp32 input; outputs return to their input's dtype, or stay fp32 inside patch 05's decoder layers.
 - `runs_aux/diag-nan-int8wo/` (2nd), patches 01–06: no non-finite module, generation OK; wall 114.86 s with diagnostic hooks (w8a8 + patch 05: 172.79 s), GPU peak 168.01 W / 3,632 MiB.
+
+## 18. 2026-11-05 — Four 20 s intro takes with int8_weight_only on the GTX 970
+
+- `acestep-v15-sft`, 50 steps, guidance 7.0, LM 0.6B, runtime override `quantization=int8_weight_only`, patches 01–06. `DURATIONS=20 RUNS=4 PASSES=99 MAX_SPAN=0 EXTRA="--runtime quantization=int8_weight_only" scripts/iterate_intro.sh`, all 4 kept.
+
+| Run (`runs_bringup/old/intro/`) | Seed | Wall | Generate | GPU (old) peak W / MiB | GPU energy, generate | Span WER | Heard |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 20261105-092907 | 1614521213 | 155.69 s | 109.32 s | 165.72 / 3,708 | 3.217 Wh | 0.10 | The Tension Home Builders Your memory is needed at the front |
+| 20261105-093159 | 1575108719 | 156.03 s | 109.47 s | 162.35 / 3,708 | 3.208 Wh | 0.90 | ATTENTION! RESTORE! |
+| 20261105-093449 | 25245753 | 156.07 s | 109.55 s | 160.12 / 3,708 | 3.205 Wh | 0.10 | attention home builder your memory is needed at the front |
+| 20261105-093741 | 478311189 | 156.85 s | 109.61 s | 169.36 / 3,708 | 3.230 Wh | **0.00** | attention home builders your memory is needed at the front |
+
+- 1 of 4 with every word, 2 more off by one word. Generate 109.3–109.6 s vs 119.5–119.8 s with w8a8 (entry 16). Unheard by me; on http://192.168.122.107:8771/.
