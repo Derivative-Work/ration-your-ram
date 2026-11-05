@@ -63,8 +63,9 @@ old = 1   # first output only
 new = 4   # seeds per batch
 
 # Sections in song order. `tag` and `lyrics` are what ACE-Step gets (box notes stripped, per the brief).
-# boxes: which machines generate the section. Act 1 (intro to the attempted chorus) is the old box's real output
-# only; the new box generates every section outside Act 1 (user, 2026-11-05). hold: the harness refuses to run it until the hold is removed.
+# boxes: which machines generate the section. M0 decision (user, 2026-11-05, "Let's go with option 1", "After the
+# intro"): the old box generates only the intro, one run, first output, with the settings frozen as below; the new
+# box sings everything from Verse 1. The brief had the old box sing up to the attempted chorus (production log 19). hold: the harness refuses to run it until the hold is removed.
 # Bracketed ALL-CAPS placeholders ([DAYS], [WATTS], [DATE]) are filled from logs; the harness refuses to run
 # a section that still has one.
 
@@ -73,12 +74,12 @@ id = "intro"
 tag = "[Intro — announcer, spoken over a brass fanfare]"
 boxes = ["old"]
 lyrics = """Attention, home builders! Your memory is needed at the front."""
-duration = 20    # seconds; Whisper iteration, see production log 9–12; 20 s for the 970 LM test (log 13)
+duration = 20    # seconds; set during the Whisper iteration (production log 9–13), frozen at M0 (log 19)
 
 [[sections]]
 id = "verse1"
 tag = "[Verse 1]"
-boxes = ["old"]
+boxes = ["new"]   # was ["old"]; M0 decision, production log 19
 lyrics = """The foundries work the whole night through, the fabs have gone to war,
 They're stacking memory to the sky for servers by the score.
 So Mother's patching up the case and Father's dusting fans,
@@ -87,7 +88,7 @@ We'll all make do with what we've got — it's part of someone's plans."""
 [[sections]]
 id = "chorus"
 tag = "[Chorus]"
-boxes = ["old"]
+boxes = ["new"]   # was ["old"]; M0 decision, production log 19
 lyrics = """Ration your RAM, darling, ration your RAM,
 Close all your tabs like a good citizen can.
 The server needs it more than you —
@@ -97,7 +98,7 @@ So ration your RAM, darling, ration your RAM."""
 [[sections]]
 id = "verse2"
 tag = "[Verse 2 — the old card]"
-boxes = ["old"]
+boxes = ["new"]   # was ["old"]; M0 decision, production log 19
 lyrics = """My card was sold with four whole gigs, a promise on the box,
 But half a gig ran slow as tar — I learned to count my blocks.
 My CPU's twelve winters old, it's never asked for more,
@@ -108,13 +109,13 @@ id = "chorus_attempted"
 tag = "[Chorus]"
 boxes = ["old"]
 note = "Old box only; the brief expects it to fail here."
+hold = "Cut at M0 (user: \"After the intro\"): the old box sings only the intro, so its failure comes first, as recorded. Kept here for the brief's review."
 lyrics = """Ration your RAM, darling, ration your —"""
 
 [[sections]]
 id = "verse3"
 tag = "[Verse 3 — the shop]"
-boxes = ["old", "new"]
-note = "Old box if it survives the attempted chorus; new box regardless (first section outside Act 1)."
+boxes = ["new"]   # was ["old", "new"]; M0 decision, production log 19
 hold = "Open lines: 'doubled twice since spring' and 'twenty-thirty' wait on the sources file."
 lyrics = """I went down to the corner shop to buy a single stick,
 The price had doubled twice since spring, the shelves were bare and slick.
