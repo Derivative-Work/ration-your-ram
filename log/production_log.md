@@ -94,3 +94,17 @@ On the user's instruction to get it running at all (not an Act 1 decision). Brin
 - 5090 output with the branch's defaults is **bit-identical** to the unmodified code. On the 970 (fp32) vs the 5090 (bf16), the change is −50.6 vs −50.2 dBFS against −15.5 dBFS input; the two outputs differ by −67.0 dBFS, 17 dB below the change. Batch 1 vs 3 on the 970: ≤ 4 LSB at 24 bit.
 - 970 throughput is 2.8–3.5 s per second of audio at 100% GPU utilization. A 3-minute master would take roughly 8–10 minutes on the 970. That's an extrapolation from these runs, not a measurement: the real number comes from the M2 run.
 - One unlogged GPU touch: a `resolve_batch` check (CUDA init + free-memory query, no compute) ran on kepler outside `logged.py`.
+
+## 9. 2026-11-05 — Four 10 s intro bring-up takes on the GTX 970
+
+- User on the 120 s take: "it generated *something*, it's just not very musical". Then: "Do 4 takes, set the intro to 10 seconds". `config/song.toml` intro: `duration = 10`.
+- Same settings as entry 7 (ACE-Step tier1 defaults, patches 01–04, `ACESTEP_FP32_LYRIC_ENCODER=1`), random seeds, one run each through `gen.py --runs-dir runs_bringup`.
+
+| Run (`runs_bringup/`) | Seed | Generate | GPU (old) peak W / MiB | GPU energy, generate |
+| --- | --- | --- | --- | --- |
+| old/intro/20261105-072959 | 878194038 | 14.81 s | 166.91 / 3,554 | 0.338 Wh |
+| old/intro/20261105-073037 | 1979387306 | 14.84 s | 169.56 / 3,554 | 0.343 Wh |
+| old/intro/20261105-073115 | 1404793587 | 14.89 s | 160.94 / 3,554 | 0.337 Wh |
+| old/intro/20261105-073154 | 983093654 | 14.99 s | 171.64 / 3,554 | 0.327 Wh |
+
+- All four: status ok, 10.000 s, peak −1.0 dBFS, mean −16.2 to −19.1 dB, so audio, not silence; unheard by me. On http://192.168.122.107:8771/. Not Act 1 takes; the user chooses.
