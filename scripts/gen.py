@@ -355,11 +355,11 @@ def do_run(args, box, section_id, seeds, kind, guard, extra_worker=(), fulfills=
 
 # ---- commands ---------------------------------------------------------------
 
-def get_section(cfg, section_id, box):
+def get_section(cfg, section_id, box, off_box_ok=False):
     sec = next((s for s in cfg["sections"] if s["id"] == section_id), None)
     if sec is None:
         raise SystemExit(f"no section {section_id!r}; sections: {', '.join(s['id'] for s in cfg['sections'])}")
-    if box not in sec.get("boxes", []):
+    if box not in sec.get("boxes", []) and not off_box_ok:
         raise SystemExit(f"section {section_id!r} is not generated on the {box} box (boxes = {sec.get('boxes')})")
     if sec.get("hold"):
         raise SystemExit(f"section {section_id!r} is on hold: {sec['hold']}")
@@ -369,7 +369,11 @@ def get_section(cfg, section_id, box):
 
 def cmd_run(args):
     cfg = load_config(args.config)
-    get_section(cfg, args.section, args.box)
+    # A section on the other box (e.g. a comparison run) only with the user's words and never into runs/.
+    off_box = args.box not in next((s.get("boxes", []) for s in cfg["sections"] if s["id"] == args.section), [])
+    if off_box and not (args.user_approved and Path(args.runs_dir).resolve() != (REPO / "runs").resolve()):
+        get_section(cfg, args.section, args.box)  # raises the usual error
+    get_section(cfg, args.section, args.box, off_box_ok=True)
     prior = [r for _, r in section_runs(args.runs_dir, args.box, args.section)
              if r.get("kind") == "batch" and not r.get("dry_run")]
     if args.box == "old":
@@ -398,6 +402,8 @@ def cmd_run(args):
         else:
             n = int(cfg["takes"]["new"])
             guard = "first batch" if not prior else f"user approved: {args.user_approved}"
+    if off_box:
+        guard = f"off-box check, user approved: {args.user_approved}"
     if args.env and not args.user_approved:
         raise SystemExit("--env changes how ACE-Step runs: only with --user-approved")
     if args.env:
