@@ -39,3 +39,4 @@ Append-only. Every action the human takes, in their words where possible.
 - **Review page, Verse 1:** rejected take 3 (`new/verse1/20261105-163448/take-3_seed-1619871426.flac`) with the note "no singing whatsoever" (takes.json, 16:36:39). No take chosen yet.
 - **Review page, Verse 1:** rejected all four takes with notes: take 1 "a cappella intro", takes 2 and 4 "inconsistent melody and harmony", take 3 "no singing whatsoever"; requested 4 more takes (`mt-20261105-163836`, 16:38:36). Asked whether the page button was enough: it is the authorization; Claude runs `gen.py --more` on seeing it.
 - **Review page, Verse 1 (batch 2):** rejected all three: take 1 "poor harmony choices, a cappella midle", take 2 "long drone", take 3 "near-silent middle"; requested 4 more (`mt-20261105-164501`, 16:45:01).
+- **Verse 1 duration:** asked whether to fix the length before the request; "Set 35 s, then run (Recommended)". `config/song.toml` verse1 gets `duration = 35`.
