@@ -1,0 +1,49 @@
+# Machine setup
+
+Both boxes use ACE-Step-1.5 at commit `ca1e85f` in `~/Code/ACE-Step-1.5`, with a uv-managed Python 3.12 venv in `.venv`.
+Both run Ubuntu 26.04.1 with the same kernel. Clocks are NTP-synced and both are on America/New_York.
+
+| | New box (this VM) | Old box (`kepler`) |
+| --- | --- | --- |
+| CPU / RAM | Ryzen 9 9950X3D (24 vCPU, 38 GB to VM) | i7-5820K, 6C/12T, 30 GB DDR3 |
+| GPU | RTX 5090, 32 GB, driver 595.99.02 | GTX 970, 4 GB (3.5 + 0.5), sm_52, driver 580.178.04 |
+| PyTorch | 2.10.0+cu128 (ACE-Step's lockfile, `uv sync`) | 2.14.1+cu126, torchvision 0.29.1, torchaudio 2.11.0 |
+| DiT models | `acestep-v15-turbo`, `acestep-v15-xl-turbo`, `acestep-v15-xl-sft` | `acestep-v15-turbo` |
+| Shared | `acestep-5Hz-lm-1.7B`, `Qwen3-Embedding-0.6B`, `vae` | same (rsynced from the new box) |
+
+## Old box install
+
+The cu126 wheels are the ones that still contain Maxwell kernels: `torch.cuda.get_arch_list()` starts at `sm_50`, which runs on the 970's sm_52.
+The cu128 wheels in ACE-Step's lockfile don't include Maxwell.
+torchaudio stopped publishing after 2.11, so it is one minor version behind torch here; `load`/`save` go through torchcodec.
+
+```sh
+cd ~/Code/ACE-Step-1.5
+uv venv -p 3.12 .venv
+uv pip install -p .venv/bin/python --no-sources -e . ./acestep/third_parts/nano-vllm \
+  --override ~/Code/torch-maxwell-overrides.txt \
+  --extra-index-url https://download.pytorch.org/whl/cu126 --index-strategy unsafe-best-match
+```
+
+`~/Code/torch-maxwell-overrides.txt`:
+
+```
+torch==2.14.1+cu126
+torchvision==0.29.1+cu126
+torchaudio==2.11.0+cu126
+setuptools==80.9.0
+```
+
+ACE-Step pins `setuptools<72` only so pytorch_wavelets can import `pkg_resources`. torch 2.14 needs `>=77.0.3`, and 80.9 still ships `pkg_resources`.
+A DTCWT forward pass on the GPU runs, so the wavelet correction is live.
+`--no-sources` keeps the cu128 index pins from overriding the cu126 build, so the vendored nano-vllm has to be listed explicitly.
+
+Known differences on the old box:
+
+- torchao 0.16 skips its C++ extensions on torch 2.14, so torchao quantization isn't available there.
+- bitsandbytes isn't installed on either box.
+
+## Logging
+
+- GPU: `nvidia-smi --query-gpu=timestamp,utilization.gpu,memory.used,power.draw --format=csv -l 1`. This works on both boxes.
+- UPS: `scripts/ups_log.py`. The APC UPS is plugged into the VM host, so the VM can't see it over USB. The script reads it over the network from apcupsd (NIS, port 3551) or NUT (port 3493) on the host, `192.168.122.1` by default.
