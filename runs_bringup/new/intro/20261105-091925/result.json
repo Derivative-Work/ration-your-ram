@@ -1,0 +1,119 @@
+{
+  "status": "ok",
+  "box": "new",
+  "section": "intro",
+  "started_at": "2026-11-05T09:19:28.905-05:00",
+  "pid": 3286751,
+  "seeds": [
+    2141845698,
+    779608866,
+    1316321916,
+    394574201
+  ],
+  "caption": "1940s home-front jingle, bright swing tempo, small swing band, brass fanfares, clarinet, walking upright bass, crisp snappy snare, stride piano, one female lead vocal in 1940s radio style, spoken newsreel announcer, cheerful wartime public service message",
+  "lyrics": "[Intro \u2014 announcer, spoken over a brass fanfare]\nAttention, home builders! Your memory is needed at the front.",
+  "settings": {
+    "bpm": 132,
+    "keyscale": "Bb major",
+    "timesignature": "4",
+    "vocal_language": "en",
+    "inference_steps": 50,
+    "shift": 3.0,
+    "infer_method": "ode",
+    "audio_format": "flac",
+    "guidance_scale": 7.0
+  },
+  "runtime": {
+    "gpu_tier": "unlimited",
+    "gpu_memory_gb": 31.36,
+    "dit_model": "acestep-v15-xl-sft",
+    "init_llm": true,
+    "lm_model": "acestep-5Hz-lm-4B",
+    "lm_backend": "vllm",
+    "offload_to_cpu": false,
+    "offload_dit_to_cpu": false,
+    "quantization": null,
+    "compile_model": false,
+    "max_batch": 8,
+    "max_duration_s": 600,
+    "use_flash_attention": false
+  },
+  "versions": {
+    "python": "3.12.15",
+    "torch": "2.10.0+cu128",
+    "cuda": "12.8",
+    "hostname": "antiai-aiclub",
+    "gpu": "NVIDIA GeForce RTX 5090",
+    "capability": "12.0",
+    "acestep_commit": "ca1e85fe9430179831e6bc6be790c332190a3866",
+    "acestep_local_diff_sha256": null,
+    "acestep_local_diff_files": []
+  },
+  "dit_load_s": 8.08,
+  "dit_init_status": "[OK] Model initialized successfully on cuda\nMain model: /home/antiai-aiclub/Code/ACE-Step-1.5/checkpoints/acestep-v15-xl-sft\nVAE: /home/antiai-aiclub/Code/ACE-Step-1.5/checkpoints/vae\nText encoder: /home/antiai-aiclub/Code/ACE-Step-1.5/checkpoints/Qwen3-Embedding-0.6B\nDtype: torch.bfloat16\nAttention: sdpa\nCompiled: False\nQuantization: Disabled\nOffload to CPU: False\nOffload DiT to CPU: False\nMLX DiT: Disabled\nMLX VAE: Disabled",
+  "lm_load_s": 19.06,
+  "lm_init_status": "\u2705 5Hz LM initialized successfully\nModel: /home/antiai-aiclub/Code/ACE-Step-1.5/checkpoints/acestep-5Hz-lm-4B\nDevice: NVIDIA GeForce RTX 5090\nGPU Memory Utilization: 0.659\nLow GPU Memory Mode: False",
+  "generation_params": {
+    "caption": "1940s home-front jingle, bright swing tempo, small swing band, brass fanfares, clarinet, walking upright bass, crisp snappy snare, stride piano, one female lead vocal in 1940s radio style, spoken newsreel announcer, cheerful wartime public service message",
+    "lyrics": "[Intro \u2014 announcer, spoken over a brass fanfare]\nAttention, home builders! Your memory is needed at the front.",
+    "thinking": true,
+    "duration": 20.0,
+    "bpm": 132,
+    "keyscale": "Bb major",
+    "timesignature": "4",
+    "vocal_language": "en",
+    "inference_steps": 50,
+    "shift": 3.0,
+    "infer_method": "ode",
+    "guidance_scale": 7.0
+  },
+  "generate_started_at": "2026-11-05T09:19:59.371-05:00",
+  "generate_s": 13.6,
+  "generate_ended_at": "2026-11-05T09:20:12.970-05:00",
+  "ace_status": "\u2705 LM chunk 1: phase1_time: 0.00s, phase2_time: 5.27s, total_time: 5.27s\nGeneration completed successfully!",
+  "time_costs": {
+    "lm_phase1_time": 0.0,
+    "lm_phase2_time": 5.273500919342041,
+    "lm_total_time": 5.273500919342041,
+    "dit_encoder_time_cost": 0.01660466194152832,
+    "dit_diffusion_time_cost": 6.245885848999023,
+    "dit_diffusion_per_step_time_cost": 0.12491771697998047,
+    "dit_total_time_cost": 7.040530681610107,
+    "dit_offload_time_cost": 0.0,
+    "dit_vae_decode_time_cost": 0.7780401706695557,
+    "pipeline_total_time": 12.314031600952148
+  },
+  "takes": [
+    {
+      "n": 1,
+      "seed": 2141845698,
+      "key": "1b5a0af4-921c-1f6e-c471-9886a820f456",
+      "sample_rate": 48000,
+      "file": "take-1_seed-2141845698.flac"
+    },
+    {
+      "n": 2,
+      "seed": 779608866,
+      "key": "eaa60f83-4aa9-5076-8a2b-03d98925eae1",
+      "sample_rate": 48000,
+      "file": "take-2_seed-779608866.flac"
+    },
+    {
+      "n": 3,
+      "seed": 1316321916,
+      "key": "eeadb44d-3b2c-2c7e-ee79-9d22fdab382f",
+      "sample_rate": 48000,
+      "file": "take-3_seed-1316321916.flac"
+    },
+    {
+      "n": 4,
+      "seed": 394574201,
+      "key": "d206ee11-2449-8130-cc98-1733039851ad",
+      "sample_rate": 48000,
+      "file": "take-4_seed-394574201.flac"
+    }
+  ],
+  "ended_at": "2026-11-05T09:20:12.973-05:00",
+  "max_memory_allocated_mib": 21683.5,
+  "max_memory_reserved_mib": 22362.0
+}

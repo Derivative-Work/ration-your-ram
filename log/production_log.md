@@ -201,3 +201,13 @@ On the user's instruction to get it running at all (not an Act 1 decision). Brin
 | 20261105-091248 | 1487806154 | 165.57 s | 119.77 s | 176.13 / 3,707 | 3.734 Wh | 0.10 | attention home builders your memory is neat at the front |
 
 - 2 of 4 with every word heard, 3 of 4 with "attention" (turbo + LM, entries 13–14: 1 of 13). Generate is about 3.2× turbo + LM (36.8–37.8 s). User asked during the run whether one pegged CPU core was expected: yes, ACE-Step's Python thread (GPU launches and the PyTorch LM's per-token sampling), GPU at 94% then. Unheard by me; on http://192.168.122.107:8771/.
+
+## 17. 2026-11-05 — New-box intro check; int8_weight_only on the GTX 970 needs patch 06
+
+- User: "do the new box check, then int8_weight_only".
+- New box, `runs_bringup/new/intro/20261105-091925` (off-box comparison, not an Act 1 take): XL SFT + LM 4B, 20 s, 4 takes in 13.6 s generate, GPU (new) peak 533.4 W / 24,537 MiB, UPS peak 360.0 W. Whisper span WER 0.20 / 0.00 / 0.00 / 0.00; take 1 heard "your memories needed" (= "memory's"). The lyric and caption work; the 970's gap is its setup.
+- 970, `int8_weight_only` (runtime override; ACE-Step picks `w8a8_dynamic` before Volta): `runs_bringup/old/intro/20261105-092048` failed, NaN latents (generate 102.82 s, GPU peak 154.28 W / 3,713 MiB).
+- `runs_aux/diag-nan-int8wo/` (1st): first non-finite output is `decoder.condition_embedder` (Linear, input absmax 60.3), the first quantized layer.
+- `runs_aux/q8wo-fp32-input/`: toy int8 weight-only 2048×2048 Linear, input ×60: fp16 in → inf; fp32 in → finite, max error 0.51 of 144 vs the unquantized fp32 layer. torchao's weight-only path multiplies by the unscaled int8 values in the input dtype.
+- Patch 06 (`patches/kepler-acestep-06-fp32-int8wo-input.patch`, opt-in `ACESTEP_FP32_INT8WO_INPUT=1`, now in `[box_env.old]`, acts only with `int8_weight_only`): the 271 quantized Linears get fp32 input; outputs return to their input's dtype, or stay fp32 inside patch 05's decoder layers.
+- `runs_aux/diag-nan-int8wo/` (2nd), patches 01–06: no non-finite module, generation OK; wall 114.86 s with diagnostic hooks (w8a8 + patch 05: 172.79 s), GPU peak 168.01 W / 3,632 MiB.

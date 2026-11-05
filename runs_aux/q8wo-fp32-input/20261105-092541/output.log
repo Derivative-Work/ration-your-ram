@@ -1,0 +1,10 @@
+Skipping import of cpp extensions due to incompatible torch version 2.14.1+cu126 for torchao version 0.16.0+cu126             Please see https://github.com/pytorch/ao/issues/2919 for more info
+/home/derivative-work/Code/ACE-Step-1.5/.venv/lib/python3.12/site-packages/torchao/quantization/quant_api.py:925: UserWarning: Config Deprecation: version 1 of Int8WeightOnlyConfig is deprecated and will no longer be supported in a future release, please use version 2, see https://github.com/pytorch/ao/issues/2752 for more details
+  warnings.warn(
+AffineQuantizedTensor
+/tmp/q32wo.py:10: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  y16 = m(x.half()); print("fp16 in ->", y16.dtype, "finite", bool(torch.isfinite(y16).all()), float(y16.float().abs().max()))
+fp16 in -> torch.float16 finite False inf
+fp32 in -> torch.float32 finite True max err vs fp32 exact 0.5060024261474609 of 143.60577392578125
+Connection to 192.168.0.103 closed.

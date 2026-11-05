@@ -1,0 +1,69 @@
+--- a/acestep/core/generation/handler/init_service_loader.py
++++ b/acestep/core/generation/handler/init_service_loader.py
+@@ -117,6 +117,10 @@
+         # Kepler patch (ration-your-ram): opt-in float32 decoder residual stream (acestep/kepler_fp32_decoder_residual.py).
+         from acestep.kepler_fp32_decoder_residual import maybe_apply as maybe_apply_decoder
+         maybe_apply_decoder(self.model, self.dtype)
++        # Kepler patch (ration-your-ram): opt-in float32 input for int8_weight_only Linears (acestep/kepler_fp32_int8wo_input.py).
++        if quantization == "int8_weight_only":
++            from acestep.kepler_fp32_int8wo_input import maybe_apply as maybe_apply_int8wo
++            maybe_apply_int8wo(self.model, self.dtype)
+ 
+     def _load_main_model_from_checkpoint(
+         self,
+--- a/acestep/kepler_fp32_decoder_residual.py
++++ b/acestep/kepler_fp32_decoder_residual.py
+@@ -44,6 +44,7 @@
+             if isinstance(m, torch.nn.Linear):
+                 m.register_forward_pre_hook(cast)
+                 m.register_forward_hook(_lin_post)
++                m._kepler_fp32_out = True  # read by kepler_fp32_int8wo_input (patch 06)
+                 n_lin += 1
+     dec.proj_out.register_forward_pre_hook(cast)
+     logger.info(f"[kepler] decoder: residual stream in float32 across {len(dec.layers)} layers, "
+--- /dev/null
++++ b/acestep/kepler_fp32_int8wo_input.py
+@@ -0,0 +1,43 @@
++"""Kepler patch (ration-your-ram): float32 input for int8_weight_only Linears.
++
++torchao's int8_weight_only path on the GTX 970 multiplies the input by the int8 weight values in the input's
++dtype and applies the scale afterwards. In float16 that unscaled product overflows: the first quantized Linear of
++the 2B SFT DiT (decoder.condition_embedder, input absmax 60) already returns inf. With float32 input the same
++layer is finite (toy 2048x2048 test, input x60: max error 0.51 of 144 vs the unquantized float32 layer).
++So every Linear whose weight is quantized gets float32 input; its output goes back to the dtype its input had,
++except where patch 05 (kepler_fp32_decoder_residual) wants float32 out. Opt-in: ACESTEP_FP32_INT8WO_INPUT=1.
++"""
++import os
++
++import torch
++from loguru import logger
++
++
++def _is_quantized(w):
++    return hasattr(w, "_apply_fn_to_data") or type(w).__name__ in ("AffineQuantizedTensor",)
++
++
++def _pre(module, args):
++    if args and torch.is_tensor(args[0]) and args[0].is_floating_point():
++        module._kepler_in_dtype = args[0].dtype
++        return (args[0].float(),) + tuple(args[1:])
++    return args
++
++
++def _post(module, args, out):
++    if getattr(module, "_kepler_fp32_out", False) or not torch.is_tensor(out):
++        return out.float() if torch.is_tensor(out) else out
++    return out.to(getattr(module, "_kepler_in_dtype", out.dtype))
++
++
++def maybe_apply(model, dtype):
++    if os.environ.get("ACESTEP_FP32_INT8WO_INPUT", "") != "1" or dtype == torch.float32:
++        return False
++    n = 0
++    for m in model.modules():
++        if isinstance(m, torch.nn.Linear) and _is_quantized(m.weight):
++            m.register_forward_pre_hook(_pre)
++            m.register_forward_hook(_post)
++            n += 1
++    logger.info(f"[kepler] int8 weight-only: {n} quantized Linears take float32 input (model dtype {dtype})")
++    return True

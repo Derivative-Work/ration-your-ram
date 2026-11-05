@@ -1,0 +1,95 @@
+{
+  "run_id": "old/intro/20261105-092048",
+  "box": "old",
+  "section": "intro",
+  "kind": "batch",
+  "seeds": [
+    383471858
+  ],
+  "config": "config/song.toml",
+  "config_sha256": "c7b42e9335c66006d657ae9cc97eac2dd9ab00c697c31055e40204bd16a5df38",
+  "dry_run": false,
+  "env": [],
+  "guard": "user approved: do the new box check, then int8_weight_only (intro 20 s, run 1/1; patches 01-04; song.toml [box_runtime.old] [box_env.old]); runtime overrides ['quantization=int8_weight_only']",
+  "fulfills": null,
+  "src_take": null,
+  "command": [
+    "scripts/gen.py",
+    "--runs-dir",
+    "runs_bringup",
+    "run",
+    "old",
+    "intro",
+    "--runtime",
+    "quantization=int8_weight_only",
+    "--user-approved",
+    "do the new box check, then int8_weight_only (intro 20 s, run 1/1; patches 01-04; song.toml [box_runtime.old] [box_env.old])"
+  ],
+  "created_at": "2026-11-05T09:20:48.778-05:00",
+  "worker_started_at": "2026-11-05T09:20:53.387-05:00",
+  "worker_ended_at": "2026-11-05T09:23:25.344-05:00",
+  "worker_exit_code": 1,
+  "fetched_from_old": true,
+  "status": "failed",
+  "error": "RuntimeError: generate_music failed: Generation produced NaN or Inf latents (shape=[1, 500, 64], dtype=torch.float16, device=cuda:0, nan=32000, inf=0).\nCommon causes and fixes:\n  1. LoRA/adapter trained on an older model version \u2014 retrain or update the adapter.\n  2. Checkpoint/config mismatch \u2014 verify model checkpoints match this release.\n  3. Unsupported quantization/backend \u2014 try running with --backend pt.\n  4. CPU offload left parameters on wrong device \u2014 restart and regenerate.\n  5. Float16 overflow on pre-Ampere GPU \u2014 set ACESTEP_DTYPE=float32.",
+  "wall_s": 151.96,
+  "generate_s": 102.82,
+  "energy_worker": {
+    "window": [
+      "2026-11-05T09:20:53.387-05:00",
+      "2026-11-05T09:23:25.344-05:00"
+    ],
+    "gpu_old": {
+      "energy_wh": 3.617,
+      "samples": 152,
+      "peak_power_w": 154.28,
+      "peak_mem_mib": 3713.0,
+      "peak_util_pct": 100.0
+    },
+    "gpu_new": {
+      "energy_wh": 1.085,
+      "samples": 152,
+      "peak_power_w": 65.01,
+      "peak_mem_mib": 1611.0,
+      "peak_util_pct": 57.0
+    },
+    "ups": {
+      "energy_wh": 7.627,
+      "samples": 106,
+      "peak_power_w": 270.0,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  },
+  "energy_generate": {
+    "window": [
+      "2026-11-05T09:21:40.610-05:00",
+      "2026-11-05T09:23:23.431-05:00"
+    ],
+    "gpu_old": {
+      "energy_wh": 3.228,
+      "samples": 103,
+      "peak_power_w": 154.28,
+      "peak_mem_mib": 3713.0,
+      "peak_util_pct": 100.0
+    },
+    "gpu_new": {
+      "energy_wh": 0.702,
+      "samples": 103,
+      "peak_power_w": 63.04,
+      "peak_mem_mib": 1610.0,
+      "peak_util_pct": 57.0
+    },
+    "ups": {
+      "energy_wh": 5.729,
+      "samples": 100,
+      "peak_power_w": 270.0,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  },
+  "takes": [],
+  "finished_at": "2026-11-05T09:23:28.781-05:00"
+}

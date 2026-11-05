@@ -54,6 +54,9 @@ lm_backend = "pt"
 ACESTEP_FP32_LYRIC_ENCODER = "1"
 # Patch 05 (patches/kepler-acestep-05-fp32-decoder-residual.patch): the SFT decoder's residual stream in fp32.
 ACESTEP_FP32_DECODER_RESIDUAL = "1"
+# Patch 06 (patches/kepler-acestep-06-fp32-int8wo-input.patch): fp32 input to int8 weight-only Linears; only acts
+# when quantization = int8_weight_only (ACE-Step's own pick for this card is w8a8_dynamic).
+ACESTEP_FP32_INT8WO_INPUT = "1"
 
 [takes]
 old = 1   # first output only

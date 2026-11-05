@@ -1,0 +1,237 @@
+Loaded configuration from /home/derivative-work/Code/ACE-Step-1.5/.env.example (fallback)
+[32m2026-11-05 09:20:55.556[0m | [34m[1mDEBUG   [0m | [36macestep.core.generation.handler.init_service_memory_basic[0m:[36m_apply_malloc_mmap_threshold[0m:[36m50[0m - [34m[1m[memory] Set M_MMAP_THRESHOLD=131072 for immediate OS reclaim of large frees[0m
+Skipping import of cpp extensions due to incompatible torch version 2.14.1+cu126 for torchao version 0.16.0+cu126             Please see https://github.com/pytorch/ao/issues/2919 for more info
+[32m2026-11-05 09:21:01.470[0m | [33m[1mWARNING [0m | [36macestep.training.trainer[0m:[36m<module>[0m:[36m40[0m - [33m[1mbitsandbytes not installed. Using standard AdamW.[0m
+[32m2026-11-05 09:21:03.082[0m | [1mINFO    [0m | [36macestep.gpu_config[0m:[36mget_gpu_memory_gb[0m:[36m578[0m - [1mCUDA GPU detected: NVIDIA GeForce GTX 970 (3.9 GB)[0m
+[32m2026-11-05 09:21:03.082[0m | [1mINFO    [0m | [36macestep.gpu_config[0m:[36m_apply_lm_backend_compatibility_overrides[0m:[36m276[0m - [1mLegacy CUDA GPU detected (pre-Volta compute capability): forcing 5Hz LM backend recommendation to PyTorch.[0m
+
+=== 2026-11-05T09:21:03.097-05:00  OLD BOX  NVIDIA GeForce GTX 970  section=intro  seeds=[383471858]
+config   /home/derivative-work/Projects/ration-your-ram/config/song.toml
+gpu_tier           tier1
+gpu_memory_gb      3.93
+dit_model          acestep-v15-sft
+init_llm           True
+lm_model           acestep-5Hz-lm-0.6B
+lm_backend         pt
+offload_to_cpu     True
+offload_dit_to_cpu True
+quantization       int8_weight_only
+compile_model      False
+max_batch          1
+max_duration_s     360
+caption  1940s home-front jingle, bright swing tempo, small swing band, brass fanfares, clarinet, walking upright bass, crisp snappy snare, stride piano, one female lead vocal in 1940s radio style, spoken newsreel announcer, cheerful wartime public service message
+lyrics
+  [Intro — announcer, spoken over a brass fanfare]
+  Attention, home builders! Your memory is needed at the front.
+
+=== 2026-11-05T09:21:03.097-05:00  loading DiT acestep-v15-sft
+[32m2026-11-05 09:21:03.097[0m | [1mINFO    [0m | [36macestep.core.generation.handler.init_service_catalog[0m:[36mis_flash_attention_available[0m:[36m61[0m - [1m[is_flash_attention_available] GPU compute capability 5.x < 8.0 (pre-Ampere) — FlashAttention not supported, will use SDPA instead.[0m
+[32m2026-11-05 09:21:03.097[0m | [1mINFO    [0m | [36macestep.core.generation.handler.init_service_orchestrator[0m:[36minitialize_service[0m:[36m101[0m - [1m[initialize_service] Pre-Ampere CUDA detected: using float16 instead of bfloat16.[0m
+[32m2026-11-05 09:21:03.177[0m | [1mINFO    [0m | [36macestep.core.generation.handler.init_service_loader[0m:[36m_load_main_model_from_checkpoint[0m:[36m157[0m - [1m[initialize_service] Pre-Ampere CUDA detected: using eager attention for float16 numerical stability.[0m
+[32m2026-11-05 09:21:03.177[0m | [1mINFO    [0m | [36macestep.core.generation.handler.init_service_loader[0m:[36m_load_main_model_from_checkpoint[0m:[36m180[0m - [1m[initialize_service] Attempting to load model with attention implementation: eager[0m
+[32m2026-11-05 09:21:07.263[0m | [1mINFO    [0m | [36macestep.core.generation.handler.init_service_loader[0m:[36m_apply_dit_quantization[0m:[36m113[0m - [1m[initialize_service] DiT quantized with: int8_weight_only[0m
+[32m2026-11-05 09:21:07.264[0m | [1mINFO    [0m | [36macestep.kepler_fp32_lyric_encoder[0m:[36mmaybe_apply[0m:[36m48[0m - [1m[kepler] lyric encoder: 8 layers + norm run in float32 per layer (model dtype torch.float16)[0m
+[32m2026-11-05 09:21:07.266[0m | [1mINFO    [0m | [36macestep.kepler_fp32_decoder_residual[0m:[36mmaybe_apply[0m:[36m49[0m - [1m[kepler] decoder: residual stream in float32 across 24 layers, 264 Linears take torch.float16 in and give float32 out, proj_out takes torch.float16[0m
+There are modules in AutoencoderOobleck that should be kept in float32: []. Casting directly with `to()` can lead to inconsistent results; set `torch_dtype` in `from_pretrained()` instead to keep these modules in float32.
+[OK] Model initialized successfully on cuda
+Main model: /home/derivative-work/Code/ACE-Step-1.5/checkpoints/acestep-v15-sft
+VAE: /home/derivative-work/Code/ACE-Step-1.5/checkpoints/vae
+Text encoder: /home/derivative-work/Code/ACE-Step-1.5/checkpoints/Qwen3-Embedding-0.6B
+Dtype: torch.float16
+Attention: eager
+Compiled: False
+Quantization: int8_weight_only
+Offload to CPU: True
+Offload DiT to CPU: True
+MLX DiT: Disabled
+MLX VAE: Disabled
+
+=== 2026-11-05T09:21:09.302-05:00  loading LM acestep-5Hz-lm-0.6B (pt)
+[32m2026-11-05 09:21:09.526[0m | [1mINFO    [0m | [36macestep.llm_inference[0m:[36minitialize[0m:[36m609[0m - [1mloading 5Hz LM tokenizer... it may take 80~90s[0m
+[32m2026-11-05 09:21:35.539[0m | [1mINFO    [0m | [36macestep.llm_inference[0m:[36minitialize[0m:[36m613[0m - [1m5Hz LM tokenizer loaded successfully in 26.01 seconds[0m
+[32m2026-11-05 09:21:35.539[0m | [1mINFO    [0m | [36macestep.llm_inference[0m:[36minitialize[0m:[36m618[0m - [1mInitializing constrained decoding processor...[0m
+[32m2026-11-05 09:21:35.539[0m | [1mINFO    [0m | [36macestep.llm_inference[0m:[36minitialize[0m:[36m624[0m - [1mSetting constrained decoding max_duration to 240s based on GPU config (tier: tier1)[0m
+[32m2026-11-05 09:21:36.839[0m | [34m[1mDEBUG   [0m | [36macestep.constrained_logits_processor[0m:[36m_precompute_audio_code_tokens[0m:[36m577[0m - [34m[1mFound 1535 audio code tokens with values outside valid range [0, 63999][0m
+[32m2026-11-05 09:21:39.848[0m | [1mINFO    [0m | [36macestep.llm_inference[0m:[36minitialize[0m:[36m632[0m - [1mConstrained processor initialized in 4.31 seconds[0m
+[32m2026-11-05 09:21:39.849[0m | [1mINFO    [0m | [36macestep.llm_inference[0m:[36minitialize[0m:[36m659[0m - [1mflash_attn not installed: disabling CUDA graph capture for nano-vllm (SDPA fallback uses .item() calls in paged-cache decode that are incompatible with CUDA graph capture)[0m
+[32m2026-11-05 09:21:40.610[0m | [1mINFO    [0m | [36macestep.llm_inference[0m:[36m_load_pytorch_model[0m:[36m412[0m - [1m5Hz LM initialized successfully using PyTorch backend on cuda[0m
+✅ 5Hz LM initialized successfully
+Model: /home/derivative-work/Code/ACE-Step-1.5/checkpoints/acestep-5Hz-lm-0.6B
+Backend: PyTorch
+Device: cuda
+
+=== 2026-11-05T09:21:40.610-05:00  generating 1 take(s)
+[32m2026-11-05 09:21:40.610[0m | [1mINFO    [0m | [36macestep.inference[0m:[36mgenerate_music[0m:[36m662[0m - [1m[generate_music] LLM usage decision: thinking=True, use_cot_caption=True, use_cot_language=True, use_cot_metas=True, need_lm_for_cot=True, llm_initialized=True, use_lm=True[0m
+[32m2026-11-05 09:21:40.610[0m | [1mINFO    [0m | [36macestep.inference[0m:[36mgenerate_music[0m:[36m720[0m - [1mLM chunk 1/1 (infer_type=llm_dit) (size: 1, seeds: [383471858])[0m
+[32m2026-11-05 09:21:40.610[0m | [1mINFO    [0m | [36macestep.llm_inference[0m:[36mgenerate_with_stop_condition[0m:[36m1428[0m - [1mPhase 1: Using user-provided metadata (skipping generation)[0m
+[32m2026-11-05 09:21:40.611[0m | [1mINFO    [0m | [36macestep.llm_inference[0m:[36mgenerate_with_stop_condition[0m:[36m1482[0m - [1mPhase 2: Generating audio codes...[0m
+[32m2026-11-05 09:21:40.634[0m | [1mINFO    [0m | [36macestep.llm_inference[0m:[36mgenerate_with_stop_condition[0m:[36m1490[0m - [1mgenerate_with_stop_condition: formatted_prompt_with_cot=<|im_start|>system
+# Instruction
+Generate audio semantic tokens based on the given conditions:
+
+<|im_end|>
+<|im_start|>user
+# Caption
+1940s home-front jingle, bright swing tempo, small swing band, brass fanfares, clarinet, walking upright bass, crisp snappy snare, stride piano, one female lead vocal in 1940s radio style, spoken newsreel announcer, cheerful wartime public service message
+
+# Lyric
+[Intro — announcer, spoken over a brass fanfare]
+Attention, home builders! Your memory is needed at the front.
+<|im_end|>
+<|im_start|>assistant
+<think>
+bpm: 132
+duration: 20
+keyscale: Bb major
+timesignature: 4
+</think>
+
+[0m
+[32m2026-11-05 09:21:40.636[0m | [1mINFO    [0m | [36macestep.llm_inference[0m:[36m_load_model_context[0m:[36m4131[0m - [1mLoading LLM to cuda[0m
+[32m2026-11-05 09:21:40.911[0m | [1mINFO    [0m | [36macestep.llm_inference[0m:[36m_load_model_context[0m:[36m4136[0m - [1mLoaded LLM to cuda in 0.2746s[0m
+[32m2026-11-05 09:21:40.913[0m | [1mINFO    [0m | [36macestep.llm_inference[0m:[36m_build_unconditional_prompt[0m:[36m395[0m - [1mCFG unconditional prompt (phase=codes, is_batch=False, negative_prompt='NO USER INPUT'):
+<|im_start|>system
+# Instruction
+Generate audio semantic tokens based on the given conditions:
+
+<|im_end|>
+<|im_start|>user
+NO USER INPUT<|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+
+[0m
+
+[32m2026-11-05 09:21:51.317[0m | [1mINFO    [0m | [36macestep.llm_inference[0m:[36m_load_model_context[0m:[36m4142[0m - [1mOffloading LLM to CPU[0m
+[32m2026-11-05 09:21:52.430[0m | [1mINFO    [0m | [36macestep.llm_inference[0m:[36m_load_model_context[0m:[36m4155[0m - [1mOffloaded LLM to CPU in 1.1125s[0m
+[32m2026-11-05 09:21:52.430[0m | [34m[1mDEBUG   [0m | [36macestep.llm_inference[0m:[36mparse_lm_output[0m:[36m2813[0m - [34m[1mDebug output text: <|audio_code_44242|><|audio_code_4116|><|audio_code_14806|><|audio_code_49653|><|audio_code_14078|><|audio_code_36802|><|audio_code_4661|><|audio_code_13314|><|audio_code_28731|><|audio_code_26070|><|audio_code_16891|><|audio_code_7150|><|audio_code_54343|><|audio_code_4648|><|audio_code_15389|><|audio_code_13511|><|audio_code_15254|><|audio_code_7439|><|audio_code_14993|><|audio_code_41695|><|audio_code_41062|><|audio_code_47172|><|audio_code_7149|><|audio_code_37332|><|audio_code_55748|><|audio_code_4416|><|audio_code_40936|><|audio_code_35330|><|audio_code_2170|><|audio_code_30487|><|audio_code_41679|><|audio_code_28125|><|audio_code_36654|><|audio_code_54023|><|audio_code_14734|><|audio_code_40583|><|audio_code_2464|><|audio_code_25528|><|audio_code_5512|><|audio_code_60288|><|audio_code_58834|><|audio_code_10706|><|audio_code_7653|><|audio_code_55819|><|audio_code_49460|><|audio_code_31236|><|audio_code_51|><|audio_code_42384|><|audio_code_14656|><|audio_code_17819|><|audio_code_28674|><|audio_code_55823|><|audio_code_31439|><|audio_code_58712|><|audio_code_18496|><|audio_code_48680|><|audio_code_1744|><|audio_code_63120|><|audio_code_53731|><|audio_code_45952|><|audio_code_13820|><|audio_code_1608|><|audio_code_60248|><|audio_code_22160|><|audio_code_2192|><|audio_code_3542|><|audio_code_20927|><|audio_code_17831|><|audio_code_49159|><|audio_code_18440|><|audio_code_42312|><|audio_code_19983|><|audio_code_57351|><|audio_code_29199|><|audio_code_63679|><|audio_code_14903|><|audio_code_12749|><|audio_code_12683|><|audio_code_13764|><|audio_code_27535|><|audio_code_39302|><|audio_code_17512|><|audio_code_61306|><|audio_code_53719|><|audio_code_1871|><|audio_code_63434|><|audio_code_33088|><|audio_code_13290|><|audio_code_61431|><|audio_code_31741|><|audio_code_32855|><|audio_code_35847|><|audio_code_35847|><|audio_code_35847|><|audio_code_35847|><|audio_code_35847|><|audio_code_35847|><|audio_code_35847|><|audio_code_35847|><|audio_code_35847|><|im_end|>[0m
+[32m2026-11-05 09:21:52.431[0m | [1mINFO    [0m | [36macestep.llm_inference[0m:[36mgenerate_with_stop_condition[0m:[36m1650[0m - [1mPhase 2 completed in 11.82s. Generated 100 audio codes[0m
+[32m2026-11-05 09:21:52.431[0m | [1mINFO    [0m | [36macestep.core.generation.handler.generate_music[0m:[36mgenerate_music[0m:[36m329[0m - [1m[generate_music] Starting generation...[0m
+[32m2026-11-05 09:21:52.431[0m | [1mINFO    [0m | [36macestep.core.generation.handler.generate_music[0m:[36mgenerate_music[0m:[36m332[0m - [1m[generate_music] Preparing inputs...[0m
+[32m2026-11-05 09:21:52.432[0m | [1mINFO    [0m | [36macestep.core.generation.handler.generate_music_request[0m:[36m_prepare_reference_and_source_audio[0m:[36m204[0m - [1m[generate_music] cover task: no src_audio but audio codes provided, proceeding with codes[0m
+[32m2026-11-05 09:21:52.789[0m | [34m[1mDEBUG   [0m | [36macestep.core.generation.handler.generate_music[0m:[36m_vram_preflight_check[0m:[36m133[0m - [34m[1m[generate_music] VRAM pre-flight: skipping check (offload_to_cpu=True, models loaded one-at-a-time)[0m
+[32m2026-11-05 09:21:52.796[0m | [1mINFO    [0m | [36macestep.core.generation.handler.init_service_offload_context[0m:[36m_load_model_context[0m:[36m41[0m - [1m[_load_model_context] Loading vae to cuda (RSS: 9381 MB)[0m
+There are modules in AutoencoderOobleck that should be kept in float32: []. Casting directly with `to()` can lead to inconsistent results; set `torch_dtype` in `from_pretrained()` instead to keep these modules in float32.
+[32m2026-11-05 09:21:53.327[0m | [1mINFO    [0m | [36macestep.core.generation.handler.init_service_offload_context[0m:[36m_load_model_context[0m:[36m58[0m - [1m[_load_model_context] Loaded vae to cuda in 0.1765s (RSS: 9381 -> 8738 MB, delta: -643 MB)[0m
+[32m2026-11-05 09:21:53.328[0m | [1mINFO    [0m | [36macestep.core.generation.handler.conditioning_target[0m:[36m_prepare_target_latents_and_wavs[0m:[36m78[0m - [1m[generate_music] Decoding audio codes for item 0...[0m
+[32m2026-11-05 09:21:53.328[0m | [1mINFO    [0m | [36macestep.core.generation.handler.init_service_offload_context[0m:[36m_load_model_context[0m:[36m41[0m - [1m[_load_model_context] Loading model to cuda (RSS: 8738 MB)[0m
+[32m2026-11-05 09:21:53.329[0m | [1mINFO    [0m | [36macestep.core.generation.handler.init_service_memory_transfer[0m:[36m_recursive_to_device[0m:[36m94[0m - [1m[_recursive_to_device] model.to() raised NotImplementedError (AffineQuantizedTensor on older torch). Moving parameters individually.[0m
+[32m2026-11-05 09:21:54.528[0m | [1mINFO    [0m | [36macestep.core.generation.handler.init_service_offload_context[0m:[36m_load_model_context[0m:[36m58[0m - [1m[_load_model_context] Loaded model to cuda in 0.8446s (RSS: 8738 -> 5668 MB, delta: -3069 MB)[0m
+[32m2026-11-05 09:21:55.126[0m | [1mINFO    [0m | [36macestep.core.generation.handler.init_service_offload_context[0m:[36m_load_model_context[0m:[36m67[0m - [1m[_load_model_context] Offloading model to CPU (RSS: 5701 MB)[0m
+[32m2026-11-05 09:21:55.129[0m | [1mINFO    [0m | [36macestep.core.generation.handler.init_service_memory_transfer[0m:[36m_recursive_to_device[0m:[36m94[0m - [1m[_recursive_to_device] model.to() raised NotImplementedError (AffineQuantizedTensor on older torch). Moving parameters individually.[0m
+[32m2026-11-05 09:21:57.353[0m | [1mINFO    [0m | [36macestep.core.generation.handler.init_service_offload_context[0m:[36m_load_model_context[0m:[36m83[0m - [1m[_load_model_context] Offloaded model to CPU in 1.6778s (RSS: 5701 -> 8774 MB, delta: +3074 MB)[0m
+[32m2026-11-05 09:21:57.354[0m | [1mINFO    [0m | [36macestep.core.generation.handler.init_service_offload_context[0m:[36m_load_model_context[0m:[36m67[0m - [1m[_load_model_context] Offloading vae to CPU (RSS: 8774 MB)[0m
+There are modules in AutoencoderOobleck that should be kept in float32: []. Casting directly with `to()` can lead to inconsistent results; set `torch_dtype` in `from_pretrained()` instead to keep these modules in float32.
+[32m2026-11-05 09:21:58.050[0m | [1mINFO    [0m | [36macestep.core.generation.handler.init_service_offload_context[0m:[36m_load_model_context[0m:[36m83[0m - [1m[_load_model_context] Offloaded vae to CPU in 0.3152s (RSS: 8774 -> 9418 MB, delta: +643 MB)[0m
+[32m2026-11-05 09:21:58.052[0m | [1mINFO    [0m | [36macestep.core.generation.handler.conditioning_text[0m:[36m_prepare_precomputed_lm_hints[0m:[36m31[0m - [1m[generate_music] Decoding audio codes for LM hints for item 0...[0m
+[32m2026-11-05 09:21:58.053[0m | [1mINFO    [0m | [36macestep.core.generation.handler.init_service_offload_context[0m:[36m_load_model_context[0m:[36m41[0m - [1m[_load_model_context] Loading model to cuda (RSS: 9418 MB)[0m
+[32m2026-11-05 09:21:58.054[0m | [1mINFO    [0m | [36macestep.core.generation.handler.init_service_memory_transfer[0m:[36m_recursive_to_device[0m:[36m94[0m - [1m[_recursive_to_device] model.to() raised NotImplementedError (AffineQuantizedTensor on older torch). Moving parameters individually.[0m
+[32m2026-11-05 09:21:59.048[0m | [1mINFO    [0m | [36macestep.core.generation.handler.init_service_offload_context[0m:[36m_load_model_context[0m:[36m58[0m - [1m[_load_model_context] Loaded model to cuda in 0.6347s (RSS: 9418 -> 6345 MB, delta: -3073 MB)[0m
+[32m2026-11-05 09:21:59.054[0m | [1mINFO    [0m | [36macestep.core.generation.handler.init_service_offload_context[0m:[36m_load_model_context[0m:[36m67[0m - [1m[_load_model_context] Offloading model to CPU (RSS: 6345 MB)[0m
+[32m2026-11-05 09:21:59.091[0m | [1mINFO    [0m | [36macestep.core.generation.handler.init_service_memory_transfer[0m:[36m_recursive_to_device[0m:[36m94[0m - [1m[_recursive_to_device] model.to() raised NotImplementedError (AffineQuantizedTensor on older torch). Moving parameters individually.[0m
+[32m2026-11-05 09:22:01.305[0m | [1mINFO    [0m | [36macestep.core.generation.handler.init_service_offload_context[0m:[36m_load_model_context[0m:[36m83[0m - [1m[_load_model_context] Offloaded model to CPU in 1.7006s (RSS: 6345 -> 9418 MB, delta: +3073 MB)[0m
+[32m2026-11-05 09:22:01.305[0m | [1mINFO    [0m | [36macestep.core.generation.handler.conditioning_text[0m:[36m_prepare_text_conditioning_inputs[0m:[36m119[0m - [1m
+======================================================================[0m
+[32m2026-11-05 09:22:01.305[0m | [1mINFO    [0m | [36macestep.core.generation.handler.conditioning_text[0m:[36m_prepare_text_conditioning_inputs[0m:[36m120[0m - [1m🔍 [DEBUG] DiT TEXT ENCODER INPUT (Inference)[0m
+[32m2026-11-05 09:22:01.305[0m | [1mINFO    [0m | [36macestep.core.generation.handler.conditioning_text[0m:[36m_prepare_text_conditioning_inputs[0m:[36m121[0m - [1m======================================================================[0m
+[32m2026-11-05 09:22:01.305[0m | [1mINFO    [0m | [36macestep.core.generation.handler.conditioning_text[0m:[36m_prepare_text_conditioning_inputs[0m:[36m122[0m - [1mtext_prompt:
+# Instruction
+Generate audio semantic tokens based on the given conditions:
+
+# Caption
+1940s home-front jingle, bright swing tempo, small swing band, brass fanfares, clarinet, walking upright bass, crisp snappy snare, stride piano, one female lead vocal in 1940s radio style, spoken newsreel announcer, cheerful wartime public service message
+
+# Metas
+- bpm: 132
+- timesignature: 4
+- keyscale: Bb major
+- duration: 20 seconds
+<|endoftext|>
+[0m
+[32m2026-11-05 09:22:01.305[0m | [1mINFO    [0m | [36macestep.core.generation.handler.conditioning_text[0m:[36m_prepare_text_conditioning_inputs[0m:[36m123[0m - [1m======================================================================[0m
+[32m2026-11-05 09:22:01.305[0m | [1mINFO    [0m | [36macestep.core.generation.handler.conditioning_text[0m:[36m_prepare_text_conditioning_inputs[0m:[36m124[0m - [1mlyrics_text:
+# Languages
+en
+
+# Lyric
+[Intro — announcer, spoken over a brass fanfare]
+Attention, home builders! Your memory is needed at the front.<|endoftext|>[0m
+[32m2026-11-05 09:22:01.305[0m | [1mINFO    [0m | [36macestep.core.generation.handler.conditioning_text[0m:[36m_prepare_text_conditioning_inputs[0m:[36m125[0m - [1m======================================================================
+[0m
+[32m2026-11-05 09:22:01.309[0m | [1mINFO    [0m | [36macestep.core.generation.handler.init_service_offload_context[0m:[36m_load_model_context[0m:[36m41[0m - [1m[_load_model_context] Loading vae to cuda (RSS: 9400 MB)[0m
+There are modules in AutoencoderOobleck that should be kept in float32: []. Casting directly with `to()` can lead to inconsistent results; set `torch_dtype` in `from_pretrained()` instead to keep these modules in float32.
+[32m2026-11-05 09:22:01.860[0m | [1mINFO    [0m | [36macestep.core.generation.handler.init_service_offload_context[0m:[36m_load_model_context[0m:[36m58[0m - [1m[_load_model_context] Loaded vae to cuda in 0.1741s (RSS: 9400 -> 8757 MB, delta: -643 MB)[0m
+[32m2026-11-05 09:22:01.861[0m | [1mINFO    [0m | [36macestep.core.generation.handler.init_service_offload_context[0m:[36m_load_model_context[0m:[36m67[0m - [1m[_load_model_context] Offloading vae to CPU (RSS: 8757 MB)[0m
+There are modules in AutoencoderOobleck that should be kept in float32: []. Casting directly with `to()` can lead to inconsistent results; set `torch_dtype` in `from_pretrained()` instead to keep these modules in float32.
+[32m2026-11-05 09:22:02.615[0m | [1mINFO    [0m | [36macestep.core.generation.handler.init_service_offload_context[0m:[36m_load_model_context[0m:[36m83[0m - [1m[_load_model_context] Offloaded vae to CPU in 0.3186s (RSS: 8757 -> 9400 MB, delta: +643 MB)[0m
+[32m2026-11-05 09:22:02.615[0m | [1mINFO    [0m | [36macestep.core.generation.handler.conditioning_embed[0m:[36mpreprocess_batch[0m:[36m110[0m - [1m[preprocess_batch] Inferring prompt embeddings...[0m
+[32m2026-11-05 09:22:02.616[0m | [1mINFO    [0m | [36macestep.core.generation.handler.init_service_offload_context[0m:[36m_load_model_context[0m:[36m41[0m - [1m[_load_model_context] Loading text_encoder to cuda (RSS: 9400 MB)[0m
+[32m2026-11-05 09:22:03.534[0m | [1mINFO    [0m | [36macestep.core.generation.handler.init_service_offload_context[0m:[36m_load_model_context[0m:[36m58[0m - [1m[_load_model_context] Loaded text_encoder to cuda in 0.5583s (RSS: 9400 -> 7127 MB, delta: -2273 MB)[0m
+[32m2026-11-05 09:22:03.585[0m | [1mINFO    [0m | [36macestep.core.generation.handler.conditioning_embed[0m:[36mpreprocess_batch[0m:[36m113[0m - [1m[preprocess_batch] Inferring lyric embeddings...[0m
+[32m2026-11-05 09:22:03.586[0m | [1mINFO    [0m | [36macestep.core.generation.handler.init_service_offload_context[0m:[36m_load_model_context[0m:[36m67[0m - [1m[_load_model_context] Offloading text_encoder to CPU (RSS: 7129 MB)[0m
+[32m2026-11-05 09:22:04.677[0m | [1mINFO    [0m | [36macestep.core.generation.handler.init_service_offload_context[0m:[36m_load_model_context[0m:[36m83[0m - [1m[_load_model_context] Offloaded text_encoder to CPU in 0.6614s (RSS: 7129 -> 8266 MB, delta: +1137 MB)[0m
+[32m2026-11-05 09:22:04.677[0m | [1mINFO    [0m | [36macestep.core.generation.handler.service_generate_execute[0m:[36m_execute_service_generate_diffusion[0m:[36m173[0m - [1m[service_generate] Generating audio... (DiT backend: PyTorch (cuda))[0m
+[32m2026-11-05 09:22:04.677[0m | [1mINFO    [0m | [36macestep.core.generation.handler.init_service_offload_context[0m:[36m_load_model_context[0m:[36m41[0m - [1m[_load_model_context] Loading model to cuda (RSS: 8266 MB)[0m
+[32m2026-11-05 09:22:04.678[0m | [1mINFO    [0m | [36macestep.core.generation.handler.init_service_memory_transfer[0m:[36m_recursive_to_device[0m:[36m94[0m - [1m[_recursive_to_device] model.to() raised NotImplementedError (AffineQuantizedTensor on older torch). Moving parameters individually.[0m
+[32m2026-11-05 09:22:05.674[0m | [1mINFO    [0m | [36macestep.core.generation.handler.init_service_offload_context[0m:[36m_load_model_context[0m:[36m58[0m - [1m[_load_model_context] Loaded model to cuda in 0.6330s (RSS: 8266 -> 5193 MB, delta: -3073 MB)[0m
+Using precomputed LM hints
+[32m2026-11-05 09:22:05.901[0m | [1mINFO    [0m | [36macestep.core.generation.handler.service_generate_execute[0m:[36m_execute_service_generate_diffusion[0m:[36m276[0m - [1m[service_generate] DiT diffusion via PyTorch (cuda)...[0m
+Using precomputed LM hints
+
+[32m2026-11-05 09:23:21.196[0m | [1mINFO    [0m | [36macestep.core.generation.handler.init_service_offload_context[0m:[36m_load_model_context[0m:[36m67[0m - [1m[_load_model_context] Offloading model to CPU (RSS: 5392 MB)[0m
+[32m2026-11-05 09:23:21.199[0m | [1mINFO    [0m | [36macestep.core.generation.handler.init_service_memory_transfer[0m:[36m_recursive_to_device[0m:[36m94[0m - [1m[_recursive_to_device] model.to() raised NotImplementedError (AffineQuantizedTensor on older torch). Moving parameters individually.[0m
+[32m2026-11-05 09:23:23.427[0m | [1mINFO    [0m | [36macestep.core.generation.handler.init_service_offload_context[0m:[36m_load_model_context[0m:[36m83[0m - [1m[_load_model_context] Offloaded model to CPU in 1.6714s (RSS: 5392 -> 8465 MB, delta: +3074 MB)[0m
+[32m2026-11-05 09:23:23.427[0m | [1mINFO    [0m | [36macestep.core.generation.handler.generate_music_decode[0m:[36m_prepare_generate_music_decode_state[0m:[36m42[0m - [1m[generate_music] Model generation completed. Decoding latents...[0m
+[32m2026-11-05 09:23:23.428[0m | [34m[1mDEBUG   [0m | [36macestep.core.generation.handler.generate_music_decode[0m:[36m_prepare_generate_music_decode_state[0m:[36m64[0m - [34m[1m[generate_music] pred_latents: torch.Size([1, 500, 64]), dtype=torch.float16[0m
+[32m2026-11-05 09:23:23.428[0m | [34m[1mDEBUG   [0m | [36macestep.core.generation.handler.generate_music_decode[0m:[36m_prepare_generate_music_decode_state[0m:[36m65[0m - [34m[1m[generate_music] time_costs: {'encoder_time_cost': 0.21817636489868164, 'diffusion_time_cost': 75.07638359069824, 'diffusion_per_step_time_cost': 1.5015276718139647, 'total_time_cost': 75.29455995559692, 'offload_time_cost': 9.365991353988647}[0m
+[32m2026-11-05 09:23:23.430[0m | [31m[1mERROR   [0m | [36macestep.core.generation.handler.generate_music[0m:[36mgenerate_music[0m:[36m522[0m - [31m[1m[generate_music] Generation failed[0m
+[33m[1mTraceback (most recent call last):[0m
+
+  File "[32m/home/derivative-work/Projects/ration-your-ram/scripts/[0m[32m[1mworker.py[0m", line [33m289[0m, in [35m<module>[0m
+    [1mmain[0m[1m([0m[1m)[0m
+    [36m└ [0m[36m[1m<function main at 0x759595dccc20>[0m
+
+  File "[32m/home/derivative-work/Projects/ration-your-ram/scripts/[0m[32m[1mworker.py[0m", line [33m244[0m, in [35mmain[0m
+    [1mres[0m [35m[1m=[0m [1mgenerate_music[0m[1m([0m[1mdit[0m[1m,[0m [1mllm[0m[1m,[0m [1mgp[0m[1m,[0m [1mgc[0m[1m,[0m [1msave_dir[0m[35m[1m=[0m[1mraw_dir[0m[1m)[0m
+    [36m      │              │    │    │   │            └ [0m[36m[1m'/home/derivative-work/ration-your-ram-runs/runs_bringup/old/intro/20261105-092048/raw'[0m
+    [36m      │              │    │    │   └ [0m[36m[1mGenerationConfig(batch_size=1, allow_lm_batch=False, use_random_seed=False, seeds=[383471858], lm_batch_chunk_size=8, constra...[0m
+    [36m      │              │    │    └ [0m[36m[1mGenerationParams(task_type='text2music', instruction='Fill the audio semantic mask based on the given conditions:', reference...[0m
+    [36m      │              │    └ [0m[36m[1m<acestep.llm_inference.LLMHandler object at 0x759435f628d0>[0m
+    [36m      │              └ [0m[36m[1m<acestep.handler.AceStepHandler object at 0x759435e16180>[0m
+    [36m      └ [0m[36m[1m<function generate_music at 0x759435b46fc0>[0m
+
+  File "[32m/home/derivative-work/Code/ACE-Step-1.5/acestep/[0m[32m[1minference.py[0m", line [33m916[0m, in [35mgenerate_music[0m
+    [1mresult[0m [35m[1m=[0m [1mdit_handler[0m[35m[1m.[0m[1mgenerate_music[0m[1m([0m[35m[1m**[0m[1mfiltered_generate_kwargs[0m[1m)[0m
+    [36m         │           │                └ [0m[36m[1m{'captions': '1940s home-front jingle, bright swing tempo, small swing band, brass fanfares, clarinet, walking upright bass, ...[0m
+    [36m         │           └ [0m[36m[1m<function GenerateMusicMixin.generate_music at 0x75947604d1c0>[0m
+    [36m         └ [0m[36m[1m<acestep.handler.AceStepHandler object at 0x759435e16180>[0m
+
+> File "[32m/home/derivative-work/Code/ACE-Step-1.5/acestep/core/generation/handler/[0m[32m[1mgenerate_music.py[0m", line [33m465[0m, in [35mgenerate_music[0m
+    [1mpred_latents[0m[1m,[0m [1mtime_costs[0m [35m[1m=[0m [1mself[0m[35m[1m.[0m[1m_prepare_generate_music_decode_state[0m[1m([0m
+    [36m                           │    └ [0m[36m[1m<function GenerateMusicDecodeMixin._prepare_generate_music_decode_state at 0x75947604d3a0>[0m
+    [36m                           └ [0m[36m[1m<acestep.handler.AceStepHandler object at 0x759435e16180>[0m
+
+  File "[32m/home/derivative-work/Code/ACE-Step-1.5/acestep/core/generation/handler/[0m[32m[1mgenerate_music_decode.py[0m", line [33m81[0m, in [35m_prepare_generate_music_decode_state[0m
+    [35m[1mraise[0m [1mRuntimeError[0m[1m([0m[36m"\n"[0m[35m[1m.[0m[1mjoin[0m[1m([0m[1mhints[0m[1m)[0m[1m)[0m
+    [36m                             └ [0m[36m[1m['Generation produced NaN or Inf latents (shape=[1, 500, 64], dtype=torch.float16, device=cuda:0, nan=32000, inf=0).', 'Commo...[0m
+
+[31m[1mRuntimeError[0m:[1m Generation produced NaN or Inf latents (shape=[1, 500, 64], dtype=torch.float16, device=cuda:0, nan=32000, inf=0).
+Common causes and fixes:
+  1. LoRA/adapter trained on an older model version — retrain or update the adapter.
+  2. Checkpoint/config mismatch — verify model checkpoints match this release.
+  3. Unsupported quantization/backend — try running with --backend pt.
+  4. CPU offload left parameters on wrong device — restart and regenerate.
+  5. Float16 overflow on pre-Ampere GPU — set ACESTEP_DTYPE=float32.[0m
+Traceback (most recent call last):
+  File "/home/derivative-work/Projects/ration-your-ram/scripts/worker.py", line 250, in main
+    raise RuntimeError(f"generate_music failed: {res.error}")
+RuntimeError: generate_music failed: Generation produced NaN or Inf latents (shape=[1, 500, 64], dtype=torch.float16, device=cuda:0, nan=32000, inf=0).
+Common causes and fixes:
+  1. LoRA/adapter trained on an older model version — retrain or update the adapter.
+  2. Checkpoint/config mismatch — verify model checkpoints match this release.
+  3. Unsupported quantization/backend — try running with --backend pt.
+  4. CPU offload left parameters on wrong device — restart and regenerate.
+  5. Float16 overflow on pre-Ampere GPU — set ACESTEP_DTYPE=float32.
+Connection to 192.168.0.103 closed.
