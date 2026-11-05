@@ -108,3 +108,11 @@ On the user's instruction to get it running at all (not an Act 1 decision). Brin
 | old/intro/20261105-073154 | 983093654 | 14.99 s | 171.64 / 3,554 | 0.327 Wh |
 
 - All four: status ok, 10.000 s, peak −1.0 dBFS, mean −16.2 to −19.1 dB, so audio, not silence; unheard by me. On http://192.168.122.107:8771/. Not Act 1 takes; the user chooses.
+
+## 10. 2026-11-05 — Whisper-guided intro length on the GTX 970
+
+- `scripts/intelligibility.py`: faster-whisper 1.2.1, large-v3, CPU int8 (neither GPU), no prompt. Scores WER and span WER (best match over any run of heard words, so a repeated line or a hallucinated "Thank you." doesn't count against it).
+- Earlier takes: 120 s take (`20261105-050019`) heard the line word for word, twice (span WER 0.00). The four 10 s takes: nothing, "Thank you for watching!", nothing, "You know who is who." (span WER 1.00, 1.00, 1.00, 0.90).
+- `scripts/iterate_intro.sh`: lengths 20/30/45/60 s, up to 4 runs each, stop at span WER ≤ 0.10. Same settings as entry 7.
+- Stopped at the first run: `runs_bringup/old/intro/20261105-073525`, 20 s, seed 877393414, generate 17.94 s, GPU (old) peak 173.47 W / 3,552 MiB. Heard 7.26–13.14 s: "Tens Home Builders, your memory is needed at the front." (span WER 0.10; "Attention" heard as "Tens", p 0.46). Unheard by me; on http://192.168.122.107:8771/.
+- `config/song.toml` intro: `duration = 20`.
