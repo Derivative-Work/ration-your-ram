@@ -44,6 +44,7 @@ from worker import build_lyrics  # noqa: E402  (stdlib-only part of the worker)
 
 OLD_HOST = "kepler"
 REMOTE_REPO = "~/Projects/ration-your-ram"
+REMOTE_RUNS = "~/ration-your-ram-runs"  # old-box outputs land here (outside its checkout), then rsync back
 ACESTEP = "~/Code/ACE-Step-1.5"
 NVSMI = ["nvidia-smi", "--query-gpu=timestamp,utilization.gpu,memory.used,power.draw", "--format=csv", "-l", "1"]
 LEAD_S = 3.0  # logging before the worker starts and after it ends
@@ -293,7 +294,7 @@ def do_run(args, box, section_id, seeds, kind, guard, extra_worker=(), fulfills=
 
     if box == "old":
         remote_cfg = sync_to_old(cfg_path)
-        out_dir = f"{REMOTE_REPO}/{run_dir.relative_to(REPO)}"
+        out_dir = f"{REMOTE_RUNS}/{run_dir.relative_to(REPO)}"
         cmd = worker_cmd(box, remote_cfg, section_id, seeds, out_dir, args.dry_run, extra_worker, args.env)
     else:
         cmd = worker_cmd(box, str(cfg_path), section_id, seeds, str(run_dir), args.dry_run, extra_worker, args.env)
