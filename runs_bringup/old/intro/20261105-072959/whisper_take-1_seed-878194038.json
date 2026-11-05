@@ -1,0 +1,12 @@
+{
+ "model": "large-v3",
+ "faster_whisper": "1.2.1",
+ "device": "cpu int8",
+ "prompt": null,
+ "take": "take-1_seed-878194038.flac",
+ "reference": "Attention, home builders! Your memory is needed at the front.",
+ "hypothesis": "",
+ "wer": 1.0,
+ "segments": [],
+ "span_wer": 1.0
+}

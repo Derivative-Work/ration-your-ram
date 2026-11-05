@@ -1,0 +1,52 @@
+{
+ "model": "large-v3",
+ "faster_whisper": "1.2.1",
+ "device": "cpu int8",
+ "prompt": null,
+ "take": "take-1_seed-983093654.flac",
+ "reference": "Attention, home builders! Your memory is needed at the front.",
+ "hypothesis": "You know who is who.",
+ "wer": 0.9,
+ "segments": [
+  {
+   "start": 1.7,
+   "end": 3.28,
+   "text": "You know who is who.",
+   "no_speech_prob": 0.334,
+   "avg_logprob": -0.873,
+   "words": [
+    {
+     "w": "You",
+     "start": 1.7,
+     "end": 2.26,
+     "p": 0.143
+    },
+    {
+     "w": "know",
+     "start": 2.26,
+     "end": 2.6,
+     "p": 0.471
+    },
+    {
+     "w": "who",
+     "start": 2.6,
+     "end": 2.88,
+     "p": 0.77
+    },
+    {
+     "w": "is",
+     "start": 2.88,
+     "end": 3.16,
+     "p": 0.877
+    },
+    {
+     "w": "who.",
+     "start": 3.16,
+     "end": 3.28,
+     "p": 0.251
+    }
+   ]
+  }
+ ],
+ "span_wer": 0.9
+}

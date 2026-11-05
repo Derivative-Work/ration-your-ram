@@ -1,0 +1,202 @@
+{
+ "model": "large-v3",
+ "faster_whisper": "1.2.1",
+ "device": "cpu int8",
+ "prompt": null,
+ "take": "take-1_seed-1044320026.flac",
+ "reference": "Attention, home builders! Your memory is needed at the front.",
+ "hypothesis": "Thank you. Attention Home Builders Your memory is needed at the front attention home builders your memory is needed at the front Thank you.",
+ "wer": 1.4,
+ "segments": [
+  {
+   "start": 5.14,
+   "end": 6.72,
+   "text": "Thank you.",
+   "no_speech_prob": 0.82,
+   "avg_logprob": -0.477,
+   "words": [
+    {
+     "w": "Thank",
+     "start": 5.14,
+     "end": 6.54,
+     "p": 0.129
+    },
+    {
+     "w": "you.",
+     "start": 6.54,
+     "end": 6.72,
+     "p": 0.999
+    }
+   ]
+  },
+  {
+   "start": 55.18,
+   "end": 58.44,
+   "text": "Attention Home Builders",
+   "no_speech_prob": 0.405,
+   "avg_logprob": -0.744,
+   "words": [
+    {
+     "w": "Attention",
+     "start": 55.18,
+     "end": 56.58,
+     "p": 0.664
+    },
+    {
+     "w": "Home",
+     "start": 56.58,
+     "end": 57.26,
+     "p": 0.125
+    },
+    {
+     "w": "Builders",
+     "start": 57.26,
+     "end": 58.44,
+     "p": 0.788
+    }
+   ]
+  },
+  {
+   "start": 59.48,
+   "end": 62.7,
+   "text": "Your memory is needed at the front",
+   "no_speech_prob": 0.368,
+   "avg_logprob": -0.319,
+   "words": [
+    {
+     "w": "Your",
+     "start": 59.48,
+     "end": 60.32,
+     "p": 0.693
+    },
+    {
+     "w": "memory",
+     "start": 60.32,
+     "end": 60.8,
+     "p": 0.994
+    },
+    {
+     "w": "is",
+     "start": 60.8,
+     "end": 61.22,
+     "p": 0.989
+    },
+    {
+     "w": "needed",
+     "start": 61.22,
+     "end": 61.6,
+     "p": 0.989
+    },
+    {
+     "w": "at",
+     "start": 61.6,
+     "end": 62.16,
+     "p": 0.976
+    },
+    {
+     "w": "the",
+     "start": 62.16,
+     "end": 62.32,
+     "p": 0.999
+    },
+    {
+     "w": "front",
+     "start": 62.32,
+     "end": 62.7,
+     "p": 0.996
+    }
+   ]
+  },
+  {
+   "start": 111.72,
+   "end": 117.26,
+   "text": "attention home builders your memory is needed at the front",
+   "no_speech_prob": 0.098,
+   "avg_logprob": -0.405,
+   "words": [
+    {
+     "w": "attention",
+     "start": 111.72,
+     "end": 112.66,
+     "p": 0.037
+    },
+    {
+     "w": "home",
+     "start": 112.66,
+     "end": 113.6,
+     "p": 0.854
+    },
+    {
+     "w": "builders",
+     "start": 113.6,
+     "end": 114.3,
+     "p": 0.945
+    },
+    {
+     "w": "your",
+     "start": 114.3,
+     "end": 114.76,
+     "p": 0.94
+    },
+    {
+     "w": "memory",
+     "start": 114.76,
+     "end": 115.24,
+     "p": 0.998
+    },
+    {
+     "w": "is",
+     "start": 115.24,
+     "end": 116.16,
+     "p": 0.993
+    },
+    {
+     "w": "needed",
+     "start": 116.16,
+     "end": 116.58,
+     "p": 0.997
+    },
+    {
+     "w": "at",
+     "start": 116.58,
+     "end": 116.82,
+     "p": 0.997
+    },
+    {
+     "w": "the",
+     "start": 116.82,
+     "end": 116.96,
+     "p": 0.999
+    },
+    {
+     "w": "front",
+     "start": 116.96,
+     "end": 117.26,
+     "p": 0.989
+    }
+   ]
+  },
+  {
+   "start": 118.44,
+   "end": 119.98,
+   "text": "Thank you.",
+   "no_speech_prob": 0.83,
+   "avg_logprob": -0.262,
+   "words": [
+    {
+     "w": "Thank",
+     "start": 118.44,
+     "end": 119.98,
+     "p": 0.208
+    },
+    {
+     "w": "you.",
+     "start": 119.98,
+     "end": 119.98,
+     "p": 0.999
+    }
+   ]
+  }
+ ],
+ "span_wer": 0.0
+}
