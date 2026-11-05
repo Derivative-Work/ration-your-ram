@@ -1,0 +1,1 @@
+{"run_id": "new/verse1/20261104-225701", "box": "new", "section": "verse1", "kind": "batch", "status": "ok", "error": null, "seeds": [512274738, 1279414681, 1390625691, 616236274], "wall_s": 73.42, "generate_s": 14.74, "dry_run": false, "worker_started_at": "2026-11-04T22:57:04.172-05:00", "worker_ended_at": "2026-11-04T22:58:17.596-05:00"}

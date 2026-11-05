@@ -1,3 +1,25 @@
+# Large files: excluded from git, listed in MANIFEST.sha256 (scripts/manifest.sh).
+*.flac
+*.wav
+*.mp3
+*.mp4
+*.mov
+*.mkv
+*.webm
+*.safetensors
+*.pt
+*.ckpt
+
+# Scratch run folders: dry runs (scripts/gen.py --dry-run) and harness tests.
+runs_dry/
+runs_test/
+
+# Puppeteer page dumps (regenerate with scripts/fetch_share.mjs)
+docs/planning_chat/*.html
+docs/planning_chat/*.txt
+
 __pycache__/
 *.pyc
 .venv/
+node_modules/
+out/

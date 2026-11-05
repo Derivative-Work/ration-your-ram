@@ -1,0 +1,8 @@
+{
+  "name": "ration-your-ram",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "puppeteer": "^24.43.1"
+  }
+}

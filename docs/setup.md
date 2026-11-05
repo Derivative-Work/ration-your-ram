@@ -40,7 +40,8 @@ A DTCWT forward pass on the GPU runs, so the wavelet correction is live.
 
 Known differences on the old box:
 
-- torchao 0.16 skips its C++ extensions on torch 2.14, so torchao quantization isn't available there.
+- torchao 0.16 skips its C++ extensions on torch 2.14 and falls back to Python. ACE-Step's own `w8a8_dynamic` and `int8_weight_only` configs still quantize and run a toy MLP on the 970, so this mismatch shouldn't cause a failure that the hardware wouldn't.
+- ACE-Step's defaults for the 970 are tier1: no LM, full CPU offload (`offload_to_cpu` + `offload_dit_to_cpu`), `w8a8_dynamic`, batch 1. On the 5090 they're tier unlimited: LM on vllm, no offload, no quantization. `scripts/worker.py` resolves both from ACE-Step's own code each run.
 - bitsandbytes isn't installed on either box.
 
 ## Logging

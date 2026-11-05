@@ -1,0 +1,423 @@
+#!/usr/bin/env python3
+"""Run harness: generate a section on the old box (GTX 970, over SSH) or the new box (RTX 5090, here).
+
+    scripts/gen.py run old intro            # old box: one run per section, first output only
+    scripts/gen.py run new verse1           # new box: one batch of [takes].new seeds
+    scripts/gen.py run new verse1 --more    # another batch, only if takes.json asks for more takes
+    scripts/gen.py repaint <request id>     # new box, only for a repaint requested in takes.json
+    scripts/gen.py status                   # what has run so far
+    scripts/gen.py run old intro --dry-run  # resolve and print everything, load no models (runs_dry/)
+
+Every run, on either box, logs both GPUs (nvidia-smi, 1 s) and the UPS (scripts/ups_log.py, 1 s) from a few
+seconds before the worker starts until a few seconds after it ends. A run folder holds:
+    run.json            what ran, when, where, the guards it passed, energy/peak summaries
+    config.toml         the exact config used (sha256 in run.json)
+    result.json         the worker's own record: runtime settings, versions, timings, seeds, error if any
+    worker.log          everything the worker printed (what the terminal showed)
+    gpu_old.csv gpu_new.csv ups.csv
+    take-<n>_seed-<seed>.flac, raw/
+The harness never retries, never changes settings after a failure and never picks a take. Choices come only
+from takes.json, which only the review page writes.
+"""
+import argparse
+import csv
+import datetime as dt
+import hashlib
+import json
+import os
+import secrets
+import shlex
+import shutil
+import signal
+import subprocess
+import sys
+import time
+import tomllib
+from pathlib import Path
+
+REPO = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(REPO / "scripts"))
+from worker import build_lyrics  # noqa: E402  (stdlib-only part of the worker)
+
+OLD_HOST = "kepler"
+REMOTE_REPO = "~/Projects/ration-your-ram"
+ACESTEP = "~/Code/ACE-Step-1.5"
+NVSMI = ["nvidia-smi", "--query-gpu=timestamp,utilization.gpu,memory.used,power.draw", "--format=csv", "-l", "1"]
+LEAD_S = 3.0  # logging before the worker starts and after it ends
+
+
+def now():
+    return dt.datetime.now().astimezone()
+
+
+def iso(t):
+    return t.isoformat(timespec="milliseconds")
+
+
+def sha256(path):
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+def load_config(path):
+    with open(path, "rb") as f:
+        return tomllib.load(f)
+
+
+def load_takes(runs_dir):
+    p = takes_path(runs_dir)
+    return json.loads(p.read_text()) if p.exists() else {"sections": {}}
+
+
+def takes_path(runs_dir):
+    return Path(runs_dir).parent / "takes.json" if Path(runs_dir).name == "runs" else Path(runs_dir) / "takes.json"
+
+
+def section_runs(runs_dir, box, section):
+    d = Path(runs_dir) / box / section
+    out = []
+    for rd in sorted(d.glob("*")) if d.exists() else []:
+        rj = rd / "run.json"
+        if rj.exists():
+            out.append((rd, json.loads(rj.read_text())))
+    return out
+
+
+def say(msg=""):
+    print(msg, flush=True)
+
+
+# ---- logging subprocesses ---------------------------------------------------
+
+class Loggers:
+    def __init__(self, run_dir):
+        self.procs = []
+        self.files = []
+        self.run_dir = run_dir
+
+    def start(self):
+        self._start(NVSMI, "gpu_new.csv")
+        self._start(["ssh", "-o", "BatchMode=yes", OLD_HOST, "exec " + shlex.join(NVSMI)], "gpu_old.csv")
+        self._start([sys.executable, str(REPO / "scripts/ups_log.py")], "ups.csv")
+
+    def _start(self, cmd, name):
+        f = open(self.run_dir / name, "wb")
+        self.files.append(f)
+        self.procs.append(subprocess.Popen(cmd, stdout=f, stderr=subprocess.DEVNULL, stdin=subprocess.DEVNULL,
+                                           start_new_session=True))
+
+    def stop(self):
+        for p in self.procs:
+            try:
+                os.killpg(p.pid, signal.SIGTERM)
+            except ProcessLookupError:
+                pass
+        for p in self.procs:
+            try:
+                p.wait(timeout=5)
+            except subprocess.TimeoutExpired:
+                os.killpg(p.pid, signal.SIGKILL)
+        for f in self.files:
+            f.close()
+
+
+# ---- energy / peaks from the logs -------------------------------------------
+
+def _gpu_rows(path):
+    rows = []
+    try:
+        with open(path, newline="") as f:
+            for r in csv.reader(f):
+                if len(r) < 4 or r[0].startswith("timestamp"):
+                    continue
+                try:
+                    t = dt.datetime.strptime(r[0].strip(), "%Y/%m/%d %H:%M:%S.%f").astimezone()
+                    rows.append((t, float(r[1].split()[0]), float(r[2].split()[0]), float(r[3].split()[0])))
+                except (ValueError, IndexError):
+                    continue
+    except FileNotFoundError:
+        pass
+    return rows  # (time, util %, mem MiB, power W)
+
+
+def _ups_rows(path):
+    rows = []
+    try:
+        with open(path, newline="") as f:
+            for r in csv.DictReader(f):
+                if r.get("error") or not r.get("power_w"):
+                    continue
+                rows.append((dt.datetime.fromisoformat(r["timestamp"]), float(r["power_w"]), r["status"]))
+    except FileNotFoundError:
+        pass
+    return rows
+
+
+def _wh(samples, t0, t1):
+    """Trapezoid energy in Wh of (time, watts) samples within [t0, t1]."""
+    pts = [(t, w) for t, w in samples if t0 <= t <= t1]
+    e = sum((b[0] - a[0]).total_seconds() * (a[1] + b[1]) / 2 for a, b in zip(pts, pts[1:]))
+    return round(e / 3600, 3), len(pts)
+
+
+def summarize(run_dir, box, t0, t1):
+    out = {"window": [iso(t0), iso(t1)]}
+    for b in ("old", "new"):
+        rows = _gpu_rows(run_dir / f"gpu_{b}.csv")
+        win = [r for r in rows if t0 <= r[0] <= t1]
+        wh, n = _wh([(r[0], r[3]) for r in rows], t0, t1)
+        out[f"gpu_{b}"] = {"energy_wh": wh, "samples": n,
+                           "peak_power_w": max((r[3] for r in win), default=None),
+                           "peak_mem_mib": max((r[2] for r in win), default=None),
+                           "peak_util_pct": max((r[1] for r in win), default=None)}
+    ups = _ups_rows(run_dir / "ups.csv")
+    win = [r for r in ups if t0 <= r[0] <= t1]
+    wh, n = _wh([(r[0], r[1]) for r in ups], t0, t1)
+    out["ups"] = {"energy_wh": wh, "samples": n, "peak_power_w": max((r[1] for r in win), default=None),
+                  "statuses": sorted({r[2] for r in win})}
+    return out
+
+
+# ---- running the worker -----------------------------------------------------
+
+def stream(cmd, log_path):
+    """Run cmd, copying its output byte-for-byte to the terminal and the log (progress bars included)."""
+    with open(log_path, "ab") as log:
+        p = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL)
+        try:
+            while True:
+                chunk = p.stdout.read1(4096)
+                if not chunk:
+                    break
+                sys.stdout.buffer.write(chunk)
+                sys.stdout.buffer.flush()
+                log.write(chunk)
+                log.flush()
+        except KeyboardInterrupt:
+            p.send_signal(signal.SIGINT)
+            p.wait()
+            raise
+        return p.wait()
+
+
+def worker_cmd(box, cfg_path, section, seeds, out_dir, dry_run, extra=()):
+    args = ["--config", cfg_path, "--box", box, "--section", section,
+            "--seeds", ",".join(map(str, seeds)), "--out", out_dir, *extra]
+    if dry_run:
+        args.append("--dry-run")
+    if box == "new":
+        home = os.path.expanduser
+        return ["bash", "-c", f"cd {home(ACESTEP)} && PYTHONUNBUFFERED=1 exec .venv/bin/python "
+                + shlex.join([str(REPO / "scripts/worker.py"), *args])]
+    remote = (f"cd {ACESTEP} && PYTHONUNBUFFERED=1 exec .venv/bin/python {REMOTE_REPO}/scripts/worker.py "
+              + " ".join(a if a.startswith("~") else shlex.quote(a) for a in args))
+    # -tt so Ctrl-C reaches the remote worker; output still streams.
+    return ["ssh", "-tt", "-o", "BatchMode=yes", OLD_HOST, remote]
+
+
+def sync_to_old(cfg_path):
+    """Put this exact config and worker on the old box and check they match byte for byte."""
+    rel_cfg = Path(cfg_path).resolve().relative_to(REPO)
+    for rel in (rel_cfg, Path("scripts/worker.py")):
+        subprocess.run(["ssh", "-o", "BatchMode=yes", OLD_HOST, f"mkdir -p {REMOTE_REPO}/{rel.parent}"], check=True)
+        subprocess.run(["scp", "-q", str(REPO / rel), f"{OLD_HOST}:{REMOTE_REPO}/{rel}"], check=True)
+        remote = subprocess.run(["ssh", "-o", "BatchMode=yes", OLD_HOST, f"sha256sum {REMOTE_REPO}/{rel}"],
+                                check=True, capture_output=True, text=True).stdout.split()[0]
+        if remote != sha256(REPO / rel):
+            raise SystemExit(f"{rel} differs on {OLD_HOST} after copy")
+    return f"{REMOTE_REPO}/{rel_cfg}"
+
+
+def do_run(args, box, section_id, seeds, kind, guard, extra_worker=(), fulfills=None, src_take=None):
+    cfg_path = Path(args.config).resolve()
+    stamp = now().strftime("%Y%m%d-%H%M%S")
+    run_dir = Path(args.runs_dir) / box / section_id / (stamp + ("-repaint" if kind == "repaint" else ""))
+    run_dir.mkdir(parents=True)
+    shutil.copy2(cfg_path, run_dir / "config.toml")
+    cfg_sha = sha256(cfg_path)
+    run = {"run_id": str(run_dir.relative_to(args.runs_dir)), "box": box, "section": section_id, "kind": kind,
+           "seeds": seeds, "config": str(cfg_path.relative_to(REPO)), "config_sha256": cfg_sha,
+           "dry_run": args.dry_run, "guard": guard, "fulfills": fulfills, "src_take": src_take, "command": sys.argv,
+           "created_at": iso(now())}
+    (run_dir / "run.json").write_text(json.dumps(run, indent=2))
+
+    cfg = load_config(cfg_path)
+    model = cfg["models"][box]
+    say("=" * 78)
+    say(f"RATION YOUR RAM   {box.upper()} BOX ({'GTX 970, ' + OLD_HOST if box == 'old' else 'RTX 5090, this machine'})")
+    say(f"section   {section_id}    {kind}    takes {len(seeds)}    seeds {seeds}")
+    say(f"config    {run['config']}  sha256 {cfg_sha[:16]}")
+    say(f"model     {model}")
+    say(f"run dir   {run_dir.relative_to(REPO)}")
+    say(f"guard     {guard}")
+    say("=" * 78)
+
+    if box == "old":
+        remote_cfg = sync_to_old(cfg_path)
+        out_dir = f"{REMOTE_REPO}/{run_dir.relative_to(REPO)}"
+        cmd = worker_cmd(box, remote_cfg, section_id, seeds, out_dir, args.dry_run, extra_worker)
+    else:
+        cmd = worker_cmd(box, str(cfg_path), section_id, seeds, str(run_dir), args.dry_run, extra_worker)
+    (run_dir / "worker.log").write_bytes(b"")
+
+    run["worker_started_at"] = run["worker_ended_at"] = iso(now())
+    logs = Loggers(run_dir)
+    logs.start()
+    rc = None
+    try:
+        time.sleep(LEAD_S)
+        run["worker_started_at"] = iso(now())
+        rc = stream(cmd, run_dir / "worker.log")
+        run["worker_ended_at"] = iso(now())
+        time.sleep(LEAD_S)
+    except KeyboardInterrupt:
+        run["worker_ended_at"] = iso(now())
+        run["interrupted"] = True
+        say("\n[interrupted]")
+    finally:
+        logs.stop()
+        run["worker_exit_code"] = rc
+        if box == "old":
+            r = subprocess.run(["rsync", "-a", f"{OLD_HOST}:{out_dir}/", f"{run_dir}/"])
+            run["fetched_from_old"] = r.returncode == 0
+        res_p = run_dir / "result.json"
+        res = json.loads(res_p.read_text()) if res_p.exists() else {}
+        run["status"] = res.get("status", "no_result")
+        run["error"] = res.get("error")
+        t0 = dt.datetime.fromisoformat(run["worker_started_at"])
+        t1 = dt.datetime.fromisoformat(run["worker_ended_at"])
+        run["wall_s"] = round((t1 - t0).total_seconds(), 2)
+        run["generate_s"] = res.get("generate_s")
+        run["energy_worker"] = summarize(run_dir, box, t0, t1)
+        if res.get("generate_started_at") and res.get("generate_ended_at"):
+            run["energy_generate"] = summarize(run_dir, box, dt.datetime.fromisoformat(res["generate_started_at"]),
+                                               dt.datetime.fromisoformat(res["generate_ended_at"]))
+        run["takes"] = res.get("takes", [])
+        run["finished_at"] = iso(now())
+        (run_dir / "run.json").write_text(json.dumps(run, indent=2))
+        with open(Path(args.runs_dir) / "runs.jsonl", "a") as f:
+            f.write(json.dumps({k: run.get(k) for k in ("run_id", "box", "section", "kind", "status", "error",
+                                                        "seeds", "wall_s", "generate_s", "dry_run",
+                                                        "worker_started_at", "worker_ended_at")}) + "\n")
+        e = run["energy_worker"]
+        g = e[f"gpu_{box}"]
+        say("=" * 78)
+        say(f"{run['status'].upper()}   {run['run_id']}   wall {run['wall_s']} s   generate {run['generate_s']} s")
+        if run["error"]:
+            say(f"error     {run['error']}")
+        say(f"GPU ({box})  {g['energy_wh']} Wh   peak {g['peak_power_w']} W   peak mem {g['peak_mem_mib']} MiB")
+        say(f"UPS       {e['ups']['energy_wh']} Wh   peak {e['ups']['peak_power_w']} W   {' '.join(e['ups']['statuses'])}")
+        say("=" * 78)
+    return 0 if run["status"] in ("ok", "dry_run") else 1
+
+
+# ---- commands ---------------------------------------------------------------
+
+def get_section(cfg, section_id, box):
+    sec = next((s for s in cfg["sections"] if s["id"] == section_id), None)
+    if sec is None:
+        raise SystemExit(f"no section {section_id!r}; sections: {', '.join(s['id'] for s in cfg['sections'])}")
+    if box not in sec.get("boxes", []):
+        raise SystemExit(f"section {section_id!r} is not generated on the {box} box (boxes = {sec.get('boxes')})")
+    if sec.get("hold"):
+        raise SystemExit(f"section {section_id!r} is on hold: {sec['hold']}")
+    build_lyrics(cfg, sec)  # raises on unfilled placeholders
+    return sec
+
+
+def cmd_run(args):
+    cfg = load_config(args.config)
+    get_section(cfg, args.section, args.box)
+    prior = [r for _, r in section_runs(args.runs_dir, args.box, args.section)
+             if r.get("kind") == "batch" and not r.get("dry_run")]
+    if args.box == "old":
+        if args.more:
+            raise SystemExit("--more is for the new box; the old box gets one run per section")
+        if prior and not args.user_approved:
+            raise SystemExit(f"old box already ran {args.section!r} ({prior[0]['run_id']}). First output only: no "
+                             "retries unless the user says so (--user-approved \"<their words>\").")
+        guard = "first run of this section" if not prior else f"user approved: {args.user_approved}"
+        n = int(cfg["takes"]["old"])
+        fulfills = None
+    else:
+        fulfills = None
+        if args.more and not prior:
+            raise SystemExit(f"--more: there is no first batch for {args.section!r} yet")
+        if prior and not args.user_approved:
+            if not args.more:
+                raise SystemExit(f"new box already has a batch for {args.section!r}. Another batch needs a "
+                                 "more-takes request in the review page (then: --more).")
+            req = load_takes(args.runs_dir).get("sections", {}).get(args.section, {}).get("more_takes")
+            done = {r.get("fulfills") for _, r in section_runs(args.runs_dir, "new", args.section)}
+            if not req or req.get("id") in done:
+                raise SystemExit(f"no open more-takes request for {args.section!r} in takes.json")
+            n, fulfills = int(req.get("count", cfg["takes"]["new"])), req["id"]
+            guard = f"more-takes request {req['id']} from takes.json"
+        else:
+            n = int(cfg["takes"]["new"])
+            guard = "first batch" if not prior else f"user approved: {args.user_approved}"
+    seeds = [secrets.randbelow(2**31 - 1) + 1 for _ in range(n)]
+    return do_run(args, args.box, args.section, seeds, "batch", guard, fulfills=fulfills)
+
+
+def cmd_repaint(args):
+    cfg = load_config(args.config)
+    takes = load_takes(args.runs_dir)
+    found = None
+    for sec_id, sec in takes.get("sections", {}).items():
+        for rq in sec.get("repaints", []):
+            if rq.get("id") == args.request:
+                found = (sec_id, rq)
+    if not found:
+        raise SystemExit(f"no repaint request {args.request!r} in takes.json")
+    sec_id, rq = found
+    done = {r.get("fulfills") for _, r in section_runs(args.runs_dir, "new", sec_id)}
+    if rq["id"] in done:
+        raise SystemExit(f"repaint request {rq['id']} has already been run")
+    get_section(cfg, sec_id, "new")
+    src = Path(args.runs_dir) / rq["take"]
+    if not src.exists():
+        raise SystemExit(f"take {src} not found")
+    seeds = [secrets.randbelow(2**31 - 1) + 1 for _ in range(int(rq.get("count", 1)))]
+    extra = ["--src-audio", str(src.resolve()), "--repaint-start", str(rq["start"]), "--repaint-end", str(rq["end"])]
+    return do_run(args, "new", sec_id, seeds, "repaint", f"repaint request {rq['id']}: {rq.get('note', '')}",
+                  extra_worker=extra, fulfills=rq["id"], src_take=rq["take"])
+
+
+def cmd_status(args):
+    cfg = load_config(args.config)
+    say(f"{'section':18} {'boxes':10} {'old':28} new")
+    for s in cfg["sections"]:
+        cells = []
+        for box in ("old", "new"):
+            rs = [r for _, r in section_runs(args.runs_dir, box, s["id"])]
+            cells.append(", ".join(f"{r.get('status', '?')}({len(r.get('takes', []))})" for r in rs) or
+                         ("—" if box in s.get("boxes", []) else ""))
+        flag = " HOLD" if s.get("hold") else ""
+        say(f"{s['id']:18} {','.join(s.get('boxes', [])):10} {cells[0]:28} {cells[1]}{flag}")
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--config", default=str(REPO / "config/song.toml"))
+    ap.add_argument("--runs-dir", help="default: runs/ (runs_dry/ with --dry-run)")
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    r = sub.add_parser("run")
+    r.add_argument("box", choices=["old", "new"])
+    r.add_argument("section")
+    r.add_argument("--more", action="store_true", help="new box: run the open more-takes request")
+    r.add_argument("--user-approved", metavar="QUOTE", help="the user's words authorizing a re-run")
+    r.add_argument("--dry-run", action="store_true")
+    p = sub.add_parser("repaint")
+    p.add_argument("request")
+    p.add_argument("--dry-run", action="store_true")
+    s = sub.add_parser("status")
+    s.set_defaults(dry_run=False)
+    args = ap.parse_args()
+    if args.runs_dir is None:
+        args.runs_dir = str(REPO / ("runs_dry" if getattr(args, "dry_run", False) else "runs"))
+    Path(args.runs_dir).mkdir(exist_ok=True)
+    sys.exit({"run": cmd_run, "repaint": cmd_repaint, "status": cmd_status}[args.cmd](args) or 0)
+
+
+if __name__ == "__main__":
+    main()

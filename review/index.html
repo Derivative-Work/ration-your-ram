@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Take Review — Ration Your RAM</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #f3ead3; --paper: #fbf6e8; --ink: #1d1a14; --buff: #d8c39a; --buff-dark: #b59c6c;
+    --red: #b3261e; --muted: #6b6250; --line: #cdb88c;
+    --head: "Oswald", "Arial Narrow", sans-serif; --type: "Courier Prime", "Courier New", monospace;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--cream); color: var(--ink); font: 15px/1.45 var(--type); }
+  header { background: var(--ink); color: var(--cream); padding: 18px 24px 14px; border-bottom: 6px solid var(--red); }
+  header h1 { margin: 0; font: 700 34px/1 var(--head); letter-spacing: .06em; text-transform: uppercase; }
+  header p { margin: 6px 0 0; color: var(--buff); }
+  main { max-width: 1400px; margin: 0 auto; padding: 20px 24px 60px; }
+  .summary { display: flex; gap: 24px; flex-wrap: wrap; margin-bottom: 18px; }
+  .summary b { font: 700 22px var(--head); }
+  section.sec { background: var(--paper); border: 2px solid var(--ink); margin: 0 0 22px; }
+  .sec-head { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; padding: 10px 14px;
+              background: var(--buff); border-bottom: 2px solid var(--ink); }
+  .sec-head h2 { margin: 0; font: 700 22px var(--head); text-transform: uppercase; letter-spacing: .04em; }
+  .sec-head .tag { color: var(--ink); }
+  .badge { font: 700 12px var(--type); padding: 1px 7px; border: 1.5px solid currentColor; text-transform: uppercase; }
+  .badge.red { color: var(--red); }
+  .badge.dim { color: var(--muted); }
+  .sec-body { display: grid; grid-template-columns: minmax(260px, 1fr) 3fr; }
+  .col { padding: 12px 14px; min-width: 0; }
+  .col + .col { border-left: 2px dashed var(--line); }
+  .col h3 { margin: 0 0 8px; font: 500 15px var(--head); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  details.lyrics { padding: 6px 14px; border-bottom: 1px solid var(--line); }
+  details.lyrics pre { white-space: pre-wrap; margin: 6px 0; font: 14px/1.5 var(--type); }
+  .note { color: var(--muted); font-size: 13px; padding: 6px 14px 0; }
+  .batch { border-top: 1px solid var(--line); padding-top: 10px; margin-top: 10px; }
+  .batch:first-of-type { border-top: 0; margin-top: 0; padding-top: 0; }
+  .meta { font-size: 13px; color: var(--muted); margin-bottom: 8px; }
+  .meta span { margin-right: 14px; white-space: nowrap; }
+  .takes { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; }
+  .take { position: relative; border: 1.5px solid var(--ink); background: #fffdf6; padding: 8px; }
+  .take.chosen { outline: 4px solid var(--red); outline-offset: -1px; }
+  .take.rejected { opacity: .45; }
+  .take .stamp { position: absolute; top: 6px; right: 8px; transform: rotate(-6deg); color: var(--red);
+                 border: 2.5px solid var(--red); font: 700 14px var(--head); padding: 0 6px; letter-spacing: .1em; background: #fffdf6; }
+  .take.rejected .stamp { color: var(--ink); border-color: var(--ink); }
+  canvas.wave { width: 100%; height: 64px; display: block; background: var(--cream); cursor: pointer; border: 1px solid var(--line); }
+  audio { width: 100%; height: 32px; margin-top: 6px; }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 6px; }
+  button { font: 700 13px var(--type); background: var(--paper); color: var(--ink); border: 1.5px solid var(--ink);
+           padding: 4px 10px; cursor: pointer; text-transform: uppercase; }
+  button:hover { background: var(--buff); }
+  button.primary { background: var(--ink); color: var(--cream); }
+  button.primary:hover { background: var(--red); border-color: var(--red); }
+  input, textarea { font: 13px var(--type); background: #fffdf6; border: 1px solid var(--buff-dark); padding: 3px 6px; color: var(--ink); }
+  input.num { width: 70px; }
+  input.wide { flex: 1; min-width: 140px; }
+  .locked { font: 700 12px var(--type); color: var(--ink); background: var(--buff); padding: 1px 7px; }
+  .error { color: var(--red); font-size: 13px; white-space: pre-wrap; word-break: break-word; margin: 6px 0; }
+  .requests { margin-top: 10px; font-size: 13px; }
+  .requests li { margin: 3px 0; }
+  .empty { color: var(--muted); font-style: italic; }
+  .repaint-form { display: none; margin-top: 6px; padding: 6px; border: 1px dashed var(--buff-dark); }
+  .repaint-form.open { display: block; }
+  #toast { position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); background: var(--ink); color: var(--cream);
+           padding: 8px 16px; border-left: 6px solid var(--red); display: none; }
+  @media (max-width: 800px) { .sec-body { grid-template-columns: 1fr; } .col + .col { border-left: 0; border-top: 2px dashed var(--line); } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Ration Your RAM · Take Review</h1>
+  <p>Every take is chosen here, by hand. Choices save to takes.json; the harness only reads it.</p>
+</header>
+<main>
+  <div class="summary" id="summary"></div>
+  <div id="sections"></div>
+</main>
+<div id="toast"></div>
+<script>
+const $ = (s, el = document) => el.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fmt = (v, unit, d = 1) => v == null ? "—" : `${Number(v).toFixed(d)} ${unit}`;
+let state = null, lastJson = "";
+const openDetails = new Set();
+const peaksCache = new Map();
+let audioCtx = null;
+
+function toast(msg) {
+  const t = $("#toast"); t.textContent = msg; t.style.display = "block";
+  clearTimeout(toast.h); toast.h = setTimeout(() => t.style.display = "none", 3500);
+}
+
+async function act(body) {
+  const r = await fetch("/api/action", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(body)});
+  const j = await r.json();
+  if (!j.ok) { toast("Not saved: " + j.error); return false; }
+  state.choices = j.choices; lastJson = ""; render(); toast("Saved to takes.json");
+  return true;
+}
+
+function secChoices(id) {
+  return (state.choices.sections || {})[id] || {chosen: null, rejected: [], notes: {}, more_takes: null, repaints: []};
+}
+
+function fulfilled(sec, reqId) {
+  for (const box of ["new"]) for (const r of sec.runs[box]) if (r.fulfills === reqId) return r;
+  return null;
+}
+
+function runMeta(r, box) {
+  const kind = r.kind === "repaint" ? `REPAINT of ${esc((r.src_take || "").split("/").pop())}` : "BATCH";
+  return `<div class="meta"><span><b>${kind}</b> ${esc(r.run_id)}</span>
+    <span>model ${esc(r.model || "—")}</span>
+    <span>generate ${fmt(r.generate_s, "s")}</span><span>wall ${fmt(r.wall_s, "s")}</span>
+    <span>GPU ${fmt(r.gpu_wh, "Wh", 2)} (peak ${fmt(r.gpu_peak_w, "W", 0)})</span>
+    <span>UPS ${fmt(r.ups_wh, "Wh", 2)} (peak ${fmt(r.ups_peak_w, "W", 0)})</span>
+    ${r.status !== "ok" ? `<span class="badge red">${esc(r.status)}</span>` : ""}</div>
+    ${r.error ? `<div class="error">${esc(r.error)}</div>` : ""}`;
+}
+
+function takeCard(t, r, sec, ch, locked) {
+  const chosen = ch.chosen === t.id, rejected = (ch.rejected || []).includes(t.id);
+  const note = (ch.notes || {})[t.id] || "";
+  const stamp = locked ? "" : chosen ? `<div class="stamp">CHOSEN</div>` : rejected ? `<div class="stamp">REJECTED</div>` : "";
+  const controls = locked ? `<div class="row"><span class="locked">FIRST OUTPUT · LOCKED</span><span>seed ${esc(t.seed)}</span></div>` : `
+    <div class="row">
+      <span>take ${esc(t.n)} · seed ${esc(t.seed)}</span>
+      ${chosen ? `<button data-a="unchoose">Unchoose</button>` : `<button class="primary" data-a="choose">Choose</button>`}
+      ${rejected ? `<button data-a="unreject">Unreject</button>` : `<button data-a="reject">Reject</button>`}
+      <button data-a="toggle-repaint">Repaint…</button>
+    </div>
+    <div class="row"><input class="wide" data-f="note" placeholder="note (saves when you leave the field)" value="${esc(note)}"></div>
+    <div class="repaint-form">
+      <div class="row">from <input class="num" data-f="start" type="number" step="0.1" min="0"> to
+        <input class="num" data-f="end" type="number" step="0.1" min="0"> s <small>(or drag across the waveform)</small></div>
+      <div class="row"><input class="wide" data-f="rnote" placeholder="what to fix (required)">
+        <button class="primary" data-a="repaint">Request repaint</button></div>
+    </div>`;
+  return `<div class="take ${chosen ? "chosen" : ""} ${rejected ? "rejected" : ""}" data-take="${esc(t.id)}" data-sec="${esc(sec.id)}">
+    ${stamp}<canvas class="wave" data-url="${esc(t.url)}"></canvas>
+    <audio controls preload="metadata" src="${esc(t.url)}"></audio>${controls}</div>`;
+}
+
+function render() {
+  const secs = state.sections;
+  const newSecs = secs.filter(s => s.boxes.includes("new"));
+  const nChosen = newSecs.filter(s => secChoices(s.id).chosen).length;
+  const nTakes = secs.reduce((a, s) => a + s.runs.new.reduce((b, r) => b + r.takes.length, 0), 0);
+  const nRepaint = secs.reduce((a, s) => a + s.runs.new.filter(r => r.kind === "repaint").length, 0);
+  $("#summary").innerHTML = `<div><b>${nChosen} / ${newSecs.length}</b> sections chosen</div>
+    <div><b>${nTakes}</b> new-box takes generated</div><div><b>${nRepaint}</b> repaints</div>
+    <div class="meta">updated ${esc(state.now)}</div>`;
+
+  $("#sections").innerHTML = secs.map(sec => {
+    const ch = secChoices(sec.id);
+    const oldCol = sec.boxes.includes("old") ? (sec.runs.old.length ? sec.runs.old.map(r =>
+        `<div class="batch">${runMeta(r, "old")}<div class="takes">${r.takes.map(t => takeCard(t, r, sec, ch, true)).join("")}</div></div>`).join("")
+      : `<div class="empty">not run yet</div>`) : `<div class="empty">not generated on the old box</div>`;
+    const mt = ch.more_takes, mtDone = mt && fulfilled(sec, mt.id);
+    const reqs = [
+      mt ? `<li>More takes (${mt.count})${mt.note ? ": " + esc(mt.note) : ""} — ${mtDone ? "done, " + esc(mtDone.run_id) :
+           `<b>requested</b> ${esc(mt.requested_at)} <button data-a="cancel-more">Cancel</button>`}</li>` : "",
+      ...(ch.repaints || []).map(rp => { const d = fulfilled(sec, rp.id); return `<li>Repaint ${esc(rp.id)} of
+        ${esc(rp.take.split("/").pop())} ${rp.start}–${rp.end} s: “${esc(rp.note)}” — ${d ? "done, " + esc(d.run_id) :
+        `<b>requested</b> <button data-a="cancel-repaint" data-id="${esc(rp.id)}">Cancel</button>`}</li>`; })
+    ].join("");
+    const newCol = sec.boxes.includes("new") ? `
+      ${sec.runs.new.length ? sec.runs.new.map(r => `<div class="batch">${runMeta(r, "new")}
+        <div class="takes">${r.takes.map(t => takeCard(t, r, sec, ch, false)).join("")}</div></div>`).join("")
+        : `<div class="empty">no batch yet</div>`}
+      <div class="row" style="margin-top:12px">
+        <button data-a="more">Ask for more takes</button> <input class="num" data-f="count" type="number" min="1" max="8" value="${state.takes_per_batch}">
+        <input class="wide" data-f="mtnote" placeholder="optional note">
+      </div>
+      ${reqs ? `<ul class="requests">${reqs}</ul>` : ""}` : `<div class="empty">not generated on the new box</div>`;
+    return `<section class="sec" data-sec="${esc(sec.id)}">
+      <div class="sec-head"><h2>${esc(sec.id.replace(/_/g, " "))}</h2><span class="tag">${esc(sec.tag)}</span>
+        ${sec.hold ? `<span class="badge red">on hold</span>` : ""}
+        ${ch.chosen ? `<span class="badge red">chosen: ${esc(ch.chosen.split("/").slice(2).join("/"))}</span>` : ""}</div>
+      ${sec.note || sec.hold ? `<div class="note">${esc(sec.note || "")} ${sec.hold ? "Hold: " + esc(sec.hold) : ""}</div>` : ""}
+      <details class="lyrics" data-id="${esc(sec.id)}" ${openDetails.has(sec.id) ? "open" : ""}><summary>Lyrics</summary><pre>${esc(sec.lyrics)}</pre></details>
+      <div class="sec-body"><div class="col"><h3>Old box · GTX 970</h3>${oldCol}</div>
+        <div class="col"><h3>New box · RTX 5090</h3>${newCol}</div></div>
+    </section>`;
+  }).join("");
+  document.querySelectorAll("canvas.wave").forEach(setupWave);
+}
+
+// ---- waveforms -------------------------------------------------------------
+async function peaks(url, n) {
+  const key = url + "|" + n;
+  if (peaksCache.has(key)) return peaksCache.get(key);
+  const p = (async () => {
+    audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+    const buf = await audioCtx.decodeAudioData(await (await fetch(url)).arrayBuffer());
+    const chans = [...Array(buf.numberOfChannels).keys()].map(i => buf.getChannelData(i));
+    const step = Math.max(1, Math.floor(buf.length / n)), out = new Float32Array(n);
+    for (let i = 0; i < n; i++) {
+      let m = 0;
+      for (const c of chans) for (let j = i * step, e = Math.min(c.length, j + step); j < e; j++) { const v = Math.abs(c[j]); if (v > m) m = v; }
+      out[i] = m;
+    }
+    return {out, duration: buf.duration};
+  })();
+  peaksCache.set(key, p);
+  return p;
+}
+
+function setupWave(cv) {
+  const card = cv.closest(".take"), audio = $("audio", card);
+  const W = cv.clientWidth * devicePixelRatio, H = cv.clientHeight * devicePixelRatio;
+  cv.width = W; cv.height = H;
+  const ctx = cv.getContext("2d");
+  let data = null, sel = null, drag = null;
+  const draw = () => {
+    ctx.clearRect(0, 0, W, H);
+    if (!data) { ctx.fillStyle = "#6b6250"; ctx.font = `${12 * devicePixelRatio}px Courier Prime, monospace`; ctx.fillText("loading waveform…", 8, H / 2); return; }
+    const {out, duration} = data;
+    if (sel) { ctx.fillStyle = "rgba(179,38,30,.18)"; ctx.fillRect(sel[0] / duration * W, 0, (sel[1] - sel[0]) / duration * W, H); }
+    const played = audio.currentTime / duration * W;
+    for (let x = 0; x < out.length; x++) {
+      const h = Math.max(1, out[x] * (H - 4));
+      ctx.fillStyle = x < played ? "#b3261e" : "#1d1a14";
+      ctx.fillRect(x, (H - h) / 2, 1, h);
+    }
+  };
+  draw();
+  peaks(cv.dataset.url, Math.max(1, Math.floor(W))).then(d => { data = d; draw(); }).catch(() => {
+    ctx.fillStyle = "#b3261e"; ctx.fillText("couldn't decode audio", 8, H / 2); });
+  const tAt = e => { const r = cv.getBoundingClientRect(); return Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) * (data ? data.duration : 0); };
+  cv.addEventListener("mousedown", e => { drag = {x: e.clientX, t: tAt(e)}; });
+  window.addEventListener("mousemove", e => { if (drag && Math.abs(e.clientX - drag.x) > 5 && data) { const t = tAt(e); sel = [Math.min(drag.t, t), Math.max(drag.t, t)]; draw(); } });
+  window.addEventListener("mouseup", e => {
+    if (!drag) return;
+    if (Math.abs(e.clientX - drag.x) <= 5) { if (data) { audio.currentTime = tAt(e); audio.play(); } }
+    else if (sel && !card.closest(".col").querySelector("h3").textContent.startsWith("Old")) {
+      const f = $(".repaint-form", card); if (f) { f.classList.add("open"); $("[data-f=start]", f).value = sel[0].toFixed(1); $("[data-f=end]", f).value = sel[1].toFixed(1); }
+    }
+    drag = null;
+  });
+  const tick = () => { draw(); if (!audio.paused) requestAnimationFrame(tick); };
+  audio.addEventListener("play", () => { document.querySelectorAll("audio").forEach(a => a !== audio && a.pause()); tick(); });
+  audio.addEventListener("seeked", draw);
+}
+
+// ---- events ----------------------------------------------------------------
+document.addEventListener("click", async e => {
+  const b = e.target.closest("button[data-a]"); if (!b) return;
+  const a = b.dataset.a, card = b.closest(".take"), secEl = b.closest("section.sec"), section = secEl.dataset.sec;
+  const take = card && card.dataset.take;
+  if (a === "choose" || a === "unchoose" || a === "reject" || a === "unreject") return act({action: a, section, take});
+  if (a === "toggle-repaint") return $(".repaint-form", card).classList.toggle("open");
+  if (a === "repaint") {
+    const f = $(".repaint-form", card);
+    return act({action: "repaint", section, take, start: $("[data-f=start]", f).value, end: $("[data-f=end]", f).value, note: $("[data-f=rnote]", f).value});
+  }
+  if (a === "more") {
+    const row = b.closest(".row");
+    return act({action: "more_takes", section, count: $("[data-f=count]", row).value, note: $("[data-f=mtnote]", row).value});
+  }
+  if (a === "cancel-more") return act({action: "cancel_more_takes", section});
+  if (a === "cancel-repaint") return act({action: "cancel_repaint", section, id: b.dataset.id});
+});
+document.addEventListener("change", e => {
+  if (e.target.dataset.f !== "note") return;
+  const card = e.target.closest(".take");
+  act({action: "note", section: card.dataset.sec, take: card.dataset.take, note: e.target.value});
+});
+document.addEventListener("toggle", e => {
+  if (e.target.matches("details.lyrics")) e.target.open ? openDetails.add(e.target.dataset.id) : openDetails.delete(e.target.dataset.id);
+}, true);
+
+async function refresh() {
+  try {
+    const r = await fetch("/api/state"); const txt = await r.text();
+    const j = JSON.parse(txt); const cmp = JSON.stringify({...j, now: null});
+    const busy = [...document.querySelectorAll("audio")].some(a => !a.paused) || document.activeElement?.matches("input,textarea")
+      || [...document.querySelectorAll(".repaint-form.open")].length;
+    if (cmp !== lastJson && (!busy || !state)) { state = j; lastJson = cmp; render(); }
+  } catch (e) { /* server restarting; keep the page */ }
+}
+refresh(); setInterval(refresh, 5000);
+</script>
+</body>
+</html>

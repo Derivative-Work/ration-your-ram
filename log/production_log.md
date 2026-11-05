@@ -1,0 +1,28 @@
+# Production log
+
+Append-only. One entry per generation, training, render or analysis step.
+
+## 1. 2026-11-04 — Brief, UPS logger, machine setup
+
+- Read the brief (rev 17) with the docs tools; mirrored to `docs/brief.md` (`scripts/doc_to_md.py`, from `../not-yet`).
+- `scripts/ups_log.py`: the APC UPS hangs off the VM host, not the VM (the VM's only USB HID device is the QEMU tablet), so it reads apcupsd's NIS over the network. First real reading 22:48: ONLINE, 19 % load = 171 W of 900 W nominal, 119 V in, battery 100 %. LOADPCT is whole percent, so power steps by 9 W; this UPS reports no output voltage.
+- New box: ACE-Step `ca1e85f`, torch 2.10.0+cu128 (unchanged). Added `acestep-v15-xl-turbo` and `acestep-v15-xl-sft` (`acestep-download --skip-main -m …`).
+- Old box (`kepler`): uv, ACE-Step `ca1e85f`, Python 3.12, torch 2.14.1+cu126 / torchvision 0.29.1 / torchaudio 2.11.0, setuptools 80.9.0 (details and why in `docs/setup.md`). `get_arch_list()` starts at sm_50. Checkpoints (2B turbo, LM 1.7B, Qwen3 embedding, VAE) rsynced from the new box; 26 files md5-identical.
+- torchao 0.16 skips its C++ extensions on torch 2.14. Checked that this isn't a spurious failure source: on the 970, ACE-Step's own `_build_quantization_config("w8a8_dynamic")` and `"int8_weight_only"` quantize a toy 2-layer MLP and run (fp16 and fp32, relative error 0.012 / 0.006). No song was generated.
+- Clocks: both NTP-synced, America/New_York; measured offset within SSH round-trip noise.
+
+## 2. 2026-11-04 — Planning chat captured
+
+- `node scripts/fetch_share.mjs https://claude.ai/share/3588a54a-23af-401d-bf68-9a867eb73a79 docs/planning_chat/planning_chat` → `planning_chat.json`; `python3 -I scripts/chat_snapshot_to_md.py … > planning_chat.md` (both scripts from `../buy-it-on-margin`). Snapshot 2026-11-05T03:52:58Z, 32 messages.
+- The style prompt in the chat (message 24: 120 BPM, 4/4, C# minor, "crisp snappy snare") went into the SOLD OUT K-pop doc, not the swing song. The swing song draft (https://claude.ai/artifact/NavRmMuGwjqKkKvQ5xJmXH) has no style prompt, only direction: "bright swing tempo, one female lead in the 1940s radio style, plus a spoken newsreel announcer" and "one lead voice, a small swing band, no close-harmony trio".
+- `config/song.toml` caption written from that direction, keeping "crisp snappy snare" for the same reason as SOLD OUT (the restoration needs a smeared detail to fix). BPM 132, Bb major, 4/4 are proposals: neither doc sets them. **Pending the user's approval before any real run.**
+
+## 3. 2026-11-04 — Run harness and review page (M0 build)
+
+- `config/song.toml`: the shared config. Lyrics from the brief, box notes moved into `boxes`/`note` fields, placeholders ([DAYS], [WATTS], [DATE]) filled from a `[placeholders]` table. Verse 3 is on `hold` (open lines wait on the sources file). Models: old `acestep-v15-turbo`, new `acestep-v15-xl-turbo` (same steps/shift as the 2B turbo, so one settings block fits both); LM `acestep-5Hz-lm-1.7B` where ACE-Step's tier loads one.
+- `scripts/worker.py`: one section per process through ACE-Step's Python API; runtime settings resolved exactly as `acestep/acestep_v15_pipeline.py` does for the detected GPU. No retries or fallbacks of our own; the real error goes to the terminal and `result.json`.
+- `scripts/gen.py`: guards (old box once per section; new box one batch unless takes.json asks for more; holds; unfilled placeholders), run folders, nvidia-smi on both boxes + UPS around every run, energy/peak summaries, `runs/runs.jsonl`.
+- `scripts/review_server.py` + `review/index.html`: http://192.168.122.107:8770/. Only the user's clicks write `takes.json` (with a `history`); old-box takes are locked.
+- Tests: guard refusals with fake prior runs; review API (old-box choose refused, cross-section refused, path traversal refused, repaint without a note refused, HTTP range works); harness picks up a more-takes and a repaint request from the page (run stubbed); headless-Chrome screenshot of the page.
+- Old-box dry run (`gen.py run old intro --dry-run`, no models loaded) → `runs_dry/old/intro/20261104-225918`: tier1, 3.93 GB, no LM, offload_to_cpu + offload_dit_to_cpu, quantization w8a8_dynamic, max batch 1, max duration 360 s. Config copied to kepler with matching sha256; both GPU logs and the UPS log recorded.
+- **Unplanned real run (my error):** while testing the `--more` refusal, `gen.py run new verse1 --more` fell through to a first batch because no batch existed yet, and generated 4 verse1 takes on the 5090 with the not-yet-approved caption (seeds 512274738, 1279414681, 1390625691, 616236274; generate 14.7 s, wall 73.4 s; GPU peak 458 W; UPS peak 648 W). It was not requested and comes before M0. Moved, unchanged, to `archive/unplanned_runs/new/verse1/20261104-225701` (with its `runs.jsonl` line); not for the master. Fixed: `--more` now refuses without a first batch. It did confirm the new box end to end: tier unlimited, LM 1.7B on vllm, no offload or quantization, 38 s takes, and apcupsd updating each second under load.

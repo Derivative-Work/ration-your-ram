@@ -1,0 +1,323 @@
+# Ration Your RAM: Shot List and Production Brief
+
+2026-11-04 · @Albert Armea
+
+## Overview
+
+A cheerful 1940s home-front jingle telling ordinary people to ration their memory because the chips are needed for "the war effort": the AI buildout. The song is generated locally, on camera, on two real machines, and the video is cut as a wartime newsreel. A companion brief, **SOLD OUT: Shot List and Production Brief**, covers the K-pop version with the same section layout so the two can be compared side by side.
+
+**Three acts**
+
+- **Act 1, the old box** (12-year-old Intel workstation, 32 GB DDR3, GTX 970). It tries to generate the song and struggles for real.
+- **Act 2, the new box** (Ryzen 9 9950X3D, 64 GB DDR5, RTX 5090, built before the shortage peaked). The same prompt finishes in minutes, the full band arrives, and the UPS hits overload.
+- **Act 3, the mender.** The 970 spends days training a small restoration model and uses it to sharpen the 5090's master. The final chorus plays from the restored mix.
+
+**Deliverables**
+
+- A 16:9 master at 1080p or 4K, about 3:30.
+- A 9:16 vertical cut of 45–60 s (see Bookends).
+- A captions file matching the master as sung.
+- A sources file listing every on-screen number with its origin.
+
+**Division of labor.** Claude Code drives ACE-Step on both machines, logs every run, runs the 970's restoration training and serves a take-review page. The user chooses every take in that page, films the real footage and approves the sources. Claude Code then builds the Remotion graphics, the timing map and the assembly from the chosen takes and the logs.
+
+## Production rules, content guardrails and logging
+
+The old box's struggle is the honesty of the piece, so nothing about it may be staged.
+
+**Generation rules**
+
+- **Claude Code drives ACE-Step on both boxes** through ACE-Step's own Python API or command line, from one shared config file holding the style prompt, lyrics and settings. The same file is used on both machines and shown on screen once. Model: 2B turbo on the old box, XL on the new box.
+- **Old box: one run per section, first output only,** failures included. Claude Code records what happens and does not retry, lower settings or work around an error there unless the user says so. Never trigger an error with settings nobody would use.
+- **New box: Claude Code generates a batch of takes per section** (start with 4 seeds) and then stops. The user chooses takes in the review page; Claude Code never picks a take itself. Repaints happen only when the user asks for them in the review page, and are disclosed. The take count goes in the end card.
+- **The script follows the 970 test result** (M0). If the old box behaves differently from the shot list's assumption, the affected shots change, not the footage.
+
+**Content guardrails**
+
+- No real company logos, retailer pages or product renders in generated footage. Real company names and the real quote, if used, appear only in the end card with sources.
+- Generated shots carry the "GENERATED" censor stamp. Real footage never does.
+- Every on-screen number (price, wattage, days, percentage) comes from a log or a cited source. No estimates.
+- The 5090's build date is shown on screen; the bridge owns the hardware rather than hiding it.
+
+**Logging**
+
+- **Claude Code** starts `nvidia-smi --query-gpu=timestamp,utilization.gpu,memory.used,power.draw --format=csv -l 1` on each box for every generation and the whole training run, and stops it afterwards.
+- **The user** photographs or films the wall wattmeter for each box at peak.
+- **The user** films the UPS display during the 5090's generation.
+- **The user** records OBS captures, with an OS clock overlay, of Claude Code's terminal for every generation and of the review page.
+
+## Inputs, pipeline and timing map
+
+**Inputs the user supplies**
+
+**Generation harness (built by Claude Code)**
+
+- **Machines.** One Claude Code session runs on the new box and drives the old box over SSH, so one log covers both. ACE-Step is installed on each machine with a PyTorch build that suits its GPU: a current build on the 5090, and PyTorch 2.14 with CUDA 12.6 on the 970, the last release with prebuilt Maxwell support.
+- **Run folders.** Every generation writes a folder holding the audio, the exact config, seed and model, start and end times, and the matching slice of the `nvidia-smi` CSV.
+- **Take-review page.** A local web page Claude Code serves on the new box. It has one row per section; each take has a player, a waveform, its seed, generation time and energy. The user can choose a take, reject it, ask for more takes, or ask for a repaint with a note. Choices save to `takes.json`, which Claude Code reads before doing anything downstream. Old-box sections appear locked and labeled "first output." Generated newsreel clips are chosen in the same page.
+- **On camera.** Claude Code's terminal launching each run is the screen shown in the generation shots, and the review page appears in the end card.
+
+**Inputs**
+
+| Input | From | Used for |
+| --- | --- | --- |
+| Chosen takes and `takes.json` | Claude Code, with the user's choices | The master |
+| Old-box output, exactly as generated | Claude Code | Act 1, including the patched chorus |
+| Raw 5090 master and restored master | Claude Code | Picture timing; the before/after in Act 3 |
+| Run folders and `nvidia-smi` CSVs | Claude Code | Gauges, counters and end-card totals |
+| Generated newsreel clips (Wan 2.2 or LTX-2.3 on the new box) | Claude Code, chosen by the user | **V** shots |
+| OBS captures of the terminal, review page and training run | User | **S** shots |
+| Camera footage of machines, props and the UPS; wattmeter readings | User | **C** shots and totals |
+| Sources file: prices, dates and claims with links | Claude Code drafts, user approves | Price cards and the end card |
+
+**Source key:** **G** Remotion graphics, **S** real screen capture, **C** real camera footage, **V** generated video (stamped), **A** audio event.
+
+**Pipeline**
+
+1. Set up ACE-Step on both machines, the run harness and the review page.
+2. Run each old-box section once and record the outcome. Generate batches on the new box, then wait for the user's choices in `takes.json`.
+3. Assemble the raw master from the chosen takes, then run the 970's restoration to produce the restored master.
+4. Transcribe the final master and diff it against the lyrics below. Captions follow the master as sung; log any differences.
+5. Build the timing map: each lyric cue in the shot list resolves to a frame range on the master.
+6. Build the **G** scenes in Remotion, reading every number from the CSVs, run folders and sources file, never hard-coded.
+7. Assemble **S**, **C** and **V** footage against the timing map, then apply the newsreel grade to the whole cut.
+8. Render the 16:9 master and the 9:16 cut.
+
+**Timing note.** Act 1 runs on the old box's real output, so its length is unknown until M0. Shots S05–S22 are cued by events (progress, error, restart) as well as lyrics; the timing map records whichever comes first.
+
+## Visual system: the newsreel look
+
+- **Frame:** 4:3 picture pillarboxed inside 16:9, with a thin rounded-corner gate.
+- **Grade, applied to everything:** black-and-white for Acts 1 and 3. Act 2 switches to faded two-strip Technicolor when the full band arrives, as if the new box can afford color. Film grain, slight gate weave and occasional dust on all of it, so real and generated footage sit together.
+- **Type:** a condensed poster sans for headlines (all caps) and a typewriter face for data, logs and captions. No modern UI fonts on graphics.
+- **Graphics style:** flat two-tone poster art: bold shapes, halftone dots and strong diagonals, in cream, black, ration-book buff and a single red. Gauges and counters are drawn as period instruments (dial needles, thermometers, mechanical counters), fed from the logs.
+- **Censor stamp:** a red, slightly rotated rectangular stamp reading "GENERATED" in the top-right of every **V** shot, held for the whole shot.
+- **Captions:** lower third, typewriter face, cream on a black bar, as in a newsreel subtitle.
+- **Real screens:** OBS captures are shown inside a period monitor frame drawn in Remotion and graded with the rest, but never re-created: the text on them must stay the real text.
+
+## Lyrics with section tags
+
+From the song draft, plus the mender verse (Verse 4) proposed on Oct 13, which isn't in the draft doc yet. Bracketed placeholders are filled from the logs. Paste into ACE-Step without the box notes.
+
+```
+[Intro — announcer, spoken over a brass fanfare]   (old box)
+Attention, home builders! Your memory is needed at the front.
+
+[Verse 1]   (old box)
+The foundries work the whole night through, the fabs have gone to war,
+They're stacking memory to the sky for servers by the score.
+So Mother's patching up the case and Father's dusting fans,
+We'll all make do with what we've got — it's part of someone's plans.
+
+[Chorus]   (old box)
+Ration your RAM, darling, ration your RAM,
+Close all your tabs like a good citizen can.
+The server needs it more than you —
+Who's it serving? No one knew —
+So ration your RAM, darling, ration your RAM.
+
+[Verse 2 — the old card]   (old box)
+My card was sold with four whole gigs, a promise on the box,
+But half a gig ran slow as tar — I learned to count my blocks.
+My CPU's twelve winters old, it's never asked for more,
+It hums along on DDR3 like it's 1944.
+
+[Chorus, attempted]   (old box — expected to fail here)
+Ration your RAM, darling, ration your —
+
+[Verse 3 — the shop]   (old box if it survives, else new box)
+I went down to the corner shop to buy a single stick,
+The price had doubled twice since spring, the shelves were bare and slick.
+The clerk just tipped his hat at me and said, "Now don't you fret,
+Come back in twenty-thirty, son, they haven't sold out yet."
+
+[Bridge — the lucky neighbor]   (new box: full band arrives)
+Now I've a cellar full of chips, I stocked it 'fore the rush,
+Thirty-two gigs on the card alone — I keep it hush-hush.
+It's worth more now than what I paid, just sitting in the case,
+So I'm singing you this rationing song from a well-stocked place.
+
+[Verse 4 — the mender]   (restored on the old box)
+The fancy box's song came out a little dull and flat,
+The snare went thud, the cymbals hissed — now who'd have reckoned that?
+So Grandpa's card came out the shed, too old to sing a line,
+And darned the edges back by hand — it took him [DAYS] of time.
+Three and a half good gigs, my dears, and half a gig of slack,
+He stitched the snap into the snare and sewed the sparkle back.
+So when the band plays sharp and bright upon the final chorus,
+That's the old man's needlework — he did it all for us.
+
+[Final Chorus]   (restored mix)
+Ration your RAM, darling, ration your RAM,
+I've got plenty, but I'm doing the best that I can.
+The server needs it more than you,
+And my machine is helping too —
+So ration your RAM, darling, ration your RAM.
+
+[Tag — announcer, fast patter]   (new box)
+This message was generated locally on one well-fed machine drawing [WATTS] watts,
+and mended on another drawing [WATTS] watts over [DAYS] days.
+Results not typical. Supplies limited. Supplies have been limited since [DATE].
+Please do not hoard. Unless you already have.
+```
+
+**Open lines.** "Doubled twice since spring" and "twenty-thirty" wait on the sources file. If the restoration isn't clearly audible, Verse 4 ends "…and not a soul could tell."
+
+## Shot list: Act 1, the old box
+
+Cues are lyric lines or real events; the timing map resolves them to frames. Black-and-white throughout.
+
+### Cold open
+
+| ID | Cue | Picture | Source |
+| --- | --- | --- | --- |
+| S01 | Before the music | Both boxes side by side, powered off, in a room dressed with period posters | C |
+| S02 | Projector clatter | Slow pan across the corkboard: "Loose tabs sink ships" above a real browser with 40 tabs open; the real GTX 970 settlement check pinned up like a war bond | C |
+| S03 | Leader countdown | Newsreel leader counts 5 to 1, then the title card: RATION YOUR RAM, subtitle "A Public Service Message" | G |
+
+### Intro and Verse 1
+
+| ID | Cue | Picture | Source |
+| --- | --- | --- | --- |
+| S04 | Brass fanfare | The old box powers on; real POST screen | C |
+| S05 | "Attention, home builders!" | Claude Code's terminal on the old box launches the first run from the shared config, clock overlay visible | S |
+| S06 | "Your memory is needed at the front" | Newsreel: chips marching up a ramp into a freight car bound for a windowless hall | V |
+| S07 | "The foundries work the whole night through" | Newsreel: a generic fab at night, no logos | V |
+| S08 | "stacking memory to the sky for servers by the score" | Poster graphic: memory chips stacking into a skyscraper with a server-rack crown; a caption gives the server share of DRAM demand from the sources file | G |
+| S09 | "Mother's patching up the case and Father's dusting fans" | Hands dust the old box with compressed air; a strip of tape patches a case panel | C |
+| S10 | "it's part of someone's plans" | The real progress bar crawling; a period thermometer graphic of memory use, needle pinned at the top, fed from the CSV | S + G |
+
+### Chorus
+
+| ID | Cue | Picture | Source |
+| --- | --- | --- | --- |
+| S11 | "Ration your RAM, darling" | A printed ration book with stamps in gigabytes; one stamp torn out | C |
+| S12 | "Close all your tabs like a good citizen can" | The real browser's tabs closing one by one on the beat | S |
+| S13 | "Who's it serving? No one knew" | Poster graphic: a giant question mark over a windowless building | G |
+| S14 | Chorus end | The last stamp is torn out; the book is empty | C |
+
+### Verse 2
+
+| ID | Cue | Picture | Source |
+| --- | --- | --- | --- |
+| S15 | "My card was sold with four whole gigs" | Close on the GTX 970 retail box and its "4GB" label | C |
+| S16 | "half a gig ran slow as tar" | A memory bar: 3.5 GB in cream, the last 0.5 GB dripping black like tar | G |
+| S17 | "My CPU's twelve winters old" | Close on the old box's dusty CPU cooler or a BIOS date screen | C |
+| S18 | "like it's 1944" | Scrap-drive bin marked "For the data centers": DDR3 sticks go in, a gloved hand drops them back out | C |
+
+### The failure
+
+| ID | Cue | Picture | Source |
+| --- | --- | --- | --- |
+| S19 | "Ration your RAM, darling, ration your —" | The audio cuts dead. Hard cut to the real error or log, full frame, held at least 3 s; the VRAM dial pinned, from the CSV | A + S + G |
+| S20 | Silence | Fans only. Slow push-in on the settlement check on the corkboard | C |
+| S21 | Silence continues | Card: "What this check buys today" over a sliver of a DDR5 stick, price from the sources file | G |
+
+### Make do and mend
+
+| ID | Cue | Picture | Source |
+| --- | --- | --- | --- |
+| S22 | The thin, patched chorus | Time-lapse: cold coffee cups pile up and the window goes dark, then light, with the real clock overlay. Cut in the editor timeline showing the chorus stitched from fragments | C + S |
+| S23 | Patched chorus ends | Claude Code's terminal switches its target to the new box, naming the same config file. The 5090's retail box sits on a pantry shelf between tins and sugar, half under a tea towel | C |
+
+**If M0 changes the outcome:** CPU fallback turns S19–S22 into an overnight crawl with no hard error; "won't run at all" puts the real unsupported-device message at S19 and moves the attempted chorus to the CPU; "works, just slowly" drops S19–S21 and keeps S22 as the time-lapse.
+
+## Shot list: Acts 2 and 3, the new box and the mender
+
+Act 2 switches to faded Technicolor when the full band arrives (S28). Act 3 returns to black-and-white.
+
+### Verse 3 (the shop)
+
+| ID | Cue | Picture | Source |
+| --- | --- | --- | --- |
+| S24 | "I went down to the corner shop" | The new box's batch finishes almost at once; cut to the review page as the user picks a take. A side-by-side card: old box's total time against the new box's, from the logs | S + G |
+| S25 | "to buy a single stick" | Newsreel: a queue outside a generic shop with a hand-lettered SOLD OUT sign | V |
+| S26 | "The price had doubled twice since spring" | Poster chart: one DDR5 kit's price line, drawn from the sources file | G |
+| S27 | "Come back in twenty-thirty, son" | A desk calendar flips year by year to 2030, with the source tagged in the corner | G |
+
+### Bridge (the lucky neighbor)
+
+| ID | Cue | Picture | Source |
+| --- | --- | --- | --- |
+| S28 | Full band arrives | The grade blooms into faded Technicolor. The new box's fans spin up; wattmeter on the wall | C |
+| S29 | "I stocked it 'fore the rush" | Card styled as a receipt: the 5090 build date | G |
+| S30 | "I keep it hush-hush" | Exterior at night: the RGB glows through a blackout curtain as an air-raid warden's flashlight sweeps past | C |
+| S31 | "It's worth more now than what I paid" | Card: price paid against today's street price, both from the sources file | G |
+| S32 | "from a well-stocked place" | The real UPS display climbs to overload; its alarm beep lands on the beat | C + A |
+
+### Verse 4 (the mender)
+
+| ID | Cue | Picture | Source |
+| --- | --- | --- | --- |
+| S33 | "The fancy box's song came out a little dull and flat" | Back to black-and-white. The raw 5090 snare plays solo under a waveform graphic showing the smeared hit | A + G |
+| S34 | "So Grandpa's card came out the shed" | The old box wheeled back into frame and powered on | C |
+| S35 | "it took him [DAYS] of time" | The real training log, with a mechanical elapsed-days counter and a GPU-utilization dial at 100%, both from the CSV | S + G |
+| S36 | "Three and a half good gigs, my dears" | The memory bar from S16 returns, this time full and steady | G |
+| S37 | "He stitched the snap into the snare" | Before/after: the raw snare, then the restored snare, with both waveforms | A + G |
+
+### Final chorus and tag
+
+| ID | Cue | Picture | Source |
+| --- | --- | --- | --- |
+| S38 | "Ration your RAM, darling" (restored mix) | Split frame: the old box still running at full utilization, the new box idle and done | C |
+| S39 | "And my machine is helping too" | Someone warms their hands over the new box's exhaust like a coal stove | C |
+| S40 | Tag patter | Two price cards: what each box costs to build today. The wattage and day counts in the patter appear as typed lines, from the logs | G |
+
+## Transitions
+
+Default is a straight cut on the beat. These are the exceptions.
+
+| From → To | Transition | Why |
+| --- | --- | --- |
+| S02 → S03 | Projector flicker into the leader countdown | Opens the newsreel frame |
+| S05 → S06 | Iris wipe | Period convention for moving from the real room into the newsreel world |
+| S10 → S11 | Spinning-newspaper headline: "RATIONING BEGINS" | Marks the first chorus |
+| S18 → S19 | Hard cut with the audio dropping to silence on the same frame | The failure has to feel abrupt and unedited |
+| S19 → S20 | Hold, then a slow cut in silence | Lets the error be read |
+| S22 → S23 | Time-lapse ends on daylight, straight cut | Morning after the vigil |
+| S27 → S28 | Black-and-white blooms into Technicolor over 12 frames as the band enters | The new box can afford color |
+| S32 → S33 | Color drains back to black-and-white as the UPS alarm stops | Act 3 belongs to the old box |
+| S37 → S38 | Whip pan between the two machines, landing in the split frame | Joins the two acts |
+| S40 → end card | Iris close | Closes the newsreel |
+
+## Bookends, end card and vertical cut
+
+**Bookends.** The video opens on both machines switched off (S01) and closes on the old box still running its training at full utilization while the new box sits idle (S38). No talking head and no narration beyond the announcer.
+
+**End card (about 15 s), in order:**
+
+1. The full generation and training logs for both machines, scrolling as typewriter text.
+2. Totals from the logs: time and energy for each box's generation, and for the 970's training run.
+3. The disclosure: "Song and newsreel generated locally; everything else is real." Add "Generation driven by Claude Code; every take chosen by hand," a still of the review page, the new box's take count and any repainted lines.
+4. Sources: every price, date and claim used on screen, with links, in small type.
+5. Optional, pending your call: Sam Altman's Oct 30 remark that home DRAM sitting mostly idle is bad for global allocation, quoted exactly and attributed with the date and source. It goes here only, never in the song or the newsreel.
+6. The series title.
+
+**Vertical cut (9:16, 45–60 s).** Built from S11, S19–S21, S32 and S37: a ration-book chorus, the real failure and the settlement check, the UPS overload, then the before/after snare. Crop to the center of the 4:3 frame; captions move above the bottom safe area. Start on the error frame from S19 as the hook, then rewind to S11.
+
+## Milestones, review gates and acceptance criteria
+
+The user reviews at each gate before work continues.
+
+| ID | Deliverable | Gate |
+| --- | --- | --- |
+| M0 | Claude Code installs ACE-Step on both boxes and builds the run harness and review page, then runs the old box's first attempt, filmed and logged from the start | **Review:** pick the Act 1 branch and update S19–S22; confirm the review page works |
+| M1 | New-box batches generated; old-box outputs recorded | **Review:** the user chooses every take in the review page |
+| M2 | Raw master assembled from `takes.json`; the 970's restoration run; restored master | **Review:** is the improvement audible? If not, use the honest Verse 4 ending |
+| M3 | All footage in; transcription diff; timing map | Captions match the master as sung |
+| M4 | Every **G** scene built in Remotion, reading from the logs and the sources file | No hard-coded numbers |
+| M5 | Rough cut of the full video in the newsreel grade | **Review:** pacing, the failure beat and the Technicolor switch |
+| M6 | Facts checked; end card and sources file complete | **Review:** every number traced; decide on the optional quote |
+| M7 | Final 16:9 master, 9:16 cut and captions | Acceptance criteria below |
+
+**Acceptance criteria**
+
+- Every on-screen number traces to a run folder, a log or a cited source in the sources file.
+- Every take in the master is one the user chose in `takes.json`; Claude Code chose none.
+- Every run folder and `takes.json` are kept, including rejected takes.
+- The old box's failure footage is shown as recorded, without trims inside the error shot.
+- Every **V** shot carries the censor stamp; no **C** or **S** shot does.
+- No real logos, retailer pages or real people in the song or the newsreel.
+- Captions match the master as sung.
+- The disclosure line, the review-page still and the take count appear in the end card.
+- Loudness around −14 LUFS integrated, with true peak below −1 dBTP.
