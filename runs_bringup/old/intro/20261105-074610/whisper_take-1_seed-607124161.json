@@ -1,0 +1,64 @@
+{
+ "model": "large-v3",
+ "faster_whisper": "1.2.1",
+ "device": "cpu int8",
+ "prompt": null,
+ "take": "take-1_seed-607124161.flac",
+ "reference": "Attention, home builders! Your memory is needed at the front.",
+ "hypothesis": "Your memories is nigga that took fun",
+ "wer": 0.8,
+ "segments": [
+  {
+   "start": 8.2,
+   "end": 12.02,
+   "text": "Your memories is nigga that took fun",
+   "no_speech_prob": 0.458,
+   "avg_logprob": -0.756,
+   "words": [
+    {
+     "w": "Your",
+     "start": 8.2,
+     "end": 9.0,
+     "p": 0.576
+    },
+    {
+     "w": "memories",
+     "start": 9.0,
+     "end": 9.72,
+     "p": 0.721
+    },
+    {
+     "w": "is",
+     "start": 9.72,
+     "end": 10.76,
+     "p": 0.661
+    },
+    {
+     "w": "nigga",
+     "start": 10.76,
+     "end": 11.1,
+     "p": 0.31
+    },
+    {
+     "w": "that",
+     "start": 11.1,
+     "end": 11.4,
+     "p": 0.856
+    },
+    {
+     "w": "took",
+     "start": 11.4,
+     "end": 11.62,
+     "p": 0.789
+    },
+    {
+     "w": "fun",
+     "start": 11.62,
+     "end": 12.02,
+     "p": 0.693
+    }
+   ]
+  }
+ ],
+ "span_wer": 0.8
+}

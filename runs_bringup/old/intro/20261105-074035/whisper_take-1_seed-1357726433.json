@@ -1,0 +1,61 @@
+{
+ "model": "large-v3",
+ "faster_whisper": "1.2.1",
+ "device": "cpu int8",
+ "prompt": null,
+ "take": "take-1_seed-1357726433.flac",
+ "reference": "Attention, home builders! Your memory is needed at the front.",
+ "hypothesis": "\ud83c\udfb5 Thank you for watching!",
+ "wer": 1.0,
+ "segments": [
+  {
+   "start": 0.0,
+   "end": 0.7,
+   "text": "\ud83c\udfb5",
+   "no_speech_prob": 0.575,
+   "avg_logprob": -0.793,
+   "words": [
+    {
+     "w": "\ud83c\udfb5",
+     "start": 0.0,
+     "end": 0.7,
+     "p": 0.011
+    }
+   ]
+  },
+  {
+   "start": 11.94,
+   "end": 19.88,
+   "text": "Thank you for watching!",
+   "no_speech_prob": 0.494,
+   "avg_logprob": -0.789,
+   "words": [
+    {
+     "w": "Thank",
+     "start": 11.94,
+     "end": 13.34,
+     "p": 0.054
+    },
+    {
+     "w": "you",
+     "start": 13.34,
+     "end": 13.4,
+     "p": 0.985
+    },
+    {
+     "w": "for",
+     "start": 13.4,
+     "end": 18.78,
+     "p": 0.384
+    },
+    {
+     "w": "watching!",
+     "start": 18.78,
+     "end": 19.88,
+     "p": 0.882
+    }
+   ]
+  }
+ ],
+ "span_wer": 1.0
+}

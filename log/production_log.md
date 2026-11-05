@@ -116,3 +116,10 @@ On the user's instruction to get it running at all (not an Act 1 decision). Brin
 - `scripts/iterate_intro.sh`: lengths 20/30/45/60 s, up to 4 runs each, stop at span WER ≤ 0.10. Same settings as entry 7.
 - Stopped at the first run: `runs_bringup/old/intro/20261105-073525`, 20 s, seed 877393414, generate 17.94 s, GPU (old) peak 173.47 W / 3,552 MiB. Heard 7.26–13.14 s: "Tens Home Builders, your memory is needed at the front." (span WER 0.10; "Attention" heard as "Tens", p 0.46). Unheard by me; on http://192.168.122.107:8771/.
 - `config/song.toml` intro: `duration = 20`.
+
+## 11. 2026-11-05 — Twelve more 20 s intro takes on the GTX 970, none passes
+
+- After the user rejected the "Tens" take by ear: `DURATIONS=20 RUNS=12 PASSES=2 MAX_SPAN=0 scripts/iterate_intro.sh`. Same settings as entry 7, random seeds, `runs_bringup/old/intro/20261105-073813` … `-074657`. Each: generate 17.92–18.14 s, wall 32.35–32.71 s.
+- No take has every word (span WER 0). Best: `-074435` seed 390358677, 0.10, "Home builders, your memory is needed at the front" (no "Attention"); `-074347` 0.20, the line minus "Attention, home builders" twice. "Attention" heard in 2 of 12 (p 0.59 at 9.74 s in `-073948`, which garbles the rest; p 0.02 in `-074259`); "Tension"/"The tension" in 2. Two takes heard only as Whisper's "Thank you for watching!" hallucination.
+- `-074610`'s transcript holds a Whisper mishearing that is an offensive word; that's in its whisper JSON only, not in any audio label or graphic.
+- Across the 13 takes at 20 s: 1 at span WER ≤ 0.10 ("Tens"), 0 with "Attention" clearly heard. The one 120 s take had the whole line twice.

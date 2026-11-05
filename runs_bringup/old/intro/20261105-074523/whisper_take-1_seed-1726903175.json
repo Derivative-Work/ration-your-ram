@@ -1,0 +1,40 @@
+{
+ "model": "large-v3",
+ "faster_whisper": "1.2.1",
+ "device": "cpu int8",
+ "prompt": null,
+ "take": "take-1_seed-1726903175.flac",
+ "reference": "Attention, home builders! Your memory is needed at the front.",
+ "hypothesis": "Tension Home Builders",
+ "wer": 0.8,
+ "segments": [
+  {
+   "start": 7.3,
+   "end": 10.18,
+   "text": "Tension Home Builders",
+   "no_speech_prob": 0.562,
+   "avg_logprob": -0.401,
+   "words": [
+    {
+     "w": "Tension",
+     "start": 7.3,
+     "end": 8.7,
+     "p": 0.619
+    },
+    {
+     "w": "Home",
+     "start": 8.7,
+     "end": 9.24,
+     "p": 0.937
+    },
+    {
+     "w": "Builders",
+     "start": 9.24,
+     "end": 10.18,
+     "p": 0.928
+    }
+   ]
+  }
+ ],
+ "span_wer": 0.8
+}

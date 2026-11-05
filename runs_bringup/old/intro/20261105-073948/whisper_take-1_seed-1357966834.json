@@ -1,0 +1,46 @@
+{
+ "model": "large-v3",
+ "faster_whisper": "1.2.1",
+ "device": "cpu int8",
+ "prompt": null,
+ "take": "take-1_seed-1357966834.flac",
+ "reference": "Attention, home builders! Your memory is needed at the front.",
+ "hypothesis": "Attention, Hullo there is.",
+ "wer": 0.8,
+ "segments": [
+  {
+   "start": 9.74,
+   "end": 11.26,
+   "text": "Attention, Hullo there is.",
+   "no_speech_prob": 0.541,
+   "avg_logprob": -0.969,
+   "words": [
+    {
+     "w": "Attention,",
+     "start": 9.74,
+     "end": 10.28,
+     "p": 0.589
+    },
+    {
+     "w": "Hullo",
+     "start": 10.28,
+     "end": 10.82,
+     "p": 0.27
+    },
+    {
+     "w": "there",
+     "start": 10.82,
+     "end": 10.94,
+     "p": 0.241
+    },
+    {
+     "w": "is.",
+     "start": 10.94,
+     "end": 11.26,
+     "p": 0.952
+    }
+   ]
+  }
+ ],
+ "span_wer": 0.8
+}
