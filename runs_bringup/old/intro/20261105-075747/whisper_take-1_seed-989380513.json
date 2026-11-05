@@ -1,0 +1,127 @@
+{
+ "model": "large-v3",
+ "faster_whisper": "1.2.1",
+ "device": "cpu int8",
+ "prompt": null,
+ "take": "take-1_seed-989380513.flac",
+ "reference": "Attention! Home builders! Your memory is needed at the front.",
+ "hypothesis": "\ud83c\udfb5 \ud83c\udfb5 Thank you. Home builders, your memory is needed at the front.",
+ "wer": 0.2,
+ "segments": [
+  {
+   "start": 0.0,
+   "end": 0.68,
+   "text": "\ud83c\udfb5",
+   "no_speech_prob": 0.528,
+   "avg_logprob": -1.18,
+   "words": [
+    {
+     "w": "\ud83c\udfb5",
+     "start": 0.0,
+     "end": 0.68,
+     "p": 0.027
+    }
+   ]
+  },
+  {
+   "start": 0.68,
+   "end": 1.24,
+   "text": "\ud83c\udfb5",
+   "no_speech_prob": 0.528,
+   "avg_logprob": -1.18,
+   "words": [
+    {
+     "w": "\ud83c\udfb5",
+     "start": 0.68,
+     "end": 1.24,
+     "p": 0.689
+    }
+   ]
+  },
+  {
+   "start": 5.78,
+   "end": 7.34,
+   "text": "Thank you.",
+   "no_speech_prob": 0.571,
+   "avg_logprob": -0.766,
+   "words": [
+    {
+     "w": "Thank",
+     "start": 5.78,
+     "end": 7.18,
+     "p": 0.091
+    },
+    {
+     "w": "you.",
+     "start": 7.18,
+     "end": 7.34,
+     "p": 0.996
+    }
+   ]
+  },
+  {
+   "start": 31.6,
+   "end": 36.3,
+   "text": "Home builders, your memory is needed at the front.",
+   "no_speech_prob": 0.16,
+   "avg_logprob": -0.292,
+   "words": [
+    {
+     "w": "Home",
+     "start": 31.6,
+     "end": 32.4,
+     "p": 0.658
+    },
+    {
+     "w": "builders,",
+     "start": 32.4,
+     "end": 32.94,
+     "p": 0.482
+    },
+    {
+     "w": "your",
+     "start": 33.18,
+     "end": 34.0,
+     "p": 0.992
+    },
+    {
+     "w": "memory",
+     "start": 34.0,
+     "end": 34.66,
+     "p": 0.998
+    },
+    {
+     "w": "is",
+     "start": 34.66,
+     "end": 35.12,
+     "p": 0.996
+    },
+    {
+     "w": "needed",
+     "start": 35.12,
+     "end": 35.46,
+     "p": 0.999
+    },
+    {
+     "w": "at",
+     "start": 35.46,
+     "end": 35.76,
+     "p": 0.999
+    },
+    {
+     "w": "the",
+     "start": 35.76,
+     "end": 35.9,
+     "p": 0.997
+    },
+    {
+     "w": "front.",
+     "start": 35.9,
+     "end": 36.3,
+     "p": 0.879
+    }
+   ]
+  }
+ ],
+ "span_wer": 0.1
+}

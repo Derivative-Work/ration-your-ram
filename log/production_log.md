@@ -123,3 +123,24 @@ On the user's instruction to get it running at all (not an Act 1 decision). Brin
 - No take has every word (span WER 0). Best: `-074435` seed 390358677, 0.10, "Home builders, your memory is needed at the front" (no "Attention"); `-074347` 0.20, the line minus "Attention, home builders" twice. "Attention" heard in 2 of 12 (p 0.59 at 9.74 s in `-073948`, which garbles the rest; p 0.02 in `-074259`); "Tension"/"The tension" in 2. Two takes heard only as Whisper's "Thank you for watching!" hallucination.
 - `-074610`'s transcript holds a Whisper mishearing that is an offensive word; that's in its whisper JSON only, not in any audio label or graphic.
 - Across the 13 takes at 20 s: 1 at span WER ≤ 0.10 ("Tens"), 0 with "Attention" clearly heard. The one 120 s take had the whole line twice.
+
+## 12. 2026-11-05 — Punctuated intro at 20, 30, 45 s on the GTX 970, none passes
+
+- Lyric "Attention! Home builders! Your memory is needed at the front." (user: "try the punctuation, then 30s and 45s"). `DURATIONS="20 30 45" RUNS=4 PASSES=2 MAX_SPAN=0 scripts/iterate_intro.sh`, same settings as entry 7, random seeds. Generate: 18.0–18.1 s (20 s), 20.9–21.0 s (30 s), 25.6–25.7 s (45 s).
+
+| Run (`runs_bringup/old/intro/`) | Length | Span WER | Heard |
+| --- | --- | --- | --- |
+| 20261105-074916 | 20 s | 1.00 | (nothing) |
+| 20261105-075002 | 20 s | 0.30 | Your memory is needed at the front |
+| 20261105-075051 | 20 s | 0.30 | Your memory is needed at the front |
+| 20261105-075138 | 20 s | 0.60 | attention home builders your memories need |
+| 20261105-075227 | 30 s | 0.70 | Knee at the front |
+| 20261105-075317 | 30 s | 0.30 | Your memory is needed at the front. |
+| 20261105-075407 | 30 s | 1.00 | Thanks for watching! (hallucination) |
+| 20261105-075456 | 30 s | 0.10 | Tension, home builders Your memory is needed at the front |
+| 20261105-075550 | 45 s | 0.60 | Attention, home base, your memory erased Thanks for watching! |
+| 20261105-075649 | 45 s | 0.10 | Home builders, your memory is needed at the front Is needed at the front |
+| 20261105-075747 | 45 s | 0.10 | 🎵 🎵 Thank you. Home builders, your memory is needed at the front. |
+| 20261105-075848 | 45 s | 0.20 | High mountain Attention home builder Your memory is neat at the front Your memory is needed at the front |
+
+- No take has every word. "Attention" heard in 3 of 12, each time with other words wrong. `song.toml` is left at the last length tried (45 s), not a chosen one.

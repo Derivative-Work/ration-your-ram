@@ -1,0 +1,28 @@
+{
+ "model": "large-v3",
+ "faster_whisper": "1.2.1",
+ "device": "cpu int8",
+ "prompt": null,
+ "take": "take-1_seed-787544707.flac",
+ "reference": "Attention! Home builders! Your memory is needed at the front.",
+ "hypothesis": "\ud83c\udfb5",
+ "wer": 1.0,
+ "segments": [
+  {
+   "start": 0.0,
+   "end": 0.16,
+   "text": "\ud83c\udfb5",
+   "no_speech_prob": 0.703,
+   "avg_logprob": -0.632,
+   "words": [
+    {
+     "w": "\ud83c\udfb5",
+     "start": 0.0,
+     "end": 0.16,
+     "p": 0.06
+    }
+   ]
+  }
+ ],
+ "span_wer": 1.0
+}

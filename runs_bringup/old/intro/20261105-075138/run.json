@@ -1,0 +1,105 @@
+{
+  "run_id": "old/intro/20261105-075138",
+  "box": "old",
+  "section": "intro",
+  "kind": "batch",
+  "seeds": [
+    10310747
+  ],
+  "config": "config/song.toml",
+  "config_sha256": "0c3009d8cac33ae51cbd87bfc3545e8ead8aea9dbaccb4399678473e54c6a66d",
+  "dry_run": false,
+  "env": [
+    "ACESTEP_FP32_LYRIC_ENCODER=1"
+  ],
+  "guard": "user approved: try the punctuation, then 30s and 45s (intro 20 s, run 4/4; patches 01-04, fp32 lyric encoder); env ['ACESTEP_FP32_LYRIC_ENCODER=1']",
+  "fulfills": null,
+  "src_take": null,
+  "command": [
+    "scripts/gen.py",
+    "--runs-dir",
+    "runs_bringup",
+    "run",
+    "old",
+    "intro",
+    "--env",
+    "ACESTEP_FP32_LYRIC_ENCODER=1",
+    "--user-approved",
+    "try the punctuation, then 30s and 45s (intro 20 s, run 4/4; patches 01-04, fp32 lyric encoder)"
+  ],
+  "created_at": "2026-11-05T07:51:38.366-05:00",
+  "worker_started_at": "2026-11-05T07:51:42.948-05:00",
+  "worker_ended_at": "2026-11-05T07:52:15.497-05:00",
+  "worker_exit_code": 0,
+  "fetched_from_old": true,
+  "status": "ok",
+  "error": null,
+  "wall_s": 32.55,
+  "generate_s": 18.02,
+  "energy_worker": {
+    "window": [
+      "2026-11-05T07:51:42.948-05:00",
+      "2026-11-05T07:52:15.497-05:00"
+    ],
+    "gpu_old": {
+      "energy_wh": 0.623,
+      "samples": 33,
+      "peak_power_w": 175.78,
+      "peak_mem_mib": 3552.0,
+      "peak_util_pct": 100.0
+    },
+    "gpu_new": {
+      "energy_wh": 0.135,
+      "samples": 33,
+      "peak_power_w": 15.97,
+      "peak_mem_mib": 1100.0,
+      "peak_util_pct": 8.0
+    },
+    "ups": {
+      "energy_wh": 1.346,
+      "samples": 28,
+      "peak_power_w": 189.0,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  },
+  "energy_generate": {
+    "window": [
+      "2026-11-05T07:51:56.004-05:00",
+      "2026-11-05T07:52:14.025-05:00"
+    ],
+    "gpu_old": {
+      "energy_wh": 0.485,
+      "samples": 18,
+      "peak_power_w": 175.78,
+      "peak_mem_mib": 3552.0,
+      "peak_util_pct": 100.0
+    },
+    "gpu_new": {
+      "energy_wh": 0.072,
+      "samples": 18,
+      "peak_power_w": 15.97,
+      "peak_mem_mib": 1100.0,
+      "peak_util_pct": 8.0
+    },
+    "ups": {
+      "energy_wh": 0.88,
+      "samples": 18,
+      "peak_power_w": 189.0,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  },
+  "takes": [
+    {
+      "n": 1,
+      "seed": 10310747,
+      "key": "797b4b20-8d8c-b949-e863-5f2d5ddd1cab",
+      "sample_rate": 48000,
+      "file": "take-1_seed-10310747.flac"
+    }
+  ],
+  "finished_at": "2026-11-05T07:52:19.677-05:00"
+}

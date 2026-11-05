@@ -1,0 +1,85 @@
+{
+ "model": "large-v3",
+ "faster_whisper": "1.2.1",
+ "device": "cpu int8",
+ "prompt": null,
+ "take": "take-1_seed-1844490578.flac",
+ "reference": "Attention! Home builders! Your memory is needed at the front.",
+ "hypothesis": "Attention, home base, your memory erased Thanks for watching!",
+ "wer": 0.6,
+ "segments": [
+  {
+   "start": 12.52,
+   "end": 17.9,
+   "text": "Attention, home base, your memory erased",
+   "no_speech_prob": 0.362,
+   "avg_logprob": -0.609,
+   "words": [
+    {
+     "w": "Attention,",
+     "start": 12.52,
+     "end": 13.76,
+     "p": 0.795
+    },
+    {
+     "w": "home",
+     "start": 13.76,
+     "end": 15.0,
+     "p": 0.728
+    },
+    {
+     "w": "base,",
+     "start": 15.0,
+     "end": 15.54,
+     "p": 0.156
+    },
+    {
+     "w": "your",
+     "start": 15.7,
+     "end": 16.66,
+     "p": 0.889
+    },
+    {
+     "w": "memory",
+     "start": 16.66,
+     "end": 17.28,
+     "p": 0.89
+    },
+    {
+     "w": "erased",
+     "start": 17.28,
+     "end": 17.9,
+     "p": 0.438
+    }
+   ]
+  },
+  {
+   "start": 41.82,
+   "end": 44.8,
+   "text": "Thanks for watching!",
+   "no_speech_prob": 0.597,
+   "avg_logprob": -0.637,
+   "words": [
+    {
+     "w": "Thanks",
+     "start": 41.82,
+     "end": 43.22,
+     "p": 0.036
+    },
+    {
+     "w": "for",
+     "start": 43.22,
+     "end": 44.2,
+     "p": 0.944
+    },
+    {
+     "w": "watching!",
+     "start": 44.2,
+     "end": 44.8,
+     "p": 0.966
+    }
+   ]
+  }
+ ],
+ "span_wer": 0.6
+}

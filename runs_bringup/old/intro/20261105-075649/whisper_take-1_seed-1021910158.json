@@ -1,0 +1,115 @@
+{
+ "model": "large-v3",
+ "faster_whisper": "1.2.1",
+ "device": "cpu int8",
+ "prompt": null,
+ "take": "take-1_seed-1021910158.flac",
+ "reference": "Attention! Home builders! Your memory is needed at the front.",
+ "hypothesis": "Home builders, your memory is needed at the front Is needed at the front",
+ "wer": 0.6,
+ "segments": [
+  {
+   "start": 20.8,
+   "end": 25.9,
+   "text": "Home builders, your memory is needed at the front",
+   "no_speech_prob": 0.207,
+   "avg_logprob": -0.277,
+   "words": [
+    {
+     "w": "Home",
+     "start": 20.8,
+     "end": 21.66,
+     "p": 0.759
+    },
+    {
+     "w": "builders,",
+     "start": 21.66,
+     "end": 22.36,
+     "p": 0.641
+    },
+    {
+     "w": "your",
+     "start": 22.66,
+     "end": 23.7,
+     "p": 0.992
+    },
+    {
+     "w": "memory",
+     "start": 23.7,
+     "end": 24.2,
+     "p": 0.999
+    },
+    {
+     "w": "is",
+     "start": 24.2,
+     "end": 24.68,
+     "p": 0.999
+    },
+    {
+     "w": "needed",
+     "start": 24.68,
+     "end": 25.02,
+     "p": 0.999
+    },
+    {
+     "w": "at",
+     "start": 25.02,
+     "end": 25.38,
+     "p": 0.999
+    },
+    {
+     "w": "the",
+     "start": 25.38,
+     "end": 25.52,
+     "p": 1.0
+    },
+    {
+     "w": "front",
+     "start": 25.52,
+     "end": 25.9,
+     "p": 0.999
+    }
+   ]
+  },
+  {
+   "start": 37.12,
+   "end": 39.12,
+   "text": "Is needed at the front",
+   "no_speech_prob": 0.263,
+   "avg_logprob": -0.361,
+   "words": [
+    {
+     "w": "Is",
+     "start": 37.12,
+     "end": 37.88,
+     "p": 0.473
+    },
+    {
+     "w": "needed",
+     "start": 37.88,
+     "end": 38.18,
+     "p": 0.975
+    },
+    {
+     "w": "at",
+     "start": 38.18,
+     "end": 38.56,
+     "p": 0.997
+    },
+    {
+     "w": "the",
+     "start": 38.56,
+     "end": 38.72,
+     "p": 0.997
+    },
+    {
+     "w": "front",
+     "start": 38.72,
+     "end": 39.12,
+     "p": 0.98
+    }
+   ]
+  }
+ ],
+ "span_wer": 0.1
+}

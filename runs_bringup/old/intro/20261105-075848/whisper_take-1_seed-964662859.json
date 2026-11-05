@@ -1,0 +1,163 @@
+{
+ "model": "large-v3",
+ "faster_whisper": "1.2.1",
+ "device": "cpu int8",
+ "prompt": null,
+ "take": "take-1_seed-964662859.flac",
+ "reference": "Attention! Home builders! Your memory is needed at the front.",
+ "hypothesis": "High mountain Attention home builder Your memory is neat at the front Your memory is needed at the front",
+ "wer": 1.0,
+ "segments": [
+  {
+   "start": 7.1,
+   "end": 9.24,
+   "text": "High mountain",
+   "no_speech_prob": 0.429,
+   "avg_logprob": -0.555,
+   "words": [
+    {
+     "w": "High",
+     "start": 7.1,
+     "end": 8.5,
+     "p": 0.361
+    },
+    {
+     "w": "mountain",
+     "start": 8.5,
+     "end": 9.24,
+     "p": 0.715
+    }
+   ]
+  },
+  {
+   "start": 13.16,
+   "end": 16.6,
+   "text": "Attention home builder",
+   "no_speech_prob": 0.429,
+   "avg_logprob": -0.555,
+   "words": [
+    {
+     "w": "Attention",
+     "start": 13.16,
+     "end": 14.56,
+     "p": 0.717
+    },
+    {
+     "w": "home",
+     "start": 14.56,
+     "end": 15.88,
+     "p": 0.378
+    },
+    {
+     "w": "builder",
+     "start": 15.88,
+     "end": 16.6,
+     "p": 0.863
+    }
+   ]
+  },
+  {
+   "start": 19.32,
+   "end": 23.6,
+   "text": "Your memory is neat at the front",
+   "no_speech_prob": 0.429,
+   "avg_logprob": -0.555,
+   "words": [
+    {
+     "w": "Your",
+     "start": 19.32,
+     "end": 20.72,
+     "p": 0.93
+    },
+    {
+     "w": "memory",
+     "start": 20.72,
+     "end": 21.24,
+     "p": 0.918
+    },
+    {
+     "w": "is",
+     "start": 21.24,
+     "end": 21.64,
+     "p": 0.934
+    },
+    {
+     "w": "neat",
+     "start": 21.64,
+     "end": 21.88,
+     "p": 0.364
+    },
+    {
+     "w": "at",
+     "start": 21.88,
+     "end": 22.88,
+     "p": 0.493
+    },
+    {
+     "w": "the",
+     "start": 22.88,
+     "end": 23.3,
+     "p": 0.994
+    },
+    {
+     "w": "front",
+     "start": 23.3,
+     "end": 23.6,
+     "p": 0.998
+    }
+   ]
+  },
+  {
+   "start": 31.78,
+   "end": 35.38,
+   "text": "Your memory is needed at the front",
+   "no_speech_prob": 0.261,
+   "avg_logprob": -0.215,
+   "words": [
+    {
+     "w": "Your",
+     "start": 31.78,
+     "end": 32.5,
+     "p": 0.693
+    },
+    {
+     "w": "memory",
+     "start": 32.5,
+     "end": 32.96,
+     "p": 0.996
+    },
+    {
+     "w": "is",
+     "start": 32.96,
+     "end": 34.24,
+     "p": 0.861
+    },
+    {
+     "w": "needed",
+     "start": 34.24,
+     "end": 34.6,
+     "p": 0.987
+    },
+    {
+     "w": "at",
+     "start": 34.6,
+     "end": 34.88,
+     "p": 0.997
+    },
+    {
+     "w": "the",
+     "start": 34.88,
+     "end": 35.06,
+     "p": 0.998
+    },
+    {
+     "w": "front",
+     "start": 35.06,
+     "end": 35.38,
+     "p": 0.997
+    }
+   ]
+  }
+ ],
+ "span_wer": 0.2
+}

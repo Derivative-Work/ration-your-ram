@@ -1,0 +1,94 @@
+{
+  "status": "ok",
+  "box": "old",
+  "section": "intro",
+  "started_at": "2026-11-05T07:56:55.061-05:00",
+  "pid": 133828,
+  "seeds": [
+    1021910158
+  ],
+  "caption": "1940s home-front jingle, bright swing tempo, small swing band, brass fanfares, clarinet, walking upright bass, crisp snappy snare, stride piano, one female lead vocal in 1940s radio style, spoken newsreel announcer, cheerful wartime public service message",
+  "lyrics": "[Intro \u2014 announcer, spoken over a brass fanfare]\nAttention! Home builders! Your memory is needed at the front.",
+  "settings": {
+    "bpm": 132,
+    "keyscale": "Bb major",
+    "timesignature": "4",
+    "vocal_language": "en",
+    "inference_steps": 8,
+    "shift": 3.0,
+    "infer_method": "ode",
+    "audio_format": "flac"
+  },
+  "runtime": {
+    "gpu_tier": "tier1",
+    "gpu_memory_gb": 3.93,
+    "dit_model": "acestep-v15-turbo",
+    "init_llm": false,
+    "lm_model": null,
+    "lm_backend": null,
+    "offload_to_cpu": true,
+    "offload_dit_to_cpu": true,
+    "quantization": "w8a8_dynamic",
+    "compile_model": false,
+    "max_batch": 1,
+    "max_duration_s": 360,
+    "use_flash_attention": false
+  },
+  "versions": {
+    "python": "3.12.15",
+    "torch": "2.14.1+cu126",
+    "cuda": "12.6",
+    "hostname": "kepler",
+    "gpu": "NVIDIA GeForce GTX 970",
+    "capability": "5.2",
+    "acestep_commit": "ca1e85fe9430179831e6bc6be790c332190a3866",
+    "acestep_local_diff_sha256": "64ae21c22de68c593456271f8fa94bc95b0fa1c5714b693c238942e9f229344a",
+    "acestep_local_diff_files": [
+      "acestep/core/generation/handler/init_service_loader.py",
+      "acestep/core/generation/handler/init_service_memory_basic.py",
+      "acestep/core/generation/handler/init_service_memory_transfer.py",
+      "acestep/core/generation/handler/init_service_orchestrator.py",
+      "acestep/kepler_fp32_lyric_encoder.py"
+    ]
+  },
+  "dit_load_s": 5.4,
+  "dit_init_status": "[OK] Model initialized successfully on cuda\nMain model: /home/derivative-work/Code/ACE-Step-1.5/checkpoints/acestep-v15-turbo\nVAE: /home/derivative-work/Code/ACE-Step-1.5/checkpoints/vae\nText encoder: /home/derivative-work/Code/ACE-Step-1.5/checkpoints/Qwen3-Embedding-0.6B\nDtype: torch.float16\nAttention: eager\nCompiled: False\nQuantization: w8a8_dynamic\nOffload to CPU: True\nOffload DiT to CPU: True\nMLX DiT: Disabled\nMLX VAE: Disabled",
+  "generation_params": {
+    "caption": "1940s home-front jingle, bright swing tempo, small swing band, brass fanfares, clarinet, walking upright bass, crisp snappy snare, stride piano, one female lead vocal in 1940s radio style, spoken newsreel announcer, cheerful wartime public service message",
+    "lyrics": "[Intro \u2014 announcer, spoken over a brass fanfare]\nAttention! Home builders! Your memory is needed at the front.",
+    "thinking": false,
+    "duration": 45.0,
+    "bpm": 132,
+    "keyscale": "Bb major",
+    "timesignature": "4",
+    "vocal_language": "en",
+    "inference_steps": 8,
+    "shift": 3.0,
+    "infer_method": "ode"
+  },
+  "generate_started_at": "2026-11-05T07:57:07.637-05:00",
+  "generate_s": 25.55,
+  "generate_ended_at": "2026-11-05T07:57:33.184-05:00",
+  "ace_status": "Generation completed successfully!",
+  "time_costs": {
+    "dit_encoder_time_cost": 0.3048884868621826,
+    "dit_diffusion_time_cost": 7.59108567237854,
+    "dit_diffusion_per_step_time_cost": 0.9488857090473175,
+    "dit_total_time_cost": 16.06503438949585,
+    "dit_offload_time_cost": 5.013782501220703,
+    "dit_vae_decode_time_cost": 8.169060230255127,
+    "pipeline_total_time": 16.06503438949585
+  },
+  "takes": [
+    {
+      "n": 1,
+      "seed": 1021910158,
+      "key": "5291ced6-e0a0-3dbc-6169-e95f41c49567",
+      "sample_rate": 48000,
+      "file": "take-1_seed-1021910158.flac"
+    }
+  ],
+  "ended_at": "2026-11-05T07:57:33.187-05:00",
+  "max_memory_allocated_mib": 3214.2,
+  "max_memory_reserved_mib": 3320.0
+}

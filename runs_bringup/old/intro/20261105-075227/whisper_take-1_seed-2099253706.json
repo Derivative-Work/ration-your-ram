@@ -1,0 +1,46 @@
+{
+ "model": "large-v3",
+ "faster_whisper": "1.2.1",
+ "device": "cpu int8",
+ "prompt": null,
+ "take": "take-1_seed-2099253706.flac",
+ "reference": "Attention! Home builders! Your memory is needed at the front.",
+ "hypothesis": "Knee at the front",
+ "wer": 0.7,
+ "segments": [
+  {
+   "start": 18.94,
+   "end": 20.68,
+   "text": "Knee at the front",
+   "no_speech_prob": 0.155,
+   "avg_logprob": -0.338,
+   "words": [
+    {
+     "w": "Knee",
+     "start": 18.94,
+     "end": 19.7,
+     "p": 0.817
+    },
+    {
+     "w": "at",
+     "start": 19.7,
+     "end": 20.08,
+     "p": 0.884
+    },
+    {
+     "w": "the",
+     "start": 20.08,
+     "end": 20.3,
+     "p": 0.983
+    },
+    {
+     "w": "front",
+     "start": 20.3,
+     "end": 20.68,
+     "p": 0.891
+    }
+   ]
+  }
+ ],
+ "span_wer": 0.7
+}
