@@ -35,3 +35,10 @@ Append-only. One entry per generation, training, render or analysis step.
 - `scripts/gen.py`: every run writes `terminal.cast` (asciinema v2: everything the harness and worker put on the terminal, with timestamps; header timestamp = Unix time of the first byte), because the screen can't be filmed.
 - Dry runs: `runs_dry/new/bridge/20261105-041656` (tier unlimited, xl-sft, LM 4B on vllm, no offload/quantization, max batch 8, steps 50, guidance 7.0) and `runs_dry/old/intro/20261105-041713` (unchanged: tier1, turbo, no LM, full offload, w8a8_dynamic, steps 8).
 - **Open (Act 3):** the brief has the 970 training the restoration model for days; the user says the postfilter (music-deslop M6f) is already trained, on the 5090. Verse 4, the tag's second [WATTS]/[DAYS] and S35 depend on how that's told. Not resolved here.
+
+## 5. 2026-11-05 — M0: old box first attempt, intro — FAILED (setup gap, not the card)
+
+- `scripts/gen.py run old intro` → `runs/old/intro/20261105-041819`, unfilmed (terminal in `terminal.cast`). Seed in `run.json`. DiT 2B turbo loaded in 8.22 s (tier1, full offload, w8a8_dynamic); generation failed after 4.5 s; wall 21.82 s. GPU (970) peak 49.5 W, peak memory 1,402 MiB, 0.201 Wh.
+- Error: `RuntimeError: Failed to find C compiler. Please specify via CC environment variable or set triton.knobs.build.impl.`
+- Where: the Qwen3 text encoder's rotary embedding (`conditioning_embed.infer_text_embeddings`) → torch 2.14's native op router (`torch/_native/ops/bmm_outer_product/triton_impl.py`) sends a batched matmul to a Triton kernel → Triton compiles its CUDA driver helper with the system C compiler → kepler has none (`which gcc cc clang` empty). The new box has `/usr/bin/gcc`.
+- So this is a gap in my old-box install (missing compiler), not the GTX 970 struggling. The toy-MLP check in entry 1 didn't reach this path. Per the rules: no retry, no workaround; waiting on the user.

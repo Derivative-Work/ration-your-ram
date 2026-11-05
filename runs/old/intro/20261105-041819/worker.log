@@ -1,0 +1,386 @@
+Loaded configuration from /home/derivative-work/Code/ACE-Step-1.5/.env.example (fallback)
+[32m2026-11-05 04:18:26.444[0m | [34m[1mDEBUG   [0m | [36macestep.core.generation.handler.init_service_memory_basic[0m:[36m_apply_malloc_mmap_threshold[0m:[36m50[0m - [34m[1m[memory] Set M_MMAP_THRESHOLD=131072 for immediate OS reclaim of large frees[0m
+Skipping import of cpp extensions due to incompatible torch version 2.14.1+cu126 for torchao version 0.16.0+cu126             Please see https://github.com/pytorch/ao/issues/2919 for more info
+[32m2026-11-05 04:18:30.877[0m | [33m[1mWARNING [0m | [36macestep.training.trainer[0m:[36m<module>[0m:[36m40[0m - [33m[1mbitsandbytes not installed. Using standard AdamW.[0m
+[32m2026-11-05 04:18:32.308[0m | [1mINFO    [0m | [36macestep.gpu_config[0m:[36mget_gpu_memory_gb[0m:[36m578[0m - [1mCUDA GPU detected: NVIDIA GeForce GTX 970 (3.9 GB)[0m
+[32m2026-11-05 04:18:32.308[0m | [1mINFO    [0m | [36macestep.gpu_config[0m:[36m_apply_lm_backend_compatibility_overrides[0m:[36m276[0m - [1mLegacy CUDA GPU detected (pre-Volta compute capability): forcing 5Hz LM backend recommendation to PyTorch.[0m
+
+=== 2026-11-05T04:18:32.311-05:00  OLD BOX  NVIDIA GeForce GTX 970  section=intro  seeds=[659503907]
+config   /home/derivative-work/Projects/ration-your-ram/config/song.toml
+gpu_tier           tier1
+gpu_memory_gb      3.93
+dit_model          acestep-v15-turbo
+init_llm           False
+lm_model           None
+lm_backend         None
+offload_to_cpu     True
+offload_dit_to_cpu True
+quantization       w8a8_dynamic
+compile_model      False
+max_batch          1
+max_duration_s     360
+caption  1940s home-front jingle, bright swing tempo, small swing band, brass fanfares, clarinet, walking upright bass, crisp snappy snare, stride piano, one female lead vocal in 1940s radio style, spoken newsreel announcer, cheerful wartime public service message
+lyrics
+  [Intro — announcer, spoken over a brass fanfare]
+  Attention, home builders! Your memory is needed at the front.
+
+=== 2026-11-05T04:18:32.311-05:00  loading DiT acestep-v15-turbo
+[32m2026-11-05 04:18:32.311[0m | [1mINFO    [0m | [36macestep.core.generation.handler.init_service_catalog[0m:[36mis_flash_attention_available[0m:[36m61[0m - [1m[is_flash_attention_available] GPU compute capability 5.x < 8.0 (pre-Ampere) — FlashAttention not supported, will use SDPA instead.[0m
+[32m2026-11-05 04:18:32.311[0m | [1mINFO    [0m | [36macestep.core.generation.handler.init_service_orchestrator[0m:[36minitialize_service[0m:[36m96[0m - [1m[initialize_service] Pre-Ampere CUDA detected: using float16 instead of bfloat16.[0m
+[32m2026-11-05 04:18:32.388[0m | [1mINFO    [0m | [36macestep.core.generation.handler.init_service_loader[0m:[36m_load_main_model_from_checkpoint[0m:[36m151[0m - [1m[initialize_service] Pre-Ampere CUDA detected: using eager attention for float16 numerical stability.[0m
+[32m2026-11-05 04:18:32.388[0m | [1mINFO    [0m | [36macestep.core.generation.handler.init_service_loader[0m:[36m_load_main_model_from_checkpoint[0m:[36m174[0m - [1m[initialize_service] Attempting to load model with attention implementation: eager[0m
+[32m2026-11-05 04:18:36.335[0m | [1mINFO    [0m | [36macestep.core.generation.handler.init_service_loader[0m:[36m_apply_dit_quantization[0m:[36m113[0m - [1m[initialize_service] DiT quantized with: w8a8_dynamic[0m
+There are modules in AutoencoderOobleck that should be kept in float32: []. Casting directly with `to()` can lead to inconsistent results; set `torch_dtype` in `from_pretrained()` instead to keep these modules in float32.
+[OK] Model initialized successfully on cuda
+Main model: /home/derivative-work/Code/ACE-Step-1.5/checkpoints/acestep-v15-turbo
+VAE: /home/derivative-work/Code/ACE-Step-1.5/checkpoints/vae
+Text encoder: /home/derivative-work/Code/ACE-Step-1.5/checkpoints/Qwen3-Embedding-0.6B
+Dtype: torch.float16
+Attention: eager
+Compiled: False
+Quantization: w8a8_dynamic
+Offload to CPU: True
+Offload DiT to CPU: True
+MLX DiT: Disabled
+MLX VAE: Disabled
+
+=== 2026-11-05T04:18:40.529-05:00  generating 1 take(s)
+[32m2026-11-05 04:18:40.530[0m | [1mINFO    [0m | [36macestep.inference[0m:[36mgenerate_music[0m:[36m662[0m - [1m[generate_music] LLM usage decision: thinking=False, use_cot_caption=True, use_cot_language=True, use_cot_metas=True, need_lm_for_cot=True, llm_initialized=False, use_lm=False[0m
+[32m2026-11-05 04:18:40.530[0m | [1mINFO    [0m | [36macestep.core.generation.handler.generate_music[0m:[36mgenerate_music[0m:[36m313[0m - [1m[generate_music] Turbo model detected: overriding guidance_scale 7.0 -> 1.0 (turbo does not use CFG).[0m
+[32m2026-11-05 04:18:40.530[0m | [1mINFO    [0m | [36macestep.core.generation.handler.generate_music[0m:[36mgenerate_music[0m:[36m329[0m - [1m[generate_music] Starting generation...[0m
+[32m2026-11-05 04:18:40.530[0m | [1mINFO    [0m | [36macestep.core.generation.handler.generate_music[0m:[36mgenerate_music[0m:[36m332[0m - [1m[generate_music] Preparing inputs...[0m
+[32m2026-11-05 04:18:40.531[0m | [33m[1mWARNING [0m | [36macestep.core.generation.handler.padding_utils[0m:[36mprepare_padding_info[0m:[36m82[0m - [33m[1m[padding] No valid audio_duration provided (got None); using fallback duration 120s.[0m
+[32m2026-11-05 04:18:40.813[0m | [34m[1mDEBUG   [0m | [36macestep.core.generation.handler.generate_music[0m:[36m_vram_preflight_check[0m:[36m133[0m - [34m[1m[generate_music] VRAM pre-flight: skipping check (offload_to_cpu=True, models loaded one-at-a-time)[0m
+[32m2026-11-05 04:18:40.813[0m | [1mINFO    [0m | [36macestep.core.generation.handler.progress[0m:[36m_start_diffusion_progress_estimator[0m:[36m179[0m - [1m[progress] No timing history — using fallback estimate (2.5s/step for batch_size=1).  This will self-calibrate after the first generation.[0m
+[32m2026-11-05 04:18:40.854[0m | [1mINFO    [0m | [36macestep.core.generation.handler.init_service_offload_context[0m:[36m_load_model_context[0m:[36m41[0m - [1m[_load_model_context] Loading vae to cuda (RSS: 7320 MB)[0m
+There are modules in AutoencoderOobleck that should be kept in float32: []. Casting directly with `to()` can lead to inconsistent results; set `torch_dtype` in `from_pretrained()` instead to keep these modules in float32.
+[32m2026-11-05 04:18:41.288[0m | [1mINFO    [0m | [36macestep.core.generation.handler.init_service_offload_context[0m:[36m_load_model_context[0m:[36m58[0m - [1m[_load_model_context] Loaded vae to cuda in 0.1676s (RSS: 7320 -> 6652 MB, delta: -668 MB)[0m
+[32m2026-11-05 04:18:41.330[0m | [1mINFO    [0m | [36macestep.core.generation.handler.init_service_offload_context[0m:[36m_load_model_context[0m:[36m67[0m - [1m[_load_model_context] Offloading vae to CPU (RSS: 6685 MB)[0m
+There are modules in AutoencoderOobleck that should be kept in float32: []. Casting directly with `to()` can lead to inconsistent results; set `torch_dtype` in `from_pretrained()` instead to keep these modules in float32.
+[32m2026-11-05 04:18:41.931[0m | [1mINFO    [0m | [36macestep.core.generation.handler.init_service_offload_context[0m:[36m_load_model_context[0m:[36m83[0m - [1m[_load_model_context] Offloaded vae to CPU in 0.3194s (RSS: 6685 -> 7329 MB, delta: +645 MB)[0m
+[32m2026-11-05 04:18:41.962[0m | [1mINFO    [0m | [36macestep.core.generation.handler.conditioning_text[0m:[36m_prepare_text_conditioning_inputs[0m:[36m119[0m - [1m
+======================================================================[0m
+[32m2026-11-05 04:18:41.962[0m | [1mINFO    [0m | [36macestep.core.generation.handler.conditioning_text[0m:[36m_prepare_text_conditioning_inputs[0m:[36m120[0m - [1m🔍 [DEBUG] DiT TEXT ENCODER INPUT (Inference)[0m
+[32m2026-11-05 04:18:41.962[0m | [1mINFO    [0m | [36macestep.core.generation.handler.conditioning_text[0m:[36m_prepare_text_conditioning_inputs[0m:[36m121[0m - [1m======================================================================[0m
+[32m2026-11-05 04:18:41.962[0m | [1mINFO    [0m | [36macestep.core.generation.handler.conditioning_text[0m:[36m_prepare_text_conditioning_inputs[0m:[36m122[0m - [1mtext_prompt:
+# Instruction
+Fill the audio semantic mask based on the given conditions:
+
+# Caption
+1940s home-front jingle, bright swing tempo, small swing band, brass fanfares, clarinet, walking upright bass, crisp snappy snare, stride piano, one female lead vocal in 1940s radio style, spoken newsreel announcer, cheerful wartime public service message
+
+# Metas
+- bpm: 132
+- timesignature: 4
+- keyscale: Bb major
+- duration: 30 seconds
+<|endoftext|>
+[0m
+[32m2026-11-05 04:18:41.962[0m | [1mINFO    [0m | [36macestep.core.generation.handler.conditioning_text[0m:[36m_prepare_text_conditioning_inputs[0m:[36m123[0m - [1m======================================================================[0m
+[32m2026-11-05 04:18:41.962[0m | [1mINFO    [0m | [36macestep.core.generation.handler.conditioning_text[0m:[36m_prepare_text_conditioning_inputs[0m:[36m124[0m - [1mlyrics_text:
+# Languages
+en
+
+# Lyric
+[Intro — announcer, spoken over a brass fanfare]
+Attention, home builders! Your memory is needed at the front.<|endoftext|>[0m
+[32m2026-11-05 04:18:41.962[0m | [1mINFO    [0m | [36macestep.core.generation.handler.conditioning_text[0m:[36m_prepare_text_conditioning_inputs[0m:[36m125[0m - [1m======================================================================
+[0m
+[32m2026-11-05 04:18:41.973[0m | [1mINFO    [0m | [36macestep.core.generation.handler.init_service_offload_context[0m:[36m_load_model_context[0m:[36m41[0m - [1m[_load_model_context] Loading vae to cuda (RSS: 7293 MB)[0m
+There are modules in AutoencoderOobleck that should be kept in float32: []. Casting directly with `to()` can lead to inconsistent results; set `torch_dtype` in `from_pretrained()` instead to keep these modules in float32.
+[32m2026-11-05 04:18:42.376[0m | [1mINFO    [0m | [36macestep.core.generation.handler.init_service_offload_context[0m:[36m_load_model_context[0m:[36m58[0m - [1m[_load_model_context] Loaded vae to cuda in 0.1765s (RSS: 7293 -> 6649 MB, delta: -643 MB)[0m
+[32m2026-11-05 04:18:42.397[0m | [1mINFO    [0m | [36macestep.core.generation.handler.init_service_offload_context[0m:[36m_load_model_context[0m:[36m67[0m - [1m[_load_model_context] Offloading vae to CPU (RSS: 6672 MB)[0m
+There are modules in AutoencoderOobleck that should be kept in float32: []. Casting directly with `to()` can lead to inconsistent results; set `torch_dtype` in `from_pretrained()` instead to keep these modules in float32.
+[32m2026-11-05 04:18:42.980[0m | [1mINFO    [0m | [36macestep.core.generation.handler.init_service_offload_context[0m:[36m_load_model_context[0m:[36m83[0m - [1m[_load_model_context] Offloaded vae to CPU in 0.3141s (RSS: 6672 -> 7316 MB, delta: +644 MB)[0m
+[32m2026-11-05 04:18:42.981[0m | [1mINFO    [0m | [36macestep.core.generation.handler.conditioning_embed[0m:[36mpreprocess_batch[0m:[36m110[0m - [1m[preprocess_batch] Inferring prompt embeddings...[0m
+[32m2026-11-05 04:18:42.981[0m | [1mINFO    [0m | [36macestep.core.generation.handler.init_service_offload_context[0m:[36m_load_model_context[0m:[36m41[0m - [1m[_load_model_context] Loading text_encoder to cuda (RSS: 7316 MB)[0m
+[32m2026-11-05 04:18:43.727[0m | [1mINFO    [0m | [36macestep.core.generation.handler.init_service_offload_context[0m:[36m_load_model_context[0m:[36m58[0m - [1m[_load_model_context] Loaded text_encoder to cuda in 0.5174s (RSS: 7316 -> 5042 MB, delta: -2273 MB)[0m
+[32m2026-11-05 04:18:43.810[0m | [1mINFO    [0m | [36macestep.core.generation.handler.init_service_offload_context[0m:[36m_load_model_context[0m:[36m67[0m - [1m[_load_model_context] Offloading text_encoder to CPU (RSS: 5051 MB)[0m
+[32m2026-11-05 04:18:44.733[0m | [1mINFO    [0m | [36macestep.core.generation.handler.init_service_offload_context[0m:[36m_load_model_context[0m:[36m83[0m - [1m[_load_model_context] Offloaded text_encoder to CPU in 0.6379s (RSS: 5051 -> 6188 MB, delta: +1137 MB)[0m
+[32m2026-11-05 04:18:44.745[0m | [31m[1mERROR   [0m | [36macestep.core.generation.handler.generate_music[0m:[36mgenerate_music[0m:[36m522[0m - [31m[1m[generate_music] Generation failed[0m
+[33m[1mTraceback (most recent call last):[0m
+
+  File "[32m/home/derivative-work/Projects/ration-your-ram/scripts/[0m[32m[1mworker.py[0m", line [33m263[0m, in [35m<module>[0m
+    [1mmain[0m[1m([0m[1m)[0m
+    [36m└ [0m[36m[1m<function main at 0x7fb93f5cc900>[0m
+
+  File "[32m/home/derivative-work/Projects/ration-your-ram/scripts/[0m[32m[1mworker.py[0m", line [33m218[0m, in [35mmain[0m
+    [1mres[0m [35m[1m=[0m [1mgenerate_music[0m[1m([0m[1mdit[0m[1m,[0m [1mllm[0m[1m,[0m [1mgp[0m[1m,[0m [1mgc[0m[1m,[0m [1msave_dir[0m[35m[1m=[0m[1mraw_dir[0m[1m)[0m
+    [36m      │              │    │    │   │            └ [0m[36m[1m'/home/derivative-work/Projects/ration-your-ram/runs/old/intro/20261105-041819/raw'[0m
+    [36m      │              │    │    │   └ [0m[36m[1mGenerationConfig(batch_size=1, allow_lm_batch=False, use_random_seed=False, seeds=[659503907], lm_batch_chunk_size=8, constra...[0m
+    [36m      │              │    │    └ [0m[36m[1mGenerationParams(task_type='text2music', instruction='Fill the audio semantic mask based on the given conditions:', reference...[0m
+    [36m      │              │    └ [0m[36m[1m<acestep.llm_inference.LLMHandler object at 0x7fb7df63af00>[0m
+    [36m      │              └ [0m[36m[1m<acestep.handler.AceStepHandler object at 0x7fb7df61e180>[0m
+    [36m      └ [0m[36m[1m<function generate_music at 0x7fb7df33ed40>[0m
+
+  File "[32m/home/derivative-work/Code/ACE-Step-1.5/acestep/[0m[32m[1minference.py[0m", line [33m916[0m, in [35mgenerate_music[0m
+    [1mresult[0m [35m[1m=[0m [1mdit_handler[0m[35m[1m.[0m[1mgenerate_music[0m[1m([0m[35m[1m**[0m[1mfiltered_generate_kwargs[0m[1m)[0m
+    [36m         │           │                └ [0m[36m[1m{'captions': '1940s home-front jingle, bright swing tempo, small swing band, brass fanfares, clarinet, walking upright bass, ...[0m
+    [36m         │           └ [0m[36m[1m<function GenerateMusicMixin.generate_music at 0x7fb81f848f40>[0m
+    [36m         └ [0m[36m[1m<acestep.handler.AceStepHandler object at 0x7fb7df61e180>[0m
+
+> File "[32m/home/derivative-work/Code/ACE-Step-1.5/acestep/core/generation/handler/[0m[32m[1mgenerate_music.py[0m", line [33m424[0m, in [35mgenerate_music[0m
+    [1mservice_run[0m [35m[1m=[0m [1mself[0m[35m[1m.[0m[1m_run_generate_music_service_with_progress[0m[1m([0m
+    [36m              │    └ [0m[36m[1m<function GenerateMusicExecuteMixin._run_generate_music_service_with_progress at 0x7fb81f849300>[0m
+    [36m              └ [0m[36m[1m<acestep.handler.AceStepHandler object at 0x7fb7df61e180>[0m
+
+  File "[32m/home/derivative-work/Code/ACE-Step-1.5/acestep/core/generation/handler/[0m[32m[1mgenerate_music_execute.py[0m", line [33m160[0m, in [35m_run_generate_music_service_with_progress[0m
+    [35m[1mraise[0m [1m_error[0m[1m[[0m[36m"exc"[0m[1m][0m
+    [36m      └ [0m[36m[1m{'exc': RuntimeError('Failed to find C compiler. Please specify via CC environment variable or set triton.knobs.build.impl.')}[0m
+
+  File "[32m/home/derivative-work/Code/ACE-Step-1.5/acestep/core/generation/handler/[0m[32m[1mgenerate_music_execute.py[0m", line [33m79[0m, in [35m_service_target[0m
+    [1m_result[0m[1m[[0m[36m"outputs"[0m[1m][0m [35m[1m=[0m [1mself[0m[35m[1m.[0m[1mservice_generate[0m[1m([0m
+    [36m│                    │    └ [0m[36m[1m<function ServiceGenerateMixin.service_generate at 0x7fb81d29f740>[0m
+    [36m│                    └ [0m[36m[1m<acestep.handler.AceStepHandler object at 0x7fb7df61e180>[0m
+    [36m└ [0m[36m[1m{}[0m
+
+  File "/home/derivative-work/Code/ACE-Step-1.5/.venv/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           │     │       └ {'captions': ['1940s home-front jingle, bright swing tempo, small swing band, brass fanfares, clarinet, walking upright bass,...
+           │     └ (<acestep.handler.AceStepHandler object at 0x7fb7df61e180>,)
+           └ <function ServiceGenerateMixin.service_generate at 0x7fb81d29f6a0>
+
+  File "[32m/home/derivative-work/Code/ACE-Step-1.5/acestep/core/generation/handler/[0m[32m[1mservice_generate.py[0m", line [33m121[0m, in [35mservice_generate[0m
+    [1mpayload[0m [35m[1m=[0m [1mself[0m[35m[1m.[0m[1m_unpack_service_processed_data[0m[1m([0m[1mself[0m[35m[1m.[0m[1mpreprocess_batch[0m[1m([0m[1mbatch[0m[1m)[0m[1m)[0m
+    [36m          │    │                              │    │                └ [0m[36m[1m{'keys': None, 'target_wavs': tensor([[[0., 0., 0.,  ..., 0., 0., 0.],[0m
+    [36m          │    │                              │    │                  [0m[36m[1m         [0., 0., 0.,  ..., 0., 0., 0.]]], device='cud...[0m
+    [36m          │    │                              │    └ [0m[36m[1m<function ConditioningEmbedMixin.preprocess_batch at 0x7fb81fa23920>[0m
+    [36m          │    │                              └ [0m[36m[1m<acestep.handler.AceStepHandler object at 0x7fb7df61e180>[0m
+    [36m          │    └ [0m[36m[1m<function ServiceGenerateExecuteMixin._unpack_service_processed_data at 0x7fb81d29efc0>[0m
+    [36m          └ [0m[36m[1m<acestep.handler.AceStepHandler object at 0x7fb7df61e180>[0m
+
+  File "[32m/home/derivative-work/Code/ACE-Step-1.5/acestep/core/generation/handler/[0m[32m[1mconditioning_embed.py[0m", line [33m112[0m, in [35mpreprocess_batch[0m
+    [1mtext_hidden_states[0m [35m[1m=[0m [1mself[0m[35m[1m.[0m[1minfer_text_embeddings[0m[1m([0m[1mtext_token_idss[0m[1m)[0m
+    [36m                     │    │                     └ [0m[36m[1mtensor([[     2,  29051,    198,  14449,    279,   7699,  41733,   6911,   3118,[0m
+    [36m                     │    │                       [0m[36m[1m            389,    279,   2661,   4682,   1...[0m
+    [36m                     │    └ [0m[36m[1m<function ConditioningEmbedMixin.infer_text_embeddings at 0x7fb81fa237e0>[0m
+    [36m                     └ [0m[36m[1m<acestep.handler.AceStepHandler object at 0x7fb7df61e180>[0m
+
+  File "[32m/home/derivative-work/Code/ACE-Step-1.5/acestep/core/generation/handler/[0m[32m[1mconditioning_embed.py[0m", line [33m74[0m, in [35minfer_text_embeddings[0m
+    [35m[1mreturn[0m [1mself[0m[35m[1m.[0m[1mtext_encoder[0m[1m([0m[1minput_ids[0m[35m[1m=[0m[1mtext_token_idss[0m[1m,[0m [1mlyric_attention_mask[0m[35m[1m=[0m[36m[1mNone[0m[1m)[0m[35m[1m.[0m[1mlast_hidden_state[0m
+    [36m       │    │                      └ [0m[36m[1mtensor([[     2,  29051,    198,  14449,    279,   7699,  41733,   6911,   3118,[0m
+    [36m       │    │                        [0m[36m[1m            389,    279,   2661,   4682,   1...[0m
+    [36m       │    └ [0m[36m[1mQwen3Model([0m
+    [36m       │      [0m[36m[1m  (embed_tokens): Embedding(151669, 1024)[0m
+    [36m       │      [0m[36m[1m  (layers): ModuleList([0m
+    [36m       │      [0m[36m[1m    (0-27): 28 x Qwen3DecoderLayer([0m
+    [36m       │      [0m[36m[1m      (self...[0m
+    [36m       └ [0m[36m[1m<acestep.handler.AceStepHandler object at 0x7fb7df61e180>[0m
+
+  File "/home/derivative-work/Code/ACE-Step-1.5/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           │    │           │       └ {'input_ids': tensor([[     2,  29051,    198,  14449,    279,   7699,  41733,   6911,   3118,
+           │    │           │                     389,    279,   266...
+           │    │           └ ()
+           │    └ <function Module._call_impl at 0x7fb821fc91c0>
+           └ Qwen3Model(
+               (embed_tokens): Embedding(151669, 1024)
+               (layers): ModuleList(
+                 (0-27): 28 x Qwen3DecoderLayer(
+                   (self...
+  File "/home/derivative-work/Code/ACE-Step-1.5/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           │             │       └ {'input_ids': tensor([[     2,  29051,    198,  14449,    279,   7699,  41733,   6911,   3118,
+           │             │                     389,    279,   266...
+           │             └ ()
+           └ <bound method Qwen3Model.forward of Qwen3Model(
+               (embed_tokens): Embedding(151669, 1024)
+               (layers): ModuleList(
+                 (0-27):...
+  File "/home/derivative-work/Code/ACE-Step-1.5/.venv/lib/python3.12/site-packages/transformers/utils/generic.py", line 1072, in wrapper
+    outputs = func(self, *args, **kwargs)
+              │    │      │       └ {'input_ids': tensor([[     2,  29051,    198,  14449,    279,   7699,  41733,   6911,   3118,
+              │    │      │                     389,    279,   266...
+              │    │      └ ()
+              │    └ Qwen3Model(
+              │        (embed_tokens): Embedding(151669, 1024)
+              │        (layers): ModuleList(
+              │          (0-27): 28 x Qwen3DecoderLayer(
+              │            (self...
+              └ <function Qwen3Model.forward at 0x7fb7d76c80e0>
+  File "/home/derivative-work/Code/ACE-Step-1.5/.venv/lib/python3.12/site-packages/transformers/models/qwen3/modeling_qwen3.py", line 407, in forward
+    position_embeddings = self.rotary_emb(hidden_states, position_ids)
+                          │               │              └ tensor([[  0,   1,   2,   3,   4,   5,   6,   7,   8,   9,  10,  11,  12,  13,
+                          │               │                          14,  15,  16,  17,  18,  19,  20,  2...
+                          │               └ tensor([[[ 0.0292,  0.0322, -0.0223,  ..., -0.0095,  0.0025,  0.0256],
+                          │                          [ 0.0100, -0.0019,  0.0104,  ..., -0.0188, -0...
+                          └ Qwen3Model(
+                              (embed_tokens): Embedding(151669, 1024)
+                              (layers): ModuleList(
+                                (0-27): 28 x Qwen3DecoderLayer(
+                                  (self...
+  File "/home/derivative-work/Code/ACE-Step-1.5/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           │    │           │       └ {}
+           │    │           └ (tensor([[[ 0.0292,  0.0322, -0.0223,  ..., -0.0095,  0.0025,  0.0256],
+           │    │                      [ 0.0100, -0.0019,  0.0104,  ..., -0.0188, -...
+           │    └ <function Module._call_impl at 0x7fb821fc91c0>
+           └ Qwen3RotaryEmbedding()
+  File "/home/derivative-work/Code/ACE-Step-1.5/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           │             │       └ {}
+           │             └ (tensor([[[ 0.0292,  0.0322, -0.0223,  ..., -0.0095,  0.0025,  0.0256],
+           │                        [ 0.0100, -0.0019,  0.0104,  ..., -0.0188, -...
+           └ <bound method Qwen3RotaryEmbedding.forward of Qwen3RotaryEmbedding()>
+  File "/home/derivative-work/Code/ACE-Step-1.5/.venv/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           │     │       └ {}
+           │     └ (Qwen3RotaryEmbedding(), tensor([[[ 0.0292,  0.0322, -0.0223,  ..., -0.0095,  0.0025,  0.0256],
+           │                [ 0.0100, -0.0019,  ...
+           └ <function Qwen3RotaryEmbedding.forward at 0x7fb7d7653ec0>
+  File "/home/derivative-work/Code/ACE-Step-1.5/.venv/lib/python3.12/site-packages/transformers/modeling_rope_utils.py", line 87, in wrapper
+    return rope_forward(self, x, position_ids)
+           │            │     │  └ tensor([[  0,   1,   2,   3,   4,   5,   6,   7,   8,   9,  10,  11,  12,  13,
+           │            │     │              14,  15,  16,  17,  18,  19,  20,  2...
+           │            │     └ tensor([[[ 0.0292,  0.0322, -0.0223,  ..., -0.0095,  0.0025,  0.0256],
+           │            │                [ 0.0100, -0.0019,  0.0104,  ..., -0.0188, -0...
+           │            └ Qwen3RotaryEmbedding()
+           └ <function Qwen3RotaryEmbedding.forward at 0x7fb7d7653a60>
+  File "/home/derivative-work/Code/ACE-Step-1.5/.venv/lib/python3.12/site-packages/transformers/models/qwen3/modeling_qwen3.py", line 327, in forward
+    freqs = (inv_freq_expanded.float() @ position_ids_expanded.float()).transpose(1, 2)
+             │                 │         │                     └ <method 'float' of 'torch._C.TensorBase' objects>
+             │                 │         └ tensor([[[  0.,   1.,   2.,   3.,   4.,   5.,   6.,   7.,   8.,   9.,  10.,
+             │                 │                      11.,  12.,  13.,  14.,  15.,  16.,  17...
+             │                 └ <method 'float' of 'torch._C.TensorBase' objects>
+             └ tensor([[[1.0000e+00],
+                        [8.0566e-01],
+                        [6.4941e-01],
+                        [5.2344e-01],
+                        [4.2163e-01],
+                        [...
+  File "/home/derivative-work/Code/ACE-Step-1.5/.venv/lib/python3.12/site-packages/torch/_native/registry.py", line 956, in eager_router
+    result = _dispatch(args, kwargs, swallow_cond_exceptions=False)
+             │         │     └ {}
+             │         └ (tensor([[[1.0000e+00],
+             │                    [8.0566e-01],
+             │                    [6.4941e-01],
+             │                    [5.2344e-01],
+             │                    [4.2163e-01],
+             │                    ...
+             └ <function _register_overrides_from_graph.<locals>._dispatch at 0x7fb81f9639c0>
+  File "/home/derivative-work/Code/ACE-Step-1.5/.venv/lib/python3.12/site-packages/torch/_native/registry.py", line 935, in _dispatch
+    return getattr(torch.ops._native, impl_name)(*args, **kwargs)
+                   │     │   │        │           │       └ {}
+                   │     │   │        │           └ (tensor([[[1.0000e+00],
+                   │     │   │        │                      [8.0566e-01],
+                   │     │   │        │                      [6.4941e-01],
+                   │     │   │        │                      [5.2344e-01],
+                   │     │   │        │                      [4.2163e-01],
+                   │     │   │        │                      ...
+                   │     │   │        └ 'bmm_triton_0'
+                   │     │   └ <module 'torch.ops._native' from 'torch.ops'>
+                   │     └ <module 'torch.ops' from '_ops.py'>
+                   └ <module 'torch' from '/home/derivative-work/Code/ACE-Step-1.5/.venv/lib/python3.12/site-packages/torch/__init__.py'>
+  File "/home/derivative-work/Code/ACE-Step-1.5/.venv/lib/python3.12/site-packages/torch/_ops.py", line 1350, in __call__
+    return self._op(*args, **kwargs)
+           │    │    │       └ {}
+           │    │    └ (tensor([[[1.0000e+00],
+           │    │               [8.0566e-01],
+           │    │               [6.4941e-01],
+           │    │               [5.2344e-01],
+           │    │               [4.2163e-01],
+           │    │               ...
+           │    └ <built-in method bmm_triton_0 of pybind11_builtins.pybind11_detail_function_record_v1_system_libstdcpp_gxx_abi_1xxx_use_cxx11...
+           └ <OpOverloadPacket(op='_native.bmm_triton_0')>
+  File "/home/derivative-work/Code/ACE-Step-1.5/.venv/lib/python3.12/site-packages/torch/_native/ops/bmm_outer_product/triton_impl.py", line 27, in _bmm_outer_product_impl
+    return bmm_outer_product(a, b)
+           │                 │  └ tensor([[[  0.,   1.,   2.,   3.,   4.,   5.,   6.,   7.,   8.,   9.,  10.,
+           │                 │               11.,  12.,  13.,  14.,  15.,  16.,  17...
+           │                 └ tensor([[[1.0000e+00],
+           │                            [8.0566e-01],
+           │                            [6.4941e-01],
+           │                            [5.2344e-01],
+           │                            [4.2163e-01],
+           │                            [...
+           └ <function bmm_outer_product at 0x7fb7c75e4900>
+  File "/home/derivative-work/Code/ACE-Step-1.5/.venv/lib/python3.12/site-packages/torch/_native/ops/bmm_outer_product/triton_kernels.py", line 87, in bmm_outer_product
+    _bmm_outer_product_kernel[(B * triton.cdiv(M, BLOCK_M) * triton.cdiv(N, BLOCK_N),)](
+    │                          │   │      │    │  │          │      │    │  └ 128
+    │                          │   │      │    │  │          │      │    └ 122
+    │                          │   │      │    │  │          │      └ <triton.runtime.jit.ConstexprFunction object at 0x7fb81b79fe00>
+    │                          │   │      │    │  │          └ <module 'triton' from '/home/derivative-work/Code/ACE-Step-1.5/.venv/lib/python3.12/site-packages/triton/__init__.py'>
+    │                          │   │      │    │  └ 32
+    │                          │   │      │    └ 64
+    │                          │   │      └ <triton.runtime.jit.ConstexprFunction object at 0x7fb81b79fe00>
+    │                          │   └ <module 'triton' from '/home/derivative-work/Code/ACE-Step-1.5/.venv/lib/python3.12/site-packages/triton/__init__.py'>
+    │                          └ 1
+    └ <torch._native.instrumentation.InstrumentedTritonKernel object at 0x7fb7d4a6ff20>
+  File "/home/derivative-work/Code/ACE-Step-1.5/.venv/lib/python3.12/site-packages/torch/_native/instrumentation.py", line 208, in wrapper
+    return fn(*args, **kwargs)
+           │   │       └ {'BLOCK_M': 32, 'BLOCK_N': 128}
+           │   └ (<torch._native.triton.const_tensor_wrapper.ConstTensorWrapper object at 0x7fb7d4a6f620>, <torch._native.triton.const_tensor_...
+           └ <function KernelInterface.__getitem__.<locals>.<lambda> at 0x7fb81c5a5e40>
+  File "/home/derivative-work/Code/ACE-Step-1.5/.venv/lib/python3.12/site-packages/triton/runtime/jit.py", line 374, in <lambda>
+    return lambda *args, **kwargs: self.run(grid=grid, warmup=False, *args, **kwargs)
+                   │       │       │    │        │                    │       └ {'BLOCK_M': 32, 'BLOCK_N': 128}
+                   │       │       │    │        │                    └ (<torch._native.triton.const_tensor_wrapper.ConstTensorWrapper object at 0x7fb7d4a6f620>, <torch._native.triton.const_tensor_...
+                   │       │       │    │        └ (2,)
+                   │       │       │    └ <function JITFunction.run at 0x7fb81b6e0b80>
+                   │       │       └ JITFunction(torch._native.ops.bmm_outer_product.triton_kernels:_bmm_outer_product_kernel)
+                   │       └ {'BLOCK_M': 32, 'BLOCK_N': 128}
+                   └ (<torch._native.triton.const_tensor_wrapper.ConstTensorWrapper object at 0x7fb7d4a6f620>, <torch._native.triton.const_tensor_...
+  File "/home/derivative-work/Code/ACE-Step-1.5/.venv/lib/python3.12/site-packages/triton/runtime/jit.py", line 731, in run
+    device = driver.active.get_current_device()
+             │      └ <property object at 0x7fb81b6d17b0>
+             └ <triton.runtime.driver.DriverConfig object at 0x7fb81b6c9880>
+  File "/home/derivative-work/Code/ACE-Step-1.5/.venv/lib/python3.12/site-packages/triton/runtime/driver.py", line 39, in active
+    self._active = self.default
+    │    │         │    └ <property object at 0x7fb81b6d16c0>
+    │    │         └ <triton.runtime.driver.DriverConfig object at 0x7fb81b6c9880>
+    │    └ None
+    └ <triton.runtime.driver.DriverConfig object at 0x7fb81b6c9880>
+  File "/home/derivative-work/Code/ACE-Step-1.5/.venv/lib/python3.12/site-packages/triton/runtime/driver.py", line 33, in default
+    self._default = _create_driver()
+    │    │          └ <function _create_driver at 0x7fb81b680ae0>
+    │    └ None
+    └ <triton.runtime.driver.DriverConfig object at 0x7fb81b6c9880>
+  File "/home/derivative-work/Code/ACE-Step-1.5/.venv/lib/python3.12/site-packages/triton/runtime/driver.py", line 21, in _create_driver
+    return active_drivers[0]()
+           └ [<class 'triton.backends.nvidia.driver.CudaDriver'>]
+  File "/home/derivative-work/Code/ACE-Step-1.5/.venv/lib/python3.12/site-packages/triton/backends/nvidia/driver.py", line 342, in __init__
+    self.utils = CudaUtils()  # TODO: make static
+    │            └ <class 'triton.backends.nvidia.driver.CudaUtils'>
+    └ <triton.backends.nvidia.driver.CudaDriver object at 0x7fb7d4b9b950>
+  File "/home/derivative-work/Code/ACE-Step-1.5/.venv/lib/python3.12/site-packages/triton/backends/nvidia/driver.py", line 101, in __init__
+    mod = compile_module_from_file(
+          └ <function compile_module_from_file at 0x7fb81b6b5f80>
+  File "/home/derivative-work/Code/ACE-Step-1.5/.venv/lib/python3.12/site-packages/triton/runtime/build.py", line 196, in compile_module_from_file
+    return _compile_so_from_file(src_path, name, library_dirs, include_dirs, libraries, ccflags, load_module=True)
+           │                     │         │     │             │             │          └ None
+           │                     │         │     │             │             └ ['libcuda.so.1']
+           │                     │         │     │             └ ['/home/derivative-work/Code/ACE-Step-1.5/.venv/lib/python3.12/site-packages/triton/backends/nvidia/include']
+           │                     │         │     └ ['/home/derivative-work/Code/ACE-Step-1.5/.venv/lib/python3.12/site-packages/triton/backends/nvidia/lib', '/usr/lib/x86_64-li...
+           │                     │         └ 'cuda_utils'
+           │                     └ '/home/derivative-work/Code/ACE-Step-1.5/.venv/lib/python3.12/site-packages/triton/backends/nvidia/driver.c'
+           └ <function _compile_so_from_file at 0x7fb81b6b5d00>
+  File "/home/derivative-work/Code/ACE-Step-1.5/.venv/lib/python3.12/site-packages/triton/runtime/build.py", line 165, in _compile_so_from_file
+    return _compile_so(src=src, src_path=src_path, name=name, library_dirs=library_dirs, include_dirs=include_dirs,
+           │               │             │              │                  │                          └ ['/home/derivative-work/Code/ACE-Step-1.5/.venv/lib/python3.12/site-packages/triton/backends/nvidia/include']
+           │               │             │              │                  └ ['/home/derivative-work/Code/ACE-Step-1.5/.venv/lib/python3.12/site-packages/triton/backends/nvidia/lib', '/usr/lib/x86_64-li...
+           │               │             │              └ 'cuda_utils'
+           │               │             └ '/home/derivative-work/Code/ACE-Step-1.5/.venv/lib/python3.12/site-packages/triton/backends/nvidia/driver.c'
+           │               └ b'#include "cuda.h"\n#include <dlfcn.h>\n#include <stdalign.h>\n#include <stdbool.h>\n#include <stddef.h>\n#include <stdio.h>...
+           └ <function _compile_so at 0x7fb81b6b5c60>
+  File "/home/derivative-work/Code/ACE-Step-1.5/.venv/lib/python3.12/site-packages/triton/runtime/build.py", line 149, in _compile_so
+    so = _build(name, src_path, tmpdir, library_dirs or [], include_dirs or [], libraries or [], ccflags or [],
+         │      │     │         │       │                   │                   │                └ None
+         │      │     │         │       │                   │                   └ ['libcuda.so.1']
+         │      │     │         │       │                   └ ['/home/derivative-work/Code/ACE-Step-1.5/.venv/lib/python3.12/site-packages/triton/backends/nvidia/include']
+         │      │     │         │       └ ['/home/derivative-work/Code/ACE-Step-1.5/.venv/lib/python3.12/site-packages/triton/backends/nvidia/lib', '/usr/lib/x86_64-li...
+         │      │     │         └ '/tmp/tmpk1v2kpek'
+         │      │     └ '/home/derivative-work/Code/ACE-Step-1.5/.venv/lib/python3.12/site-packages/triton/backends/nvidia/driver.c'
+         │      └ 'cuda_utils'
+         └ <function _build at 0x7fb81b6b5800>
+  File "/home/derivative-work/Code/ACE-Step-1.5/.venv/lib/python3.12/site-packages/triton/runtime/build.py", line 66, in _build
+    cc = _find_compiler(language)
+         │              └ 'c'
+         └ <functools._lru_cache_wrapper object at 0x7fb81b659640>
+  File "/home/derivative-work/Code/ACE-Step-1.5/.venv/lib/python3.12/site-packages/triton/runtime/build.py", line 32, in _find_compiler
+    raise RuntimeError(
+
+[31m[1mRuntimeError[0m:[1m Failed to find C compiler. Please specify via CC environment variable or set triton.knobs.build.impl.[0m
+Traceback (most recent call last):
+  File "/home/derivative-work/Projects/ration-your-ram/scripts/worker.py", line 224, in main
+    raise RuntimeError(f"generate_music failed: {res.error}")
+RuntimeError: generate_music failed: Failed to find C compiler. Please specify via CC environment variable or set triton.knobs.build.impl.
+Connection to 192.168.0.103 closed.
