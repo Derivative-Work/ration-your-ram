@@ -236,3 +236,9 @@ On the user's instruction to get it running at all (not an Act 1 decision). Brin
 
 - Added under the "Make do and mend" table (Claude Doc and `docs/brief.md`): seven S22 beats in production-log order (patches 01–02, 03, 04, length/punctuation, LM, SFT + patch 05, patch 06), each with the result it unlocked, and the fp16 overflow gauge (red line 65,504; readings 61,088 from entry 7, 65,693 from entry 15).
 - Correction to what I told the user in chat (not in any file): I first said patch 05 was when Whisper first heard the whole line. The logs say otherwise: the first audio take (`runs_bringup/old/intro/20261105-050019`) already had it twice, and turbo + LM had it in 1 of 13. The brief follows the logs.
+
+## 21. 2026-11-05 — One more 970 intro bring-up take (request withdrawn after run 1 of 4)
+
+- Requested as four more `int8_weight_only` takes (settings as entry 18), then withdrawn by the user while run 1 was generating. I stopped `scripts/iterate_intro.sh` (kill of the loop only) so runs 2–4 never started; run 1 completed normally.
+- `runs_bringup/old/intro/20261105-162633`, seed 1895805597: OK, wall 156.04 s, generate 109.43 s, GPU (old) peak 162.35 W / 3,708.0 MiB, 3.090 Wh over generate. Whisper span WER 0.10, heard "Home builders, your memory is needed at the front." ("Attention" missing).
+- Bring-up footage only (S22); not an Act 1 take.
