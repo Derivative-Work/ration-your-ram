@@ -15,7 +15,7 @@ walking upright bass, crisp snappy snare, stride piano, one female lead vocal in
 spoken newsreel announcer, cheerful wartime public service message"""
 
 [models]
-old = "acestep-v15-turbo"      # 2B turbo
+old = "acestep-v15-sft"        # 2B SFT, user 2026-11-05 "Yes try the model" (was acestep-v15-turbo, ACE-Step's tier1 pick); rev c410d24
 new = "acestep-v15-xl-sft"     # XL (4B) SFT: ACE-Step's "best quality" pick for >=24 GB (README GPU table), user: "the best possible model"
 lm  = "acestep-5Hz-lm-4B"      # same table's LM for >=24 GB; used only where ACE-Step's tier loads an LM (not the 970)
 
@@ -34,6 +34,10 @@ audio_format = "flac"
 # The SFT model's settings, as ACE-Step's own UI sets them for an SFT model (model_config.get_ui_control_config):
 # 50 steps, shift 3.0, CFG on (GenerationParams default guidance 7.0).
 [box_settings.new]
+inference_steps = 50
+guidance_scale = 7.0
+
+[box_settings.old]   # same SFT settings on the 970 since it switched to acestep-v15-sft
 inference_steps = 50
 guidance_scale = 7.0
 

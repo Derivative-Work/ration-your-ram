@@ -8,7 +8,7 @@ Both run Ubuntu 26.04.1 with the same kernel. Clocks are NTP-synced and both are
 | CPU / RAM | Ryzen 9 9950X3D (24 vCPU, 38 GB to VM) | i7-5820K, 6C/12T, 30 GB DDR3 |
 | GPU | RTX 5090, 32 GB, driver 595.99.02 | GTX 970, 4 GB (3.5 + 0.5), sm_52, driver 580.178.04 |
 | PyTorch | 2.10.0+cu128 (ACE-Step's lockfile, `uv sync`) | 2.14.1+cu126, torchvision 0.29.1, torchaudio 2.11.0 |
-| DiT models | `acestep-v15-xl-sft` (used), `acestep-v15-xl-turbo`, `acestep-v15-turbo` | `acestep-v15-turbo` |
+| DiT models | `acestep-v15-xl-sft` (used), `acestep-v15-xl-turbo`, `acestep-v15-turbo` | `acestep-v15-sft` (used from 2026-11-05, rev `c410d24`), `acestep-v15-turbo` |
 | LM | `acestep-5Hz-lm-4B` (used), `acestep-5Hz-lm-1.7B` | `acestep-5Hz-lm-1.7B`, `acestep-5Hz-lm-0.6B` (tier1 loads none; 0.6B for the LM test, rev `148d8ea`) |
 | Shared | `Qwen3-Embedding-0.6B`, `vae` | same (rsynced from the new box) |
 | Power logging | UPS (apcupsd on the VM host) + nvidia-smi | nvidia-smi only: no UPS (separate circuit), no wattmeter |
