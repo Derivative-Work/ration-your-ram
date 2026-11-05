@@ -38,3 +38,4 @@ Append-only. Every action the human takes, in their words where possible.
 - **M1 start:** "yes go ahead" — the first new-box batch, Verse 1 (4 takes, the anchor of the reference chain).
 - **Review page, Verse 1:** rejected take 3 (`new/verse1/20261105-163448/take-3_seed-1619871426.flac`) with the note "no singing whatsoever" (takes.json, 16:36:39). No take chosen yet.
 - **Review page, Verse 1:** rejected all four takes with notes: take 1 "a cappella intro", takes 2 and 4 "inconsistent melody and harmony", take 3 "no singing whatsoever"; requested 4 more takes (`mt-20261105-163836`, 16:38:36). Asked whether the page button was enough: it is the authorization; Claude runs `gen.py --more` on seeing it.
+- **Review page, Verse 1 (batch 2):** rejected all three: take 1 "poor harmony choices, a cappella midle", take 2 "long drone", take 3 "near-silent middle"; requested 4 more (`mt-20261105-164501`, 16:45:01).

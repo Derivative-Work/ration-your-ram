@@ -7,19 +7,25 @@
         "new/verse1/20261105-163448/take-3_seed-1619871426.flac",
         "new/verse1/20261105-163448/take-1_seed-862043063.flac",
         "new/verse1/20261105-163448/take-4_seed-640925524.flac",
-        "new/verse1/20261105-163448/take-2_seed-1144292849.flac"
+        "new/verse1/20261105-163448/take-2_seed-1144292849.flac",
+        "new/verse1/20261105-164139/take-3_seed-1622278453.flac",
+        "new/verse1/20261105-164139/take-2_seed-1110616826.flac",
+        "new/verse1/20261105-164139/take-1_seed-1188797154.flac"
       ],
       "notes": {
         "new/verse1/20261105-163448/take-3_seed-1619871426.flac": "no singing whatsoever",
         "new/verse1/20261105-163448/take-1_seed-862043063.flac": "a cappella intro",
         "new/verse1/20261105-163448/take-4_seed-640925524.flac": "inconsistent melody and harmony",
-        "new/verse1/20261105-163448/take-2_seed-1144292849.flac": "inconsistent melody and harmony"
+        "new/verse1/20261105-163448/take-2_seed-1144292849.flac": "inconsistent melody and harmony",
+        "new/verse1/20261105-164139/take-3_seed-1622278453.flac": "near-silent middle",
+        "new/verse1/20261105-164139/take-2_seed-1110616826.flac": "long drone",
+        "new/verse1/20261105-164139/take-1_seed-1188797154.flac": "poor harmony choices, a cappella midle"
       },
       "more_takes": {
-        "id": "mt-20261105-163836",
+        "id": "mt-20261105-164501",
         "count": 4,
         "note": "",
-        "requested_at": "2026-11-05T16:38:36-05:00"
+        "requested_at": "2026-11-05T16:45:01-05:00"
       },
       "repaints": []
     }
@@ -83,7 +89,53 @@
       "action": "reject",
       "section": "verse1",
       "take": "new/verse1/20261105-163448/take-2_seed-1144292849.flac"
+    },
+    {
+      "at": "2026-11-05T16:43:41-05:00",
+      "action": "note",
+      "section": "verse1",
+      "take": "new/verse1/20261105-164139/take-3_seed-1622278453.flac",
+      "note": "near-silent middle"
+    },
+    {
+      "at": "2026-11-05T16:43:41-05:00",
+      "action": "reject",
+      "section": "verse1",
+      "take": "new/verse1/20261105-164139/take-3_seed-1622278453.flac"
+    },
+    {
+      "at": "2026-11-05T16:43:57-05:00",
+      "action": "note",
+      "section": "verse1",
+      "take": "new/verse1/20261105-164139/take-2_seed-1110616826.flac",
+      "note": "long drone"
+    },
+    {
+      "at": "2026-11-05T16:43:57-05:00",
+      "action": "reject",
+      "section": "verse1",
+      "take": "new/verse1/20261105-164139/take-2_seed-1110616826.flac"
+    },
+    {
+      "at": "2026-11-05T16:44:58-05:00",
+      "action": "note",
+      "section": "verse1",
+      "take": "new/verse1/20261105-164139/take-1_seed-1188797154.flac",
+      "note": "poor harmony choices, a cappella midle"
+    },
+    {
+      "at": "2026-11-05T16:45:00-05:00",
+      "action": "reject",
+      "section": "verse1",
+      "take": "new/verse1/20261105-164139/take-1_seed-1188797154.flac"
+    },
+    {
+      "at": "2026-11-05T16:45:01-05:00",
+      "action": "more_takes",
+      "section": "verse1",
+      "count": "4",
+      "note": ""
     }
   ],
-  "updated_at": "2026-11-05T16:41:01-05:00"
+  "updated_at": "2026-11-05T16:45:01-05:00"
 }
