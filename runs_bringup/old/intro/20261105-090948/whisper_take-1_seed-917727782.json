@@ -1,0 +1,52 @@
+{
+ "model": "large-v3",
+ "faster_whisper": "1.2.1",
+ "device": "cpu int8",
+ "prompt": null,
+ "take": "take-1_seed-917727782.flac",
+ "reference": "Attention, home builders! Your memory is needed at the front.",
+ "hypothesis": "Station for an home builder",
+ "wer": 1.0,
+ "segments": [
+  {
+   "start": 0.0,
+   "end": 5.72,
+   "text": "Station for an home builder",
+   "no_speech_prob": 0.182,
+   "avg_logprob": -0.764,
+   "words": [
+    {
+     "w": "Station",
+     "start": 0.0,
+     "end": 2.14,
+     "p": 0.209
+    },
+    {
+     "w": "for",
+     "start": 2.14,
+     "end": 3.58,
+     "p": 0.401
+    },
+    {
+     "w": "an",
+     "start": 3.58,
+     "end": 3.98,
+     "p": 0.394
+    },
+    {
+     "w": "home",
+     "start": 3.98,
+     "end": 5.02,
+     "p": 0.794
+    },
+    {
+     "w": "builder",
+     "start": 5.02,
+     "end": 5.72,
+     "p": 0.974
+    }
+   ]
+  }
+ ],
+ "span_wer": 1.0
+}

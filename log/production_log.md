@@ -188,3 +188,16 @@ On the user's instruction to get it running at all (not an Act 1 decision). Brin
 - Side test `runs_aux/q8-fp32-input/`: a w8a8 Linear on the 970 only takes fp16 input ("mat1 and mat2 must have the same dtype"), so the int8 weights can't run in fp32 the way patch 04 does it.
 - Patch 05: `patches/kepler-acestep-05-fp32-decoder-residual.patch`, kepler only, opt-in `ACESTEP_FP32_DECODER_RESIDUAL=1`, now in `[box_env.old]`. No extra weights on the GPU.
 - Not done: an unlogged `chmod`-less call of `scripts/logged.py` failed with "Permission denied" before running anything (no GPU use).
+
+## 16. 2026-11-05 — Four 20 s intro takes with acestep-v15-sft on the GTX 970
+
+- `acestep-v15-sft`, 50 steps, guidance 7.0, LM 0.6B (PyTorch backend), patches 01–05 (`[box_env.old]` both fp32 flags), all recorded in each `result.json`. `DURATIONS=20 RUNS=4 PASSES=99 MAX_SPAN=0 scripts/iterate_intro.sh`, all 4 kept.
+
+| Run (`runs_bringup/old/intro/`) | Seed | Wall | Generate | GPU (old) peak W / MiB | GPU energy, generate | Span WER | Heard |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 20261105-090345 | 1646548036 | 166.10 s | 119.81 s | 162.15 / 3,707 | 3.726 Wh | **0.00** | Attention home builders, your memory is needed at the front. |
+| 20261105-090647 | 4911747 | 166.51 s | 119.72 s | 174.00 / 3,707 | 3.725 Wh | **0.00** | attention home builders your memory is needed at the front |
+| 20261105-090948 | 917727782 | 165.92 s | 119.50 s | 163.21 / 3,707 | 3.705 Wh | 1.00 | Station for an home builder |
+| 20261105-091248 | 1487806154 | 165.57 s | 119.77 s | 176.13 / 3,707 | 3.734 Wh | 0.10 | attention home builders your memory is neat at the front |
+
+- 2 of 4 with every word heard, 3 of 4 with "attention" (turbo + LM, entries 13–14: 1 of 13). Generate is about 3.2× turbo + LM (36.8–37.8 s). User asked during the run whether one pegged CPU core was expected: yes, ACE-Step's Python thread (GPU launches and the PyTorch LM's per-token sampling), GPU at 94% then. Unheard by me; on http://192.168.122.107:8771/.
