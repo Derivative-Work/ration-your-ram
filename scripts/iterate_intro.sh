@@ -19,7 +19,8 @@ for dur in ${DURATIONS:-20 30 45 60}; do
   fi
   for i in $(seq 1 "$RUNS"); do
     echo "=== duration $dur s, run $i/$RUNS"
-    scripts/gen.py --runs-dir runs_bringup run old intro --env ACESTEP_FP32_LYRIC_ENCODER=1 \
+    # shellcheck disable=SC2086  # EXTRA: more gen.py flags, e.g. "--runtime init_llm=true"
+    scripts/gen.py --runs-dir runs_bringup run old intro --env ACESTEP_FP32_LYRIC_ENCODER=1 ${EXTRA:-} \
       --user-approved "$QUOTE (intro $dur s, run $i/$RUNS; patches 01-04, fp32 lyric encoder)" 2>&1 | tail -5
     rd=$(ls -d runs_bringup/old/intro/2026* | tail -1)
     .venv/bin/python -I scripts/intelligibility.py "$rd" 2>&1 | grep -v -i warning | tee "$rd/../.last_score"
