@@ -406,6 +406,12 @@ def get_section(cfg, section_id, box, off_box_ok=False):
         raise SystemExit(f"section {section_id!r} is not generated on the {box} box (boxes = {sec.get('boxes')})")
     if sec.get("hold"):
         raise SystemExit(f"section {section_id!r} is on hold: {sec['hold']}")
+    for part in sec.get("combines", []):
+        ps = next((s for s in cfg["sections"] if s["id"] == part), None)
+        if ps is None:
+            raise SystemExit(f"section {section_id!r} combines unknown section {part!r}")
+        if ps.get("hold"):
+            raise SystemExit(f"section {section_id!r} includes {part!r}, which is on hold: {ps['hold']}")
     build_lyrics(cfg, sec)  # raises on unfilled placeholders
     return sec
 
