@@ -1,0 +1,1609 @@
+{
+ "model": "large-v3",
+ "faster_whisper": "1.2.1",
+ "device": "cpu int8",
+ "prompt": null,
+ "take": "take-1_seed-796500044.flac",
+ "reference": "The foundries work the whole night through, the fabs have gone to war, They're stacking memory to the sky for servers by the score. So Mother's patching up the case and Father's dusting fans, We'll all make do with what we've got \u2014 it's part of someone's plans. Ration your RAM, darling, ration your RAM, Close all your tabs like a good citizen can. The server needs it more than you \u2014 Who's it serving? No one knew \u2014 So ration your RAM, darling, ration your RAM. My card was sold with four whole gigs, a promise on the box, But half a gig ran slow as tar \u2014 I learned to count my blocks. My CPU's twelve winters old, it's never asked for more, It hums along on DDR3 like it's 1944. Now I've a cellar full of chips, I stocked it 'fore the rush, Thirty-two gigs on the card alone \u2014 I keep it hush-hush. It's worth more now than what I paid, just sitting in the case, So I'm singing you this rationing song from a well-stocked place. Ration your RAM, darling, ration your RAM, I've got plenty, but I'm doing the best that I can. The server needs it more than you, And my machine is helping too \u2014 So ration your RAM, darling, ration your RAM.",
+ "hypothesis": "The foundries work the whole night through. The fabs have gone to war. They're stacking memory to the sky for servers by the score. So mother's patching up the case and father's dusting fans. We'll all make do with what we've got. It's part of someone's plan. Ration your RAM, darling. Ration your RAM. Close all your tabs like a good citizen can. The server needs it more than you. Who's it serving? No one knew. So ration your RAM, darling. Ration your RAM. My card was sold with four whole gigs, a promise on the box But half a gig ran slow as tar, I learned to count my blocks My CPU's twelve winters old, it's never asked for more It hums along on DDI3 like it's 1944 Now I have a cellar full of chips, I stocked it for the rush Thirty-two gigs on the card alone, I keep it hush-hush It's worth more now than what I paid, just sitting in the case So I'm singing you this rationing song from a well-stocked place Ration your RAM, darling, ration your RAM I've got plenty, but I'm doing the best that I can The server needs it more than you, and my machine is helping too So ration your RAM, darling, ration your RAM So ration your RAM, darling, ration your RAM",
+ "wer": 0.06,
+ "segments": [
+  {
+   "start": 0.0,
+   "end": 1.66,
+   "text": "The foundries work the whole night through.",
+   "no_speech_prob": 0.24,
+   "avg_logprob": -0.154,
+   "words": [
+    {
+     "w": "The",
+     "start": 0.0,
+     "end": 0.04,
+     "p": 0.517
+    },
+    {
+     "w": "foundries",
+     "start": 0.04,
+     "end": 0.54,
+     "p": 0.941
+    },
+    {
+     "w": "work",
+     "start": 0.54,
+     "end": 0.76,
+     "p": 0.802
+    },
+    {
+     "w": "the",
+     "start": 0.76,
+     "end": 0.96,
+     "p": 0.988
+    },
+    {
+     "w": "whole",
+     "start": 0.96,
+     "end": 1.16,
+     "p": 0.999
+    },
+    {
+     "w": "night",
+     "start": 1.16,
+     "end": 1.42,
+     "p": 0.998
+    },
+    {
+     "w": "through.",
+     "start": 1.42,
+     "end": 1.66,
+     "p": 0.982
+    }
+   ]
+  },
+  {
+   "start": 1.72,
+   "end": 3.08,
+   "text": "The fabs have gone to war.",
+   "no_speech_prob": 0.24,
+   "avg_logprob": -0.154,
+   "words": [
+    {
+     "w": "The",
+     "start": 1.72,
+     "end": 1.9,
+     "p": 0.997
+    },
+    {
+     "w": "fabs",
+     "start": 1.9,
+     "end": 2.28,
+     "p": 0.961
+    },
+    {
+     "w": "have",
+     "start": 2.28,
+     "end": 2.36,
+     "p": 0.993
+    },
+    {
+     "w": "gone",
+     "start": 2.36,
+     "end": 2.54,
+     "p": 0.999
+    },
+    {
+     "w": "to",
+     "start": 2.54,
+     "end": 2.82,
+     "p": 0.999
+    },
+    {
+     "w": "war.",
+     "start": 2.82,
+     "end": 3.08,
+     "p": 0.998
+    }
+   ]
+  },
+  {
+   "start": 3.28,
+   "end": 6.68,
+   "text": "They're stacking memory to the sky for servers by the score.",
+   "no_speech_prob": 0.24,
+   "avg_logprob": -0.154,
+   "words": [
+    {
+     "w": "They're",
+     "start": 3.28,
+     "end": 3.72,
+     "p": 0.98
+    },
+    {
+     "w": "stacking",
+     "start": 3.72,
+     "end": 4.1,
+     "p": 0.972
+    },
+    {
+     "w": "memory",
+     "start": 4.1,
+     "end": 4.44,
+     "p": 0.991
+    },
+    {
+     "w": "to",
+     "start": 4.44,
+     "end": 4.82,
+     "p": 0.999
+    },
+    {
+     "w": "the",
+     "start": 4.82,
+     "end": 4.9,
+     "p": 0.998
+    },
+    {
+     "w": "sky",
+     "start": 4.9,
+     "end": 5.22,
+     "p": 0.999
+    },
+    {
+     "w": "for",
+     "start": 5.22,
+     "end": 5.58,
+     "p": 0.957
+    },
+    {
+     "w": "servers",
+     "start": 5.58,
+     "end": 5.98,
+     "p": 0.996
+    },
+    {
+     "w": "by",
+     "start": 5.98,
+     "end": 6.22,
+     "p": 0.991
+    },
+    {
+     "w": "the",
+     "start": 6.22,
+     "end": 6.34,
+     "p": 0.998
+    },
+    {
+     "w": "score.",
+     "start": 6.34,
+     "end": 6.68,
+     "p": 0.996
+    }
+   ]
+  },
+  {
+   "start": 6.96,
+   "end": 10.46,
+   "text": "So mother's patching up the case and father's dusting fans.",
+   "no_speech_prob": 0.24,
+   "avg_logprob": -0.154,
+   "words": [
+    {
+     "w": "So",
+     "start": 6.96,
+     "end": 7.42,
+     "p": 0.88
+    },
+    {
+     "w": "mother's",
+     "start": 7.42,
+     "end": 7.92,
+     "p": 0.662
+    },
+    {
+     "w": "patching",
+     "start": 7.92,
+     "end": 8.5,
+     "p": 0.992
+    },
+    {
+     "w": "up",
+     "start": 8.5,
+     "end": 8.66,
+     "p": 0.999
+    },
+    {
+     "w": "the",
+     "start": 8.66,
+     "end": 8.84,
+     "p": 0.999
+    },
+    {
+     "w": "case",
+     "start": 8.84,
+     "end": 9.14,
+     "p": 0.998
+    },
+    {
+     "w": "and",
+     "start": 9.14,
+     "end": 9.34,
+     "p": 0.694
+    },
+    {
+     "w": "father's",
+     "start": 9.34,
+     "end": 9.86,
+     "p": 0.975
+    },
+    {
+     "w": "dusting",
+     "start": 9.86,
+     "end": 10.24,
+     "p": 0.998
+    },
+    {
+     "w": "fans.",
+     "start": 10.24,
+     "end": 10.46,
+     "p": 0.996
+    }
+   ]
+  },
+  {
+   "start": 10.86,
+   "end": 12.82,
+   "text": "We'll all make do with what we've got.",
+   "no_speech_prob": 0.24,
+   "avg_logprob": -0.154,
+   "words": [
+    {
+     "w": "We'll",
+     "start": 10.86,
+     "end": 11.26,
+     "p": 0.998
+    },
+    {
+     "w": "all",
+     "start": 11.26,
+     "end": 11.46,
+     "p": 0.998
+    },
+    {
+     "w": "make",
+     "start": 11.46,
+     "end": 11.64,
+     "p": 0.997
+    },
+    {
+     "w": "do",
+     "start": 11.64,
+     "end": 11.84,
+     "p": 0.949
+    },
+    {
+     "w": "with",
+     "start": 11.84,
+     "end": 12.08,
+     "p": 0.997
+    },
+    {
+     "w": "what",
+     "start": 12.08,
+     "end": 12.34,
+     "p": 0.998
+    },
+    {
+     "w": "we've",
+     "start": 12.34,
+     "end": 12.6,
+     "p": 0.994
+    },
+    {
+     "w": "got.",
+     "start": 12.6,
+     "end": 12.82,
+     "p": 0.999
+    }
+   ]
+  },
+  {
+   "start": 12.92,
+   "end": 14.18,
+   "text": "It's part of someone's plan.",
+   "no_speech_prob": 0.24,
+   "avg_logprob": -0.154,
+   "words": [
+    {
+     "w": "It's",
+     "start": 12.92,
+     "end": 13.06,
+     "p": 0.999
+    },
+    {
+     "w": "part",
+     "start": 13.06,
+     "end": 13.28,
+     "p": 0.998
+    },
+    {
+     "w": "of",
+     "start": 13.28,
+     "end": 13.5,
+     "p": 0.999
+    },
+    {
+     "w": "someone's",
+     "start": 13.5,
+     "end": 13.94,
+     "p": 0.999
+    },
+    {
+     "w": "plan.",
+     "start": 13.94,
+     "end": 14.18,
+     "p": 0.626
+    }
+   ]
+  },
+  {
+   "start": 14.9,
+   "end": 16.64,
+   "text": "Ration your RAM, darling.",
+   "no_speech_prob": 0.24,
+   "avg_logprob": -0.154,
+   "words": [
+    {
+     "w": "Ration",
+     "start": 14.9,
+     "end": 15.42,
+     "p": 0.983
+    },
+    {
+     "w": "your",
+     "start": 15.42,
+     "end": 15.84,
+     "p": 0.983
+    },
+    {
+     "w": "RAM,",
+     "start": 15.84,
+     "end": 16.14,
+     "p": 0.771
+    },
+    {
+     "w": "darling.",
+     "start": 16.28,
+     "end": 16.64,
+     "p": 0.914
+    }
+   ]
+  },
+  {
+   "start": 16.76,
+   "end": 18.04,
+   "text": "Ration your RAM.",
+   "no_speech_prob": 0.24,
+   "avg_logprob": -0.154,
+   "words": [
+    {
+     "w": "Ration",
+     "start": 16.76,
+     "end": 17.26,
+     "p": 0.999
+    },
+    {
+     "w": "your",
+     "start": 17.26,
+     "end": 17.7,
+     "p": 0.998
+    },
+    {
+     "w": "RAM.",
+     "start": 17.7,
+     "end": 18.04,
+     "p": 0.996
+    }
+   ]
+  },
+  {
+   "start": 18.26,
+   "end": 21.38,
+   "text": "Close all your tabs like a good citizen can.",
+   "no_speech_prob": 0.24,
+   "avg_logprob": -0.154,
+   "words": [
+    {
+     "w": "Close",
+     "start": 18.26,
+     "end": 18.78,
+     "p": 0.996
+    },
+    {
+     "w": "all",
+     "start": 18.78,
+     "end": 19.26,
+     "p": 0.999
+    },
+    {
+     "w": "your",
+     "start": 19.26,
+     "end": 19.5,
+     "p": 0.994
+    },
+    {
+     "w": "tabs",
+     "start": 19.5,
+     "end": 19.8,
+     "p": 0.998
+    },
+    {
+     "w": "like",
+     "start": 19.8,
+     "end": 20.16,
+     "p": 0.968
+    },
+    {
+     "w": "a",
+     "start": 20.16,
+     "end": 20.32,
+     "p": 0.999
+    },
+    {
+     "w": "good",
+     "start": 20.32,
+     "end": 20.48,
+     "p": 0.999
+    },
+    {
+     "w": "citizen",
+     "start": 20.48,
+     "end": 20.94,
+     "p": 0.994
+    },
+    {
+     "w": "can.",
+     "start": 20.94,
+     "end": 21.38,
+     "p": 0.999
+    }
+   ]
+  },
+  {
+   "start": 21.66,
+   "end": 23.42,
+   "text": "The server needs it more than you.",
+   "no_speech_prob": 0.24,
+   "avg_logprob": -0.154,
+   "words": [
+    {
+     "w": "The",
+     "start": 21.66,
+     "end": 21.8,
+     "p": 0.998
+    },
+    {
+     "w": "server",
+     "start": 21.8,
+     "end": 22.14,
+     "p": 0.999
+    },
+    {
+     "w": "needs",
+     "start": 22.14,
+     "end": 22.46,
+     "p": 0.997
+    },
+    {
+     "w": "it",
+     "start": 22.46,
+     "end": 22.72,
+     "p": 0.996
+    },
+    {
+     "w": "more",
+     "start": 22.72,
+     "end": 22.94,
+     "p": 1.0
+    },
+    {
+     "w": "than",
+     "start": 22.94,
+     "end": 23.16,
+     "p": 0.999
+    },
+    {
+     "w": "you.",
+     "start": 23.16,
+     "end": 23.42,
+     "p": 1.0
+    }
+   ]
+  },
+  {
+   "start": 23.62,
+   "end": 24.42,
+   "text": "Who's it serving?",
+   "no_speech_prob": 0.24,
+   "avg_logprob": -0.154,
+   "words": [
+    {
+     "w": "Who's",
+     "start": 23.62,
+     "end": 24.04,
+     "p": 0.966
+    },
+    {
+     "w": "it",
+     "start": 24.04,
+     "end": 24.06,
+     "p": 0.983
+    },
+    {
+     "w": "serving?",
+     "start": 24.06,
+     "end": 24.42,
+     "p": 0.989
+    }
+   ]
+  },
+  {
+   "start": 24.54,
+   "end": 25.22,
+   "text": "No one knew.",
+   "no_speech_prob": 0.24,
+   "avg_logprob": -0.154,
+   "words": [
+    {
+     "w": "No",
+     "start": 24.54,
+     "end": 24.7,
+     "p": 0.998
+    },
+    {
+     "w": "one",
+     "start": 24.7,
+     "end": 25.0,
+     "p": 0.995
+    },
+    {
+     "w": "knew.",
+     "start": 25.0,
+     "end": 25.22,
+     "p": 0.946
+    }
+   ]
+  },
+  {
+   "start": 25.3,
+   "end": 27.14,
+   "text": "So ration your RAM, darling.",
+   "no_speech_prob": 0.24,
+   "avg_logprob": -0.154,
+   "words": [
+    {
+     "w": "So",
+     "start": 25.3,
+     "end": 25.48,
+     "p": 0.995
+    },
+    {
+     "w": "ration",
+     "start": 25.48,
+     "end": 25.84,
+     "p": 0.984
+    },
+    {
+     "w": "your",
+     "start": 25.84,
+     "end": 26.14,
+     "p": 0.999
+    },
+    {
+     "w": "RAM,",
+     "start": 26.14,
+     "end": 26.68,
+     "p": 0.997
+    },
+    {
+     "w": "darling.",
+     "start": 26.82,
+     "end": 27.14,
+     "p": 0.998
+    }
+   ]
+  },
+  {
+   "start": 27.28,
+   "end": 28.68,
+   "text": "Ration your RAM.",
+   "no_speech_prob": 0.24,
+   "avg_logprob": -0.154,
+   "words": [
+    {
+     "w": "Ration",
+     "start": 27.28,
+     "end": 27.72,
+     "p": 0.999
+    },
+    {
+     "w": "your",
+     "start": 27.72,
+     "end": 27.98,
+     "p": 0.999
+    },
+    {
+     "w": "RAM.",
+     "start": 27.98,
+     "end": 28.68,
+     "p": 0.998
+    }
+   ]
+  },
+  {
+   "start": 28.68,
+   "end": 32.44,
+   "text": "My card was sold with four whole gigs, a promise on the box",
+   "no_speech_prob": 0.514,
+   "avg_logprob": -0.086,
+   "words": [
+    {
+     "w": "My",
+     "start": 28.68,
+     "end": 29.5,
+     "p": 0.602
+    },
+    {
+     "w": "card",
+     "start": 29.5,
+     "end": 29.8,
+     "p": 0.983
+    },
+    {
+     "w": "was",
+     "start": 29.8,
+     "end": 30.02,
+     "p": 0.996
+    },
+    {
+     "w": "sold",
+     "start": 30.02,
+     "end": 30.28,
+     "p": 0.997
+    },
+    {
+     "w": "with",
+     "start": 30.28,
+     "end": 30.48,
+     "p": 0.986
+    },
+    {
+     "w": "four",
+     "start": 30.48,
+     "end": 30.74,
+     "p": 0.824
+    },
+    {
+     "w": "whole",
+     "start": 30.74,
+     "end": 30.94,
+     "p": 0.991
+    },
+    {
+     "w": "gigs,",
+     "start": 30.94,
+     "end": 31.18,
+     "p": 0.997
+    },
+    {
+     "w": "a",
+     "start": 31.3,
+     "end": 31.38,
+     "p": 0.976
+    },
+    {
+     "w": "promise",
+     "start": 31.38,
+     "end": 31.72,
+     "p": 0.997
+    },
+    {
+     "w": "on",
+     "start": 31.72,
+     "end": 31.96,
+     "p": 0.997
+    },
+    {
+     "w": "the",
+     "start": 31.96,
+     "end": 32.06,
+     "p": 0.999
+    },
+    {
+     "w": "box",
+     "start": 32.06,
+     "end": 32.44,
+     "p": 0.998
+    }
+   ]
+  },
+  {
+   "start": 32.44,
+   "end": 36.38,
+   "text": "But half a gig ran slow as tar, I learned to count my blocks",
+   "no_speech_prob": 0.514,
+   "avg_logprob": -0.086,
+   "words": [
+    {
+     "w": "But",
+     "start": 32.44,
+     "end": 33.24,
+     "p": 0.201
+    },
+    {
+     "w": "half",
+     "start": 33.24,
+     "end": 33.5,
+     "p": 0.985
+    },
+    {
+     "w": "a",
+     "start": 33.5,
+     "end": 33.7,
+     "p": 0.996
+    },
+    {
+     "w": "gig",
+     "start": 33.7,
+     "end": 33.92,
+     "p": 0.998
+    },
+    {
+     "w": "ran",
+     "start": 33.92,
+     "end": 34.14,
+     "p": 0.925
+    },
+    {
+     "w": "slow",
+     "start": 34.14,
+     "end": 34.34,
+     "p": 0.993
+    },
+    {
+     "w": "as",
+     "start": 34.34,
+     "end": 34.58,
+     "p": 0.996
+    },
+    {
+     "w": "tar,",
+     "start": 34.58,
+     "end": 34.76,
+     "p": 0.984
+    },
+    {
+     "w": "I",
+     "start": 34.98,
+     "end": 35.08,
+     "p": 0.995
+    },
+    {
+     "w": "learned",
+     "start": 35.08,
+     "end": 35.38,
+     "p": 0.986
+    },
+    {
+     "w": "to",
+     "start": 35.38,
+     "end": 35.54,
+     "p": 0.999
+    },
+    {
+     "w": "count",
+     "start": 35.54,
+     "end": 35.82,
+     "p": 1.0
+    },
+    {
+     "w": "my",
+     "start": 35.82,
+     "end": 36.04,
+     "p": 0.999
+    },
+    {
+     "w": "blocks",
+     "start": 36.04,
+     "end": 36.38,
+     "p": 0.928
+    }
+   ]
+  },
+  {
+   "start": 36.38,
+   "end": 39.96,
+   "text": "My CPU's twelve winters old, it's never asked for more",
+   "no_speech_prob": 0.514,
+   "avg_logprob": -0.086,
+   "words": [
+    {
+     "w": "My",
+     "start": 36.38,
+     "end": 36.96,
+     "p": 0.974
+    },
+    {
+     "w": "CPU's",
+     "start": 36.96,
+     "end": 37.68,
+     "p": 0.994
+    },
+    {
+     "w": "twelve",
+     "start": 37.68,
+     "end": 37.84,
+     "p": 0.492
+    },
+    {
+     "w": "winters",
+     "start": 37.84,
+     "end": 38.28,
+     "p": 0.943
+    },
+    {
+     "w": "old,",
+     "start": 38.28,
+     "end": 38.54,
+     "p": 0.997
+    },
+    {
+     "w": "it's",
+     "start": 38.68,
+     "end": 38.82,
+     "p": 0.987
+    },
+    {
+     "w": "never",
+     "start": 38.82,
+     "end": 39.04,
+     "p": 1.0
+    },
+    {
+     "w": "asked",
+     "start": 39.04,
+     "end": 39.4,
+     "p": 0.997
+    },
+    {
+     "w": "for",
+     "start": 39.4,
+     "end": 39.66,
+     "p": 0.999
+    },
+    {
+     "w": "more",
+     "start": 39.66,
+     "end": 39.96,
+     "p": 1.0
+    }
+   ]
+  },
+  {
+   "start": 39.96,
+   "end": 43.08,
+   "text": "It hums along on DDI3 like it's 1944",
+   "no_speech_prob": 0.514,
+   "avg_logprob": -0.086,
+   "words": [
+    {
+     "w": "It",
+     "start": 39.96,
+     "end": 40.54,
+     "p": 0.981
+    },
+    {
+     "w": "hums",
+     "start": 40.54,
+     "end": 41.02,
+     "p": 0.998
+    },
+    {
+     "w": "along",
+     "start": 41.02,
+     "end": 41.18,
+     "p": 0.995
+    },
+    {
+     "w": "on",
+     "start": 41.18,
+     "end": 41.56,
+     "p": 0.992
+    },
+    {
+     "w": "DDI3",
+     "start": 41.56,
+     "end": 42.14,
+     "p": 0.832
+    },
+    {
+     "w": "like",
+     "start": 42.14,
+     "end": 42.3,
+     "p": 0.986
+    },
+    {
+     "w": "it's",
+     "start": 42.3,
+     "end": 42.5,
+     "p": 0.994
+    },
+    {
+     "w": "1944",
+     "start": 42.5,
+     "end": 43.08,
+     "p": 0.971
+    }
+   ]
+  },
+  {
+   "start": 43.74,
+   "end": 47.24,
+   "text": "Now I have a cellar full of chips, I stocked it for the rush",
+   "no_speech_prob": 0.514,
+   "avg_logprob": -0.086,
+   "words": [
+    {
+     "w": "Now",
+     "start": 43.74,
+     "end": 44.24,
+     "p": 0.985
+    },
+    {
+     "w": "I",
+     "start": 44.24,
+     "end": 44.48,
+     "p": 0.976
+    },
+    {
+     "w": "have",
+     "start": 44.48,
+     "end": 44.62,
+     "p": 0.395
+    },
+    {
+     "w": "a",
+     "start": 44.62,
+     "end": 44.7,
+     "p": 0.999
+    },
+    {
+     "w": "cellar",
+     "start": 44.7,
+     "end": 45.2,
+     "p": 0.99
+    },
+    {
+     "w": "full",
+     "start": 45.2,
+     "end": 45.38,
+     "p": 0.998
+    },
+    {
+     "w": "of",
+     "start": 45.38,
+     "end": 45.5,
+     "p": 0.994
+    },
+    {
+     "w": "chips,",
+     "start": 45.5,
+     "end": 45.78,
+     "p": 0.999
+    },
+    {
+     "w": "I",
+     "start": 45.94,
+     "end": 46.1,
+     "p": 0.999
+    },
+    {
+     "w": "stocked",
+     "start": 46.1,
+     "end": 46.46,
+     "p": 0.999
+    },
+    {
+     "w": "it",
+     "start": 46.46,
+     "end": 46.54,
+     "p": 0.999
+    },
+    {
+     "w": "for",
+     "start": 46.54,
+     "end": 46.76,
+     "p": 0.999
+    },
+    {
+     "w": "the",
+     "start": 46.76,
+     "end": 46.96,
+     "p": 0.996
+    },
+    {
+     "w": "rush",
+     "start": 46.96,
+     "end": 47.24,
+     "p": 0.992
+    }
+   ]
+  },
+  {
+   "start": 47.24,
+   "end": 50.94,
+   "text": "Thirty-two gigs on the card alone, I keep it hush-hush",
+   "no_speech_prob": 0.514,
+   "avg_logprob": -0.086,
+   "words": [
+    {
+     "w": "Thirty",
+     "start": 47.24,
+     "end": 47.7,
+     "p": 0.359
+    },
+    {
+     "w": "-two",
+     "start": 47.7,
+     "end": 47.98,
+     "p": 0.97
+    },
+    {
+     "w": "gigs",
+     "start": 47.98,
+     "end": 48.2,
+     "p": 0.996
+    },
+    {
+     "w": "on",
+     "start": 48.2,
+     "end": 48.42,
+     "p": 0.997
+    },
+    {
+     "w": "the",
+     "start": 48.42,
+     "end": 48.56,
+     "p": 0.997
+    },
+    {
+     "w": "card",
+     "start": 48.56,
+     "end": 48.94,
+     "p": 0.989
+    },
+    {
+     "w": "alone,",
+     "start": 48.94,
+     "end": 49.42,
+     "p": 0.962
+    },
+    {
+     "w": "I",
+     "start": 49.64,
+     "end": 49.76,
+     "p": 0.999
+    },
+    {
+     "w": "keep",
+     "start": 49.76,
+     "end": 49.94,
+     "p": 0.998
+    },
+    {
+     "w": "it",
+     "start": 49.94,
+     "end": 50.24,
+     "p": 0.999
+    },
+    {
+     "w": "hush",
+     "start": 50.24,
+     "end": 50.56,
+     "p": 0.999
+    },
+    {
+     "w": "-hush",
+     "start": 50.56,
+     "end": 50.94,
+     "p": 0.868
+    }
+   ]
+  },
+  {
+   "start": 50.94,
+   "end": 54.48,
+   "text": "It's worth more now than what I paid, just sitting in the case",
+   "no_speech_prob": 0.514,
+   "avg_logprob": -0.086,
+   "words": [
+    {
+     "w": "It's",
+     "start": 50.94,
+     "end": 51.2,
+     "p": 0.997
+    },
+    {
+     "w": "worth",
+     "start": 51.2,
+     "end": 51.4,
+     "p": 1.0
+    },
+    {
+     "w": "more",
+     "start": 51.4,
+     "end": 51.6,
+     "p": 0.999
+    },
+    {
+     "w": "now",
+     "start": 51.6,
+     "end": 51.84,
+     "p": 0.999
+    },
+    {
+     "w": "than",
+     "start": 51.84,
+     "end": 52.08,
+     "p": 0.997
+    },
+    {
+     "w": "what",
+     "start": 52.08,
+     "end": 52.24,
+     "p": 0.999
+    },
+    {
+     "w": "I",
+     "start": 52.24,
+     "end": 52.38,
+     "p": 0.999
+    },
+    {
+     "w": "paid,",
+     "start": 52.38,
+     "end": 52.72,
+     "p": 0.996
+    },
+    {
+     "w": "just",
+     "start": 53.0,
+     "end": 53.42,
+     "p": 0.998
+    },
+    {
+     "w": "sitting",
+     "start": 53.42,
+     "end": 53.68,
+     "p": 0.833
+    },
+    {
+     "w": "in",
+     "start": 53.68,
+     "end": 53.96,
+     "p": 0.999
+    },
+    {
+     "w": "the",
+     "start": 53.96,
+     "end": 54.04,
+     "p": 0.998
+    },
+    {
+     "w": "case",
+     "start": 54.04,
+     "end": 54.48,
+     "p": 0.998
+    }
+   ]
+  },
+  {
+   "start": 54.48,
+   "end": 58.3,
+   "text": "So I'm singing you this rationing song from a well-stocked place",
+   "no_speech_prob": 0.514,
+   "avg_logprob": -0.086,
+   "words": [
+    {
+     "w": "So",
+     "start": 54.48,
+     "end": 54.96,
+     "p": 0.939
+    },
+    {
+     "w": "I'm",
+     "start": 54.96,
+     "end": 55.26,
+     "p": 0.997
+    },
+    {
+     "w": "singing",
+     "start": 55.26,
+     "end": 55.52,
+     "p": 0.989
+    },
+    {
+     "w": "you",
+     "start": 55.52,
+     "end": 55.78,
+     "p": 0.999
+    },
+    {
+     "w": "this",
+     "start": 55.78,
+     "end": 56.18,
+     "p": 0.998
+    },
+    {
+     "w": "rationing",
+     "start": 56.18,
+     "end": 56.62,
+     "p": 0.999
+    },
+    {
+     "w": "song",
+     "start": 56.62,
+     "end": 56.82,
+     "p": 0.999
+    },
+    {
+     "w": "from",
+     "start": 56.82,
+     "end": 57.28,
+     "p": 0.94
+    },
+    {
+     "w": "a",
+     "start": 57.28,
+     "end": 57.44,
+     "p": 1.0
+    },
+    {
+     "w": "well",
+     "start": 57.44,
+     "end": 57.64,
+     "p": 0.999
+    },
+    {
+     "w": "-stocked",
+     "start": 57.64,
+     "end": 57.96,
+     "p": 0.991
+    },
+    {
+     "w": "place",
+     "start": 57.96,
+     "end": 58.3,
+     "p": 1.0
+    }
+   ]
+  },
+  {
+   "start": 58.3,
+   "end": 65.42,
+   "text": "Ration your RAM, darling, ration your RAM I've got plenty, but I'm doing the best that I can",
+   "no_speech_prob": 0.678,
+   "avg_logprob": -0.173,
+   "words": [
+    {
+     "w": "Ration",
+     "start": 58.3,
+     "end": 59.52,
+     "p": 0.683
+    },
+    {
+     "w": "your",
+     "start": 59.52,
+     "end": 59.88,
+     "p": 0.948
+    },
+    {
+     "w": "RAM,",
+     "start": 59.88,
+     "end": 60.2,
+     "p": 0.933
+    },
+    {
+     "w": "darling,",
+     "start": 60.34,
+     "end": 60.62,
+     "p": 0.928
+    },
+    {
+     "w": "ration",
+     "start": 60.84,
+     "end": 61.24,
+     "p": 0.965
+    },
+    {
+     "w": "your",
+     "start": 61.24,
+     "end": 61.7,
+     "p": 0.997
+    },
+    {
+     "w": "RAM",
+     "start": 61.7,
+     "end": 62.02,
+     "p": 0.997
+    },
+    {
+     "w": "I've",
+     "start": 62.02,
+     "end": 62.44,
+     "p": 0.722
+    },
+    {
+     "w": "got",
+     "start": 62.44,
+     "end": 62.56,
+     "p": 0.998
+    },
+    {
+     "w": "plenty,",
+     "start": 62.56,
+     "end": 63.02,
+     "p": 0.998
+    },
+    {
+     "w": "but",
+     "start": 63.12,
+     "end": 63.28,
+     "p": 0.999
+    },
+    {
+     "w": "I'm",
+     "start": 63.28,
+     "end": 63.56,
+     "p": 0.999
+    },
+    {
+     "w": "doing",
+     "start": 63.56,
+     "end": 63.82,
+     "p": 0.842
+    },
+    {
+     "w": "the",
+     "start": 63.82,
+     "end": 64.18,
+     "p": 0.997
+    },
+    {
+     "w": "best",
+     "start": 64.18,
+     "end": 64.6,
+     "p": 0.999
+    },
+    {
+     "w": "that",
+     "start": 64.6,
+     "end": 64.92,
+     "p": 0.996
+    },
+    {
+     "w": "I",
+     "start": 64.92,
+     "end": 65.12,
+     "p": 0.999
+    },
+    {
+     "w": "can",
+     "start": 65.12,
+     "end": 65.42,
+     "p": 1.0
+    }
+   ]
+  },
+  {
+   "start": 65.42,
+   "end": 69.16,
+   "text": "The server needs it more than you, and my machine is helping too",
+   "no_speech_prob": 0.678,
+   "avg_logprob": -0.173,
+   "words": [
+    {
+     "w": "The",
+     "start": 65.42,
+     "end": 65.74,
+     "p": 0.981
+    },
+    {
+     "w": "server",
+     "start": 65.74,
+     "end": 66.16,
+     "p": 0.999
+    },
+    {
+     "w": "needs",
+     "start": 66.16,
+     "end": 66.48,
+     "p": 0.999
+    },
+    {
+     "w": "it",
+     "start": 66.48,
+     "end": 66.72,
+     "p": 0.998
+    },
+    {
+     "w": "more",
+     "start": 66.72,
+     "end": 66.94,
+     "p": 1.0
+    },
+    {
+     "w": "than",
+     "start": 66.94,
+     "end": 67.16,
+     "p": 0.999
+    },
+    {
+     "w": "you,",
+     "start": 67.16,
+     "end": 67.42,
+     "p": 1.0
+    },
+    {
+     "w": "and",
+     "start": 67.48,
+     "end": 67.62,
+     "p": 0.994
+    },
+    {
+     "w": "my",
+     "start": 67.62,
+     "end": 67.8,
+     "p": 0.999
+    },
+    {
+     "w": "machine",
+     "start": 67.8,
+     "end": 68.22,
+     "p": 0.999
+    },
+    {
+     "w": "is",
+     "start": 68.22,
+     "end": 68.56,
+     "p": 0.999
+    },
+    {
+     "w": "helping",
+     "start": 68.56,
+     "end": 68.84,
+     "p": 1.0
+    },
+    {
+     "w": "too",
+     "start": 68.84,
+     "end": 69.16,
+     "p": 0.83
+    }
+   ]
+  },
+  {
+   "start": 69.16,
+   "end": 72.58,
+   "text": "So ration your RAM, darling, ration your RAM",
+   "no_speech_prob": 0.678,
+   "avg_logprob": -0.173,
+   "words": [
+    {
+     "w": "So",
+     "start": 69.16,
+     "end": 69.4,
+     "p": 0.98
+    },
+    {
+     "w": "ration",
+     "start": 69.4,
+     "end": 69.78,
+     "p": 0.988
+    },
+    {
+     "w": "your",
+     "start": 69.78,
+     "end": 70.1,
+     "p": 1.0
+    },
+    {
+     "w": "RAM,",
+     "start": 70.1,
+     "end": 70.62,
+     "p": 0.999
+    },
+    {
+     "w": "darling,",
+     "start": 70.78,
+     "end": 71.12,
+     "p": 0.999
+    },
+    {
+     "w": "ration",
+     "start": 71.32,
+     "end": 71.64,
+     "p": 1.0
+    },
+    {
+     "w": "your",
+     "start": 71.64,
+     "end": 71.94,
+     "p": 1.0
+    },
+    {
+     "w": "RAM",
+     "start": 71.94,
+     "end": 72.58,
+     "p": 0.999
+    }
+   ]
+  },
+  {
+   "start": 82.9,
+   "end": 86.88,
+   "text": "So ration your RAM, darling, ration your RAM",
+   "no_speech_prob": 0.678,
+   "avg_logprob": -0.173,
+   "words": [
+    {
+     "w": "So",
+     "start": 82.9,
+     "end": 83.54,
+     "p": 0.945
+    },
+    {
+     "w": "ration",
+     "start": 83.54,
+     "end": 84.18,
+     "p": 0.999
+    },
+    {
+     "w": "your",
+     "start": 84.18,
+     "end": 84.54,
+     "p": 1.0
+    },
+    {
+     "w": "RAM,",
+     "start": 84.54,
+     "end": 85.12,
+     "p": 1.0
+    },
+    {
+     "w": "darling,",
+     "start": 85.22,
+     "end": 85.54,
+     "p": 1.0
+    },
+    {
+     "w": "ration",
+     "start": 85.78,
+     "end": 86.08,
+     "p": 1.0
+    },
+    {
+     "w": "your",
+     "start": 86.08,
+     "end": 86.38,
+     "p": 1.0
+    },
+    {
+     "w": "RAM",
+     "start": 86.38,
+     "end": 86.88,
+     "p": 0.977
+    }
+   ]
+  }
+ ],
+ "span_wer": 0.023
+}

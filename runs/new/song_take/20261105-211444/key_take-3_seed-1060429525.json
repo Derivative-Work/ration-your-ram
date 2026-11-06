@@ -1,0 +1,155 @@
+{
+ "take": "take-3_seed-1060429525.flac",
+ "method": "Krumhansl-Kessler profiles on librosa chroma_cqt",
+ "librosa": "1.0.0",
+ "duration_s": 87.2,
+ "tuning_cents": 3.0,
+ "key": "Gb major",
+ "r": 0.891,
+ "runner_up": "Db major",
+ "margin": 0.129,
+ "window_s": 8.0,
+ "hop_s": 4.0,
+ "windows": [
+  {
+   "start": 0.0,
+   "end": 7.99,
+   "key": "Gb major",
+   "r": 0.9,
+   "margin": 0.316
+  },
+  {
+   "start": 3.99,
+   "end": 11.98,
+   "key": "Gb major",
+   "r": 0.897,
+   "margin": 0.333
+  },
+  {
+   "start": 7.99,
+   "end": 15.98,
+   "key": "Gb major",
+   "r": 0.901,
+   "margin": 0.236
+  },
+  {
+   "start": 11.98,
+   "end": 19.97,
+   "key": "Gb major",
+   "r": 0.893,
+   "margin": 0.173
+  },
+  {
+   "start": 15.98,
+   "end": 23.96,
+   "key": "Gb major",
+   "r": 0.909,
+   "margin": 0.261
+  },
+  {
+   "start": 19.97,
+   "end": 27.96,
+   "key": "Gb major",
+   "r": 0.843,
+   "margin": 0.115
+  },
+  {
+   "start": 23.96,
+   "end": 31.95,
+   "key": "Db major",
+   "r": 0.83,
+   "margin": 0.133
+  },
+  {
+   "start": 27.96,
+   "end": 35.94,
+   "key": "Gb major",
+   "r": 0.88,
+   "margin": 0.254
+  },
+  {
+   "start": 31.95,
+   "end": 39.94,
+   "key": "Gb major",
+   "r": 0.885,
+   "margin": 0.151
+  },
+  {
+   "start": 35.94,
+   "end": 43.93,
+   "key": "Db major",
+   "r": 0.794,
+   "margin": 0.023
+  },
+  {
+   "start": 39.94,
+   "end": 47.93,
+   "key": "Gb major",
+   "r": 0.823,
+   "margin": 0.045
+  },
+  {
+   "start": 43.93,
+   "end": 51.92,
+   "key": "Gb major",
+   "r": 0.857,
+   "margin": 0.08
+  },
+  {
+   "start": 47.93,
+   "end": 55.91,
+   "key": "Gb major",
+   "r": 0.915,
+   "margin": 0.259
+  },
+  {
+   "start": 51.92,
+   "end": 59.91,
+   "key": "Gb major",
+   "r": 0.905,
+   "margin": 0.196
+  },
+  {
+   "start": 55.91,
+   "end": 63.9,
+   "key": "Gb major",
+   "r": 0.875,
+   "margin": 0.176
+  },
+  {
+   "start": 59.91,
+   "end": 67.9,
+   "key": "Gb major",
+   "r": 0.836,
+   "margin": 0.14
+  },
+  {
+   "start": 63.9,
+   "end": 71.89,
+   "key": "Gb major",
+   "r": 0.851,
+   "margin": 0.133
+  },
+  {
+   "start": 67.9,
+   "end": 75.88,
+   "key": "Db major",
+   "r": 0.873,
+   "margin": 0.114
+  },
+  {
+   "start": 71.89,
+   "end": 79.88,
+   "key": "Db major",
+   "r": 0.862,
+   "margin": 0.241
+  },
+  {
+   "start": 75.88,
+   "end": 83.87,
+   "key": "Db major",
+   "r": 0.853,
+   "margin": 0.168
+  }
+ ]
+}

@@ -367,3 +367,9 @@ On the user's instruction to get it running at all (not an Act 1 decision). Brin
 
 - User: "try the whole song in one take". `config/song.toml` section `song_take`: `combines = ["verse1", "chorus", "verse2", "bridge", "final_chorus"]`, 87.27 s (48 bars), caption `[captions] sung`, F# major, reference the 970 intro (Verse 1's). Left out: Verse 3 (on hold for its source lines), Verse 4 (its `[DAYS]` is the 970's restoration training time, which hasn't run; the harness refuses unfilled placeholders and no stand-in number was sung), the Tag (announcer, placeholders). 237 words with tags.
 - `scripts/gen.py get_section()`: a combined section is refused if any part is on hold or unknown (checked with Verse 3 added).
+
+## 43. 2026-11-05 — First whole-song batch: 3 takes (VRAM guard), one sung through
+
+- `scripts/gen.py run new song_take` → `runs/new/song_take/20261105-211444`, guard "first batch", reference the 970 intro, LM plan F# major / 87 s. Seeds 796500044, 1933610196, 1060429525, 2040166926; **3 takes of 87 s**: ACE-Step's guard, "Free VRAM 9.0 GB can safely fit ~3 samples (requested 4). Reducing batch_size to 3." (seed 2040166926 got no audio; not worked around). Wall 70.78 s, generate 43.32 s. GPU (new) peak 529.14 W / 26,142.0 MiB, 4.427 Wh; UPS peak 774.0 W, 6.713 Wh over generate (43 samples, 0 failed; first run on the 5 s UPS timeout).
+- Whisper span WER 0.02 / 0.80 / 0.97. **Take 1** sings all five sections in order with no gaps (Whisper times): Verse 1 0.0 s, Chorus 14.9 s, Verse 2 28.7 s, Bridge 43.7 s, Final Chorus 58.3–72.6 s, then a last "So ration your RAM, darling, ration your RAM" at 82.9–86.9 s. Small mishearings only ("DDI3", "plan"). Take 2: Verse 1 (spread out), then "Ration, you're r-r-r-r…" at 30.6–42.4 s and nothing sung after. Take 3: no lyric heard ("Brass in your rim", "Rassignore him").
+- Keys: Gb major (takes 1, 3), Gb minor (take 2). Unheard by me; on http://192.168.122.107:8770/ (section "song_take").
