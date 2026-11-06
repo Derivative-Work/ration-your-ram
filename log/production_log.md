@@ -373,3 +373,13 @@ On the user's instruction to get it running at all (not an Act 1 decision). Brin
 - `scripts/gen.py run new song_take` → `runs/new/song_take/20261105-211444`, guard "first batch", reference the 970 intro, LM plan F# major / 87 s. Seeds 796500044, 1933610196, 1060429525, 2040166926; **3 takes of 87 s**: ACE-Step's guard, "Free VRAM 9.0 GB can safely fit ~3 samples (requested 4). Reducing batch_size to 3." (seed 2040166926 got no audio; not worked around). Wall 70.78 s, generate 43.32 s. GPU (new) peak 529.14 W / 26,142.0 MiB, 4.427 Wh; UPS peak 774.0 W, 6.713 Wh over generate (43 samples, 0 failed; first run on the 5 s UPS timeout).
 - Whisper span WER 0.02 / 0.80 / 0.97. **Take 1** sings all five sections in order with no gaps (Whisper times): Verse 1 0.0 s, Chorus 14.9 s, Verse 2 28.7 s, Bridge 43.7 s, Final Chorus 58.3–72.6 s, then a last "So ration your RAM, darling, ration your RAM" at 82.9–86.9 s. Small mishearings only ("DDI3", "plan"). Take 2: Verse 1 (spread out), then "Ration, you're r-r-r-r…" at 30.6–42.4 s and nothing sung after. Take 3: no lyric heard ("Brass in your rim", "Rassignore him").
 - Keys: Gb major (takes 1, 3), Gb minor (take 2). Unheard by me; on http://192.168.122.107:8770/ (section "song_take").
+
+## 44. 2026-11-05 — Second whole-song batch (87 s): 3 takes again, one sung through
+
+- User: "run another whole-song batch". `runs/new/song_take/20261105-211953`, guard "user approved: run another whole-song batch". Seeds 664183997, 355738681, 1249292300, 2078431330; 3 takes (VRAM guard again: "Free VRAM 9.0 GB can safely fit ~3 samples (requested 4)"; seed 2078431330 got no audio). Wall 69.9 s, generate 42.45 s. GPU (new) peak 527.56 W / 26,142.0 MiB, 4.415 Wh; UPS peak 765.0 W, 6.629 Wh (42 samples, 0 failed).
+- Whisper span WER 0.06 / 0.71 / 0.98. Take 1 sings all five sections, done at 76.7 s (Verse 2 from 33.1 s, Final Chorus 62.8 s). Take 2 garbled ("rashin' your ram", "GTA 3") and stops at Verse 2. Take 3 no lyric heard. Keys Gb major (1, 2), B minor (3, unclear).
+
+## 45. 2026-11-05 — Whole song: 80 bars (145.45 s), batches of 2
+
+- User: "these seem to be turning out way too short -- maybe only do them in batches of 2 so that there is enough VRAM to generate a long enough song". `song_take`: `duration = 145.45` (80 bars: each of the five sections 16 bars, 4 bars a long line and 2 a short one, as for the Chorus in entry 26; Claude's count) and `takes = 2`.
+- `scripts/gen.py`: a section's `takes` sets its batch size (first batch, user-approved batches, and caps a page request). `scripts/review_server.py` sends it and the page's "Ask for more takes" defaults to it. Server restarted.

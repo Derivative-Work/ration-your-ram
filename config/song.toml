@@ -146,7 +146,8 @@ tag = "[Verse 1] [Chorus] [Verse 2] [Bridge] [Final Chorus]"
 combines = ["verse1", "chorus", "verse2", "bridge", "final_chorus"]
 boxes = ["new"]
 caption = "sung"
-duration = 87.27    # 48 bars at 132 BPM; the Verse 1 + Chorus take sang 87 words in 25-37 s, this has 221
+duration = 145.45    # 80 bars at 132 BPM: 16 per section, 4 bars a long line, 2 a short one (was 87.27 s, 48 bars, production log 43-44: sung at about 2 bars a line, done by 73-77 s); user: "these seem to be turning out way too short"
+takes = 2    # seeds per batch for this section; user: "maybe only do them in batches of 2 so that there is enough VRAM to generate a long enough song"
 
 [[sections]]
 id = "verse2"

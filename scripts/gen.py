@@ -446,10 +446,11 @@ def cmd_run(args):
             done = {r.get("fulfills") for _, r in section_runs(args.runs_dir, "new", args.section)}
             if not req or req.get("id") in done:
                 raise SystemExit(f"no open more-takes request for {args.section!r} in takes.json")
-            n, fulfills = int(req.get("count", cfg["takes"]["new"])), req["id"]
+            sec_n = get_section(cfg, args.section, args.box, off_box_ok=True).get("takes", cfg["takes"]["new"])
+            n, fulfills = min(int(req.get("count", sec_n)), int(sec_n)), req["id"]
             guard = f"more-takes request {req['id']} from takes.json"
         else:
-            n = int(cfg["takes"]["new"])
+            n = int(get_section(cfg, args.section, args.box, off_box_ok=True).get("takes", cfg["takes"]["new"]))
             guard = "first batch" if not prior else f"user approved: {args.user_approved}"
     if off_box:
         guard = f"off-box check, user approved: {args.user_approved}"

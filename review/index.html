@@ -176,7 +176,7 @@ function render() {
         <div class="takes">${r.takes.map(t => takeCard(t, r, sec, ch, false)).join("")}</div></div>`).join("")
         : `<div class="empty">no batch yet</div>`}
       <div class="row" style="margin-top:12px">
-        <button data-a="more">Ask for more takes</button> <input class="num" data-f="count" type="number" min="1" max="8" value="${state.takes_per_batch}">
+        <button data-a="more">Ask for more takes</button> <input class="num" data-f="count" type="number" min="1" max="8" value="${sec.takes || state.takes_per_batch}">
         <input class="wide" data-f="mtnote" placeholder="optional note">
       </div>
       ${reqs ? `<ul class="requests">${reqs}</ul>` : ""}` : `<div class="empty">not generated on the new box</div>`;

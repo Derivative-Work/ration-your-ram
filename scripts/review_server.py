@@ -119,7 +119,7 @@ class State:
             if s.get("combines"):  # e.g. verse1_chorus: show its parts' tags and lyrics
                 parts = [next(p for p in cfg["sections"] if p["id"] == c) for c in s["combines"]]
                 lyrics = "\n\n".join(f"{p['tag']}\n{p['lyrics'].strip()}" for p in parts)
-            sections.append({k: s.get(k) for k in ("id", "tag", "boxes", "note", "hold")} | {"lyrics": lyrics} | {
+            sections.append({k: s.get(k) for k in ("id", "tag", "boxes", "note", "hold", "takes")} | {"lyrics": lyrics} | {
                 "runs": {b: self.runs_for(b, s["id"]) for b in ("old", "new")}})
         return {"title": cfg.get("title"), "takes_per_batch": cfg["takes"]["new"], "sections": sections,
                 "choices": self.load_takes(), "now": now()}

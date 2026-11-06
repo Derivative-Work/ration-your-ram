@@ -1,0 +1,430 @@
+{
+ "model": "large-v3",
+ "faster_whisper": "1.2.1",
+ "device": "cpu int8",
+ "prompt": null,
+ "take": "take-3_seed-1249292300.flac",
+ "reference": "The foundries work the whole night through, the fabs have gone to war, They're stacking memory to the sky for servers by the score. So Mother's patching up the case and Father's dusting fans, We'll all make do with what we've got \u2014 it's part of someone's plans. Ration your RAM, darling, ration your RAM, Close all your tabs like a good citizen can. The server needs it more than you \u2014 Who's it serving? No one knew \u2014 So ration your RAM, darling, ration your RAM. My card was sold with four whole gigs, a promise on the box, But half a gig ran slow as tar \u2014 I learned to count my blocks. My CPU's twelve winters old, it's never asked for more, It hums along on DDR3 like it's 1944. Now I've a cellar full of chips, I stocked it 'fore the rush, Thirty-two gigs on the card alone \u2014 I keep it hush-hush. It's worth more now than what I paid, just sitting in the case, So I'm singing you this rationing song from a well-stocked place. Ration your RAM, darling, ration your RAM, I've got plenty, but I'm doing the best that I can. The server needs it more than you, And my machine is helping too \u2014 So ration your RAM, darling, ration your RAM.",
+ "hypothesis": "Thank you. Something that makes me feel better than you, boy Something that makes me feel better than you, boy Something that makes me feel better than you, boy Something that makes me feel better than you, boy Let's go. B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B",
+ "wer": 0.982,
+ "segments": [
+  {
+   "start": 0.0,
+   "end": 0.2,
+   "text": "Thank you.",
+   "no_speech_prob": 0.746,
+   "avg_logprob": -0.695,
+   "words": [
+    {
+     "w": "Thank",
+     "start": 0.0,
+     "end": 0.2,
+     "p": 0.096
+    },
+    {
+     "w": "you.",
+     "start": 0.2,
+     "end": 0.2,
+     "p": 0.999
+    }
+   ]
+  },
+  {
+   "start": 30.8,
+   "end": 32.52,
+   "text": "Something that makes me feel better than you, boy",
+   "no_speech_prob": 0.841,
+   "avg_logprob": -0.528,
+   "words": [
+    {
+     "w": "Something",
+     "start": 30.8,
+     "end": 31.16,
+     "p": 0.092
+    },
+    {
+     "w": "that",
+     "start": 31.16,
+     "end": 31.4,
+     "p": 0.422
+    },
+    {
+     "w": "makes",
+     "start": 31.4,
+     "end": 31.58,
+     "p": 0.34
+    },
+    {
+     "w": "me",
+     "start": 31.58,
+     "end": 31.74,
+     "p": 0.206
+    },
+    {
+     "w": "feel",
+     "start": 31.74,
+     "end": 31.9,
+     "p": 0.388
+    },
+    {
+     "w": "better",
+     "start": 31.9,
+     "end": 32.02,
+     "p": 0.659
+    },
+    {
+     "w": "than",
+     "start": 32.02,
+     "end": 32.2,
+     "p": 0.921
+    },
+    {
+     "w": "you,",
+     "start": 32.2,
+     "end": 32.26,
+     "p": 0.821
+    },
+    {
+     "w": "boy",
+     "start": 32.38,
+     "end": 32.52,
+     "p": 0.892
+    }
+   ]
+  },
+  {
+   "start": 44.72,
+   "end": 47.62,
+   "text": "Something that makes me feel better than you, boy",
+   "no_speech_prob": 0.841,
+   "avg_logprob": -0.528,
+   "words": [
+    {
+     "w": "Something",
+     "start": 44.72,
+     "end": 45.08,
+     "p": 0.251
+    },
+    {
+     "w": "that",
+     "start": 45.08,
+     "end": 45.44,
+     "p": 0.876
+    },
+    {
+     "w": "makes",
+     "start": 45.44,
+     "end": 45.76,
+     "p": 0.963
+    },
+    {
+     "w": "me",
+     "start": 45.76,
+     "end": 45.78,
+     "p": 0.954
+    },
+    {
+     "w": "feel",
+     "start": 45.78,
+     "end": 46.5,
+     "p": 0.985
+    },
+    {
+     "w": "better",
+     "start": 46.5,
+     "end": 46.64,
+     "p": 0.953
+    },
+    {
+     "w": "than",
+     "start": 46.64,
+     "end": 46.8,
+     "p": 0.971
+    },
+    {
+     "w": "you,",
+     "start": 46.8,
+     "end": 47.04,
+     "p": 0.884
+    },
+    {
+     "w": "boy",
+     "start": 47.5,
+     "end": 47.62,
+     "p": 0.23
+    }
+   ]
+  },
+  {
+   "start": 49.8,
+   "end": 50.16,
+   "text": "Something that makes me feel better than you, boy",
+   "no_speech_prob": 0.841,
+   "avg_logprob": -0.528,
+   "words": [
+    {
+     "w": "Something",
+     "start": 49.8,
+     "end": 50.16,
+     "p": 0.875
+    },
+    {
+     "w": "that",
+     "start": 50.16,
+     "end": 50.16,
+     "p": 0.982
+    },
+    {
+     "w": "makes",
+     "start": 50.16,
+     "end": 50.16,
+     "p": 0.992
+    },
+    {
+     "w": "me",
+     "start": 50.16,
+     "end": 50.16,
+     "p": 0.996
+    },
+    {
+     "w": "feel",
+     "start": 50.16,
+     "end": 50.16,
+     "p": 0.996
+    },
+    {
+     "w": "better",
+     "start": 50.16,
+     "end": 50.16,
+     "p": 0.986
+    },
+    {
+     "w": "than",
+     "start": 50.16,
+     "end": 50.16,
+     "p": 0.993
+    },
+    {
+     "w": "you,",
+     "start": 50.16,
+     "end": 50.16,
+     "p": 0.984
+    },
+    {
+     "w": "boy",
+     "start": 50.16,
+     "end": 50.16,
+     "p": 0.641
+    }
+   ]
+  },
+  {
+   "start": 50.16,
+   "end": 53.08,
+   "text": "Something that makes me feel better than you, boy",
+   "no_speech_prob": 0.841,
+   "avg_logprob": -0.528,
+   "words": [
+    {
+     "w": "Something",
+     "start": 50.16,
+     "end": 50.16,
+     "p": 0.902
+    },
+    {
+     "w": "that",
+     "start": 50.16,
+     "end": 51.12,
+     "p": 0.99
+    },
+    {
+     "w": "makes",
+     "start": 51.12,
+     "end": 51.36,
+     "p": 0.99
+    },
+    {
+     "w": "me",
+     "start": 51.36,
+     "end": 51.46,
+     "p": 0.995
+    },
+    {
+     "w": "feel",
+     "start": 51.46,
+     "end": 51.68,
+     "p": 0.997
+    },
+    {
+     "w": "better",
+     "start": 51.68,
+     "end": 51.84,
+     "p": 0.986
+    },
+    {
+     "w": "than",
+     "start": 51.84,
+     "end": 51.98,
+     "p": 0.994
+    },
+    {
+     "w": "you,",
+     "start": 51.98,
+     "end": 52.76,
+     "p": 0.991
+    },
+    {
+     "w": "boy",
+     "start": 52.96,
+     "end": 53.08,
+     "p": 0.847
+    }
+   ]
+  },
+  {
+   "start": 62.1,
+   "end": 63.06,
+   "text": "Let's go.",
+   "no_speech_prob": 0.817,
+   "avg_logprob": -0.959,
+   "words": [
+    {
+     "w": "Let's",
+     "start": 62.1,
+     "end": 62.74,
+     "p": 0.483
+    },
+    {
+     "w": "go.",
+     "start": 62.74,
+     "end": 63.06,
+     "p": 0.989
+    }
+   ]
+  },
+  {
+   "start": 83.08,
+   "end": 84.66,
+   "text": "B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B-B",
+   "no_speech_prob": 0.833,
+   "avg_logprob": -0.353,
+   "words": [
+    {
+     "w": "B",
+     "start": 83.08,
+     "end": 83.08,
+     "p": 0.021
+    },
+    {
+     "w": "-B",
+     "start": 83.08,
+     "end": 83.24,
+     "p": 0.378
+    },
+    {
+     "w": "-B",
+     "start": 83.24,
+     "end": 83.44,
+     "p": 0.974
+    },
+    {
+     "w": "-B",
+     "start": 83.44,
+     "end": 83.6,
+     "p": 0.969
+    },
+    {
+     "w": "-B",
+     "start": 83.6,
+     "end": 83.76,
+     "p": 0.954
+    },
+    {
+     "w": "-B",
+     "start": 83.76,
+     "end": 83.94,
+     "p": 0.943
+    },
+    {
+     "w": "-B",
+     "start": 83.94,
+     "end": 84.04,
+     "p": 0.939
+    },
+    {
+     "w": "-B",
+     "start": 84.04,
+     "end": 84.26,
+     "p": 0.928
+    },
+    {
+     "w": "-B",
+     "start": 84.26,
+     "end": 84.28,
+     "p": 0.925
+    },
+    {
+     "w": "-B",
+     "start": 84.28,
+     "end": 84.38,
+     "p": 0.909
+    },
+    {
+     "w": "-B",
+     "start": 84.38,
+     "end": 84.4,
+     "p": 0.91
+    },
+    {
+     "w": "-B",
+     "start": 84.4,
+     "end": 84.52,
+     "p": 0.902
+    },
+    {
+     "w": "-B",
+     "start": 84.52,
+     "end": 84.52,
+     "p": 0.913
+    },
+    {
+     "w": "-B",
+     "start": 84.52,
+     "end": 84.52,
+     "p": 0.919
+    },
+    {
+     "w": "-B",
+     "start": 84.52,
+     "end": 84.58,
+     "p": 0.921
+    },
+    {
+     "w": "-B",
+     "start": 84.58,
+     "end": 84.58,
+     "p": 0.923
+    },
+    {
+     "w": "-B",
+     "start": 84.58,
+     "end": 84.58,
+     "p": 0.943
+    },
+    {
+     "w": "-B",
+     "start": 84.58,
+     "end": 84.58,
+     "p": 0.946
+    },
+    {
+     "w": "-B",
+     "start": 84.58,
+     "end": 84.66,
+     "p": 0.945
+    }
+   ]
+  }
+ ],
+ "span_wer": 0.982
+}
