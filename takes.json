@@ -97,10 +97,14 @@
     "song_take": {
       "chosen": null,
       "rejected": [
-        "new/song_take/20261105-212402/take-2_seed-757803138.flac"
+        "new/song_take/20261105-212402/take-2_seed-757803138.flac",
+        "new/song_take/20261105-213007/take-1_seed-742330209.flac",
+        "new/song_take/20261105-213007/take-2_seed-1230095366.flac"
       ],
       "notes": {
-        "new/song_take/20261105-212402/take-2_seed-757803138.flac": "track itself stutters"
+        "new/song_take/20261105-212402/take-2_seed-757803138.flac": "track itself stutters",
+        "new/song_take/20261105-213007/take-1_seed-742330209.flac": "questionable chord structure",
+        "new/song_take/20261105-213007/take-2_seed-1230095366.flac": "track itself stutters"
       },
       "more_takes": null,
       "repaints": []
@@ -602,7 +606,33 @@
       "action": "reject",
       "section": "song_take",
       "take": "new/song_take/20261105-212402/take-2_seed-757803138.flac"
+    },
+    {
+      "at": "2026-11-05T21:34:25-05:00",
+      "action": "note",
+      "section": "song_take",
+      "take": "new/song_take/20261105-213007/take-1_seed-742330209.flac",
+      "note": "questionable chord structure"
+    },
+    {
+      "at": "2026-11-05T21:34:37-05:00",
+      "action": "reject",
+      "section": "song_take",
+      "take": "new/song_take/20261105-213007/take-1_seed-742330209.flac"
+    },
+    {
+      "at": "2026-11-05T21:35:24-05:00",
+      "action": "note",
+      "section": "song_take",
+      "take": "new/song_take/20261105-213007/take-2_seed-1230095366.flac",
+      "note": "track itself stutters"
+    },
+    {
+      "at": "2026-11-05T21:35:25-05:00",
+      "action": "reject",
+      "section": "song_take",
+      "take": "new/song_take/20261105-213007/take-2_seed-1230095366.flac"
     }
   ],
-  "updated_at": "2026-11-05T21:29:05-05:00"
+  "updated_at": "2026-11-05T21:35:25-05:00"
 }

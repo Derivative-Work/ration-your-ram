@@ -333,3 +333,33 @@ The user reviews at each gate before work continues.
 - Captions match the master as sung.
 - The disclosure line, the review-page still and the take count appear in the end card.
 - Loudness around −14 LUFS integrated, with true peak below −1 dBTP.
+
+## Addendum (Nov 5): what the new box has tried
+
+**Status.** M1 has no chosen take. On the RTX 5090 (XL SFT with the 4B language model, 50 steps), ACE-Step has made 73 takes in 20 batches. The user rejected 38 with notes, marked none of the rest, and chose none. The user's view after the last batch: "I don't think that this is going to work (at least not for this song)." Production log 23–47 has every run, and `takes.json` has every note. Every batch is in `runs/new/`, kept.
+
+**What worked.** The words come through: most takes score 0.00–0.06 on the Whisper span check. The key now matches the 970 intro (see step 6). The harness, the review page and the logging all held up.
+
+**What never worked.** The melody and harmony don't fit the backing in any take. The user's notes return to this throughout: "inconsistent melody and harmony", "poor harmony choices", "melody and song not in same key", "dissonant", "non-functional harmony", "questionable chord structure", and on the best take so far, "still moments where the melody is clashing with the backing".
+
+**Attempts, in order**
+
+| # | What changed | Batches / takes | Result (user's notes in quotes) |
+|---|---|---|---|
+| 1 | Verse 1, length left to the language model | 2 / 7 | It chose 35 s, then 82 s. At 82 s ACE-Step's own VRAM guard cut the batch from 4 to 3, and the verse took about 25 s of each take. "no singing whatsoever", "a cappella intro", "inconsistent melody and harmony", "long drone", "near-silent middle". |
+| 2 | Verse 1 set to 35 s | 2 / 8 | Words from start to end. "melody and song not in same key", "poor harmony choices", "key drifting", "good on its own, but key not the same as the intro", "distorted beyond the postfilter's ability to restore". |
+| 3 | Style prompt for the sung sections without "spoken newsreel announcer" (the intro and tag keep it) | 1 / 4 | "dissonant", "key drifting", "a cappella singing", "accompaniment very quiet". |
+| 4 | Key measured (`scripts/key_estimate.py`): the 970 intro is Gb major, not the Bb asked for. New box set to "Gb major" | 1 / 4 | D major in 3 of 4. "wrong gender", "mostly okay, but different key than the intro", "non-functional harmony", "does not lead into the chorus". |
+| 5 | The 970 intro as Verse 1's reference audio | 1 / 4 | D major in 4 of 4. "questionable harmony", "not enough backing", "obvious artifacts beyond what the postfilter can fix", "singing and backing are not in the same key". |
+| 6 | Key spelled "F# major" (same pitch) | 1 / 4 | F# major in 4 of 4: the key problem was the spelling. "questionable harmony", "does not lead into the chorus" (2), "lyrically slow". |
+| 7 | Two more batches, same settings | 2 / 8 | Not chosen; user: "still plenty of musicality issues". |
+| 8 | Verse 1 and the Chorus in one 64 s take | 1 / 4 | The verse leads into the chorus. Singing ends at 29–41 s, then band only. "garbled lyrics" (2), "melody does not fit the backing", "best one yet but there are still moments where the melody is clashing with the backing". |
+| 9 | Settings comparison on Verse 1, same 4 seeds: current; language-model temperature 0.6 (default 0.85); guidance 4.5 (was 7.0); both; no language-model audio codes | 5 / 20 | No measure separates them (level and crest factor alike; keys all F# or its dominant). "none of these are quite right". |
+| 10 | The whole sung song in one 87 s take (Verse 1, Chorus, Verse 2, Bridge, Final Chorus; Verse 3 on hold, Verse 4 and the Tag have unfilled placeholders) | 2 / 6 | The VRAM guard cut both batches to 3. In each, one take sang all five sections, done by 73–77 s; the rest were garbled. |
+| 11 | The whole song at 145 s (80 bars), batches of 2 | 2 / 4 | The model sings at the same pace (about 2 bars a line), and the extra length goes into gaps, a long band intro and a repeated chorus. "track itself stutters" (2), "questionable chord structure". |
+
+All 20 batches together: 547.4 s of generation and 56.3 Wh on the 5090 during it (run folders, `energy_generate`).
+
+**Not tried.** Repainting stretches of a near-miss, a written melody and chords for ACE-Step to cover, the 1.7B language model, the second-order sampler or adaptive guidance, a LoRA, and any other generator.
+
+**Logging note.** The UPS daemon on the host was answering in 1–2 s and the logger gave up at 0.9 s, so the UPS figures for five batches (production log 37 and 41) are incomplete and not for screen. The timeout is now 5 s, and every run counts its failed readings.

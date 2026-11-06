@@ -55,3 +55,4 @@ Append-only. Every action the human takes, in their words where possible.
 - **Another whole-song batch:** "run another whole-song batch" (`--user-approved`).
 - **Longer song, smaller batches:** "these seem to be turning out way too short -- maybe only do them in batches of 2 so that there is enough VRAM to generate a long enough song". `song_take` gets `takes = 2` and `duration = 145.45` (80 bars, set by Claude from the line count). Taken as the approval for one batch of it.
 - **Another whole-song batch at 145 s:** "duration is fine, just do another batch" (`--user-approved`).
+- **Addendum to the brief:** "put an addendum to the brief that says everything that's been tried so far; I don't think that this is going to work (at least not for this song)". Review page by then: song_take 145 s takes rejected, "track itself stutters" (2), "questionable chord structure". No take chosen in any new-box section.
