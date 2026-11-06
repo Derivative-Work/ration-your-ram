@@ -1,0 +1,148 @@
+{
+ "take": "take-3_seed-1622278453.flac",
+ "method": "Krumhansl-Kessler profiles on librosa chroma_cqt",
+ "librosa": "1.0.0",
+ "duration_s": 82.0,
+ "tuning_cents": 2.0,
+ "key": "A minor",
+ "r": 0.63,
+ "runner_up": "D major",
+ "margin": 0.15,
+ "window_s": 8.0,
+ "hop_s": 4.0,
+ "windows": [
+  {
+   "start": 0.0,
+   "end": 7.99,
+   "key": "A minor",
+   "r": 0.44,
+   "margin": 0.079
+  },
+  {
+   "start": 3.99,
+   "end": 11.98,
+   "key": "A major",
+   "r": 0.58,
+   "margin": 0.027
+  },
+  {
+   "start": 7.99,
+   "end": 15.98,
+   "key": "A major",
+   "r": 0.691,
+   "margin": 0.06
+  },
+  {
+   "start": 11.98,
+   "end": 19.97,
+   "key": "A minor",
+   "r": 0.655,
+   "margin": 0.201
+  },
+  {
+   "start": 15.98,
+   "end": 23.96,
+   "key": "A minor",
+   "r": 0.58,
+   "margin": 0.183
+  },
+  {
+   "start": 19.97,
+   "end": 27.96,
+   "key": "A minor",
+   "r": 0.542,
+   "margin": 0.09
+  },
+  {
+   "start": 23.96,
+   "end": 31.95,
+   "key": "A minor",
+   "r": 0.543,
+   "margin": 0.148
+  },
+  {
+   "start": 27.96,
+   "end": 35.94,
+   "key": "A minor",
+   "r": 0.582,
+   "margin": 0.14
+  },
+  {
+   "start": 31.95,
+   "end": 39.94,
+   "key": "A minor",
+   "r": 0.572,
+   "margin": 0.061
+  },
+  {
+   "start": 35.94,
+   "end": 43.93,
+   "key": "A minor",
+   "r": 0.566,
+   "margin": 0.026
+  },
+  {
+   "start": 39.94,
+   "end": 47.93,
+   "key": "A minor",
+   "r": 0.514,
+   "margin": 0.006
+  },
+  {
+   "start": 43.93,
+   "end": 51.92,
+   "key": "A minor",
+   "r": 0.543,
+   "margin": 0.093
+  },
+  {
+   "start": 47.93,
+   "end": 55.91,
+   "key": "A minor",
+   "r": 0.592,
+   "margin": 0.183
+  },
+  {
+   "start": 51.92,
+   "end": 59.91,
+   "key": "A minor",
+   "r": 0.585,
+   "margin": 0.13
+  },
+  {
+   "start": 55.91,
+   "end": 63.9,
+   "key": "A minor",
+   "r": 0.538,
+   "margin": 0.042
+  },
+  {
+   "start": 59.91,
+   "end": 67.9,
+   "key": "D major",
+   "r": 0.579,
+   "margin": 0.022
+  },
+  {
+   "start": 63.9,
+   "end": 71.89,
+   "key": "D major",
+   "r": 0.61,
+   "margin": 0.063
+  },
+  {
+   "start": 67.9,
+   "end": 75.88,
+   "key": "C major",
+   "r": 0.41,
+   "margin": 0.005
+  },
+  {
+   "start": 71.89,
+   "end": 79.88,
+   "key": "C major",
+   "r": 0.547,
+   "margin": 0.175
+  }
+ ]
+}

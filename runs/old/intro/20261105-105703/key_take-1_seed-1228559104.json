@@ -1,0 +1,43 @@
+{
+ "take": "take-1_seed-1228559104.flac",
+ "method": "Krumhansl-Kessler profiles on librosa chroma_cqt",
+ "librosa": "1.0.0",
+ "duration_s": 20.0,
+ "tuning_cents": 1.0,
+ "key": "Gb major",
+ "r": 0.639,
+ "runner_up": "Gb minor",
+ "margin": 0.196,
+ "window_s": 8.0,
+ "hop_s": 4.0,
+ "windows": [
+  {
+   "start": 0.0,
+   "end": 7.99,
+   "key": "Gb major",
+   "r": 0.727,
+   "margin": 0.035
+  },
+  {
+   "start": 3.99,
+   "end": 11.98,
+   "key": "Gb major",
+   "r": 0.735,
+   "margin": 0.29
+  },
+  {
+   "start": 7.99,
+   "end": 15.98,
+   "key": "B major",
+   "r": 0.51,
+   "margin": 0.012
+  },
+  {
+   "start": 11.98,
+   "end": 19.97,
+   "key": "Gb major",
+   "r": 0.311,
+   "margin": 0.003
+  }
+ ]
+}
