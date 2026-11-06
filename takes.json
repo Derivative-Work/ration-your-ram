@@ -10,7 +10,11 @@
         "new/verse1/20261105-163448/take-2_seed-1144292849.flac",
         "new/verse1/20261105-164139/take-3_seed-1622278453.flac",
         "new/verse1/20261105-164139/take-2_seed-1110616826.flac",
-        "new/verse1/20261105-164139/take-1_seed-1188797154.flac"
+        "new/verse1/20261105-164139/take-1_seed-1188797154.flac",
+        "new/verse1/20261105-164556/take-1_seed-1752780176.flac",
+        "new/verse1/20261105-164556/take-2_seed-1906571292.flac",
+        "new/verse1/20261105-164556/take-3_seed-1194882603.flac",
+        "new/verse1/20261105-164556/take-4_seed-1492923876.flac"
       ],
       "notes": {
         "new/verse1/20261105-163448/take-3_seed-1619871426.flac": "no singing whatsoever",
@@ -19,13 +23,17 @@
         "new/verse1/20261105-163448/take-2_seed-1144292849.flac": "inconsistent melody and harmony",
         "new/verse1/20261105-164139/take-3_seed-1622278453.flac": "near-silent middle",
         "new/verse1/20261105-164139/take-2_seed-1110616826.flac": "long drone",
-        "new/verse1/20261105-164139/take-1_seed-1188797154.flac": "poor harmony choices, a cappella midle"
+        "new/verse1/20261105-164139/take-1_seed-1188797154.flac": "poor harmony choices, a cappella midle",
+        "new/verse1/20261105-164556/take-1_seed-1752780176.flac": "a cappella intro",
+        "new/verse1/20261105-164556/take-2_seed-1906571292.flac": "melody and song not in same key",
+        "new/verse1/20261105-164556/take-3_seed-1194882603.flac": "melody and song not in same key",
+        "new/verse1/20261105-164556/take-4_seed-1492923876.flac": "poor harmony choices"
       },
       "more_takes": {
-        "id": "mt-20261105-164501",
+        "id": "mt-20261105-190818",
         "count": 4,
         "note": "",
-        "requested_at": "2026-11-05T16:45:01-05:00"
+        "requested_at": "2026-11-05T19:08:18-05:00"
       },
       "repaints": []
     }
@@ -135,7 +143,66 @@
       "section": "verse1",
       "count": "4",
       "note": ""
+    },
+    {
+      "at": "2026-11-05T19:06:42-05:00",
+      "action": "note",
+      "section": "verse1",
+      "take": "new/verse1/20261105-164556/take-1_seed-1752780176.flac",
+      "note": "a cappella intro"
+    },
+    {
+      "at": "2026-11-05T19:06:45-05:00",
+      "action": "reject",
+      "section": "verse1",
+      "take": "new/verse1/20261105-164556/take-1_seed-1752780176.flac"
+    },
+    {
+      "at": "2026-11-05T19:07:16-05:00",
+      "action": "note",
+      "section": "verse1",
+      "take": "new/verse1/20261105-164556/take-2_seed-1906571292.flac",
+      "note": "melody and song not in same key"
+    },
+    {
+      "at": "2026-11-05T19:07:18-05:00",
+      "action": "reject",
+      "section": "verse1",
+      "take": "new/verse1/20261105-164556/take-2_seed-1906571292.flac"
+    },
+    {
+      "at": "2026-11-05T19:07:41-05:00",
+      "action": "note",
+      "section": "verse1",
+      "take": "new/verse1/20261105-164556/take-3_seed-1194882603.flac",
+      "note": "melody and song not in same key"
+    },
+    {
+      "at": "2026-11-05T19:07:42-05:00",
+      "action": "reject",
+      "section": "verse1",
+      "take": "new/verse1/20261105-164556/take-3_seed-1194882603.flac"
+    },
+    {
+      "at": "2026-11-05T19:08:16-05:00",
+      "action": "note",
+      "section": "verse1",
+      "take": "new/verse1/20261105-164556/take-4_seed-1492923876.flac",
+      "note": "poor harmony choices"
+    },
+    {
+      "at": "2026-11-05T19:08:17-05:00",
+      "action": "reject",
+      "section": "verse1",
+      "take": "new/verse1/20261105-164556/take-4_seed-1492923876.flac"
+    },
+    {
+      "at": "2026-11-05T19:08:18-05:00",
+      "action": "more_takes",
+      "section": "verse1",
+      "count": "4",
+      "note": ""
     }
   ],
-  "updated_at": "2026-11-05T16:45:01-05:00"
+  "updated_at": "2026-11-05T19:08:18-05:00"
 }

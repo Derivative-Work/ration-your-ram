@@ -266,3 +266,8 @@ On the user's instruction to get it running at all (not an Act 1 decision). Brin
 - User rejected all three takes of entry 24 and asked for 4 more (`mt-20261105-164501`). Before running, asked about length: "Set 35 s, then run". `config/song.toml` verse1 `duration = 35`.
 - `scripts/gen.py run new verse1 --more` → `runs/new/verse1/20261105-164556`, seeds 1752780176, 1906571292, 1194882603, 1492923876. **4 takes** of 35.0 s (no VRAM guard reduction). Generate 20.27 s; wall 136.42 s, of which DiT load 92.84 s (it was short in entries 23–24; the checkpoint was re-read from disk). GPU (new) peak 534.22 W / 24,549.0 MiB, 4.355 Wh; UPS peak 702.0 W, 10.773 Wh.
 - Whisper span WER 0.04 / 0.04 / **0.00** / 0.04; in all four the words run from 0.0 s to 31–35 s, so no long instrumental stretches this time. Unheard by me; on http://192.168.122.107:8770/.
+
+## 26. 2026-11-05 — Chorus duration set from its bars (16 bars, 29.09 s)
+
+- User: "yes, set the chorus length from its bars too". `config/song.toml` chorus `duration = 29.09`: 16 bars of 4/4 at 132 BPM (one bar 1.818 s). Count by Claude: 4 bars for each of the three long lines, 2 for each of the two short ones (4+4+2+2+4 = 16), the usual 16-bar chorus. Nothing generated; the Chorus still waits on a chosen Verse 1 take (reference chain, entry 22).
+- Checked while the user rejected Verse 1 batch 3 ("melody and song not in same key"): the key does reach the model. The LM's plan in `runs/new/verse1/20261105-164556/worker.log` reads bpm 132, timesignature 4, keyscale Bb major, duration 35 s, caption unchanged. The drift is in the generated audio, not the config.

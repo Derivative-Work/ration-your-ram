@@ -98,6 +98,7 @@ We'll all make do with what we've got — it's part of someone's plans."""
 id = "chorus"
 tag = "[Chorus]"
 boxes = ["new"]   # was ["old"]; M0 decision, production log 19
+duration = 29.09    # seconds = 16 bars of 4/4 at 132 BPM (16 x 1.818 s): 4 bars for each long line, 2 for each short one (4+4+2+2+4); user 2026-11-05 "set the chorus length from its bars too"
 lyrics = """Ration your RAM, darling, ration your RAM,
 Close all your tabs like a good citizen can.
 The server needs it more than you —
