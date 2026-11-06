@@ -305,3 +305,11 @@ On the user's instruction to get it running at all (not an Act 1 decision). Brin
 ## 33. 2026-11-05 — Verse 1 takes the 970 intro as reference audio
 
 - User: "use the intro as the reference audio". `[consistency] anchor_reference = "old/intro/20261105-105703/take-1_seed-1228559104.flac"` (the 970's first output, entry 19). `scripts/gen.py` `reference_for()`: the first new-box section (Verse 1) now gets the anchor as `reference_audio` instead of none; it must exist under the runs dir (a dry run into `runs_dry/` refused, as it should). The rest of the chain is unchanged. Keyscale stays Gb major (entry 31); caption `[captions] sung`.
+
+## 34. 2026-11-05 — Verse 1 batch with the intro as reference: still D major
+
+- `scripts/gen.py run new verse1 --user-approved "use the intro as the reference audio (Verse 1 batch, Gb major, sung caption)"` → `runs/new/verse1/20261105-192426`, `reference_take` = the 970 intro; ACE-Step logged "Processing reference audio…". Seeds 808333127, 1178491736, 1506786825, 810751442; 4 takes of 35.0 s. Wall 48.86 s, generate 20.61 s. GPU (new) peak 530.45 W / 26,517.0 MiB, 2.751 Wh; UPS peak 756.0 W, 5.308 Wh.
+- Whisper span WER 0.04 / 0.09 / 0.09 / 0.04; words 0.0 s to 30.6–34.8 s.
+- Key estimates: **D major for all four** (r 0.49–0.88, margins 0.09–0.21). The intro as reference didn't move the key.
+- Estimator check (synthetic I–IV–V–I progressions in Gb, D and Bb major, in the scratchpad, not kept): each read back correctly, r 0.97, margin 0.37. So the tool tells Gb from D on clean input; it's the takes that are in D.
+- `scripts/gen.py`: the "reference" line now says the anchor can be `anchor_reference` (it said "previous section's chosen take" for this run, which was wrong; `run.json` has the right take).

@@ -1,0 +1,64 @@
+{
+ "take": "take-3_seed-1506786825.flac",
+ "method": "Krumhansl-Kessler profiles on librosa chroma_cqt",
+ "librosa": "1.0.0",
+ "duration_s": 35.0,
+ "tuning_cents": 2.0,
+ "key": "D major",
+ "r": 0.671,
+ "runner_up": "D minor",
+ "margin": 0.181,
+ "window_s": 8.0,
+ "hop_s": 4.0,
+ "windows": [
+  {
+   "start": 0.0,
+   "end": 7.99,
+   "key": "D major",
+   "r": 0.655,
+   "margin": 0.052
+  },
+  {
+   "start": 3.99,
+   "end": 11.98,
+   "key": "G minor",
+   "r": 0.842,
+   "margin": 0.165
+  },
+  {
+   "start": 7.99,
+   "end": 15.98,
+   "key": "G minor",
+   "r": 0.8,
+   "margin": 0.073
+  },
+  {
+   "start": 11.98,
+   "end": 19.97,
+   "key": "G minor",
+   "r": 0.627,
+   "margin": 0.071
+  },
+  {
+   "start": 15.98,
+   "end": 23.96,
+   "key": "D major",
+   "r": 0.794,
+   "margin": 0.248
+  },
+  {
+   "start": 19.97,
+   "end": 27.96,
+   "key": "D major",
+   "r": 0.724,
+   "margin": 0.01
+  },
+  {
+   "start": 23.96,
+   "end": 31.95,
+   "key": "Gb minor",
+   "r": 0.741,
+   "margin": 0.104
+  }
+ ]
+}

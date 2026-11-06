@@ -318,7 +318,7 @@ def do_run(args, box, section_id, seeds, kind, guard, extra_worker=(), fulfills=
     say(f"run dir   {run_dir.relative_to(REPO)}")
     say(f"guard     {guard}")
     if reference_take:
-        say(f"reference {reference_take}  (previous section's chosen take, ACE-Step reference_audio)")
+        say(f"reference {reference_take}  (previous section's chosen take, or [consistency] anchor_reference for the first; ACE-Step reference_audio)")
     say("=" * 78)
 
     if box == "old":
