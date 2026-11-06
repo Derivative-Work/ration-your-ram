@@ -1,0 +1,346 @@
+{
+ "model": "large-v3",
+ "faster_whisper": "1.2.1",
+ "device": "cpu int8",
+ "prompt": null,
+ "take": "take-2_seed-1474376103.flac",
+ "reference": "The foundries work the whole night through, the fabs have gone to war, They're stacking memory to the sky for servers by the score. So Mother's patching up the case and Father's dusting fans, We'll all make do with what we've got \u2014 it's part of someone's plans.",
+ "hypothesis": "The foundries work the whole night through, the fabs have gone to war They're stacking memory to the sky for servers by the score So mothers patching up the case and fathers dusting fans We'll all make do with what we've got, it's part of someone's plans Bye.",
+ "wer": 0.064,
+ "segments": [
+  {
+   "start": 0.0,
+   "end": 3.34,
+   "text": "The foundries work the whole night through, the fabs have gone to war",
+   "no_speech_prob": 0.179,
+   "avg_logprob": -0.075,
+   "words": [
+    {
+     "w": "The",
+     "start": 0.0,
+     "end": 0.08,
+     "p": 0.815
+    },
+    {
+     "w": "foundries",
+     "start": 0.08,
+     "end": 0.74,
+     "p": 0.721
+    },
+    {
+     "w": "work",
+     "start": 0.74,
+     "end": 0.96,
+     "p": 0.8
+    },
+    {
+     "w": "the",
+     "start": 0.96,
+     "end": 1.16,
+     "p": 0.993
+    },
+    {
+     "w": "whole",
+     "start": 1.16,
+     "end": 1.38,
+     "p": 0.999
+    },
+    {
+     "w": "night",
+     "start": 1.38,
+     "end": 1.64,
+     "p": 0.999
+    },
+    {
+     "w": "through,",
+     "start": 1.64,
+     "end": 1.9,
+     "p": 0.961
+    },
+    {
+     "w": "the",
+     "start": 1.96,
+     "end": 2.1,
+     "p": 0.941
+    },
+    {
+     "w": "fabs",
+     "start": 2.1,
+     "end": 2.54,
+     "p": 0.973
+    },
+    {
+     "w": "have",
+     "start": 2.54,
+     "end": 2.6,
+     "p": 0.998
+    },
+    {
+     "w": "gone",
+     "start": 2.6,
+     "end": 2.78,
+     "p": 0.999
+    },
+    {
+     "w": "to",
+     "start": 2.78,
+     "end": 3.04,
+     "p": 1.0
+    },
+    {
+     "w": "war",
+     "start": 3.04,
+     "end": 3.34,
+     "p": 0.992
+    }
+   ]
+  },
+  {
+   "start": 3.34,
+   "end": 6.98,
+   "text": "They're stacking memory to the sky for servers by the score",
+   "no_speech_prob": 0.179,
+   "avg_logprob": -0.075,
+   "words": [
+    {
+     "w": "They're",
+     "start": 3.34,
+     "end": 3.92,
+     "p": 0.733
+    },
+    {
+     "w": "stacking",
+     "start": 3.92,
+     "end": 4.3,
+     "p": 0.883
+    },
+    {
+     "w": "memory",
+     "start": 4.3,
+     "end": 4.64,
+     "p": 0.98
+    },
+    {
+     "w": "to",
+     "start": 4.64,
+     "end": 5.02,
+     "p": 0.998
+    },
+    {
+     "w": "the",
+     "start": 5.02,
+     "end": 5.18,
+     "p": 0.999
+    },
+    {
+     "w": "sky",
+     "start": 5.18,
+     "end": 5.48,
+     "p": 0.999
+    },
+    {
+     "w": "for",
+     "start": 5.48,
+     "end": 5.78,
+     "p": 0.861
+    },
+    {
+     "w": "servers",
+     "start": 5.78,
+     "end": 6.12,
+     "p": 0.992
+    },
+    {
+     "w": "by",
+     "start": 6.12,
+     "end": 6.42,
+     "p": 0.982
+    },
+    {
+     "w": "the",
+     "start": 6.42,
+     "end": 6.64,
+     "p": 0.997
+    },
+    {
+     "w": "score",
+     "start": 6.64,
+     "end": 6.98,
+     "p": 0.999
+    }
+   ]
+  },
+  {
+   "start": 6.98,
+   "end": 10.68,
+   "text": "So mothers patching up the case and fathers dusting fans",
+   "no_speech_prob": 0.179,
+   "avg_logprob": -0.075,
+   "words": [
+    {
+     "w": "So",
+     "start": 6.98,
+     "end": 7.6,
+     "p": 0.972
+    },
+    {
+     "w": "mothers",
+     "start": 7.6,
+     "end": 8.04,
+     "p": 0.444
+    },
+    {
+     "w": "patching",
+     "start": 8.04,
+     "end": 8.68,
+     "p": 0.897
+    },
+    {
+     "w": "up",
+     "start": 8.68,
+     "end": 8.8,
+     "p": 0.998
+    },
+    {
+     "w": "the",
+     "start": 8.8,
+     "end": 8.98,
+     "p": 0.995
+    },
+    {
+     "w": "case",
+     "start": 8.98,
+     "end": 9.3,
+     "p": 0.997
+    },
+    {
+     "w": "and",
+     "start": 9.3,
+     "end": 9.48,
+     "p": 0.923
+    },
+    {
+     "w": "fathers",
+     "start": 9.48,
+     "end": 9.9,
+     "p": 0.992
+    },
+    {
+     "w": "dusting",
+     "start": 9.9,
+     "end": 10.42,
+     "p": 0.998
+    },
+    {
+     "w": "fans",
+     "start": 10.42,
+     "end": 10.68,
+     "p": 0.998
+    }
+   ]
+  },
+  {
+   "start": 10.68,
+   "end": 14.66,
+   "text": "We'll all make do with what we've got, it's part of someone's plans",
+   "no_speech_prob": 0.179,
+   "avg_logprob": -0.075,
+   "words": [
+    {
+     "w": "We'll",
+     "start": 10.68,
+     "end": 11.4,
+     "p": 0.977
+    },
+    {
+     "w": "all",
+     "start": 11.4,
+     "end": 11.6,
+     "p": 0.998
+    },
+    {
+     "w": "make",
+     "start": 11.6,
+     "end": 11.82,
+     "p": 0.998
+    },
+    {
+     "w": "do",
+     "start": 11.82,
+     "end": 11.98,
+     "p": 0.949
+    },
+    {
+     "w": "with",
+     "start": 11.98,
+     "end": 12.22,
+     "p": 0.995
+    },
+    {
+     "w": "what",
+     "start": 12.22,
+     "end": 12.46,
+     "p": 0.999
+    },
+    {
+     "w": "we've",
+     "start": 12.46,
+     "end": 12.74,
+     "p": 0.993
+    },
+    {
+     "w": "got,",
+     "start": 12.74,
+     "end": 13.0,
+     "p": 1.0
+    },
+    {
+     "w": "it's",
+     "start": 13.06,
+     "end": 13.2,
+     "p": 0.997
+    },
+    {
+     "w": "part",
+     "start": 13.2,
+     "end": 13.44,
+     "p": 0.995
+    },
+    {
+     "w": "of",
+     "start": 13.44,
+     "end": 13.66,
+     "p": 1.0
+    },
+    {
+     "w": "someone's",
+     "start": 13.66,
+     "end": 14.3,
+     "p": 0.998
+    },
+    {
+     "w": "plans",
+     "start": 14.3,
+     "end": 14.66,
+     "p": 0.812
+    }
+   ]
+  },
+  {
+   "start": 30.36,
+   "end": 31.76,
+   "text": "Bye.",
+   "no_speech_prob": 0.6,
+   "avg_logprob": -0.851,
+   "words": [
+    {
+     "w": "Bye.",
+     "start": 30.36,
+     "end": 31.76,
+     "p": 0.132
+    }
+   ]
+  }
+ ],
+ "span_wer": 0.043
+}

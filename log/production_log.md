@@ -295,3 +295,9 @@ On the user's instruction to get it running at all (not an Act 1 decision). Brin
 ## 31. 2026-11-05 — New box set to Gb major, to match the 970 intro
 
 - User: "go with option 1, put the new box in Gb major". `[box_settings.new] keyscale = "Gb major"` (overrides `[settings]` Bb major for the new box only; ACE-Step accepts "Gb", `acestep/constants.py` KEYSCALE_ACCIDENTALS). The 970 intro is not shifted or rerun. The 20 Verse 1 takes so far were asked for Bb; they stay in `runs/` as generated.
+
+## 32. 2026-11-05 — Verse 1 batch asked for Gb major: estimates D major
+
+- `scripts/gen.py run new verse1 --user-approved "go with option 1, put the new box in Gb major (Verse 1 batch in Gb, sung caption)"` → `runs/new/verse1/20261105-192058`. The LM's plan reads keyscale Gb major; caption `[captions] sung`. Seeds 1012903629, 1474376103, 914869272, 721267751; 4 takes of 35.0 s. Wall 49.81 s, generate 20.45 s. GPU (new) peak 531.32 W / 24,569.0 MiB, 2.663 Wh; UPS peak 747.0 W, 5.271 Wh.
+- Whisper span WER 0.06 / 0.04 / 0.04 / 0.04; words 0.0 s to 30–33 s in all four.
+- Key estimates (`scripts/key_estimate.py`): **D major** for takes 1–3 (r 0.88–0.90, margins 0.10–0.17, the clearest results so far), G minor for take 4 (margin 0.026). D is 4 semitones below the Gb asked for, so these don't match the intro either. Unheard by me; on http://192.168.122.107:8770/.
