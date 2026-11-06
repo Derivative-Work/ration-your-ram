@@ -1,0 +1,260 @@
+{
+ "take": "take-1_seed-742330209.flac",
+ "method": "Krumhansl-Kessler profiles on librosa chroma_cqt",
+ "librosa": "1.0.0",
+ "duration_s": 145.4,
+ "tuning_cents": 1.0,
+ "key": "Gb major",
+ "r": 0.823,
+ "runner_up": "Gb minor",
+ "margin": 0.176,
+ "window_s": 8.0,
+ "hop_s": 4.0,
+ "windows": [
+  {
+   "start": 0.0,
+   "end": 7.99,
+   "key": "Gb major",
+   "r": 0.768,
+   "margin": 0.125
+  },
+  {
+   "start": 3.99,
+   "end": 11.98,
+   "key": "Gb major",
+   "r": 0.844,
+   "margin": 0.209
+  },
+  {
+   "start": 7.99,
+   "end": 15.98,
+   "key": "Db major",
+   "r": 0.646,
+   "margin": 0.003
+  },
+  {
+   "start": 11.98,
+   "end": 19.97,
+   "key": "Db minor",
+   "r": 0.852,
+   "margin": 0.161
+  },
+  {
+   "start": 15.98,
+   "end": 23.96,
+   "key": "Gb minor",
+   "r": 0.758,
+   "margin": 0.131
+  },
+  {
+   "start": 19.97,
+   "end": 27.96,
+   "key": "Gb major",
+   "r": 0.858,
+   "margin": 0.175
+  },
+  {
+   "start": 23.96,
+   "end": 31.95,
+   "key": "Gb major",
+   "r": 0.758,
+   "margin": 0.028
+  },
+  {
+   "start": 27.96,
+   "end": 35.94,
+   "key": "Db major",
+   "r": 0.774,
+   "margin": 0.03
+  },
+  {
+   "start": 31.95,
+   "end": 39.94,
+   "key": "Gb major",
+   "r": 0.855,
+   "margin": 0.137
+  },
+  {
+   "start": 35.94,
+   "end": 43.93,
+   "key": "Gb major",
+   "r": 0.717,
+   "margin": 0.043
+  },
+  {
+   "start": 39.94,
+   "end": 47.93,
+   "key": "Gb major",
+   "r": 0.754,
+   "margin": 0.176
+  },
+  {
+   "start": 43.93,
+   "end": 51.92,
+   "key": "Gb major",
+   "r": 0.811,
+   "margin": 0.137
+  },
+  {
+   "start": 47.93,
+   "end": 55.91,
+   "key": "A major",
+   "r": 0.805,
+   "margin": 0.024
+  },
+  {
+   "start": 51.92,
+   "end": 59.91,
+   "key": "Gb minor",
+   "r": 0.733,
+   "margin": 0.234
+  },
+  {
+   "start": 55.91,
+   "end": 63.9,
+   "key": "Gb major",
+   "r": 0.685,
+   "margin": 0.147
+  },
+  {
+   "start": 59.91,
+   "end": 67.9,
+   "key": "Gb major",
+   "r": 0.689,
+   "margin": 0.092
+  },
+  {
+   "start": 63.9,
+   "end": 71.89,
+   "key": "Gb major",
+   "r": 0.751,
+   "margin": 0.117
+  },
+  {
+   "start": 67.9,
+   "end": 75.88,
+   "key": "Gb major",
+   "r": 0.717,
+   "margin": 0.006
+  },
+  {
+   "start": 71.89,
+   "end": 79.88,
+   "key": "Gb minor",
+   "r": 0.789,
+   "margin": 0.147
+  },
+  {
+   "start": 75.88,
+   "end": 83.87,
+   "key": "Gb minor",
+   "r": 0.625,
+   "margin": 0.032
+  },
+  {
+   "start": 79.88,
+   "end": 87.86,
+   "key": "Gb major",
+   "r": 0.803,
+   "margin": 0.099
+  },
+  {
+   "start": 83.87,
+   "end": 91.86,
+   "key": "Gb major",
+   "r": 0.834,
+   "margin": 0.076
+  },
+  {
+   "start": 87.86,
+   "end": 95.85,
+   "key": "Gb major",
+   "r": 0.844,
+   "margin": 0.127
+  },
+  {
+   "start": 91.86,
+   "end": 99.85,
+   "key": "Gb major",
+   "r": 0.804,
+   "margin": 0.149
+  },
+  {
+   "start": 95.85,
+   "end": 103.84,
+   "key": "Gb major",
+   "r": 0.84,
+   "margin": 0.216
+  },
+  {
+   "start": 99.85,
+   "end": 107.83,
+   "key": "Gb major",
+   "r": 0.874,
+   "margin": 0.252
+  },
+  {
+   "start": 103.84,
+   "end": 111.83,
+   "key": "Gb major",
+   "r": 0.747,
+   "margin": 0.152
+  },
+  {
+   "start": 107.83,
+   "end": 115.82,
+   "key": "Gb major",
+   "r": 0.653,
+   "margin": 0.041
+  },
+  {
+   "start": 111.83,
+   "end": 119.81,
+   "key": "Gb major",
+   "r": 0.743,
+   "margin": 0.002
+  },
+  {
+   "start": 115.82,
+   "end": 123.81,
+   "key": "Gb major",
+   "r": 0.857,
+   "margin": 0.116
+  },
+  {
+   "start": 119.81,
+   "end": 127.8,
+   "key": "Gb major",
+   "r": 0.865,
+   "margin": 0.207
+  },
+  {
+   "start": 123.81,
+   "end": 131.8,
+   "key": "Gb major",
+   "r": 0.852,
+   "margin": 0.192
+  },
+  {
+   "start": 127.8,
+   "end": 135.79,
+   "key": "Gb major",
+   "r": 0.898,
+   "margin": 0.215
+  },
+  {
+   "start": 131.8,
+   "end": 139.78,
+   "key": "Gb major",
+   "r": 0.862,
+   "margin": 0.212
+  },
+  {
+   "start": 135.79,
+   "end": 143.78,
+   "key": "Gb major",
+   "r": 0.748,
+   "margin": 0.065
+  }
+ ]
+}

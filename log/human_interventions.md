@@ -54,3 +54,4 @@ Append-only. Every action the human takes, in their words where possible.
 - **Whole song in one take:** "try the whole song in one take". Trial section `song_take`; Verse 3 (hold), Verse 4 ([DAYS] unfilled) and the Tag (placeholders) left out by Claude, not by the user.
 - **Another whole-song batch:** "run another whole-song batch" (`--user-approved`).
 - **Longer song, smaller batches:** "these seem to be turning out way too short -- maybe only do them in batches of 2 so that there is enough VRAM to generate a long enough song". `song_take` gets `takes = 2` and `duration = 145.45` (80 bars, set by Claude from the line count). Taken as the approval for one batch of it.
+- **Another whole-song batch at 145 s:** "duration is fine, just do another batch" (`--user-approved`).

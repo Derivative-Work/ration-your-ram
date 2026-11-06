@@ -93,6 +93,17 @@
       },
       "more_takes": null,
       "repaints": []
+    },
+    "song_take": {
+      "chosen": null,
+      "rejected": [
+        "new/song_take/20261105-212402/take-2_seed-757803138.flac"
+      ],
+      "notes": {
+        "new/song_take/20261105-212402/take-2_seed-757803138.flac": "track itself stutters"
+      },
+      "more_takes": null,
+      "repaints": []
     }
   },
   "history": [
@@ -578,7 +589,20 @@
       "action": "reject",
       "section": "verse1_chorus",
       "take": "new/verse1_chorus/20261105-201548/take-1_seed-1010256946.flac"
+    },
+    {
+      "at": "2026-11-05T21:29:03-05:00",
+      "action": "note",
+      "section": "song_take",
+      "take": "new/song_take/20261105-212402/take-2_seed-757803138.flac",
+      "note": "track itself stutters"
+    },
+    {
+      "at": "2026-11-05T21:29:05-05:00",
+      "action": "reject",
+      "section": "song_take",
+      "take": "new/song_take/20261105-212402/take-2_seed-757803138.flac"
     }
   ],
-  "updated_at": "2026-11-05T20:26:26-05:00"
+  "updated_at": "2026-11-05T21:29:05-05:00"
 }
