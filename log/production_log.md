@@ -313,3 +313,7 @@ On the user's instruction to get it running at all (not an Act 1 decision). Brin
 - Key estimates: **D major for all four** (r 0.49–0.88, margins 0.09–0.21). The intro as reference didn't move the key.
 - Estimator check (synthetic I–IV–V–I progressions in Gb, D and Bb major, in the scratchpad, not kept): each read back correctly, r 0.97, margin 0.37. So the tool tells Gb from D on clean input; it's the takes that are in D.
 - `scripts/gen.py`: the "reference" line now says the anchor can be `anchor_reference` (it said "previous section's chosen take" for this run, which was wrong; `run.json` has the right take).
+
+## 35. 2026-11-05 — New box keyscale spelled "F# major"
+
+- User: "try F# major". `[box_settings.new] keyscale = "F# major"` (was "Gb major", the same pitch; "Gb" gave D major in all 8 takes of entries 32 and 34). Reference audio stays the 970 intro; caption `[captions] sung`.

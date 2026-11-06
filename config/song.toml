@@ -47,7 +47,8 @@ inference_steps = 50
 guidance_scale = 7.0
 # The 970's intro (its first output, frozen at M0) came out in Gb major, not the Bb asked for (production log 30).
 # User 2026-11-05: "go with option 1, put the new box in Gb major", so every new-box section matches the intro.
-keyscale = "Gb major"
+# Then "Gb" gave D major in 8 of 8 takes (log 32, 34); user: "try F# major" (the same key, spelled with a sharp).
+keyscale = "F# major"
 
 [box_settings.old]   # same SFT settings on the 970 since it switched to acestep-v15-sft
 inference_steps = 50
