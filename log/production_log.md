@@ -317,3 +317,9 @@ On the user's instruction to get it running at all (not an Act 1 decision). Brin
 ## 35. 2026-11-05 — New box keyscale spelled "F# major"
 
 - User: "try F# major". `[box_settings.new] keyscale = "F# major"` (was "Gb major", the same pitch; "Gb" gave D major in all 8 takes of entries 32 and 34). Reference audio stays the 970 intro; caption `[captions] sung`.
+
+## 36. 2026-11-05 — Verse 1 batch asked for "F# major": all four in Gb/F# major
+
+- `scripts/gen.py run new verse1 --user-approved "try F# major (Verse 1 batch, intro as reference, sung caption)"` → `runs/new/verse1/20261105-192733`; LM plan keyscale F# major; reference the 970 intro. Seeds 977992468, 843295875, 1448965466, 1385779418; 4 takes of 35.0 s. Wall 50.39 s, generate 21.11 s. GPU (new) peak 528.05 W / 26,456.0 MiB, 2.734 Wh; UPS peak 756.0 W, 5.276 Wh.
+- Whisper span WER 0.04 / 0.04 / 0.06 / 0.04.
+- Key estimates: **Gb (= F#) major for all four**, matching the intro (r 0.68–0.85, runner-up Db major, the dominant, margins 0.035–0.150). Windows read Gb or Db major. So the spelling mattered: "Gb" gave D major 8 of 8 times, "F#" gave the key asked for 4 of 4. Unheard by me; on http://192.168.122.107:8770/.
