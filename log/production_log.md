@@ -323,3 +323,11 @@ On the user's instruction to get it running at all (not an Act 1 decision). Brin
 - `scripts/gen.py run new verse1 --user-approved "try F# major (Verse 1 batch, intro as reference, sung caption)"` → `runs/new/verse1/20261105-192733`; LM plan keyscale F# major; reference the 970 intro. Seeds 977992468, 843295875, 1448965466, 1385779418; 4 takes of 35.0 s. Wall 50.39 s, generate 21.11 s. GPU (new) peak 528.05 W / 26,456.0 MiB, 2.734 Wh; UPS peak 756.0 W, 5.276 Wh.
 - Whisper span WER 0.04 / 0.04 / 0.06 / 0.04.
 - Key estimates: **Gb (= F#) major for all four**, matching the intro (r 0.68–0.85, runner-up Db major, the dominant, margins 0.035–0.150). Windows read Gb or Db major. So the spelling mattered: "Gb" gave D major 8 of 8 times, "F#" gave the key asked for 4 of 4. Unheard by me; on http://192.168.122.107:8770/.
+
+## 37. 2026-11-05 — Two more Verse 1 batches at the current settings; UPS gap in the second
+
+- User: "still plenty of musicality issues, keep trying...". Two batches, settings as entry 36 (F# major, the 970 intro as reference, caption `[captions] sung`, 35 s).
+- `runs/new/verse1/20261105-200752`: seeds 796431413, 372082974, 1351414866, 151305474. Wall 46.78 s, generate 20.71 s. GPU (new) peak 521.65 W / 26,497.0 MiB, 2.614 Wh; UPS peak 693.0 W, 4.586 Wh (3 of 52 UPS samples timed out, all at the end, after generation). Whisper span 0.13 / **0.00** / 0.04 / 0.04. Keys: Gb major ×4 (margins 0.036–0.320).
+- `runs/new/verse1/20261105-200845`: seeds 1049001833, 952380781, 1445579133, 454035445. Wall 47.68 s, generate 20.71 s. GPU (new) peak 536.07 W / 26,497.0 MiB, 2.731 Wh. Whisper span 0.02 / 0.04 / **0.00** / 0.06. Keys: Db major (takes 1, 2; take 1 clear, margin 0.265, take 2 not, 0.023), Gb major (takes 3, 4). Db is the dominant of Gb.
+- **UPS gap:** in this second batch apcupsd on the VM host timed out on 50 of 53 samples (20:08:46–20:09:38; three readings at 20:09:01–20:09:21). Its `run.json` UPS figures (1.528 Wh, peak 315 W, 3 samples) are **not usable** and must not go on screen; the GPU logs are complete. Probed afterwards (`scripts/ups_log.py --once`, 20:12:08): answering again, ONLINE, 180 W. Cause unknown; not rerun for the UPS. The host itself was not touched (NIS port 3551 only).
+- Unheard by me; on http://192.168.122.107:8770/.

@@ -1,0 +1,54 @@
+timestamp,status,load_pct,power_w,nominal_power_w,line_v,output_v,battery_pct,runtime_min,alarm,error
+2026-11-05T20:08:46.593-05:00,,,,,,,,,,TimeoutError: timed out
+2026-11-05T20:08:47.594-05:00,,,,,,,,,,TimeoutError: timed out
+2026-11-05T20:08:48.595-05:00,,,,,,,,,,TimeoutError: timed out
+2026-11-05T20:08:49.597-05:00,,,,,,,,,,TimeoutError: timed out
+2026-11-05T20:08:50.598-05:00,,,,,,,,,,TimeoutError: timed out
+2026-11-05T20:08:51.599-05:00,,,,,,,,,,TimeoutError: timed out
+2026-11-05T20:08:52.601-05:00,,,,,,,,,,TimeoutError: timed out
+2026-11-05T20:08:53.602-05:00,,,,,,,,,,TimeoutError: timed out
+2026-11-05T20:08:54.603-05:00,,,,,,,,,,TimeoutError: timed out
+2026-11-05T20:08:55.605-05:00,,,,,,,,,,TimeoutError: timed out
+2026-11-05T20:08:56.607-05:00,,,,,,,,,,TimeoutError: timed out
+2026-11-05T20:08:57.608-05:00,,,,,,,,,,TimeoutError: timed out
+2026-11-05T20:08:58.609-05:00,,,,,,,,,,TimeoutError: timed out
+2026-11-05T20:08:59.610-05:00,,,,,,,,,,TimeoutError: timed out
+2026-11-05T20:09:00.612-05:00,,,,,,,,,,TimeoutError: timed out
+2026-11-05T20:09:01.033-05:00,ONLINE,23.0,207.0,900.0,119.0,,100.0,25.4,,
+2026-11-05T20:09:02.592-05:00,,,,,,,,,,TimeoutError: timed out
+2026-11-05T20:09:03.594-05:00,,,,,,,,,,TimeoutError: timed out
+2026-11-05T20:09:04.595-05:00,,,,,,,,,,TimeoutError: timed out
+2026-11-05T20:09:05.597-05:00,,,,,,,,,,TimeoutError: timed out
+2026-11-05T20:09:06.598-05:00,,,,,,,,,,TimeoutError: timed out
+2026-11-05T20:09:07.599-05:00,,,,,,,,,,TimeoutError: timed out
+2026-11-05T20:09:08.600-05:00,,,,,,,,,,TimeoutError: timed out
+2026-11-05T20:09:09.601-05:00,,,,,,,,,,TimeoutError: timed out
+2026-11-05T20:09:10.602-05:00,,,,,,,,,,TimeoutError: timed out
+2026-11-05T20:09:11.604-05:00,,,,,,,,,,TimeoutError: timed out
+2026-11-05T20:09:12.605-05:00,,,,,,,,,,TimeoutError: timed out
+2026-11-05T20:09:13.607-05:00,,,,,,,,,,TimeoutError: timed out
+2026-11-05T20:09:14.608-05:00,,,,,,,,,,TimeoutError: timed out
+2026-11-05T20:09:15.610-05:00,,,,,,,,,,TimeoutError: timed out
+2026-11-05T20:09:16.611-05:00,,,,,,,,,,TimeoutError: timed out
+2026-11-05T20:09:17.613-05:00,,,,,,,,,,TimeoutError: timed out
+2026-11-05T20:09:18.614-05:00,,,,,,,,,,TimeoutError: timed out
+2026-11-05T20:09:19.379-05:00,ONLINE,35.0,315.0,900.0,118.0,,100.0,16.1,,
+2026-11-05T20:09:20.592-05:00,,,,,,,,,,TimeoutError: timed out
+2026-11-05T20:09:21.593-05:00,,,,,,,,,,TimeoutError: timed out
+2026-11-05T20:09:21.858-05:00,ONLINE,29.0,261.0,900.0,116.0,,100.0,5.8,,
+2026-11-05T20:09:23.592-05:00,,,,,,,,,,TimeoutError: timed out
+2026-11-05T20:09:24.594-05:00,,,,,,,,,,TimeoutError: timed out
+2026-11-05T20:09:25.595-05:00,,,,,,,,,,TimeoutError: timed out
+2026-11-05T20:09:26.597-05:00,,,,,,,,,,TimeoutError: timed out
+2026-11-05T20:09:27.598-05:00,,,,,,,,,,TimeoutError: timed out
+2026-11-05T20:09:28.600-05:00,,,,,,,,,,TimeoutError: timed out
+2026-11-05T20:09:29.601-05:00,,,,,,,,,,TimeoutError: timed out
+2026-11-05T20:09:30.603-05:00,,,,,,,,,,TimeoutError: timed out
+2026-11-05T20:09:31.604-05:00,,,,,,,,,,TimeoutError: timed out
+2026-11-05T20:09:32.606-05:00,,,,,,,,,,TimeoutError: timed out
+2026-11-05T20:09:33.607-05:00,,,,,,,,,,TimeoutError: timed out
+2026-11-05T20:09:34.608-05:00,,,,,,,,,,TimeoutError: timed out
+2026-11-05T20:09:35.609-05:00,,,,,,,,,,TimeoutError: timed out
+2026-11-05T20:09:36.610-05:00,,,,,,,,,,TimeoutError: timed out
+2026-11-05T20:09:37.611-05:00,,,,,,,,,,TimeoutError: timed out
+2026-11-05T20:09:38.612-05:00,,,,,,,,,,TimeoutError: timed out

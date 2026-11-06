@@ -22,7 +22,19 @@
         "new/verse1/20261105-191608/take-2_seed-153172928.flac",
         "new/verse1/20261105-191608/take-1_seed-1213975839.flac",
         "new/verse1/20261105-191608/take-4_seed-1896793724.flac",
-        "new/verse1/20261105-191608/take-3_seed-1320726936.flac"
+        "new/verse1/20261105-191608/take-3_seed-1320726936.flac",
+        "new/verse1/20261105-192733/take-3_seed-1448965466.flac",
+        "new/verse1/20261105-192733/take-1_seed-977992468.flac",
+        "new/verse1/20261105-192733/take-2_seed-843295875.flac",
+        "new/verse1/20261105-192733/take-4_seed-1385779418.flac",
+        "new/verse1/20261105-192426/take-1_seed-808333127.flac",
+        "new/verse1/20261105-192426/take-2_seed-1178491736.flac",
+        "new/verse1/20261105-192426/take-3_seed-1506786825.flac",
+        "new/verse1/20261105-192426/take-4_seed-810751442.flac",
+        "new/verse1/20261105-192058/take-1_seed-1012903629.flac",
+        "new/verse1/20261105-192058/take-2_seed-1474376103.flac",
+        "new/verse1/20261105-192058/take-3_seed-914869272.flac",
+        "new/verse1/20261105-192058/take-4_seed-721267751.flac"
       ],
       "notes": {
         "new/verse1/20261105-163448/take-3_seed-1619871426.flac": "no singing whatsoever",
@@ -43,7 +55,19 @@
         "new/verse1/20261105-191608/take-2_seed-153172928.flac": "dissonant",
         "new/verse1/20261105-191608/take-1_seed-1213975839.flac": "key drifting",
         "new/verse1/20261105-191608/take-4_seed-1896793724.flac": "a cappella singing",
-        "new/verse1/20261105-191608/take-3_seed-1320726936.flac": "accompaniment very quiet"
+        "new/verse1/20261105-191608/take-3_seed-1320726936.flac": "accompaniment very quiet",
+        "new/verse1/20261105-192733/take-3_seed-1448965466.flac": "lyrically slow",
+        "new/verse1/20261105-192733/take-1_seed-977992468.flac": "questionable harmony",
+        "new/verse1/20261105-192733/take-2_seed-843295875.flac": "does not lead into the chorus",
+        "new/verse1/20261105-192733/take-4_seed-1385779418.flac": "does not lead into the chorus",
+        "new/verse1/20261105-192426/take-1_seed-808333127.flac": "not enough backing",
+        "new/verse1/20261105-192426/take-2_seed-1178491736.flac": "questionable harmony",
+        "new/verse1/20261105-192426/take-3_seed-1506786825.flac": "obvious artifacts beyond what the postfilter can fix",
+        "new/verse1/20261105-192426/take-4_seed-810751442.flac": "singing and backing are not in the same key",
+        "new/verse1/20261105-192058/take-1_seed-1012903629.flac": "does not lead into the chorus",
+        "new/verse1/20261105-192058/take-2_seed-1474376103.flac": "wrong gender",
+        "new/verse1/20261105-192058/take-3_seed-914869272.flac": "mostly okay, but different key than the intro",
+        "new/verse1/20261105-192058/take-4_seed-721267751.flac": "non-functional harmony"
       },
       "more_takes": {
         "id": "mt-20261105-190818",
@@ -322,7 +346,163 @@
       "action": "reject",
       "section": "verse1",
       "take": "new/verse1/20261105-191608/take-3_seed-1320726936.flac"
+    },
+    {
+      "at": "2026-11-05T19:38:44-05:00",
+      "action": "note",
+      "section": "verse1",
+      "take": "new/verse1/20261105-192733/take-3_seed-1448965466.flac",
+      "note": "lyrically slow"
+    },
+    {
+      "at": "2026-11-05T19:38:46-05:00",
+      "action": "reject",
+      "section": "verse1",
+      "take": "new/verse1/20261105-192733/take-3_seed-1448965466.flac"
+    },
+    {
+      "at": "2026-11-05T19:39:30-05:00",
+      "action": "note",
+      "section": "verse1",
+      "take": "new/verse1/20261105-192733/take-1_seed-977992468.flac",
+      "note": "questionable harmony"
+    },
+    {
+      "at": "2026-11-05T19:39:30-05:00",
+      "action": "reject",
+      "section": "verse1",
+      "take": "new/verse1/20261105-192733/take-1_seed-977992468.flac"
+    },
+    {
+      "at": "2026-11-05T20:03:38-05:00",
+      "action": "note",
+      "section": "verse1",
+      "take": "new/verse1/20261105-192733/take-2_seed-843295875.flac",
+      "note": "does not lead into the chorus"
+    },
+    {
+      "at": "2026-11-05T20:03:39-05:00",
+      "action": "reject",
+      "section": "verse1",
+      "take": "new/verse1/20261105-192733/take-2_seed-843295875.flac"
+    },
+    {
+      "at": "2026-11-05T20:03:44-05:00",
+      "action": "note",
+      "section": "verse1",
+      "take": "new/verse1/20261105-192733/take-4_seed-1385779418.flac",
+      "note": "does not lead into the chorus"
+    },
+    {
+      "at": "2026-11-05T20:03:45-05:00",
+      "action": "reject",
+      "section": "verse1",
+      "take": "new/verse1/20261105-192733/take-4_seed-1385779418.flac"
+    },
+    {
+      "at": "2026-11-05T20:04:10-05:00",
+      "action": "note",
+      "section": "verse1",
+      "take": "new/verse1/20261105-192426/take-1_seed-808333127.flac",
+      "note": "not enough backing"
+    },
+    {
+      "at": "2026-11-05T20:04:11-05:00",
+      "action": "reject",
+      "section": "verse1",
+      "take": "new/verse1/20261105-192426/take-1_seed-808333127.flac"
+    },
+    {
+      "at": "2026-11-05T20:04:38-05:00",
+      "action": "note",
+      "section": "verse1",
+      "take": "new/verse1/20261105-192426/take-2_seed-1178491736.flac",
+      "note": "questionable harmony"
+    },
+    {
+      "at": "2026-11-05T20:04:39-05:00",
+      "action": "reject",
+      "section": "verse1",
+      "take": "new/verse1/20261105-192426/take-2_seed-1178491736.flac"
+    },
+    {
+      "at": "2026-11-05T20:05:01-05:00",
+      "action": "note",
+      "section": "verse1",
+      "take": "new/verse1/20261105-192426/take-3_seed-1506786825.flac",
+      "note": "obvious artifacts beyond what the postfilter can fix"
+    },
+    {
+      "at": "2026-11-05T20:05:02-05:00",
+      "action": "reject",
+      "section": "verse1",
+      "take": "new/verse1/20261105-192426/take-3_seed-1506786825.flac"
+    },
+    {
+      "at": "2026-11-05T20:05:25-05:00",
+      "action": "note",
+      "section": "verse1",
+      "take": "new/verse1/20261105-192426/take-4_seed-810751442.flac",
+      "note": "singing and backing are not in the same key"
+    },
+    {
+      "at": "2026-11-05T20:05:26-05:00",
+      "action": "reject",
+      "section": "verse1",
+      "take": "new/verse1/20261105-192426/take-4_seed-810751442.flac"
+    },
+    {
+      "at": "2026-11-05T20:05:48-05:00",
+      "action": "note",
+      "section": "verse1",
+      "take": "new/verse1/20261105-192058/take-1_seed-1012903629.flac",
+      "note": "does not lead into the chorus"
+    },
+    {
+      "at": "2026-11-05T20:05:55-05:00",
+      "action": "reject",
+      "section": "verse1",
+      "take": "new/verse1/20261105-192058/take-1_seed-1012903629.flac"
+    },
+    {
+      "at": "2026-11-05T20:06:03-05:00",
+      "action": "note",
+      "section": "verse1",
+      "take": "new/verse1/20261105-192058/take-2_seed-1474376103.flac",
+      "note": "wrong gender"
+    },
+    {
+      "at": "2026-11-05T20:06:04-05:00",
+      "action": "reject",
+      "section": "verse1",
+      "take": "new/verse1/20261105-192058/take-2_seed-1474376103.flac"
+    },
+    {
+      "at": "2026-11-05T20:06:50-05:00",
+      "action": "note",
+      "section": "verse1",
+      "take": "new/verse1/20261105-192058/take-3_seed-914869272.flac",
+      "note": "mostly okay, but different key than the intro"
+    },
+    {
+      "at": "2026-11-05T20:06:51-05:00",
+      "action": "reject",
+      "section": "verse1",
+      "take": "new/verse1/20261105-192058/take-3_seed-914869272.flac"
+    },
+    {
+      "at": "2026-11-05T20:07:12-05:00",
+      "action": "note",
+      "section": "verse1",
+      "take": "new/verse1/20261105-192058/take-4_seed-721267751.flac",
+      "note": "non-functional harmony"
+    },
+    {
+      "at": "2026-11-05T20:07:13-05:00",
+      "action": "reject",
+      "section": "verse1",
+      "take": "new/verse1/20261105-192058/take-4_seed-721267751.flac"
     }
   ],
-  "updated_at": "2026-11-05T19:20:29-05:00"
+  "updated_at": "2026-11-05T20:07:13-05:00"
 }
