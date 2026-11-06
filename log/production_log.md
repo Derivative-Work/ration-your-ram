@@ -383,3 +383,9 @@ On the user's instruction to get it running at all (not an Act 1 decision). Brin
 
 - User: "these seem to be turning out way too short -- maybe only do them in batches of 2 so that there is enough VRAM to generate a long enough song". `song_take`: `duration = 145.45` (80 bars: each of the five sections 16 bars, 4 bars a long line and 2 a short one, as for the Chorus in entry 26; Claude's count) and `takes = 2`.
 - `scripts/gen.py`: a section's `takes` sets its batch size (first batch, user-approved batches, and caps a page request). `scripts/review_server.py` sends it and the page's "Ask for more takes" defaults to it. Server restarted.
+
+## 46. 2026-11-05 — Whole song at 145 s, 2 takes
+
+- `runs/new/song_take/20261105-212402`, guard "user approved: maybe only do them in batches of 2 … (145.45 s, 2 takes)". Seeds 2036363566, 757803138; **2 takes of 145.4 s**, no VRAM guard reduction. Wall 78.04 s, generate 49.11 s. GPU (new) peak 547.58 W / 26,265.0 MiB, 5.196 Wh; UPS peak 828.0 W, 7.924 Wh over generate (49 samples, 0 failed).
+- Whisper span WER 0.08 / 0.39. **Take 1:** a band intro to 7.3 s, then Verse 1, Chorus from 23.6 s, Verse 2 51.3 s, Bridge 67.3–83.1 s, then 23 s with no words heard, Final Chorus from 106.4 s without its first line ("Ration your RAM, darling, ration your RAM" isn't heard there), last words 125.0 s, band to the end. Lines are sung at about 2 bars each again, with gaps between. **Take 2:** "One, two, three, four", then no lyrics until 68.5 s; skips the Chorus; ends mid-Final Chorus at the end of the take.
+- Keys: Db major for both (runner-up Gb major, margins 0.09–0.10; Db is Gb's dominant). Unheard by me; on http://192.168.122.107:8770/ (section "song_take").
