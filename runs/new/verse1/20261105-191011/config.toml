@@ -1,0 +1,182 @@
+# Ration Your RAM — the one shared generation config.
+# Both machines generate from this exact file (the harness checks its sha256 on each box).
+# The DiT model differs per box (models.old on the GTX 970, models.new on the RTX 5090), and so do the few
+# settings that model needs ([box_settings.<box>] overrides [settings]).
+
+title = "Ration Your RAM"
+
+# Style prompt (ACE-Step "caption", max 512 chars). Built from the song draft's direction
+# (https://claude.ai/artifact/NavRmMuGwjqKkKvQ5xJmXH: "bright swing tempo, one female lead in the 1940s radio style,
+# plus a spoken newsreel announcer"; "one lead voice, a small swing band, no close-harmony trio"). "Crisp snappy
+# snare" is deliberate, as in the SOLD OUT prompt: it asks for the detail the generator tends to smear, which the
+# 970's restoration then puts back (Verse 4, S33/S37).
+caption = """1940s home-front jingle, bright swing tempo, small swing band, brass fanfares, clarinet, \
+walking upright bass, crisp snappy snare, stride piano, one female lead vocal in 1940s radio style, \
+spoken newsreel announcer, cheerful wartime public service message"""
+
+[models]
+old = "acestep-v15-sft"        # 2B SFT, user 2026-11-05 "Yes try the model" (was acestep-v15-turbo, ACE-Step's tier1 pick); rev c410d24
+new = "acestep-v15-xl-sft"     # XL (4B) SFT: ACE-Step's "best quality" pick for >=24 GB (README GPU table), user: "the best possible model"
+lm  = "acestep-5Hz-lm-4B"      # same table's LM for >=24 GB; used only where ACE-Step's tier loads an LM (not the 970)
+
+[settings]
+# Fixed tempo/key/meter so separately generated sections join up. Not in the song draft or the planning chat;
+# proposed by Claude, approved with the style prompt (user, 2026-11-05: "The style prompt is fine.").
+bpm = 132
+keyscale = "Bb major"
+timesignature = "4"
+vocal_language = "en"
+inference_steps = 8
+shift = 3.0
+infer_method = "ode"
+audio_format = "flac"
+
+# The SFT model's settings, as ACE-Step's own UI sets them for an SFT model (model_config.get_ui_control_config):
+# 50 steps, shift 3.0, CFG on (GenerationParams default guidance 7.0).
+[box_settings.new]
+inference_steps = 50
+guidance_scale = 7.0
+
+[box_settings.old]   # same SFT settings on the 970 since it switched to acestep-v15-sft
+inference_steps = 50
+guidance_scale = 7.0
+
+# Old box (GTX 970) departures from ACE-Step's own tier1 defaults, user-approved, 2026-11-05 (production log 7, 13).
+# "use the language model for all of act 1 on the 970": the 0.6B LM as ACE-Step's tier3 (6-8 GB) config loads it,
+# on the PyTorch backend ACE-Step picks for pre-Volta GPUs (nano-vllm needs Triton, compute 7.0+).
+[box_runtime.old]
+init_llm = true
+lm_model = "acestep-5Hz-lm-0.6B"
+lm_backend = "pt"
+
+# Patch 04 (patches/kepler-acestep-04-fp32-lyric-encoder.patch): lyric encoder in fp32, else fp16 overflow -> NaN.
+[box_env.old]
+ACESTEP_FP32_LYRIC_ENCODER = "1"
+# Patch 05 (patches/kepler-acestep-05-fp32-decoder-residual.patch): the SFT decoder's residual stream in fp32.
+ACESTEP_FP32_DECODER_RESIDUAL = "1"
+# Patch 06 (patches/kepler-acestep-06-fp32-int8wo-input.patch): fp32 input to int8 weight-only Linears; only acts
+# when quantization = int8_weight_only (ACE-Step's own pick for this card is w8a8_dynamic).
+ACESTEP_FP32_INT8WO_INPUT = "1"
+
+# Musical consistency (user, 2026-11-05: "let's go with option 1"). New-box sections are generated in song order;
+# each batch after the first gets the previous new-box section's chosen take (takes.json) as ACE-Step's
+# reference_audio, its text2music style guide (ACE-Step samples 3 x 10 s of it; there is no strength setting for
+# it in text2music: audio_cover_strength only acts in cover/remix). gen.py refuses a section until the one before
+# it has a chosen take. The first new-box section is the anchor and has no reference.
+[consistency]
+reference_previous_chosen = true
+
+[takes]
+old = 1   # first output only
+new = 4   # seeds per batch
+
+# Sections in song order. `tag` and `lyrics` are what ACE-Step gets (box notes stripped, per the brief).
+# boxes: which machines generate the section. M0 decision (user, 2026-11-05, "Let's go with option 1", "After the
+# intro"): the old box generates only the intro, one run, first output, with the settings frozen as below; the new
+# box sings everything from Verse 1. The brief had the old box sing up to the attempted chorus (production log 19). hold: the harness refuses to run it until the hold is removed.
+# Bracketed ALL-CAPS placeholders ([DAYS], [WATTS], [DATE]) are filled from logs; the harness refuses to run
+# a section that still has one.
+
+[[sections]]
+id = "intro"
+tag = "[Intro — announcer, spoken over a brass fanfare]"
+boxes = ["old"]
+lyrics = """Attention, home builders! Your memory is needed at the front."""
+duration = 20    # seconds; set during the Whisper iteration (production log 9–13), frozen at M0 (log 19)
+
+[[sections]]
+id = "verse1"
+tag = "[Verse 1]"
+boxes = ["new"]   # was ["old"]; M0 decision, production log 19
+duration = 35    # seconds, about 19 bars at 132 BPM; user 2026-11-05 "Set 35 s, then run" (the LM had picked 35 s, then 82 s; production log 24)
+lyrics = """The foundries work the whole night through, the fabs have gone to war,
+They're stacking memory to the sky for servers by the score.
+So Mother's patching up the case and Father's dusting fans,
+We'll all make do with what we've got — it's part of someone's plans."""
+
+[[sections]]
+id = "chorus"
+tag = "[Chorus]"
+boxes = ["new"]   # was ["old"]; M0 decision, production log 19
+duration = 29.09    # seconds = 16 bars of 4/4 at 132 BPM (16 x 1.818 s): 4 bars for each long line, 2 for each short one (4+4+2+2+4); user 2026-11-05 "set the chorus length from its bars too"
+lyrics = """Ration your RAM, darling, ration your RAM,
+Close all your tabs like a good citizen can.
+The server needs it more than you —
+Who's it serving? No one knew —
+So ration your RAM, darling, ration your RAM."""
+
+[[sections]]
+id = "verse2"
+tag = "[Verse 2 — the old card]"
+boxes = ["new"]   # was ["old"]; M0 decision, production log 19
+lyrics = """My card was sold with four whole gigs, a promise on the box,
+But half a gig ran slow as tar — I learned to count my blocks.
+My CPU's twelve winters old, it's never asked for more,
+It hums along on DDR3 like it's 1944."""
+
+[[sections]]
+id = "chorus_attempted"
+tag = "[Chorus]"
+boxes = ["old"]
+note = "Old box only; the brief expects it to fail here."
+hold = "Cut at M0 (user: \"After the intro\"): the old box sings only the intro, so its failure comes first, as recorded. Kept here for the brief's review."
+lyrics = """Ration your RAM, darling, ration your —"""
+
+[[sections]]
+id = "verse3"
+tag = "[Verse 3 — the shop]"
+boxes = ["new"]   # was ["old", "new"]; M0 decision, production log 19
+hold = "Open lines: 'doubled twice since spring' and 'twenty-thirty' wait on the sources file."
+lyrics = """I went down to the corner shop to buy a single stick,
+The price had doubled twice since spring, the shelves were bare and slick.
+The clerk just tipped his hat at me and said, "Now don't you fret,
+Come back in twenty-thirty, son, they haven't sold out yet." """
+
+[[sections]]
+id = "bridge"
+tag = "[Bridge — the lucky neighbor]"
+boxes = ["new"]
+lyrics = """Now I've a cellar full of chips, I stocked it 'fore the rush,
+Thirty-two gigs on the card alone — I keep it hush-hush.
+It's worth more now than what I paid, just sitting in the case,
+So I'm singing you this rationing song from a well-stocked place."""
+
+[[sections]]
+id = "verse4"
+tag = "[Verse 4 — the mender]"
+boxes = ["new"]
+note = "Restored on the old box afterwards. If the restoration isn't clearly audible, the verse ends '…and not a soul could tell.'"
+lyrics = """The fancy box's song came out a little dull and flat,
+The snare went thud, the cymbals hissed — now who'd have reckoned that?
+So Grandpa's card came out the shed, too old to sing a line,
+And darned the edges back by hand — it took him [DAYS] of time.
+Three and a half good gigs, my dears, and half a gig of slack,
+He stitched the snap into the snare and sewed the sparkle back.
+So when the band plays sharp and bright upon the final chorus,
+That's the old man's needlework — he did it all for us."""
+
+[[sections]]
+id = "final_chorus"
+tag = "[Final Chorus]"
+boxes = ["new"]
+lyrics = """Ration your RAM, darling, ration your RAM,
+I've got plenty, but I'm doing the best that I can.
+The server needs it more than you,
+And my machine is helping too —
+So ration your RAM, darling, ration your RAM."""
+
+[[sections]]
+id = "tag"
+tag = "[Tag — announcer, fast patter]"
+boxes = ["new"]
+lyrics = """This message was generated locally on one well-fed machine drawing [WATTS] watts,
+and mended on another drawing [WATTS] watts over [DAYS] days.
+Results not typical. Supplies limited. Supplies have been limited since [DATE].
+Please do not hoard. Unless you already have."""
+
+# Values for the placeholders, each copied from a log or the sources file (with where it came from).
+# Two [WATTS] in the tag are different numbers, so they are filled in order of appearance.
+[placeholders]
+# DAYS  = { value = "", source = "" }
+# WATTS = [ { value = "", source = "" }, { value = "", source = "" } ]
+# DATE  = { value = "", source = "" }
