@@ -74,9 +74,13 @@ ACESTEP_FP32_INT8WO_INPUT = "1"
 # each batch after the first gets the previous new-box section's chosen take (takes.json) as ACE-Step's
 # reference_audio, its text2music style guide (ACE-Step samples 3 x 10 s of it; there is no strength setting for
 # it in text2music: audio_cover_strength only acts in cover/remix). gen.py refuses a section until the one before
-# it has a chosen take. The first new-box section is the anchor and has no reference.
+# it has a chosen take. The first new-box section is the anchor; its reference is anchor_reference (if set).
 [consistency]
 reference_previous_chosen = true
+# The anchor (first new-box section, Verse 1) takes the 970 intro as its reference: the intro's first output,
+# frozen at M0 (production log 19), so Verse 1 hears the intro's actual key (Gb major by estimate, log 30).
+# User 2026-11-05: "use the intro as the reference audio" (production log 33).
+anchor_reference = "old/intro/20261105-105703/take-1_seed-1228559104.flac"
 
 [takes]
 old = 1   # first output only

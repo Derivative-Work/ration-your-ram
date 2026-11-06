@@ -267,7 +267,7 @@ def sync_to_old(cfg_path):
 
 
 def reference_for(cfg, runs_dir, section_id):
-    """[consistency]: the previous new-box section's chosen take, as a take id, or None for the first section.
+    """[consistency]: the previous new-box section's chosen take, as a take id; for the first section, anchor_reference (or None).
 
     Song order is config order; sections not on the new box are skipped. Refuses while the previous section has
     no chosen take (or is on hold), so the chain is followed in order and only the user's choices feed it.
@@ -277,7 +277,10 @@ def reference_for(cfg, runs_dir, section_id):
     new_secs = [s for s in cfg["sections"] if "new" in s.get("boxes", [])]
     i = next(i for i, s in enumerate(new_secs) if s["id"] == section_id)
     if i == 0:
-        return None
+        anchor = cfg["consistency"].get("anchor_reference")
+        if anchor and not (Path(runs_dir) / anchor).is_file():
+            raise SystemExit(f"anchor_reference {anchor!r} is not a file under {runs_dir}")
+        return anchor or None
     prev = new_secs[i - 1]
     chosen = load_takes(runs_dir).get("sections", {}).get(prev["id"], {}).get("chosen")
     if not chosen:
