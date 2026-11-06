@@ -349,3 +349,16 @@ On the user's instruction to get it running at all (not an Act 1 decision). Brin
 
 - `scripts/gen.py run … --seeds a,b,c,d` (fixed seeds) and `--param KEY=VALUE` (any ACE-Step `GenerationParams` field, e.g. `lm_temperature=0.6`), both refused without `--user-approved` (checked). `scripts/worker.py` applies `--param` after the config's settings and records `param_overrides` and the full `generation_params_set` in `result.json`; the run's guard names them.
 - Comparison seeds (drawn once with `secrets`, the same for all five batches): 728332732,1182951463,1199818681,162760509.
+
+## 41. 2026-11-05 — Settings comparison on Verse 1 (A–E, same seeds); UPS logger timeout fixed
+
+- User: "yes, run the comparison". Verse 1, 35 s, F# major, the 970 intro as reference, caption `[captions] sung`, seeds 728332732, 1182951463, 1199818681, 162760509 in every batch. All five ran OK, 4 takes each:
+  - A current settings → `runs/new/verse1/20261105-203023`: generate 20.66 s, GPU (new) peak 528.73 W, 2.668 Wh.
+  - B `lm_temperature=0.6` (default 0.85) → `runs/new/verse1/20261105-203118`: 20.87 s, 534.77 W, 2.75 Wh.
+  - C `guidance_scale=4.5` (was 7.0) → `runs/new/verse1/20261105-203213`: 20.61 s, 540.83 W, 2.752 Wh.
+  - D both → `runs/new/verse1/20261105-203307`: 20.73 s, 544.09 W, 2.806 Wh.
+  - E `thinking=false` (no LM audio codes; the LM still ran for caption/metadata) → `runs/new/verse1/20261105-203402`: 14.04 s, 541.66 W, 2.945 Wh (worker); its log has no "Generating audio codes" step, A's does.
+- Whisper span WER, takes 1–4: A 0.04/0.02/0.00/0.02; B 0.04/0.06/0.06/0.06; C 0.45/0.04/0.06/0.09; D 0.06/0.04/0.04/0.00; E 0.00/0.04/0.06/0.06. Words start at 0.0 s in all but C take 4 (3.0 s).
+- Keys (estimate): Gb or Db major in all 20 (Db is Gb's dominant). Margin above 0.15, i.e. a clear key, in A 1 of 4, B 2, C 0, D 0, E 3. Loudness: RMS −16.7 to −18.8 dBFS, crest factor 14.9–16.7 dB in every take, so no condition is louder or more compressed by these measures. None of this measures harmony; that's for the user's ear.
+- **UPS:** apcupsd on the host answered in 0.95–1.97 s (8 timed reads, 20:35), but `scripts/ups_log.py` waited at most 0.9 s (its timeout was tied to the 1 s interval). Failed readings within the generate windows: A 0, B 15, C 9, D 13, E 10 (and entry 37's second batch). **UPS figures for B–E are incomplete and not for screen**; GPU logs are complete. Fixed: `--timeout`, default 5 s (20 s test: 14 readings, 0 failures; readings slow to about one per 1–2 s while the daemon is slow). `gen.py` now counts `failed_samples` in each run's UPS summary and prints a warning when there are any.
+- Review page shows each batch's guard line ("why: …", which names the condition and its settings) and any failed UPS readings. Server restarted.

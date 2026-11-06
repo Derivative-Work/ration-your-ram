@@ -117,9 +117,10 @@ function runMeta(r, box) {
   return `<div class="meta"><span><b>${kind}</b> ${esc(r.run_id)}</span>
     <span>model ${esc(r.model || "—")}</span>
     ${r.reference_take ? `<span>reference ${esc(r.reference_take.split("/").slice(1).join("/"))}</span>` : ""}
+    ${r.guard ? `<span>why: ${esc(r.guard)}</span>` : ""}
     <span>generate ${fmt(r.generate_s, "s")}</span><span>wall ${fmt(r.wall_s, "s")}</span>
     <span>GPU ${fmt(r.gpu_wh, "Wh", 2)} (peak ${fmt(r.gpu_peak_w, "W", 0)})</span>
-    <span>UPS ${fmt(r.ups_wh, "Wh", 2)} (peak ${fmt(r.ups_peak_w, "W", 0)})</span>
+    <span>UPS ${fmt(r.ups_wh, "Wh", 2)} (peak ${fmt(r.ups_peak_w, "W", 0)})${r.ups_failed ? ` <b>${r.ups_failed} readings failed</b>` : ""}</span>
     ${r.status !== "ok" ? `<span class="badge red">${esc(r.status)}</span>` : ""}</div>
     ${r.error ? `<div class="error">${esc(r.error)}</div>` : ""}`;
 }

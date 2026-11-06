@@ -138,9 +138,12 @@ def main():
     ap.add_argument("-i", "--interval", type=float, default=1.0, help="seconds between samples (default 1)")
     ap.add_argument("-o", "--output", help="CSV path (default: stdout)")
     ap.add_argument("--once", action="store_true", help="print one reading and exit (non-zero if it failed)")
+    ap.add_argument("--timeout", type=float, default=5.0,
+                    help="seconds to wait for the daemon per reading (default 5; it was tied to --interval, 0.9 s at "
+                         "the default 1 s, and apcupsd on the host sometimes takes 1-2 s, production log 41)")
     args = ap.parse_args()
     port = args.port or (3551 if args.proto == "apcupsd" else 3493)
-    timeout = max(1.0, min(5.0, args.interval * 0.9))
+    timeout = args.timeout
 
     def sample():
         row = {k: "" for k in FIELDS}

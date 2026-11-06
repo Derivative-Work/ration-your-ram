@@ -1,0 +1,382 @@
+{
+ "model": "large-v3",
+ "faster_whisper": "1.2.1",
+ "device": "cpu int8",
+ "prompt": null,
+ "take": "take-4_seed-162760509.flac",
+ "reference": "The foundries work the whole night through, the fabs have gone to war, They're stacking memory to the sky for servers by the score. So Mother's patching up the case and Father's dusting fans, We'll all make do with what we've got \u2014 it's part of someone's plans.",
+ "hypothesis": "The foundries work the whole night through. The fabs have gone to war. They're stacking memory to the sky for servers by the score. So mother's patching up the case and father's dusting fans. We'll all make do with what we've got. It's part of someone's plan. Thank you for watching!",
+ "wer": 0.106,
+ "segments": [
+  {
+   "start": 0.0,
+   "end": 1.98,
+   "text": "The foundries work the whole night through.",
+   "no_speech_prob": 0.096,
+   "avg_logprob": -0.298,
+   "words": [
+    {
+     "w": "The",
+     "start": 0.0,
+     "end": 0.08,
+     "p": 0.709
+    },
+    {
+     "w": "foundries",
+     "start": 0.08,
+     "end": 0.66,
+     "p": 0.916
+    },
+    {
+     "w": "work",
+     "start": 0.66,
+     "end": 0.86,
+     "p": 0.784
+    },
+    {
+     "w": "the",
+     "start": 0.86,
+     "end": 1.06,
+     "p": 0.992
+    },
+    {
+     "w": "whole",
+     "start": 1.06,
+     "end": 1.32,
+     "p": 0.999
+    },
+    {
+     "w": "night",
+     "start": 1.32,
+     "end": 1.6,
+     "p": 0.998
+    },
+    {
+     "w": "through.",
+     "start": 1.6,
+     "end": 1.98,
+     "p": 0.988
+    }
+   ]
+  },
+  {
+   "start": 2.1,
+   "end": 4.12,
+   "text": "The fabs have gone to war.",
+   "no_speech_prob": 0.096,
+   "avg_logprob": -0.298,
+   "words": [
+    {
+     "w": "The",
+     "start": 2.1,
+     "end": 2.4,
+     "p": 0.996
+    },
+    {
+     "w": "fabs",
+     "start": 2.4,
+     "end": 2.84,
+     "p": 0.963
+    },
+    {
+     "w": "have",
+     "start": 2.84,
+     "end": 2.9,
+     "p": 0.997
+    },
+    {
+     "w": "gone",
+     "start": 2.9,
+     "end": 3.18,
+     "p": 0.999
+    },
+    {
+     "w": "to",
+     "start": 3.18,
+     "end": 3.76,
+     "p": 0.998
+    },
+    {
+     "w": "war.",
+     "start": 3.76,
+     "end": 4.12,
+     "p": 0.996
+    }
+   ]
+  },
+  {
+   "start": 7.34,
+   "end": 11.46,
+   "text": "They're stacking memory to the sky for servers by the score.",
+   "no_speech_prob": 0.096,
+   "avg_logprob": -0.298,
+   "words": [
+    {
+     "w": "They're",
+     "start": 7.1,
+     "end": 7.42,
+     "p": 0.989
+    },
+    {
+     "w": "stacking",
+     "start": 7.42,
+     "end": 7.82,
+     "p": 0.998
+    },
+    {
+     "w": "memory",
+     "start": 7.82,
+     "end": 8.28,
+     "p": 0.978
+    },
+    {
+     "w": "to",
+     "start": 8.28,
+     "end": 8.6,
+     "p": 0.996
+    },
+    {
+     "w": "the",
+     "start": 8.6,
+     "end": 8.86,
+     "p": 0.998
+    },
+    {
+     "w": "sky",
+     "start": 8.86,
+     "end": 9.34,
+     "p": 0.999
+    },
+    {
+     "w": "for",
+     "start": 9.34,
+     "end": 9.9,
+     "p": 0.926
+    },
+    {
+     "w": "servers",
+     "start": 9.9,
+     "end": 10.48,
+     "p": 0.997
+    },
+    {
+     "w": "by",
+     "start": 10.48,
+     "end": 10.78,
+     "p": 0.988
+    },
+    {
+     "w": "the",
+     "start": 10.78,
+     "end": 11.04,
+     "p": 0.998
+    },
+    {
+     "w": "score.",
+     "start": 11.04,
+     "end": 11.46,
+     "p": 0.992
+    }
+   ]
+  },
+  {
+   "start": 13.96,
+   "end": 18.66,
+   "text": "So mother's patching up the case and father's dusting fans.",
+   "no_speech_prob": 0.096,
+   "avg_logprob": -0.298,
+   "words": [
+    {
+     "w": "So",
+     "start": 13.96,
+     "end": 14.6,
+     "p": 0.988
+    },
+    {
+     "w": "mother's",
+     "start": 14.6,
+     "end": 15.24,
+     "p": 0.766
+    },
+    {
+     "w": "patching",
+     "start": 15.24,
+     "end": 15.8,
+     "p": 0.996
+    },
+    {
+     "w": "up",
+     "start": 15.8,
+     "end": 16.0,
+     "p": 0.999
+    },
+    {
+     "w": "the",
+     "start": 16.0,
+     "end": 16.22,
+     "p": 0.997
+    },
+    {
+     "w": "case",
+     "start": 16.22,
+     "end": 16.76,
+     "p": 0.998
+    },
+    {
+     "w": "and",
+     "start": 16.76,
+     "end": 17.04,
+     "p": 0.737
+    },
+    {
+     "w": "father's",
+     "start": 17.04,
+     "end": 17.72,
+     "p": 0.985
+    },
+    {
+     "w": "dusting",
+     "start": 17.72,
+     "end": 18.4,
+     "p": 0.998
+    },
+    {
+     "w": "fans.",
+     "start": 18.4,
+     "end": 18.66,
+     "p": 0.652
+    }
+   ]
+  },
+  {
+   "start": 21.54,
+   "end": 23.98,
+   "text": "We'll all make do with what we've got.",
+   "no_speech_prob": 0.096,
+   "avg_logprob": -0.298,
+   "words": [
+    {
+     "w": "We'll",
+     "start": 21.54,
+     "end": 22.18,
+     "p": 0.997
+    },
+    {
+     "w": "all",
+     "start": 22.18,
+     "end": 22.38,
+     "p": 0.999
+    },
+    {
+     "w": "make",
+     "start": 22.38,
+     "end": 22.62,
+     "p": 0.998
+    },
+    {
+     "w": "do",
+     "start": 22.62,
+     "end": 22.82,
+     "p": 0.971
+    },
+    {
+     "w": "with",
+     "start": 22.82,
+     "end": 23.02,
+     "p": 0.998
+    },
+    {
+     "w": "what",
+     "start": 23.02,
+     "end": 23.32,
+     "p": 0.999
+    },
+    {
+     "w": "we've",
+     "start": 23.32,
+     "end": 23.64,
+     "p": 0.997
+    },
+    {
+     "w": "got.",
+     "start": 23.64,
+     "end": 23.98,
+     "p": 0.999
+    }
+   ]
+  },
+  {
+   "start": 24.1,
+   "end": 26.1,
+   "text": "It's part of someone's plan.",
+   "no_speech_prob": 0.096,
+   "avg_logprob": -0.298,
+   "words": [
+    {
+     "w": "It's",
+     "start": 24.1,
+     "end": 24.44,
+     "p": 0.999
+    },
+    {
+     "w": "part",
+     "start": 24.44,
+     "end": 24.68,
+     "p": 0.999
+    },
+    {
+     "w": "of",
+     "start": 24.68,
+     "end": 24.9,
+     "p": 1.0
+    },
+    {
+     "w": "someone's",
+     "start": 24.9,
+     "end": 25.7,
+     "p": 0.998
+    },
+    {
+     "w": "plan.",
+     "start": 25.7,
+     "end": 26.1,
+     "p": 0.907
+    }
+   ]
+  },
+  {
+   "start": 32.68,
+   "end": 34.94,
+   "text": "Thank you for watching!",
+   "no_speech_prob": 0.678,
+   "avg_logprob": -0.919,
+   "words": [
+    {
+     "w": "Thank",
+     "start": 32.68,
+     "end": 33.72,
+     "p": 0.132
+    },
+    {
+     "w": "you",
+     "start": 33.72,
+     "end": 34.76,
+     "p": 0.999
+    },
+    {
+     "w": "for",
+     "start": 34.76,
+     "end": 34.94,
+     "p": 0.103
+    },
+    {
+     "w": "watching!",
+     "start": 34.94,
+     "end": 34.94,
+     "p": 0.57
+    }
+   ]
+  }
+ ],
+ "span_wer": 0.021
+}

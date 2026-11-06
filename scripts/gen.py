@@ -209,7 +209,16 @@ def summarize(run_dir, box, t0, t1):
     ups = _ups_rows(run_dir / "ups.csv")
     win = [r for r in ups if t0 <= r[0] <= t1]
     wh, n = _wh([(r[0], r[1]) for r in ups], t0, t1)
-    out["ups"] = {"energy_wh": wh, "samples": n, "peak_power_w": max((r[1] for r in win), default=None),
+    failed = 0
+    try:
+        with open(run_dir / "ups.csv") as f:
+            for r in csv.DictReader(f):
+                if r.get("error") and t0 <= dt.datetime.fromisoformat(r["timestamp"]) <= t1:
+                    failed += 1
+    except FileNotFoundError:
+        pass
+    out["ups"] = {"energy_wh": wh, "samples": n, "failed_samples": failed,
+                  "peak_power_w": max((r[1] for r in win), default=None),
                   "statuses": sorted({r[2] for r in win})}
     return out
 
@@ -379,7 +388,9 @@ def do_run(args, box, section_id, seeds, kind, guard, extra_worker=(), fulfills=
             say(f"error     {run['error']}")
         say(f"GPU ({box})  {g['energy_wh']} Wh   peak {g['peak_power_w']} W   peak mem {g['peak_mem_mib']} MiB")
         say(f"UPS       {e['ups']['energy_wh']} Wh   peak {e['ups']['peak_power_w']} W   {' '.join(e['ups']['statuses'])}"
-            + ("   (new box only; kepler is not on the UPS)" if box == "old" else ""))
+            + ("   (new box only; kepler is not on the UPS)" if box == "old" else "")
+            + (f"   ** {e['ups']['failed_samples']} UPS readings failed: figures incomplete **"
+               if e['ups'].get('failed_samples') else ""))
         say("=" * 78)
         Cast.stop()
     return 0 if run["status"] in ("ok", "dry_run") else 1

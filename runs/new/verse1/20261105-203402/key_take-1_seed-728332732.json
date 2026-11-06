@@ -1,0 +1,64 @@
+{
+ "take": "take-1_seed-728332732.flac",
+ "method": "Krumhansl-Kessler profiles on librosa chroma_cqt",
+ "librosa": "1.0.0",
+ "duration_s": 35.0,
+ "tuning_cents": 3.0,
+ "key": "Gb major",
+ "r": 0.915,
+ "runner_up": "Eb minor",
+ "margin": 0.263,
+ "window_s": 8.0,
+ "hop_s": 4.0,
+ "windows": [
+  {
+   "start": 0.0,
+   "end": 7.99,
+   "key": "Gb major",
+   "r": 0.745,
+   "margin": 0.125
+  },
+  {
+   "start": 3.99,
+   "end": 11.98,
+   "key": "Eb minor",
+   "r": 0.818,
+   "margin": 0.007
+  },
+  {
+   "start": 7.99,
+   "end": 15.98,
+   "key": "Db major",
+   "r": 0.779,
+   "margin": 0.051
+  },
+  {
+   "start": 11.98,
+   "end": 19.97,
+   "key": "Db major",
+   "r": 0.834,
+   "margin": 0.162
+  },
+  {
+   "start": 15.98,
+   "end": 23.96,
+   "key": "Gb major",
+   "r": 0.879,
+   "margin": 0.233
+  },
+  {
+   "start": 19.97,
+   "end": 27.96,
+   "key": "Gb major",
+   "r": 0.898,
+   "margin": 0.147
+  },
+  {
+   "start": 23.96,
+   "end": 31.95,
+   "key": "Gb major",
+   "r": 0.899,
+   "margin": 0.292
+  }
+ ]
+}
