@@ -14,7 +14,11 @@
         "new/verse1/20261105-164556/take-1_seed-1752780176.flac",
         "new/verse1/20261105-164556/take-2_seed-1906571292.flac",
         "new/verse1/20261105-164556/take-3_seed-1194882603.flac",
-        "new/verse1/20261105-164556/take-4_seed-1492923876.flac"
+        "new/verse1/20261105-164556/take-4_seed-1492923876.flac",
+        "new/verse1/20261105-191011/take-3_seed-908519948.flac",
+        "new/verse1/20261105-191011/take-1_seed-253101541.flac",
+        "new/verse1/20261105-191011/take-2_seed-2110136591.flac",
+        "new/verse1/20261105-191011/take-4_seed-587747005.flac"
       ],
       "notes": {
         "new/verse1/20261105-163448/take-3_seed-1619871426.flac": "no singing whatsoever",
@@ -27,7 +31,11 @@
         "new/verse1/20261105-164556/take-1_seed-1752780176.flac": "a cappella intro",
         "new/verse1/20261105-164556/take-2_seed-1906571292.flac": "melody and song not in same key",
         "new/verse1/20261105-164556/take-3_seed-1194882603.flac": "melody and song not in same key",
-        "new/verse1/20261105-164556/take-4_seed-1492923876.flac": "poor harmony choices"
+        "new/verse1/20261105-164556/take-4_seed-1492923876.flac": "poor harmony choices",
+        "new/verse1/20261105-191011/take-3_seed-908519948.flac": "key drifting",
+        "new/verse1/20261105-191011/take-1_seed-253101541.flac": "key drifting",
+        "new/verse1/20261105-191011/take-2_seed-2110136591.flac": "good on its own, but key not the same as the intro",
+        "new/verse1/20261105-191011/take-4_seed-587747005.flac": "distorted beyond the postfilter's ability to restore"
       },
       "more_takes": {
         "id": "mt-20261105-190818",
@@ -202,7 +210,59 @@
       "section": "verse1",
       "count": "4",
       "note": ""
+    },
+    {
+      "at": "2026-11-05T19:13:12-05:00",
+      "action": "note",
+      "section": "verse1",
+      "take": "new/verse1/20261105-191011/take-3_seed-908519948.flac",
+      "note": "key drifting"
+    },
+    {
+      "at": "2026-11-05T19:13:13-05:00",
+      "action": "reject",
+      "section": "verse1",
+      "take": "new/verse1/20261105-191011/take-3_seed-908519948.flac"
+    },
+    {
+      "at": "2026-11-05T19:14:03-05:00",
+      "action": "note",
+      "section": "verse1",
+      "take": "new/verse1/20261105-191011/take-1_seed-253101541.flac",
+      "note": "key drifting"
+    },
+    {
+      "at": "2026-11-05T19:14:03-05:00",
+      "action": "reject",
+      "section": "verse1",
+      "take": "new/verse1/20261105-191011/take-1_seed-253101541.flac"
+    },
+    {
+      "at": "2026-11-05T19:14:32-05:00",
+      "action": "note",
+      "section": "verse1",
+      "take": "new/verse1/20261105-191011/take-2_seed-2110136591.flac",
+      "note": "good on its own, but key not the same as the intro"
+    },
+    {
+      "at": "2026-11-05T19:14:35-05:00",
+      "action": "reject",
+      "section": "verse1",
+      "take": "new/verse1/20261105-191011/take-2_seed-2110136591.flac"
+    },
+    {
+      "at": "2026-11-05T19:15:08-05:00",
+      "action": "note",
+      "section": "verse1",
+      "take": "new/verse1/20261105-191011/take-4_seed-587747005.flac",
+      "note": "distorted beyond the postfilter's ability to restore"
+    },
+    {
+      "at": "2026-11-05T19:15:09-05:00",
+      "action": "reject",
+      "section": "verse1",
+      "take": "new/verse1/20261105-191011/take-4_seed-587747005.flac"
     }
   ],
-  "updated_at": "2026-11-05T19:08:18-05:00"
+  "updated_at": "2026-11-05T19:15:09-05:00"
 }

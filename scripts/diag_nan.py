@@ -14,7 +14,7 @@ import sys
 import tomllib
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from worker import build_lyrics, resolve_runtime  # noqa: E402
+from worker import build_lyrics, caption_for, resolve_runtime  # noqa: E402
 
 
 def main():
@@ -87,7 +87,7 @@ def main():
         for name, mod in m.named_modules():
             mod.register_forward_hook(hook(model_name, name or "<root>"))
 
-    params = dict(caption=cfg["caption"], lyrics=lyrics, thinking=False, duration=float(section.get("duration", -1)),
+    params = dict(caption=caption_for(cfg, section), lyrics=lyrics, thinking=False, duration=float(section.get("duration", -1)),
                   **settings)
     params.pop("audio_format")
     from acestep.llm_inference import LLMHandler

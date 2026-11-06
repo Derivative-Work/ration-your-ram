@@ -276,3 +276,7 @@ On the user's instruction to get it running at all (not an Act 1 decision). Brin
 
 - `scripts/gen.py run new verse1 --more` → `runs/new/verse1/20261105-191011`, guard "more-takes request mt-20261105-190818 from takes.json" (user rejected all of entry 25). Seeds 253101541, 2110136591, 908519948, 587747005. 4 takes of 35.0 s. Wall 48.2 s, generate 20.06 s. GPU (new) peak 525.87 W / 24,561.0 MiB, 2.628 Wh; UPS peak 765.0 W, 5.489 Wh.
 - Whisper span WER 0.04 / 0.04 / 0.04 / 0.06. Words from 0.0 s in takes 2–4; take 1 from 6.86 s (a lead-in of about 3.8 bars). Unheard by me; on http://192.168.122.107:8770/.
+
+## 28. 2026-11-05 — Style prompt without the announcer for the sung sections
+
+- User: "try option 1, drop the announcer from the sung sections" (after rejecting all of entry 27; notes on 15 Verse 1 takes so far include "a cappella" three times). `config/song.toml` `[captions] sung`: the approved caption minus "spoken newsreel announcer, ". Sections verse1, chorus, verse2, verse3, bridge, verse4, final_chorus get `caption = "sung"`; intro, tag (the announcer's parts) and the cut chorus_attempted keep the top-level caption, so the frozen 970 intro is unchanged. `scripts/worker.py` `caption_for()` picks it (also used by `scripts/diag_nan.py`); runs record the caption used in `result.json`.

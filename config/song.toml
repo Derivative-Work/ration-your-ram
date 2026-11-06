@@ -14,6 +14,15 @@ caption = """1940s home-front jingle, bright swing tempo, small swing band, bras
 walking upright bass, crisp snappy snare, stride piano, one female lead vocal in 1940s radio style, \
 spoken newsreel announcer, cheerful wartime public service message"""
 
+# Caption for the sung sections: the same style prompt without "spoken newsreel announcer", which every section
+# got until now and which may be why sung takes came back with a cappella or spoken-sounding stretches.
+# User 2026-11-05: "try option 1, drop the announcer from the sung sections" (production log 28).
+# A section with caption = "sung" uses this; the rest (intro, tag: the announcer's parts) keep `caption` above.
+[captions]
+sung = """1940s home-front jingle, bright swing tempo, small swing band, brass fanfares, clarinet, \
+walking upright bass, crisp snappy snare, stride piano, one female lead vocal in 1940s radio style, \
+cheerful wartime public service message"""
+
 [models]
 old = "acestep-v15-sft"        # 2B SFT, user 2026-11-05 "Yes try the model" (was acestep-v15-turbo, ACE-Step's tier1 pick); rev c410d24
 new = "acestep-v15-xl-sft"     # XL (4B) SFT: ACE-Step's "best quality" pick for >=24 GB (README GPU table), user: "the best possible model"
@@ -87,6 +96,7 @@ duration = 20    # seconds; set during the Whisper iteration (production log 9�
 [[sections]]
 id = "verse1"
 tag = "[Verse 1]"
+caption = "sung"   # production log 28
 boxes = ["new"]   # was ["old"]; M0 decision, production log 19
 duration = 35    # seconds, about 19 bars at 132 BPM; user 2026-11-05 "Set 35 s, then run" (the LM had picked 35 s, then 82 s; production log 24)
 lyrics = """The foundries work the whole night through, the fabs have gone to war,
@@ -97,6 +107,7 @@ We'll all make do with what we've got — it's part of someone's plans."""
 [[sections]]
 id = "chorus"
 tag = "[Chorus]"
+caption = "sung"   # production log 28
 boxes = ["new"]   # was ["old"]; M0 decision, production log 19
 duration = 29.09    # seconds = 16 bars of 4/4 at 132 BPM (16 x 1.818 s): 4 bars for each long line, 2 for each short one (4+4+2+2+4); user 2026-11-05 "set the chorus length from its bars too"
 lyrics = """Ration your RAM, darling, ration your RAM,
@@ -108,6 +119,7 @@ So ration your RAM, darling, ration your RAM."""
 [[sections]]
 id = "verse2"
 tag = "[Verse 2 — the old card]"
+caption = "sung"   # production log 28
 boxes = ["new"]   # was ["old"]; M0 decision, production log 19
 lyrics = """My card was sold with four whole gigs, a promise on the box,
 But half a gig ran slow as tar — I learned to count my blocks.
@@ -125,6 +137,7 @@ lyrics = """Ration your RAM, darling, ration your —"""
 [[sections]]
 id = "verse3"
 tag = "[Verse 3 — the shop]"
+caption = "sung"   # production log 28
 boxes = ["new"]   # was ["old", "new"]; M0 decision, production log 19
 hold = "Open lines: 'doubled twice since spring' and 'twenty-thirty' wait on the sources file."
 lyrics = """I went down to the corner shop to buy a single stick,
@@ -135,6 +148,7 @@ Come back in twenty-thirty, son, they haven't sold out yet." """
 [[sections]]
 id = "bridge"
 tag = "[Bridge — the lucky neighbor]"
+caption = "sung"   # production log 28
 boxes = ["new"]
 lyrics = """Now I've a cellar full of chips, I stocked it 'fore the rush,
 Thirty-two gigs on the card alone — I keep it hush-hush.
@@ -144,6 +158,7 @@ So I'm singing you this rationing song from a well-stocked place."""
 [[sections]]
 id = "verse4"
 tag = "[Verse 4 — the mender]"
+caption = "sung"   # production log 28
 boxes = ["new"]
 note = "Restored on the old box afterwards. If the restoration isn't clearly audible, the verse ends '…and not a soul could tell.'"
 lyrics = """The fancy box's song came out a little dull and flat,
@@ -158,6 +173,7 @@ That's the old man's needlework — he did it all for us."""
 [[sections]]
 id = "final_chorus"
 tag = "[Final Chorus]"
+caption = "sung"   # production log 28
 boxes = ["new"]
 lyrics = """Ration your RAM, darling, ration your RAM,
 I've got plenty, but I'm doing the best that I can.

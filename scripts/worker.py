@@ -44,6 +44,12 @@ def banner(msg):
     print(f"\n=== {now()}  {msg}", flush=True)
 
 
+def caption_for(cfg, section):
+    """The section's style prompt: a named one from [captions] (caption = "sung"), else the top-level caption."""
+    name = section.get("caption")
+    return cfg["captions"][name] if name else cfg["caption"]
+
+
 def build_lyrics(cfg, section):
     """Tag + lyrics with placeholders filled from [placeholders]. Raises if any placeholder is unfilled."""
     text = section["lyrics"].strip()
@@ -156,7 +162,7 @@ def main():
         seeds = [int(s) for s in args.seeds.split(",")]
         lyrics = build_lyrics(cfg, section)
         settings = dict(cfg["settings"]) | dict(cfg.get("box_settings", {}).get(args.box, {}))
-        result.update(seeds=seeds, caption=cfg["caption"], lyrics=lyrics, settings=settings)
+        result.update(seeds=seeds, caption=caption_for(cfg, section), lyrics=lyrics, settings=settings)
 
         box_env = {k: str(v) for k, v in cfg.get("box_env", {}).get(args.box, {}).items()}
         if box_env:
@@ -186,7 +192,7 @@ def main():
         print(f"config   {args.config}")
         for k, v in runtime.items():
             print(f"{k:18} {v}")
-        print(f"caption  {cfg['caption']}")
+        print(f"caption  {caption_for(cfg, section)}")
         print("lyrics\n  " + lyrics.replace("\n", "\n  "), flush=True)
 
         if args.dry_run:
@@ -227,7 +233,7 @@ def main():
                 raise RuntimeError(f"LM initialization failed: {lm_status}")
         save()
 
-        params = dict(caption=cfg["caption"], lyrics=lyrics, thinking=runtime["init_llm"],
+        params = dict(caption=caption_for(cfg, section), lyrics=lyrics, thinking=runtime["init_llm"],
                       duration=float(section.get("duration", -1)), **settings)
         params.pop("audio_format")
         if args.reference_audio:
