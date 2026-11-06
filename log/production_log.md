@@ -280,3 +280,8 @@ On the user's instruction to get it running at all (not an Act 1 decision). Brin
 ## 28. 2026-11-05 — Style prompt without the announcer for the sung sections
 
 - User: "try option 1, drop the announcer from the sung sections" (after rejecting all of entry 27; notes on 15 Verse 1 takes so far include "a cappella" three times). `config/song.toml` `[captions] sung`: the approved caption minus "spoken newsreel announcer, ". Sections verse1, chorus, verse2, verse3, bridge, verse4, final_chorus get `caption = "sung"`; intro, tag (the announcer's parts) and the cut chorus_attempted keep the top-level caption, so the frozen 970 intro is unchanged. `scripts/worker.py` `caption_for()` picks it (also used by `scripts/diag_nan.py`); runs record the caption used in `result.json`.
+
+## 29. 2026-11-05 — Verse 1 trial batch with the sung caption
+
+- `scripts/gen.py run new verse1 --user-approved "try option 1, drop the announcer from the sung sections (trial batch, caption = sung)"` → `runs/new/verse1/20261105-191608`; `result.json` caption is `[captions] sung`. Seeds 1213975839, 153172928, 1320726936, 1896793724; 4 takes of 35.0 s, no reference (Verse 1 is the anchor). Wall 49.82 s, generate 19.96 s. GPU (new) peak 530.1 W / 24,601.0 MiB, 2.607 Wh; UPS peak 747.0 W, 5.499 Wh.
+- Whisper span WER 0.04 / 0.30 / 0.04 / 0.04. Take 2 repeats line 3 with a garbled ending ("dusting stand their score") and drops the last half-line; there is a 3.3 s gap in the words at 11.3–14.6 s. Take 4: Whisper places the whole verse in 0.0–14.3 s, with no words after; Whisper's timestamps can be off, so this may be fast singing or a long instrumental tail. Takes 1 and 3: words 0.0–31 s. Unheard by me; on http://192.168.122.107:8770/.

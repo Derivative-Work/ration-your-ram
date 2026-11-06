@@ -1,0 +1,123 @@
+{
+  "run_id": "new/verse1/20261105-191608",
+  "box": "new",
+  "section": "verse1",
+  "kind": "batch",
+  "seeds": [
+    1213975839,
+    153172928,
+    1320726936,
+    1896793724
+  ],
+  "config": "config/song.toml",
+  "config_sha256": "0453ec246066b9b4fc65d9b4832b9dac95992eb49ce33f15d492d138923c08d8",
+  "dry_run": false,
+  "env": [],
+  "guard": "user approved: try option 1, drop the announcer from the sung sections (trial batch, caption = sung)",
+  "fulfills": null,
+  "src_take": null,
+  "reference_take": null,
+  "command": [
+    "scripts/gen.py",
+    "run",
+    "new",
+    "verse1",
+    "--user-approved",
+    "try option 1, drop the announcer from the sung sections (trial batch, caption = sung)"
+  ],
+  "created_at": "2026-11-05T19:16:08.263-05:00",
+  "worker_started_at": "2026-11-05T19:16:11.265-05:00",
+  "worker_ended_at": "2026-11-05T19:17:01.087-05:00",
+  "worker_exit_code": 0,
+  "status": "ok",
+  "error": null,
+  "wall_s": 49.82,
+  "generate_s": 19.96,
+  "energy_worker": {
+    "window": [
+      "2026-11-05T19:16:11.265-05:00",
+      "2026-11-05T19:17:01.087-05:00"
+    ],
+    "gpu_old": {
+      "energy_wh": 0.203,
+      "samples": 50,
+      "peak_power_w": 14.9,
+      "peak_mem_mib": 150.0,
+      "peak_util_pct": 0.0
+    },
+    "gpu_new": {
+      "energy_wh": 2.607,
+      "samples": 50,
+      "peak_power_w": 530.1,
+      "peak_mem_mib": 24601.0,
+      "peak_util_pct": 100.0
+    },
+    "ups": {
+      "energy_wh": 5.499,
+      "samples": 47,
+      "peak_power_w": 747.0,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  },
+  "energy_generate": {
+    "window": [
+      "2026-11-05T19:16:39.444-05:00",
+      "2026-11-05T19:16:59.400-05:00"
+    ],
+    "gpu_old": {
+      "energy_wh": 0.079,
+      "samples": 20,
+      "peak_power_w": 14.89,
+      "peak_mem_mib": 150.0,
+      "peak_util_pct": 0.0
+    },
+    "gpu_new": {
+      "energy_wh": 2.005,
+      "samples": 20,
+      "peak_power_w": 530.1,
+      "peak_mem_mib": 24601.0,
+      "peak_util_pct": 100.0
+    },
+    "ups": {
+      "energy_wh": 2.604,
+      "samples": 16,
+      "peak_power_w": 747.0,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  },
+  "takes": [
+    {
+      "n": 1,
+      "seed": 1213975839,
+      "key": "5a2d61af-37f5-1a10-0294-9681ee48535e",
+      "sample_rate": 48000,
+      "file": "take-1_seed-1213975839.flac"
+    },
+    {
+      "n": 2,
+      "seed": 153172928,
+      "key": "53e341d7-3f34-b3e1-c59d-bf37c7dfeca7",
+      "sample_rate": 48000,
+      "file": "take-2_seed-153172928.flac"
+    },
+    {
+      "n": 3,
+      "seed": 1320726936,
+      "key": "b87893e2-0a42-406f-f16a-096fc14e30c9",
+      "sample_rate": 48000,
+      "file": "take-3_seed-1320726936.flac"
+    },
+    {
+      "n": 4,
+      "seed": 1896793724,
+      "key": "41622959-a08e-e547-d91f-4bd6cda42abc",
+      "sample_rate": 48000,
+      "file": "take-4_seed-1896793724.flac"
+    }
+  ],
+  "finished_at": "2026-11-05T19:17:04.365-05:00"
+}
