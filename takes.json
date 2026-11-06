@@ -20,7 +20,9 @@
         "new/verse1/20261105-191011/take-2_seed-2110136591.flac",
         "new/verse1/20261105-191011/take-4_seed-587747005.flac",
         "new/verse1/20261105-191608/take-2_seed-153172928.flac",
-        "new/verse1/20261105-191608/take-1_seed-1213975839.flac"
+        "new/verse1/20261105-191608/take-1_seed-1213975839.flac",
+        "new/verse1/20261105-191608/take-4_seed-1896793724.flac",
+        "new/verse1/20261105-191608/take-3_seed-1320726936.flac"
       ],
       "notes": {
         "new/verse1/20261105-163448/take-3_seed-1619871426.flac": "no singing whatsoever",
@@ -39,7 +41,9 @@
         "new/verse1/20261105-191011/take-2_seed-2110136591.flac": "good on its own, but key not the same as the intro",
         "new/verse1/20261105-191011/take-4_seed-587747005.flac": "distorted beyond the postfilter's ability to restore",
         "new/verse1/20261105-191608/take-2_seed-153172928.flac": "dissonant",
-        "new/verse1/20261105-191608/take-1_seed-1213975839.flac": "key drifting"
+        "new/verse1/20261105-191608/take-1_seed-1213975839.flac": "key drifting",
+        "new/verse1/20261105-191608/take-4_seed-1896793724.flac": "a cappella singing",
+        "new/verse1/20261105-191608/take-3_seed-1320726936.flac": "accompaniment very quiet"
       },
       "more_takes": {
         "id": "mt-20261105-190818",
@@ -292,7 +296,33 @@
       "action": "reject",
       "section": "verse1",
       "take": "new/verse1/20261105-191608/take-1_seed-1213975839.flac"
+    },
+    {
+      "at": "2026-11-05T19:20:10-05:00",
+      "action": "note",
+      "section": "verse1",
+      "take": "new/verse1/20261105-191608/take-4_seed-1896793724.flac",
+      "note": "a cappella singing"
+    },
+    {
+      "at": "2026-11-05T19:20:11-05:00",
+      "action": "reject",
+      "section": "verse1",
+      "take": "new/verse1/20261105-191608/take-4_seed-1896793724.flac"
+    },
+    {
+      "at": "2026-11-05T19:20:27-05:00",
+      "action": "note",
+      "section": "verse1",
+      "take": "new/verse1/20261105-191608/take-3_seed-1320726936.flac",
+      "note": "accompaniment very quiet"
+    },
+    {
+      "at": "2026-11-05T19:20:29-05:00",
+      "action": "reject",
+      "section": "verse1",
+      "take": "new/verse1/20261105-191608/take-3_seed-1320726936.flac"
     }
   ],
-  "updated_at": "2026-11-05T19:19:24-05:00"
+  "updated_at": "2026-11-05T19:20:29-05:00"
 }

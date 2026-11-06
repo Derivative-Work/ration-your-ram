@@ -291,3 +291,7 @@ On the user's instruction to get it running at all (not an Act 1 decision). Brin
 - User: "measure the intro's key first". New `scripts/key_estimate.py` (CPU, librosa 1.0.0 `chroma_cqt` + Krumhansl–Kessler profiles; whole take plus 8 s windows every 4 s; tuning offset; margin to the runner-up key). Writes `key_<take>.json` beside each take. No GPU used. An estimate for the user, not a choice.
 - **Intro** (`runs/old/intro/20261105-105703`, the 970's first output): **Gb major**, r 0.64, margin 0.196 to Gb minor; windows Gb, Gb, B, Gb major; tuning +1 cent. Asked for Bb major (`[settings] keyscale`); Gb is 4 semitones (a major third) below.
 - **Verse 1**, whole-take keys over 20 takes: Bb major 9; Bb minor 3; G minor 3; Gb major 2; C major 2; A minor 1; Db major 1. Batch 4 take 2 (user: "good on its own, but key not the same as the intro") estimates Bb major. Most margins are small (0.005–0.09), and the window keys are mostly Bb's neighbours (F major, D minor, G minor), which this method often confuses with Bb, so per-window "drift" here is weak evidence; the whole-take result for the intro is the clearer one.
+
+## 31. 2026-11-05 — New box set to Gb major, to match the 970 intro
+
+- User: "go with option 1, put the new box in Gb major". `[box_settings.new] keyscale = "Gb major"` (overrides `[settings]` Bb major for the new box only; ACE-Step accepts "Gb", `acestep/constants.py` KEYSCALE_ACCIDENTALS). The 970 intro is not shifted or rerun. The 20 Verse 1 takes so far were asked for Bb; they stay in `runs/` as generated.
