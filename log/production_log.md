@@ -344,3 +344,8 @@ On the user's instruction to get it running at all (not an Act 1 decision). Brin
 - Whisper span WER 0.02 / 0.04 / 0.06 / 0.41. Take 4 sings the verse, then garbles the chorus ("I'm a ram, I'm a ram / Grass is your ram"). Takes 1–3 sing the verse into the chorus with no gap: chorus starts at 14.5 / 21.4 / 18.0 s (Whisper times); words end at 28.6 / 40.9 / 32.5 s.
 - After the words, every take runs on 23–35 s with no words heard; RMS per 5 s stays −14 to −19 dBFS to the end, so it's band, not silence. The model sings about 2 bars per line, half what the 16-bar chorus length assumed.
 - Keys: Db major (takes 1, 2; take 1 ambiguous, margin 0.018), Gb major (takes 3, 4). Unheard by me; on http://192.168.122.107:8770/ (section "verse1_chorus").
+
+## 40. 2026-11-05 — Harness: fixed seeds and per-run generation settings, for the comparison
+
+- `scripts/gen.py run … --seeds a,b,c,d` (fixed seeds) and `--param KEY=VALUE` (any ACE-Step `GenerationParams` field, e.g. `lm_temperature=0.6`), both refused without `--user-approved` (checked). `scripts/worker.py` applies `--param` after the config's settings and records `param_overrides` and the full `generation_params_set` in `result.json`; the run's guard names them.
+- Comparison seeds (drawn once with `secrets`, the same for all five batches): 728332732,1182951463,1199818681,162760509.

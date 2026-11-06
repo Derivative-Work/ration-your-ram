@@ -443,13 +443,21 @@ def cmd_run(args):
     if args.runtime and not args.user_approved:
         raise SystemExit("--runtime changes ACE-Step's own settings for this GPU: only with --user-approved")
     extra = [a for kv in args.runtime for a in ("--runtime-override", kv)]
+    if (args.param or args.seeds) and not args.user_approved:
+        raise SystemExit("--param and --seeds change what ACE-Step is asked for: only with --user-approved")
+    extra += [a for kv in args.param for a in ("--param", kv)]
+    if args.param:
+        guard += f"; params {args.param}"
     if args.runtime:
         guard += f"; runtime overrides {args.runtime}" + ("" if "user approved" in guard
                                                             else f"; user approved: {args.user_approved}")
     reference = None if (off_box or args.box != "new") else reference_for(cfg, args.runs_dir, args.section)
     if reference:
         extra += ["--reference-audio", str((Path(args.runs_dir) / reference).resolve())]
-    seeds = [secrets.randbelow(2**31 - 1) + 1 for _ in range(n)]
+    seeds = ([int(x) for x in args.seeds.split(",")] if args.seeds
+             else [secrets.randbelow(2**31 - 1) + 1 for _ in range(n)])
+    if args.seeds:
+        guard += "; fixed seeds"
     return do_run(args, args.box, args.section, seeds, "batch", guard, extra_worker=extra, fulfills=fulfills,
                   reference_take=reference)
 
@@ -510,6 +518,9 @@ def main():
                    help="override one of ACE-Step's resolved runtime settings (needs --user-approved)")
     r.add_argument("--env", action="append", default=[], metavar="KEY=VALUE",
                    help="environment for the worker, e.g. ACESTEP_DTYPE=float32 (needs --user-approved)")
+    r.add_argument("--param", action="append", default=[], metavar="KEY=VALUE",
+                   help="set one ACE-Step generation setting for this run, e.g. lm_temperature=0.6 (needs --user-approved)")
+    r.add_argument("--seeds", help="comma-separated seeds instead of random ones, for comparisons (needs --user-approved)")
     r.add_argument("--dry-run", action="store_true")
     p = sub.add_parser("repaint")
     p.add_argument("request")

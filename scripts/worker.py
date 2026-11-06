@@ -147,6 +147,9 @@ def main():
     ap.add_argument("--repaint-end", type=float)
     ap.add_argument("--runtime-override", action="append", default=[], metavar="KEY=VALUE",
                     help="replace one resolved runtime setting (user-approved only; recorded in result.json)")
+    ap.add_argument("--param", action="append", default=[], metavar="KEY=VALUE",
+                    help="set one ACE-Step GenerationParams field, e.g. lm_temperature=0.6 (user-approved only; "
+                         "recorded in result.json)")
     args = ap.parse_args()
 
     os.makedirs(args.out, exist_ok=True)
@@ -247,6 +250,30 @@ def main():
         if args.src_audio:
             params.update(task_type="repaint", src_audio=args.src_audio, repainting_start=args.repaint_start,
                           repainting_end=args.repaint_end, chunk_mask_mode="explicit")
+        if args.param:
+            import dataclasses
+            fields = {f.name: f for f in dataclasses.fields(GenerationParams)}
+            set_ = {}
+            for kv in args.param:
+                k, _, v = kv.partition("=")
+                if k not in fields:
+                    raise ValueError(f"unknown GenerationParams field {k!r}")
+                lv = v.lower()
+                if lv in ("true", "false"):
+                    val = lv == "true"
+                else:
+                    try:
+                        val = int(v)
+                    except ValueError:
+                        try:
+                            val = float(v)
+                        except ValueError:
+                            val = v
+                set_[k] = val
+            result["param_overrides"] = set_
+            params.update(set_)
+            print(f"params   {set_}", flush=True)
+        result["generation_params_set"] = {k: v for k, v in params.items() if k not in ("lyrics", "caption")}
         gp = GenerationParams(**params)
         gc = GenerationConfig(batch_size=len(seeds), use_random_seed=False, seeds=seeds,
                               audio_format=settings["audio_format"])
