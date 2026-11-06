@@ -274,7 +274,10 @@ def reference_for(cfg, runs_dir, section_id):
     """
     if not cfg.get("consistency", {}).get("reference_previous_chosen"):
         return None
-    new_secs = [s for s in cfg["sections"] if "new" in s.get("boxes", [])]
+    sec = next(s for s in cfg["sections"] if s["id"] == section_id)
+    if sec.get("combines"):  # a combined take (verse1_chorus) takes its first part's reference; not a chain link
+        return reference_for(cfg, runs_dir, sec["combines"][0])
+    new_secs = [s for s in cfg["sections"] if "new" in s.get("boxes", []) and not s.get("combines")]
     i = next(i for i, s in enumerate(new_secs) if s["id"] == section_id)
     if i == 0:
         anchor = cfg["consistency"].get("anchor_reference")

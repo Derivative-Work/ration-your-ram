@@ -51,7 +51,13 @@ def caption_for(cfg, section):
 
 
 def build_lyrics(cfg, section):
-    """Tag + lyrics with placeholders filled from [placeholders]. Raises if any placeholder is unfilled."""
+    """Tag + lyrics with placeholders filled from [placeholders]. Raises if any placeholder is unfilled.
+
+    A section with `combines` (e.g. verse1_chorus) is its parts' tag + lyrics in order, separated by a blank line.
+    """
+    if section.get("combines"):
+        parts = [next(s for s in cfg["sections"] if s["id"] == p) for p in section["combines"]]
+        return "\n\n".join(build_lyrics(cfg, p) for p in parts)
     text = section["lyrics"].strip()
     fills = cfg.get("placeholders", {})
     counters = {}

@@ -43,6 +43,8 @@ def span_wer(ref, hyp):
 def section_text(cfg_path, section_id):
     cfg = tomllib.load(open(cfg_path, "rb"))
     sec = next(s for s in cfg["sections"] if s["id"] == section_id)
+    if sec.get("combines"):
+        return " ".join(section_text(cfg_path, p) for p in sec["combines"])
     return " ".join(l for l in sec["lyrics"].splitlines() if l.strip() and not l.strip().startswith("["))
 
 

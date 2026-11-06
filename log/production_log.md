@@ -331,3 +331,9 @@ On the user's instruction to get it running at all (not an Act 1 decision). Brin
 - `runs/new/verse1/20261105-200845`: seeds 1049001833, 952380781, 1445579133, 454035445. Wall 47.68 s, generate 20.71 s. GPU (new) peak 536.07 W / 26,497.0 MiB, 2.731 Wh. Whisper span 0.02 / 0.04 / **0.00** / 0.06. Keys: Db major (takes 1, 2; take 1 clear, margin 0.265, take 2 not, 0.023), Gb major (takes 3, 4). Db is the dominant of Gb.
 - **UPS gap:** in this second batch apcupsd on the VM host timed out on 50 of 53 samples (20:08:46–20:09:38; three readings at 20:09:01–20:09:21). Its `run.json` UPS figures (1.528 Wh, peak 315 W, 3 samples) are **not usable** and must not go on screen; the GPU logs are complete. Probed afterwards (`scripts/ups_log.py --once`, 20:12:08): answering again, ONLINE, 180 W. Cause unknown; not rerun for the UPS. The host itself was not touched (NIS port 3551 only).
 - Unheard by me; on http://192.168.122.107:8770/.
+
+## 38. 2026-11-05 — Harness: Verse 1 and the Chorus as one combined take
+
+- User: "try generating Verse 1 and the Chorus together". `config/song.toml` new section `verse1_chorus`: `combines = ["verse1", "chorus"]`, new box, caption `[captions] sung`, `duration = 64.09` (Verse 1's 35 s + the Chorus's 16 bars, 29.09 s). Settings as entry 36 (F# major, 132 BPM).
+- `scripts/worker.py` `build_lyrics()`: a combined section is its parts' tag + lyrics in order, blank line between (so ACE-Step gets "[Verse 1] … [Chorus] …"); the lyrics live only in the two sections. `scripts/intelligibility.py` scores against both parts' words. `scripts/review_server.py` shows both parts' lyrics. `scripts/gen.py` `reference_for()`: a combined section takes its first part's reference (Verse 1's: the 970 intro) and is not a link in the chain, so the Chorus still waits on a choice for `chorus` (refused as before, checked).
+- To be cut at the bar line between the two at assembly.

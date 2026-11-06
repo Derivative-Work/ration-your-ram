@@ -125,6 +125,18 @@ Who's it serving? No one knew —
 So ration your RAM, darling, ration your RAM."""
 
 [[sections]]
+# Verse 1 and the Chorus in one take, so the verse leads into the chorus inside one performance (production log 38).
+# User 2026-11-05: "try generating Verse 1 and the Chorus together". Lyrics are those two sections' (tags included),
+# joined by the harness; nothing is copied here. Cut at the bar line between them at assembly. Not a link in the
+# reference chain: it takes Verse 1's reference (the 970 intro).
+id = "verse1_chorus"
+tag = "[Verse 1] + [Chorus]"
+combines = ["verse1", "chorus"]
+boxes = ["new"]
+caption = "sung"
+duration = 64.09    # verse1 35 s + chorus 29.09 s (16 bars)
+
+[[sections]]
 id = "verse2"
 tag = "[Verse 2 — the old card]"
 caption = "sung"   # production log 28
