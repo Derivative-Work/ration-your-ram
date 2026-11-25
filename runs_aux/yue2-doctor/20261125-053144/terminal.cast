@@ -1,0 +1,10 @@
+{"version": 2, "width": 120, "height": 40, "timestamp": 1795602704.1890914, "env": {"TERM": "tmux-256color", "TZ": "America/New_York"}, "title": "scripts/logged.py --box new --label yue2-doctor --note YuE2 install check (user: get YuE 2 set up) -- cd ~/Code/YuE && .venv/bin/yue2 doctor"}
+[7e-05, "o", "==============================================================================\r\n"]
+[9.8e-05, "o", "LOGGED RUN   NEW BOX   yue2-doctor\r\n"]
+[0.000105, "o", "$ cd ~/Code/YuE && .venv/bin/yue2 doctor\r\n"]
+[0.000144, "o", "run dir   runs_aux/yue2-doctor/20261125-053144\r\n"]
+[0.000156, "o", "==============================================================================\r\n"]
+[3.974289, "o", "{\n  \"dependencies_ready\": true,\n  \"versions\": {\n    \"torch\": \"2.10.0+cu128\",\n    \"transformers\": \"4.57.6\",\n    \"huggingface-hub\": \"0.36.2\",\n    \"safetensors\": \"0.7.0\",\n    \"tiktoken\": \"0.12.0\",\n    \"soundfile\": \"0.13.1\"\n  },\n  \"cuda\": [\n    {\n      \"id\": 0,\n      \"name\": \"NVIDIA GeForce RTX 5090\",\n      \"memory_gib\": 31.35833740234375,\n      \"compute_capability\": [\n        12,\n        0\n      ]\n    }\n  ],\n  \"mps_available\": false,\n  \"xpu_available\": false,\n  \"rocm\": null,\n  \"model\": \"m-a-p/YuE2-3B\",\n  \"vae\": \"m-a-p/YuE2-Vae\",\n  \"default_cot\": \"full\",\n  \"default_cfg\": {\n    \"full\": 1.0,\n    \"melody\": 1.0,\n    \"off\": 1.01\n  },\n  \"validated\": false,\n  \"note\": \"Environment readiness is not quality or real-24GB acceptance.\"\n}\n"]
+[8.061845, "o", "==============================================================================\r\n"]
+[8.061882, "o", "EXIT 0   wall 1.19 s   GPU (new) 0.004 Wh   peak 15.08 W   peak mem 313.0 MiB   peak util 7.0 %\r\n"]
+[8.061916, "o", "==============================================================================\r\n"]

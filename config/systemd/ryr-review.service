@@ -1,0 +1,17 @@
+# Ration Your RAM: the take-review page on port 8770 (scripts/review_server.py). Not installed by Claude
+# (production log 49); to keep the page up between Claude sessions, the user can install both units:
+#   cp config/systemd/ryr-*.service ~/.config/systemd/user/ && systemctl --user daemon-reload
+#   systemctl --user enable --now ryr-review ryr-runner      # undo: systemctl --user disable --now ryr-review ryr-runner
+[Unit]
+Description=Ration Your RAM take-review page (port 8770)
+After=network-online.target
+
+[Service]
+WorkingDirectory=%h/Projects/ration-your-ram
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/usr/bin/python3 scripts/review_server.py
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=default.target

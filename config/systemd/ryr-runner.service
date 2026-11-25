@@ -1,0 +1,19 @@
+# Ration Your RAM: carries out the review page's requests (scripts/request_runner.py), one at a time, through
+# scripts/gen.py with full logging; scores, logs, commits and pushes each run. Production log 49.
+# Install: see ryr-review.service. Stop it (requests then wait in takes.json): systemctl --user stop ryr-runner
+# SIGINT on stop, so a run in progress is recorded as interrupted by gen.py, as with Ctrl-C.
+[Unit]
+Description=Ration Your RAM review-page request runner
+After=network-online.target ryr-review.service
+
+[Service]
+WorkingDirectory=%h/Projects/ration-your-ram
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/usr/bin/python3 scripts/request_runner.py
+KillSignal=SIGINT
+TimeoutStopSec=90
+Restart=on-failure
+RestartSec=30
+
+[Install]
+WantedBy=default.target

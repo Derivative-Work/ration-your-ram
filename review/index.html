@@ -65,6 +65,11 @@
   .empty { color: var(--muted); font-style: italic; }
   .repaint-form { display: none; margin-top: 6px; padding: 6px; border: 1px dashed var(--buff-dark); }
   .repaint-form.open { display: block; }
+  .score { font-size: 12px; color: var(--muted); margin-top: 4px; overflow-wrap: anywhere; }
+  .score a { color: var(--ink); }
+  .runner { margin-top: 8px; font-size: 13px; color: var(--buff); }
+  .runner b { color: var(--cream); }
+  select { font: 13px var(--type); background: #fffdf6; border: 1px solid var(--buff-dark); padding: 3px 4px; color: var(--ink); }
   #toast { position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); background: var(--ink); color: var(--cream);
            padding: 8px 16px; border-left: 6px solid var(--red); display: none; }
   @media (max-width: 800px) { .sec-body { grid-template-columns: 1fr; } .col + .col { border-left: 0; border-top: 2px dashed var(--line); } }
@@ -75,6 +80,7 @@
   <h1>Ration Your RAM · Take Review</h1>
   <p>Every take is chosen here, by hand. Choices save to takes.json; the harness only reads it.</p>
   <label class="quality"><input type="checkbox" id="lossless"> Lossless (FLAC, as generated) — off: AAC 128 kbps preview</label>
+  <div class="runner" id="runner"></div>
 </header>
 <main>
   <div class="summary" id="summary"></div>
@@ -112,10 +118,28 @@ function fulfilled(sec, reqId) {
   return null;
 }
 
+const genLabel = g => ((state.generators || {})[g || "acestep"] || {}).label || g || "ACE-Step 1.5";
+let genChoice = null;
+try { genChoice = localStorage.getItem("generator"); } catch (e) {}
+function defaultGen() {
+  const gens = state.generators || {};
+  if (genChoice && gens[genChoice] && gens[genChoice].installed) return genChoice;
+  return Object.keys(gens).find(k => gens[k].installed && k !== "acestep") || "acestep";
+}
+function runnerLine() {
+  const r = state.runner;
+  if (!r || r.status === "stopped") return `<b>Request runner not running</b>: requests wait in takes.json until it starts (or until Claude runs them).`;
+  const last = r.last ? ` · last: ${esc(r.last.section)} ${esc(r.last.request)} → ${esc(r.last.result)}${r.last.run_id ? " (" + esc(r.last.run_id) + ")" : ""}` : "";
+  if (r.status === "running" || r.status === "scoring")
+    return `<b>Runner: ${esc(r.status)}</b> ${esc(r.section)} · ${esc(r.request)} with ${esc(r.generator)} since ${esc((r.started_at || "").slice(11, 19))}${r.message ? " · " + esc(r.message) : ""}`;
+  if (r.status === "waiting") return `<b>Runner: waiting</b> · ${esc(r.message)}${last}`;
+  return `<b>Runner: idle</b> · requests on this page start on their own${r.message ? " · " + esc(r.message) : ""}${last}`;
+}
+
 function runMeta(r, box) {
   const kind = r.kind === "repaint" ? `REPAINT of ${esc((r.src_take || "").split("/").pop())}` : "BATCH";
   return `<div class="meta"><span><b>${kind}</b> ${esc(r.run_id)}</span>
-    <span>model ${esc(r.model || "—")}</span>
+    <span>model <b>${esc(genLabel(r.generator))}</b> ${esc(r.model || "")}</span>
     ${r.reference_take ? `<span>reference ${esc(r.reference_take.split("/").slice(1).join("/"))}</span>` : ""}
     ${r.guard ? `<span>why: ${esc(r.guard)}</span>` : ""}
     <span>generate ${fmt(r.generate_s, "s")}</span><span>wall ${fmt(r.wall_s, "s")}</span>
@@ -129,13 +153,17 @@ function takeCard(t, r, sec, ch, locked) {
   const chosen = ch.chosen === t.id, rejected = (ch.rejected || []).includes(t.id);
   const note = (ch.notes || {})[t.id] || "";
   const stamp = locked ? "" : chosen ? `<div class="stamp">CHOSEN</div>` : rejected ? `<div class="stamp">REJECTED</div>` : "";
+  const canRepaint = (r.generator || "acestep") === "acestep";
+  const sc = t.score;
+  const score = sc ? `<div class="score">score <a href="${esc(t.score_url)}" target="_blank">score.abc</a> · key ${esc(sc.key)}${sc.keys && sc.keys.length > 1 ? " (also " + esc(sc.keys.filter(k => k !== sc.key).join(", ")) + ")" : ""} · tempo ${esc(sc.tempo)} · ${esc(sc.meter)} · ${esc(sc.chord_count)} chords: ${esc((sc.chords || []).slice(0, 12).join(" "))}${(sc.chords || []).length > 12 ? " …" : ""}${t.audio_seconds ? " · " + esc(t.audio_seconds) + " s" : ""}</div>` : "";
+  const trunc = t.truncated ? `<div class="error">truncated: ${esc(JSON.stringify(t.truncated))}</div>` : "";
   const controls = locked ? `<div class="row"><span class="locked">FIRST OUTPUT · LOCKED</span><span>seed ${esc(t.seed)}</span></div>` : `
     <div class="row">
       <span>take ${esc(t.n)} · seed ${esc(t.seed)}</span>
       ${chosen ? `<button data-a="unchoose">Unchoose</button>` : `<button class="primary" data-a="choose">Choose</button>`}
       ${rejected ? `<button data-a="unreject">Unreject</button>` : `<button data-a="reject">Reject</button>`}
-      <button data-a="toggle-repaint">Repaint…</button>
-    </div>
+      ${canRepaint ? `<button data-a="toggle-repaint">Repaint…</button>` : ""}
+    </div>${score}${trunc}
     <div class="row"><input class="wide" data-f="note" placeholder="note (saves when you leave the field)" value="${esc(note)}"></div>
     <div class="repaint-form">
       <div class="row">from <input class="num" data-f="start" type="number" step="0.1" min="0"> to
@@ -154,6 +182,7 @@ function render() {
   const nChosen = newSecs.filter(s => secChoices(s.id).chosen).length;
   const nTakes = secs.reduce((a, s) => a + s.runs.new.reduce((b, r) => b + r.takes.length, 0), 0);
   const nRepaint = secs.reduce((a, s) => a + s.runs.new.filter(r => r.kind === "repaint").length, 0);
+  $("#runner").innerHTML = runnerLine();
   $("#summary").innerHTML = `<div><b>${nChosen} / ${newSecs.length}</b> sections chosen</div>
     <div><b>${nTakes}</b> new-box takes generated</div><div><b>${nRepaint}</b> repaints</div>
     <div class="meta">updated ${esc(state.now)}</div>`;
@@ -164,9 +193,12 @@ function render() {
         `<div class="batch">${runMeta(r, "old")}<div class="takes">${r.takes.map(t => takeCard(t, r, sec, ch, true)).join("")}</div></div>`).join("")
       : `<div class="empty">not run yet</div>`) : `<div class="empty">not generated on the old box</div>`;
     const mt = ch.more_takes, mtDone = mt && fulfilled(sec, mt.id);
+    const refused = id => ((state.runner || {}).refused || {})[id];
+    const running = id => state.runner && state.runner.request === id && ["running", "scoring"].includes(state.runner.status);
+    const reqState = id => running(id) ? `<b>${esc(state.runner.status)} now</b>` : refused(id) ? `<span class="error">not run: ${esc(refused(id).message)}</span>` : null;
     const reqs = [
-      mt ? `<li>More takes (${mt.count})${mt.note ? ": " + esc(mt.note) : ""} — ${mtDone ? "done, " + esc(mtDone.run_id) :
-           `<b>requested</b> ${esc(mt.requested_at)} <button data-a="cancel-more">Cancel</button>`}</li>` : "",
+      mt ? `<li>More takes (${mt.count}, ${esc(genLabel(mt.generator))})${mt.note ? ": " + esc(mt.note) : ""} — ${mtDone ? "done, " + esc(mtDone.run_id) :
+           reqState(mt.id) || `<b>requested</b> ${esc(mt.requested_at)} <button data-a="cancel-more">Cancel</button>`}</li>` : "",
       ...(ch.repaints || []).map(rp => { const d = fulfilled(sec, rp.id); return `<li>Repaint ${esc(rp.id)} of
         ${esc(rp.take.split("/").pop())} ${rp.start}–${rp.end} s: “${esc(rp.note)}” — ${d ? "done, " + esc(d.run_id) :
         `<b>requested</b> <button data-a="cancel-repaint" data-id="${esc(rp.id)}">Cancel</button>`}</li>`; })
@@ -177,6 +209,8 @@ function render() {
         : `<div class="empty">no batch yet</div>`}
       <div class="row" style="margin-top:12px">
         <button data-a="more">Ask for more takes</button> <input class="num" data-f="count" type="number" min="1" max="8" value="${sec.takes || state.takes_per_batch}">
+        with <select data-f="generator">${Object.entries(state.generators || {}).map(([k, g]) =>
+          `<option value="${esc(k)}" ${k === defaultGen() ? "selected" : ""} ${g.installed ? "" : "disabled"}>${esc(g.label)}${g.installed ? "" : " (not installed)"}</option>`).join("")}</select>
         <input class="wide" data-f="mtnote" placeholder="optional note">
       </div>
       ${reqs ? `<ul class="requests">${reqs}</ul>` : ""}` : `<div class="empty">not generated on the new box</div>`;
@@ -277,7 +311,9 @@ document.addEventListener("click", async e => {
   }
   if (a === "more") {
     const row = b.closest(".row");
-    return act({action: "more_takes", section, count: $("[data-f=count]", row).value, note: $("[data-f=mtnote]", row).value});
+    const generator = $("[data-f=generator]", row).value;
+    genChoice = generator; try { localStorage.setItem("generator", generator); } catch (e) {}
+    return act({action: "more_takes", section, count: $("[data-f=count]", row).value, generator, note: $("[data-f=mtnote]", row).value});
   }
   if (a === "cancel-more") return act({action: "cancel_more_takes", section});
   if (a === "cancel-repaint") return act({action: "cancel_repaint", section, id: b.dataset.id});
@@ -295,7 +331,7 @@ async function refresh() {
   try {
     const r = await fetch("/api/state"); const txt = await r.text();
     const j = JSON.parse(txt); const cmp = JSON.stringify({...j, now: null});
-    const busy = [...document.querySelectorAll("audio")].some(a => !a.paused) || document.activeElement?.matches("input,textarea")
+    const busy = [...document.querySelectorAll("audio")].some(a => !a.paused) || document.activeElement?.matches("input,textarea,select")
       || [...document.querySelectorAll(".repaint-form.open")].length;
     if (cmp !== lastJson && (!busy || !state)) { state = j; lastJson = cmp; render(); }
   } catch (e) { /* server restarting; keep the page */ }

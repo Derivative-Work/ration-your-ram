@@ -9,6 +9,8 @@
 *.safetensors
 *.pt
 *.ckpt
+# YuE2 tokens and latents (binary)
+*.npy
 
 # Scratch run folders: dry runs (scripts/gen.py --dry-run) and harness tests.
 runs_dry/
@@ -26,3 +28,7 @@ out/
 
 # Review page AAC previews (scripts/review_server.py), regenerated on demand
 review_cache/
+
+# Request runner status for the review page (scripts/request_runner.py)
+runner_state.json
+runner.lock

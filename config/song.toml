@@ -83,6 +83,23 @@ reference_previous_chosen = true
 # User 2026-11-05: "use the intro as the reference audio" (production log 33).
 anchor_reference = "old/intro/20261105-105703/take-1_seed-1228559104.flac"
 
+# YuE2 (M-A-P, released 2026-09-10; https://github.com/multimodal-art-projection/YuE), new box only.
+# User 2026-11-25: "I want to try using Yue 2 for generation. It appears it will only run on this machine. Go ahead
+# and get it set up so I can use it from the takes interface." (production log 49). Installed in ~/Code/YuE
+# (docs/setup.md). Chosen per request on the review page, or `gen.py run new <section> --generator yue2`.
+# style: YuE2's style field (genre, instruments, voice, language, tempo; it has no bpm/key fields). The template is
+# the section's ACE-Step caption ([captions]) with the language, tempo and key YuE2's docs ask for put in words.
+# cot = "full": YuE2 writes a melody-and-chord score (score.abc in each take's folder), then sings it.
+[generators.yue2]
+label = "YuE2-3B"
+code = "~/Code/YuE"
+model = "m-a-p/YuE2-3B"
+model_revision = "8f24312f187763b9854adeec87e437e2b03bbff1"
+vae = "m-a-p/YuE2-Vae"
+vae_revision = "152733a19ad43aa67e367f9b5503ef8075bb5126"
+cot = "full"
+style = "English, {caption}, {bpm} BPM, {keyscale}, {timesignature}/4 time"
+
 [takes]
 old = 1   # first output only
 new = 4   # seeds per batch

@@ -31,9 +31,14 @@ from pathlib import Path
 from urllib.parse import unquote, urlparse
 
 REPO = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(REPO / "scripts"))
+from gen import GENERATORS, generator_installed  # noqa: E402  (stdlib only; no models load)
+
 LOCK = threading.Lock()
+RUNNER_STATE = REPO / "runner_state.json"   # written by scripts/request_runner.py (gitignored)
 mimetypes.add_type("audio/flac", ".flac")
 mimetypes.add_type("audio/mp4", ".m4a")
+mimetypes.add_type("text/plain", ".abc")   # YuE2 scores
 CACHE = REPO / "review_cache"
 PREVIEW_ARGS = ["-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart"]  # ffmpeg's native AAC encoder
 ENCODERS = threading.BoundedSemaphore(4)   # the page asks for every waveform at once
@@ -94,8 +99,16 @@ class State:
             for t in r.get("takes") or res.get("takes") or []:
                 if t.get("file"):
                     rel = f"{r['run_id']}/{t['file']}"
-                    takes.append({"id": rel, "seed": t.get("seed"), "n": t.get("n"), "url": "/media/" + rel,
-                                  "preview_url": "/preview/" + rel})
+                    item = {"id": rel, "seed": t.get("seed"), "n": t.get("n"), "url": "/media/" + rel,
+                            "preview_url": "/preview/" + rel}
+                    if t.get("artifacts") and (rd / t["artifacts"] / "score.abc").exists():   # YuE2's written score
+                        item["score_url"] = f"/media/{r['run_id']}/{t['artifacts']}/score.abc"
+                        item["score"] = t.get("score")
+                    if t.get("truncated") and any(t["truncated"].values()):
+                        item["truncated"] = t["truncated"]
+                    if t.get("audio_seconds"):
+                        item["audio_seconds"] = t["audio_seconds"]
+                    takes.append(item)
             e = r.get("energy_generate") or r.get("energy_worker") or {}
             out.append({
                 "run_id": r.get("run_id"), "kind": r.get("kind"), "status": r.get("status", "running"),
@@ -106,6 +119,7 @@ class State:
                 "ups_wh": (e.get("ups") or {}).get("energy_wh"), "ups_peak_w": (e.get("ups") or {}).get("peak_power_w"),
                 "ups_failed": (e.get("ups") or {}).get("failed_samples"),
                 "model": (res.get("runtime") or {}).get("dit_model"), "takes": takes,
+                "generator": r.get("generator", "acestep"),
                 "src_take": r.get("src_take"), "reference_take": r.get("reference_take"),
             })
         return out
@@ -121,8 +135,15 @@ class State:
                 lyrics = "\n\n".join(f"{p['tag']}\n{p['lyrics'].strip()}" for p in parts)
             sections.append({k: s.get(k) for k in ("id", "tag", "boxes", "note", "hold", "takes")} | {"lyrics": lyrics} | {
                 "runs": {b: self.runs_for(b, s["id"]) for b in ("old", "new")}})
+        runner = None
+        if RUNNER_STATE.exists():
+            try:
+                runner = json.loads(RUNNER_STATE.read_text())
+            except ValueError:
+                runner = None
+        gens = {k: {"label": v["label"], "installed": generator_installed(k)} for k, v in GENERATORS.items()}
         return {"title": cfg.get("title"), "takes_per_batch": cfg["takes"]["new"], "sections": sections,
-                "choices": self.load_takes(), "now": now()}
+                "generators": gens, "runner": runner, "choices": self.load_takes(), "now": now()}
 
     def take_box(self, take_id):
         if not re.fullmatch(r"(old|new)/[a-z0-9_]+/[0-9-]+(-repaint)?/take-\d+_seed-\d+\.\w+", take_id or ""):
@@ -170,11 +191,20 @@ class State:
                 count = int(a.get("count", 4))
                 if not 1 <= count <= 8:
                     raise ValueError("count must be 1-8")
+                generator = a.get("generator") or "acestep"
+                if generator not in GENERATORS:
+                    raise ValueError(f"unknown generator {generator!r}")
+                if not generator_installed(generator):
+                    raise ValueError(f"{GENERATORS[generator]['label']} is not installed on this machine")
                 sec["more_takes"] = {"id": "mt-" + dt.datetime.now().strftime("%Y%m%d-%H%M%S"), "count": count,
-                                     "note": str(a.get("note", "")).strip(), "requested_at": now()}
+                                     "generator": generator, "note": str(a.get("note", "")).strip(),
+                                     "requested_at": now()}
             elif kind == "cancel_more_takes":
                 sec["more_takes"] = None
             elif kind == "repaint":
+                src_run = json.loads((self.runs / take).parent.joinpath("run.json").read_text())
+                if src_run.get("generator", "acestep") != "acestep":
+                    raise ValueError("only ACE-Step takes can be repainted (YuE2 has no repaint)")
                 start, end = float(a["start"]), float(a["end"])
                 if not 0 <= start < end:
                     raise ValueError("repaint needs 0 <= start < end (seconds)")
@@ -232,6 +262,8 @@ class Handler(BaseHTTPRequestHandler):
                 return self._send(500, {"error": f"preview transcode failed: {e}"})
         size = f.stat().st_size
         ctype = mimetypes.guess_type(f.name)[0] or "application/octet-stream"
+        if ctype.startswith("text/"):
+            ctype += "; charset=utf-8"
         start, end = 0, size - 1
         rng = self.headers.get("Range")
         m = re.fullmatch(r"bytes=(\d*)-(\d*)", rng or "")

@@ -56,3 +56,8 @@ Append-only. Every action the human takes, in their words where possible.
 - **Longer song, smaller batches:** "these seem to be turning out way too short -- maybe only do them in batches of 2 so that there is enough VRAM to generate a long enough song". `song_take` gets `takes = 2` and `duration = 145.45` (80 bars, set by Claude from the line count). Taken as the approval for one batch of it.
 - **Another whole-song batch at 145 s:** "duration is fine, just do another batch" (`--user-approved`).
 - **Addendum to the brief:** "put an addendum to the brief that says everything that's been tried so far; I don't think that this is going to work (at least not for this song)". Review page by then: song_take 145 s takes rejected, "track itself stutters" (2), "questionable chord structure". No take chosen in any new-box section.
+
+## 2026-11-25
+
+- **YuE2:** "I want to try using Yue 2 for generation. It appears it will only run on this machine. Go ahead and get it set up so I can use it from the takes interface." Taken as: install YuE2 on the new box, make it a generator the review page can request, and have page requests run without waiting for Claude. No take requested or generated for the song.
+- **Found on the new box (not by Claude):** `~/Code/ACE-Step-1.5` is gone (`~/Code` last changed 2026-11-16; not in the trash); its model weights are still in the Hugging Face cache. Not reinstalled. kepler did not answer SSH (connection timed out, 05:26).

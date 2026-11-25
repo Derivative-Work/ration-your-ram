@@ -363,3 +363,5 @@ All 20 batches together: 547.4 s of generation and 56.3 Wh on the 5090 during it
 **Not tried.** Repainting stretches of a near-miss, a written melody and chords for ACE-Step to cover, the 1.7B language model, the second-order sampler or adaptive guidance, a LoRA, and any other generator.
 
 **Logging note.** The UPS daemon on the host was answering in 1–2 s and the logger gave up at 0.9 s, so the UPS figures for five batches (production log 37 and 41) are incomplete and not for screen. The timeout is now 5 s, and every run counts its failed readings.
+
+**Nov 25: YuE2 as a second generator.** At the user's request, YuE2 (M-A-P, released Sep 10, 2026) is set up on the new box as a second generator, chosen per request on the review page (production log 49). It first writes a melody-and-chord score, then renders the song from it, and each take's score is kept and shown on the page. It has no length, key or reference-audio input: in a test, its scores followed the asked-for 132 BPM but not F# major. No song takes from it yet. ACE-Step is no longer installed on the new box.

@@ -1,0 +1,98 @@
+
+=== 2026-11-25T05:39:32.764-05:00  YuE2  section=yue2_test  seeds=[1706468082, 1341817569, 247998709, 194409255]
+config   /home/antiai-aiclub/Projects/ration-your-ram/runs_test/yue2_test.toml
+model    m-a-p/YuE2-3B @ 8f24312f187763b9854adeec87e437e2b03bbff1
+decoder  m-a-p/YuE2-Vae @ 152733a19ad43aa67e367f9b5503ef8075bb5126
+cot      full
+style    English, 1940s home-front jingle, bright swing tempo, small swing band, brass fanfares, clarinet, walking upright bass, crisp snappy snare, stride piano, one female lead vocal in 1940s radio style, cheerful wartime public service message, 132 BPM, F# major, 4/4 time
+lyrics
+  [Verse]
+  Neon fades along the lane
+  Footsteps keep the time of rain
+  Fold the night and leave it here
+  Morning has a sky to clear
+  
+  [Chorus]
+  Let the day come into view
+  Every road begins with you
+  Hold a little room for light
+  We will sing beyond the night
+
+=== 2026-11-25T05:39:33.711-05:00  loading YuE2 (offline, pinned revisions)
+[YuE2] Starting Resolving model files: elapsed 0.0s
+[YuE2] Completed Resolving model files: elapsed 0.1s
+[YuE2] Starting Verifying model files: elapsed 0.0s
+[YuE2] Completed Verifying model files: elapsed 4.1s
+
+=== 2026-11-25T05:39:37.976-05:00  take 1/4  seed 1706468082
+[YuE2] Starting Loading model: elapsed 0.0s
+`torch_dtype` is deprecated! Use `dtype` instead!
+[YuE2] Completed Loading model: elapsed 2.1s
+[YuE2] Starting Planning score: 0 tokens | 0.0 tokens/s | elapsed 0.0s
+[YuE2] Completed Planning score: 494 tokens | 168.6 tokens/s | elapsed 2.9s
+[YuE2] Starting Generating song: 0 tokens | 0.0 tokens/s | elapsed 0.0s
+[YuE2] Running Generating song: 912 tokens | 182.4 tokens/s | elapsed 5.0s
+[YuE2] Completed Generating song: 1045 tokens | 182.8 tokens/s | elapsed 5.7s
+[YuE2] Starting Synthesizing audio: 0 steps | elapsed 0.0s
+[YuE2] Completed Synthesizing audio: 32/32 steps (100%) | elapsed 1.8s
+[YuE2] Starting Loading audio decoder: elapsed 0.0s
+/home/antiai-aiclub/Code/YuE/.venv/lib/python3.12/site-packages/torch/nn/utils/weight_norm.py:144: FutureWarning: `torch.nn.utils.weight_norm` is deprecated in favor of `torch.nn.utils.parametrizations.weight_norm`.
+  WeightNorm.apply(module, name, dim)
+[YuE2] Completed Loading audio decoder: elapsed 1.7s
+[YuE2] Starting Decoding audio: 0/2 chunks (0%) | elapsed 0.0s
+[YuE2] Completed Decoding audio: 2/2 chunks (100%) | elapsed 0.3s
+[YuE2] Completed: 41.8s audio in 14.7s
+take 1: 41.76 s audio in 14.77 s; truncated {'abc': False, 'semantic': False}; score C 1/4=130
+
+=== 2026-11-25T05:39:52.751-05:00  take 2/4  seed 1341817569
+[YuE2] Starting Loading model: elapsed 0.0s
+[YuE2] Completed Loading model: elapsed 0.5s
+[YuE2] Starting Planning score: 0 tokens | 0.0 tokens/s | elapsed 0.0s
+[YuE2] Completed Planning score: 469 tokens | 184.5 tokens/s | elapsed 2.5s
+[YuE2] Starting Generating song: 0 tokens | 0.0 tokens/s | elapsed 0.0s
+[YuE2] Running Generating song: 908 tokens | 181.6 tokens/s | elapsed 5.0s
+[YuE2] Completed Generating song: 1041 tokens | 181.9 tokens/s | elapsed 5.7s
+[YuE2] Starting Synthesizing audio: 0 steps | elapsed 0.0s
+[YuE2] Completed Synthesizing audio: 32/32 steps (100%) | elapsed 1.8s
+[YuE2] Starting Loading audio decoder: elapsed 0.0s
+[YuE2] Completed Loading audio decoder: elapsed 1.3s
+[YuE2] Starting Decoding audio: 0/2 chunks (0%) | elapsed 0.0s
+[YuE2] Completed Decoding audio: 2/2 chunks (100%) | elapsed 0.2s
+[YuE2] Completed: 41.6s audio in 12.2s
+take 2: 41.6 s audio in 12.23 s; truncated {'abc': False, 'semantic': False}; score F 1/4=134
+
+=== 2026-11-25T05:40:04.980-05:00  take 3/4  seed 247998709
+[YuE2] Starting Loading model: elapsed 0.0s
+[YuE2] Completed Loading model: elapsed 0.5s
+[YuE2] Starting Planning score: 0 tokens | 0.0 tokens/s | elapsed 0.0s
+[YuE2] Completed Planning score: 642 tokens | 184.5 tokens/s | elapsed 3.5s
+[YuE2] Starting Generating song: 0 tokens | 0.0 tokens/s | elapsed 0.0s
+[YuE2] Running Generating song: 899 tokens | 179.8 tokens/s | elapsed 5.0s
+[YuE2] Completed Generating song: 1146 tokens | 180.3 tokens/s | elapsed 6.4s
+[YuE2] Starting Synthesizing audio: 0 steps | elapsed 0.0s
+[YuE2] Completed Synthesizing audio: 32/32 steps (100%) | elapsed 1.9s
+[YuE2] Starting Loading audio decoder: elapsed 0.0s
+[YuE2] Completed Loading audio decoder: elapsed 0.7s
+[YuE2] Starting Decoding audio: 0/2 chunks (0%) | elapsed 0.0s
+[YuE2] Completed Decoding audio: 2/2 chunks (100%) | elapsed 0.2s
+[YuE2] Completed: 45.8s audio in 13.2s
+take 3: 45.8 s audio in 13.27 s; truncated {'abc': False, 'semantic': False}; score F 1/4=138
+
+=== 2026-11-25T05:40:18.248-05:00  take 4/4  seed 194409255
+[YuE2] Starting Loading model: elapsed 0.0s
+[YuE2] Completed Loading model: elapsed 0.4s
+[YuE2] Starting Planning score: 0 tokens | 0.0 tokens/s | elapsed 0.0s
+[YuE2] Completed Planning score: 592 tokens | 183.6 tokens/s | elapsed 3.2s
+[YuE2] Starting Generating song: 0 tokens | 0.0 tokens/s | elapsed 0.0s
+[YuE2] Running Generating song: 901 tokens | 180.2 tokens/s | elapsed 5.0s
+[YuE2] Completed Generating song: 1181 tokens | 181.0 tokens/s | elapsed 6.5s
+[YuE2] Starting Synthesizing audio: 0 steps | elapsed 0.0s
+[YuE2] Completed Synthesizing audio: 32/32 steps (100%) | elapsed 1.9s
+[YuE2] Starting Loading audio decoder: elapsed 0.0s
+[YuE2] Completed Loading audio decoder: elapsed 0.7s
+[YuE2] Starting Decoding audio: 0/2 chunks (0%) | elapsed 0.0s
+[YuE2] Completed Decoding audio: 2/2 chunks (100%) | elapsed 0.2s
+[YuE2] Completed: 47.2s audio in 13.1s
+take 4: 47.2 s audio in 13.15 s; truncated {'abc': False, 'semantic': False}; score Bb 1/4=134
+
+=== 2026-11-25T05:40:31.429-05:00  done: 4 take(s) in 53.45 s

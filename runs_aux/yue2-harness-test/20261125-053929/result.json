@@ -1,0 +1,186 @@
+{
+  "status": "ok",
+  "generator": "yue2",
+  "box": "new",
+  "section": "yue2_test",
+  "started_at": "2026-11-25T05:39:32.761-05:00",
+  "pid": 25214,
+  "seeds": [
+    1706468082,
+    1341817569,
+    247998709,
+    194409255
+  ],
+  "request": {
+    "style": "English, 1940s home-front jingle, bright swing tempo, small swing band, brass fanfares, clarinet, walking upright bass, crisp snappy snare, stride piano, one female lead vocal in 1940s radio style, cheerful wartime public service message, 132 BPM, F# major, 4/4 time",
+    "lyrics": "[Verse]\nNeon fades along the lane\nFootsteps keep the time of rain\nFold the night and leave it here\nMorning has a sky to clear\n\n[Chorus]\nLet the day come into view\nEvery road begins with you\nHold a little room for light\nWe will sing beyond the night",
+    "cot": "full"
+  },
+  "source_lyrics": "[Verse]\nNeon fades along the lane\nFootsteps keep the time of rain\nFold the night and leave it here\nMorning has a sky to clear\n\n[Chorus]\nLet the day come into view\nEvery road begins with you\nHold a little room for light\nWe will sing beyond the night",
+  "param_overrides": null,
+  "model": "m-a-p/YuE2-3B",
+  "model_revision": "8f24312f187763b9854adeec87e437e2b03bbff1",
+  "vae": "m-a-p/YuE2-Vae",
+  "vae_revision": "152733a19ad43aa67e367f9b5503ef8075bb5126",
+  "not_used": {
+    "duration": null,
+    "why": "YuE2 has no duration, reference-audio or repaint input"
+  },
+  "runtime": {
+    "dit_model": "YuE2-3B @ 8f24312"
+  },
+  "versions": {
+    "python": "3.12.15",
+    "hostname": "antiai-aiclub",
+    "yue_code": "/home/antiai-aiclub/Code/YuE",
+    "yue_commit": "1116bea76032bee5668e5f097294d082fa0b84f0",
+    "torch": "2.10.0+cu128",
+    "cuda": "12.8",
+    "yue2": "0.1.6",
+    "gpu": "NVIDIA GeForce RTX 5090"
+  },
+  "load_s": 4.26,
+  "load_timing": {
+    "resolve_and_integrity_seconds": 4.2645881730131805,
+    "mot_load_seconds": 0.216739266179502
+  },
+  "generate_started_at": "2026-11-25T05:39:37.976-05:00",
+  "takes": [
+    {
+      "n": 1,
+      "seed": 1706468082,
+      "file": "take-1_seed-1706468082.flac",
+      "artifacts": "take-1_seed-1706468082",
+      "status": "complete",
+      "truncated": {
+        "abc": false,
+        "semantic": false
+      },
+      "audio_seconds": 41.76,
+      "sample_rate": 48000,
+      "e2e_s": 14.77,
+      "score": {
+        "key": "C",
+        "keys": [
+          "C"
+        ],
+        "tempo": "1/4=130",
+        "meter": "4/4",
+        "chord_count": 28,
+        "chords": [
+          "C",
+          "A7",
+          "Dm7",
+          "G7",
+          "C6",
+          "E7"
+        ]
+      }
+    },
+    {
+      "n": 2,
+      "seed": 1341817569,
+      "file": "take-2_seed-1341817569.flac",
+      "artifacts": "take-2_seed-1341817569",
+      "status": "complete",
+      "truncated": {
+        "abc": false,
+        "semantic": false
+      },
+      "audio_seconds": 41.6,
+      "sample_rate": 48000,
+      "e2e_s": 12.23,
+      "score": {
+        "key": "F",
+        "keys": [
+          "F"
+        ],
+        "tempo": "1/4=134",
+        "meter": "4/4",
+        "chord_count": 24,
+        "chords": [
+          "C",
+          "F",
+          "C7"
+        ]
+      }
+    },
+    {
+      "n": 3,
+      "seed": 247998709,
+      "file": "take-3_seed-247998709.flac",
+      "artifacts": "take-3_seed-247998709",
+      "status": "complete",
+      "truncated": {
+        "abc": false,
+        "semantic": false
+      },
+      "audio_seconds": 45.8,
+      "sample_rate": 48000,
+      "e2e_s": 13.27,
+      "score": {
+        "key": "F",
+        "keys": [
+          "F"
+        ],
+        "tempo": "1/4=138",
+        "meter": "4/4",
+        "chord_count": 40,
+        "chords": [
+          "F",
+          "Gm7",
+          "C7",
+          "Dm7",
+          "Eb6",
+          "G#7",
+          "Gm",
+          "Bb",
+          "Am7",
+          "G7"
+        ]
+      }
+    },
+    {
+      "n": 4,
+      "seed": 194409255,
+      "file": "take-4_seed-194409255.flac",
+      "artifacts": "take-4_seed-194409255",
+      "status": "complete",
+      "truncated": {
+        "abc": false,
+        "semantic": false
+      },
+      "audio_seconds": 47.2,
+      "sample_rate": 48000,
+      "e2e_s": 13.15,
+      "score": {
+        "key": "Bb",
+        "keys": [
+          "Bb"
+        ],
+        "tempo": "1/4=134",
+        "meter": "4/4",
+        "chord_count": 33,
+        "chords": [
+          "Bb",
+          "Bb7/D",
+          "Eb6",
+          "C7/E",
+          "F",
+          "F7",
+          "Gm",
+          "Eb",
+          "C7",
+          "Bb7/Ab",
+          "Gm7",
+          "Gb6"
+        ]
+      }
+    }
+  ],
+  "generate_ended_at": "2026-11-25T05:40:31.428-05:00",
+  "generate_s": 53.45,
+  "max_memory_allocated_mib": 8414.6,
+  "max_memory_reserved_mib": 8600.0,
+  "ended_at": "2026-11-25T05:40:31.429-05:00"
+}

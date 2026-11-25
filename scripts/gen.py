@@ -46,6 +46,9 @@ OLD_HOST = "kepler"
 REMOTE_REPO = "~/Projects/ration-your-ram"
 REMOTE_RUNS = "~/ration-your-ram-runs"  # old-box outputs land here (outside its checkout), then rsync back
 ACESTEP = "~/Code/ACE-Step-1.5"
+# Generators on the new box: where each is installed and which worker drives it. The old box is ACE-Step only.
+GENERATORS = {"acestep": {"label": "ACE-Step 1.5", "code": ACESTEP, "worker": "scripts/worker.py"},
+              "yue2": {"label": "YuE2-3B", "code": "~/Code/YuE", "worker": "scripts/worker_yue2.py"}}
 NVSMI = ["nvidia-smi", "--query-gpu=timestamp,utilization.gpu,memory.used,power.draw", "--format=csv", "-l", "1"]
 LEAD_S = 3.0  # logging before the worker starts and after it ends
 
@@ -246,7 +249,12 @@ def stream(cmd, log_path):
         return p.wait()
 
 
-def worker_cmd(box, cfg_path, section, seeds, out_dir, dry_run, extra=(), env=()):
+def generator_installed(name):
+    """True when the generator's checkout and venv exist on this machine (the new box)."""
+    return (Path(os.path.expanduser(GENERATORS[name]["code"])) / ".venv/bin/python").exists()
+
+
+def worker_cmd(box, cfg_path, section, seeds, out_dir, dry_run, extra=(), env=(), generator="acestep"):
     args = ["--config", cfg_path, "--box", box, "--section", section,
             "--seeds", ",".join(map(str, seeds)), "--out", out_dir, *extra]
     if dry_run:
@@ -254,8 +262,9 @@ def worker_cmd(box, cfg_path, section, seeds, out_dir, dry_run, extra=(), env=()
     envs = "".join(shlex.quote(kv) + " " for kv in env)
     if box == "new":
         home = os.path.expanduser
-        return ["bash", "-c", f"cd {home(ACESTEP)} && {envs}PYTHONUNBUFFERED=1 exec .venv/bin/python "
-                + shlex.join([str(REPO / "scripts/worker.py"), *args])]
+        gen = GENERATORS[generator]
+        return ["bash", "-c", f"cd {home(gen['code'])} && {envs}PYTHONUNBUFFERED=1 exec .venv/bin/python "
+                + shlex.join([str(REPO / gen["worker"]), *args])]
     remote = (f"cd {ACESTEP} && {envs}PYTHONUNBUFFERED=1 exec .venv/bin/python {REMOTE_REPO}/scripts/worker.py "
               + " ".join(a if a.startswith("~") else shlex.quote(a) for a in args))
     # -tt so Ctrl-C reaches the remote worker; output still streams.
@@ -305,7 +314,7 @@ def reference_for(cfg, runs_dir, section_id):
 
 
 def do_run(args, box, section_id, seeds, kind, guard, extra_worker=(), fulfills=None, src_take=None,
-           reference_take=None):
+           reference_take=None, generator="acestep"):
     cfg_path = Path(args.config).resolve()
     stamp = now().strftime("%Y%m%d-%H%M%S")
     run_dir = Path(args.runs_dir) / box / section_id / (stamp + ("-repaint" if kind == "repaint" else ""))
@@ -314,23 +323,27 @@ def do_run(args, box, section_id, seeds, kind, guard, extra_worker=(), fulfills=
     cfg_sha = sha256(cfg_path)
     run = {"run_id": str(run_dir.relative_to(args.runs_dir)), "box": box, "section": section_id, "kind": kind,
            "seeds": seeds, "config": str(cfg_path.relative_to(REPO)), "config_sha256": cfg_sha,
-           "dry_run": args.dry_run, "env": list(args.env), "guard": guard, "fulfills": fulfills, "src_take": src_take, "reference_take": reference_take, "command": sys.argv,
+           "dry_run": args.dry_run, "env": list(args.env), "guard": guard, "fulfills": fulfills, "src_take": src_take, "reference_take": reference_take, "generator": generator,
+           "model_label": GENERATORS[generator]["label"], "command": sys.argv,
            "created_at": iso(now())}
     (run_dir / "run.json").write_text(json.dumps(run, indent=2))
     Cast.start(run_dir / "terminal.cast")
     Cast.out("$ " + shlex.join(["scripts/gen.py", *sys.argv[1:]]) + "\r\n")
 
     cfg = load_config(cfg_path)
-    model = cfg["models"][box]
+    model = (cfg["models"][box] if generator == "acestep" else
+             f"{cfg['generators'][generator]['model']} @ {cfg['generators'][generator]['model_revision'][:7]}")
     say("=" * 78)
     say(f"RATION YOUR RAM   {box.upper()} BOX ({'GTX 970, ' + OLD_HOST if box == 'old' else 'RTX 5090, this machine'})")
     say(f"section   {section_id}    {kind}    takes {len(seeds)}    seeds {seeds}")
     say(f"config    {run['config']}  sha256 {cfg_sha[:16]}")
-    say(f"model     {model}")
+    say(f"model     {model}   ({GENERATORS[generator]['label']})")
     say(f"run dir   {run_dir.relative_to(REPO)}")
     say(f"guard     {guard}")
     if reference_take:
         say(f"reference {reference_take}  (previous section's chosen take, or [consistency] anchor_reference for the first; ACE-Step reference_audio)")
+    elif generator == "yue2":
+        say("reference none: YuE2 has no reference-audio input")
     say("=" * 78)
 
     if box == "old":
@@ -338,7 +351,8 @@ def do_run(args, box, section_id, seeds, kind, guard, extra_worker=(), fulfills=
         out_dir = f"{REMOTE_RUNS}/{run_dir.relative_to(REPO)}"
         cmd = worker_cmd(box, remote_cfg, section_id, seeds, out_dir, args.dry_run, extra_worker, args.env)
     else:
-        cmd = worker_cmd(box, str(cfg_path), section_id, seeds, str(run_dir), args.dry_run, extra_worker, args.env)
+        cmd = worker_cmd(box, str(cfg_path), section_id, seeds, str(run_dir), args.dry_run, extra_worker, args.env,
+                         generator=generator)
     (run_dir / "worker.log").write_bytes(b"")
 
     run["worker_started_at"] = run["worker_ended_at"] = iso(now())
@@ -436,9 +450,8 @@ def cmd_run(args):
         fulfills = None
     else:
         fulfills = None
-        if args.more and not prior:
-            raise SystemExit(f"--more: there is no first batch for {args.section!r} yet")
-        if prior and not args.user_approved:
+        if args.more or (prior and not args.user_approved):
+            # A page request authorizes a batch, the section's first one included.
             if not args.more:
                 raise SystemExit(f"new box already has a batch for {args.section!r}. Another batch needs a "
                                  "more-takes request in the review page (then: --more).")
@@ -446,14 +459,29 @@ def cmd_run(args):
             done = {r.get("fulfills") for _, r in section_runs(args.runs_dir, "new", args.section)}
             if not req or req.get("id") in done:
                 raise SystemExit(f"no open more-takes request for {args.section!r} in takes.json")
+            req_gen = req.get("generator", "acestep")
+            if args.generator and args.generator != req_gen:
+                raise SystemExit(f"request {req['id']} asks for {req_gen}, not {args.generator}")
+            args.generator = req_gen
             sec_n = get_section(cfg, args.section, args.box, off_box_ok=True).get("takes", cfg["takes"]["new"])
-            n, fulfills = min(int(req.get("count", sec_n)), int(sec_n)), req["id"]
-            guard = f"more-takes request {req['id']} from takes.json"
+            n = int(req.get("count", sec_n))
+            if req_gen == "acestep":   # a section's `takes` caps ACE-Step batches (its VRAM guard); YuE2 runs takes one by one
+                n = min(n, int(sec_n))
+            fulfills = req["id"]
+            guard = f"more-takes request {req['id']} from takes.json" + ("" if prior else " (the section's first batch)")
         else:
             n = int(get_section(cfg, args.section, args.box, off_box_ok=True).get("takes", cfg["takes"]["new"]))
             guard = "first batch" if not prior else f"user approved: {args.user_approved}"
     if off_box:
         guard = f"off-box check, user approved: {args.user_approved}"
+    generator = args.generator or "acestep"
+    if args.box == "old" and generator != "acestep":
+        raise SystemExit("the old box runs ACE-Step only")
+    if args.box == "new" and not args.dry_run and not generator_installed(generator):
+        raise SystemExit(f"{GENERATORS[generator]['label']} is not installed on this machine "
+                         f"({GENERATORS[generator]['code']}/.venv not found)")
+    if generator != "acestep" and (args.env or args.runtime):
+        raise SystemExit("--env and --runtime are ACE-Step settings")
     if args.env and not args.user_approved:
         raise SystemExit("--env changes how ACE-Step runs: only with --user-approved")
     if args.env:
@@ -469,7 +497,9 @@ def cmd_run(args):
     if args.runtime:
         guard += f"; runtime overrides {args.runtime}" + ("" if "user approved" in guard
                                                             else f"; user approved: {args.user_approved}")
-    reference = None if (off_box or args.box != "new") else reference_for(cfg, args.runs_dir, args.section)
+    # The reference chain is ACE-Step's reference_audio; YuE2 has no such input, so its batches neither need nor use it.
+    reference = (None if (off_box or args.box != "new" or generator != "acestep")
+                 else reference_for(cfg, args.runs_dir, args.section))
     if reference:
         extra += ["--reference-audio", str((Path(args.runs_dir) / reference).resolve())]
     seeds = ([int(x) for x in args.seeds.split(",")] if args.seeds
@@ -477,7 +507,7 @@ def cmd_run(args):
     if args.seeds:
         guard += "; fixed seeds"
     return do_run(args, args.box, args.section, seeds, "batch", guard, extra_worker=extra, fulfills=fulfills,
-                  reference_take=reference)
+                  reference_take=reference, generator=generator)
 
 
 def cmd_repaint(args):
@@ -502,6 +532,10 @@ def cmd_repaint(args):
     extra = ["--src-audio", str(src.resolve()), "--repaint-start", str(rq["start"]), "--repaint-end", str(rq["end"])]
     # A repaint keeps the reference its source take was made with, so the patch matches the take around it.
     src_run = json.loads((src.parent / "run.json").read_text())
+    if src_run.get("generator", "acestep") != "acestep":
+        raise SystemExit(f"{rq['take']} is a {src_run['generator']} take; only ACE-Step takes can be repainted")
+    if not args.dry_run and not generator_installed("acestep"):
+        raise SystemExit("ACE-Step 1.5 is not installed on this machine (~/Code/ACE-Step-1.5/.venv not found)")
     reference = src_run.get("reference_take")
     if reference:
         extra += ["--reference-audio", str((Path(args.runs_dir) / reference).resolve())]
@@ -539,11 +573,13 @@ def main():
     r.add_argument("--param", action="append", default=[], metavar="KEY=VALUE",
                    help="set one ACE-Step generation setting for this run, e.g. lm_temperature=0.6 (needs --user-approved)")
     r.add_argument("--seeds", help="comma-separated seeds instead of random ones, for comparisons (needs --user-approved)")
+    r.add_argument("--generator", choices=sorted(GENERATORS),
+                   help="new box: acestep or yue2 (default acestep; with --more, the request's own choice)")
     r.add_argument("--dry-run", action="store_true")
     p = sub.add_parser("repaint")
     p.add_argument("request")
     p.add_argument("--dry-run", action="store_true")
-    p.set_defaults(env=[])
+    p.set_defaults(env=[], generator="acestep")
     s = sub.add_parser("status")
     s.set_defaults(dry_run=False)
     args = ap.parse_args()

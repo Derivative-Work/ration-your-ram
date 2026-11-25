@@ -1,0 +1,22 @@
+[YuE2] Starting Resolving model files: elapsed 0.0s
+[YuE2] Completed Resolving model files: elapsed 0.1s
+[YuE2] Starting Verifying model files: elapsed 0.0s
+[YuE2] Completed Verifying model files: elapsed 3.9s
+[YuE2] Starting Loading model: elapsed 0.0s
+`torch_dtype` is deprecated! Use `dtype` instead!
+[YuE2] Completed Loading model: elapsed 3.9s
+[YuE2] Starting Planning score: 0 tokens | 0.0 tokens/s | elapsed 0.0s
+[YuE2] Completed Planning score: 482 tokens | 160.5 tokens/s | elapsed 3.0s
+[YuE2] Starting Generating song: 0 tokens | 0.0 tokens/s | elapsed 0.0s
+[YuE2] Running Generating song: 912 tokens | 182.4 tokens/s | elapsed 5.0s
+[YuE2] Completed Generating song: 1485 tokens | 182.8 tokens/s | elapsed 8.1s
+[YuE2] Starting Synthesizing audio: 0 steps | elapsed 0.0s
+[YuE2] Completed Synthesizing audio: 32/32 steps (100%) | elapsed 2.9s
+[YuE2] Starting Loading audio decoder: elapsed 0.0s
+/home/antiai-aiclub/Code/YuE/.venv/lib/python3.12/site-packages/torch/nn/utils/weight_norm.py:144: FutureWarning: `torch.nn.utils.weight_norm` is deprecated in favor of `torch.nn.utils.parametrizations.weight_norm`.
+  WeightNorm.apply(module, name, dim)
+[YuE2] Completed Loading audio decoder: elapsed 1.8s
+[YuE2] Starting Decoding audio: 0/2 chunks (0%) | elapsed 0.0s
+[YuE2] Completed Decoding audio: 2/2 chunks (100%) | elapsed 0.4s
+[YuE2] Completed: 59.4s audio in 20.2s
+{"status": "complete", "output": "/home/antiai-aiclub/Projects/ration-your-ram/runs_aux/yue2-smoke-out/20261125-053207/city_lights", "truncated": {"abc": false, "semantic": false}, "seconds": 20.192176893819124}

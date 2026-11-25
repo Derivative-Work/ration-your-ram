@@ -46,6 +46,24 @@ Known differences on the old box:
 - ACE-Step's defaults for the 970 are tier1: no LM, full CPU offload (`offload_to_cpu` + `offload_dit_to_cpu`), `w8a8_dynamic`, batch 1. On the 5090 they're tier unlimited: LM on vllm, no offload, no quantization. `scripts/worker.py` resolves both from ACE-Step's own code each run.
 - bitsandbytes isn't installed on either box.
 
+## New box: YuE2 (from 2026-11-25)
+
+A second generator for the new box only, chosen per request on the review page (production log 49). As of
+2026-11-25, `~/Code/ACE-Step-1.5` is no longer on this machine (its weights remain in `~/.cache/huggingface`), so
+new-box ACE-Step runs are refused until it is reinstalled; kepler's copy is untouched.
+
+- Code: https://github.com/multimodal-art-projection/YuE at `1116bea` (yue2-infer 0.1.6) in `~/Code/YuE`.
+- Venv: `uv venv --python 3.12 .venv`, then `uv pip install --python .venv/bin/python torch==2.10.0 --index-url
+  https://download.pytorch.org/whl/cu128` and `uv pip install --python .venv/bin/python .` (YuE2's NVIDIA recipe,
+  `docs/hardware.md`). `yue2 doctor` passes (`runs_aux/yue2-doctor`).
+- Weights (Hugging Face cache, loaded offline at pinned revisions, `[generators.yue2]` in `config/song.toml`):
+  `m-a-p/YuE2-3B` @ `8f24312f` (7.3 GB) and decoder `m-a-p/YuE2-Vae` @ `152733a1` (0.53 GB). License: CC BY-NC 4.0
+  with an additional creator permission (personal users and creators may monetize outputs; `MODEL_LICENSE`).
+- Worker: `scripts/worker_yue2.py`, run by `scripts/gen.py run new <section> --generator yue2` (or a page request).
+  Measured: YuE2's own example, 59.4 s of audio in 20.2 s, 9.2 GB peak (`runs_aux/yue2-smoke`).
+- Review-page requests run on their own via `scripts/request_runner.py`; `config/systemd/` has user units to keep the
+  page and runner up between sessions (not installed).
+
 ## Logging
 
 - GPU: `nvidia-smi --query-gpu=timestamp,utilization.gpu,memory.used,power.draw --format=csv -l 1`. This works on both boxes.
