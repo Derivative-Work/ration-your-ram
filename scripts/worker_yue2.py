@@ -4,10 +4,16 @@
     cd ~/Code/YuE && .venv/bin/python ~/Projects/ration-your-ram/scripts/worker_yue2.py \
         --config ~/Projects/ration-your-ram/config/song.toml --section song_take --seeds 1,2 --out /path/to/run_folder
 
-scripts/gen.py calls this (gen.py run new <section> --generator yue2); don't run it by hand for real takes, since gen.py
-does the logging. Same contract as scripts/worker.py: result.json (always, also on failure) and
-take-<n>_seed-<seed>.flac in --out, plus YuE2's own artifacts for each take in take-<n>_seed-<seed>/ (score.abc,
-plan.json, request.json, result.json, config.json, semantic tokens, latent.npy, audio.flac).
+scripts/gen.py calls this; don't run it by hand, since gen.py does the logging. Two stages, as the brief has it
+(score first, then audio; the user approves a score in between):
+  --stage plan   (gen.py run new <section> --generator yue2): one score per seed, no audio. Each score's folder
+                 score-<n>_seed-<seed>/ holds YuE2's saved plan (score.abc, plan.json, token ids) plus
+                 score_inspect.json (YuE2's own parser: notes, chords, bars) and preview.flac, a plain-synth rendering
+                 of the score (scripts/score_synth.py). result.json lists them under "scores".
+  --stage audio  (gen.py render <request>): takes from one approved score (--score DIR), one per seed:
+                 YuE2 is given the score (abc=, cot as the score was made) with the score's own style and lyrics,
+                 so the composition is the approved one; take-<n>_seed-<seed>.flac plus YuE2's artifacts in
+                 take-<n>_seed-<seed>/. result.json lists them under "takes", as scripts/worker.py does.
 
 What YuE2 is asked for comes from config/song.toml, nothing chosen here:
 - style: [generators.yue2] style, a template filled with the section's caption ([captions]) and the new box's
@@ -81,10 +87,14 @@ def main():
     ap.add_argument("--dry-run", action="store_true", help="resolve and print everything, load no models")
     ap.add_argument("--param", action="append", default=[], metavar="KEY=VALUE",
                     help="set one YuE2 request field (cot, cfg_scale); user-approved only, recorded in result.json")
+    ap.add_argument("--stage", choices=["plan", "audio"], default="plan")
+    ap.add_argument("--score", help="--stage audio: the approved score's folder (score-<n>_seed-<seed>/)")
     args = ap.parse_args()
+    if args.stage == "audio" and not args.score:
+        ap.error("--stage audio needs --score")
 
     os.makedirs(args.out, exist_ok=True)
-    result = {"status": "started", "generator": "yue2", "box": args.box, "section": args.section,
+    result = {"status": "started", "generator": "yue2", "stage": args.stage, "box": args.box, "section": args.section,
               "started_at": now(), "pid": os.getpid()}
     res_path = os.path.join(args.out, "result.json")
 
@@ -114,7 +124,21 @@ def main():
                 raise ValueError(f"--param {k!r}: YuE2 requests take only {sorted(REQUEST_PARAMS)}")
             overrides[k] = REQUEST_PARAMS[k](v)
         request.update(overrides)
-        result.update(seeds=seeds, request=request, source_lyrics=source_lyrics, param_overrides=overrides or None,
+        if args.stage == "audio":
+            # The approved score's own request (style, lyrics, cot) and its ABC: render that composition, even if
+            # the config changed after the score was made. Its request.json is YuE2's; edits keep the parent's.
+            sdir = Path(args.score)
+            made = json.loads((sdir / "plan.json").read_text())["request"]
+            request = {"style": made["style"], "lyrics": made["lyrics"], "cot": made["cot"],
+                       "abc": (sdir / "score.abc").read_text(encoding="utf-8")}
+            if made.get("cfg_scale") is not None:
+                request["cfg_scale"] = made["cfg_scale"]
+            request.update(overrides)
+            style, lyrics = request["style"], request["lyrics"]
+            result["src_score"] = str(sdir)
+            result["src_score_request"] = made
+        result.update(seeds=seeds, request={k: v for k, v in request.items() if k != "abc"},
+                      source_lyrics=source_lyrics, param_overrides=overrides or None,
                       model=gen["model"], model_revision=gen["model_revision"], vae=gen["vae"],
                       vae_revision=gen["vae_revision"],
                       not_used={"duration": section.get("duration"),
@@ -132,6 +156,7 @@ def main():
         print(f"cot      {request['cot']}" + (f"   cfg_scale {request['cfg_scale']}" if "cfg_scale" in request else ""))
         if overrides:
             print(f"params   {overrides}")
+        print(f"stage    {args.stage}" + (f"   score {args.score}" if args.score else ""))
         print(f"style    {style}")
         print("lyrics\n  " + lyrics.replace("\n", "\n  "), flush=True)
         if section.get("duration"):
@@ -162,8 +187,17 @@ def main():
         result["generate_started_at"] = now()
         t_gen = time.time()
         takes = []
-        with pipe:
-            for n, seed in enumerate(seeds, 1):
+        if args.stage == "plan":
+            with pipe:
+                result["scores"] = make_scores(pipe, request, seeds, Path(args.out), save)
+        if args.stage == "audio":
+            ids = pipe.tokenizer.encode(request["abc"])
+            src_ids = Path(args.score) / "abc_tokens.npy"
+            if src_ids.exists():
+                import numpy as np
+                result["abc_ids_match_saved_plan"] = list(map(int, np.load(src_ids))) == list(map(int, ids))
+        with (pipe if args.stage == "audio" else _NoPipe()):
+            for n, seed in (enumerate(seeds, 1) if args.stage == "audio" else []):
                 stem = f"take-{n}_seed-{seed}"
                 banner(f"take {n}/{len(seeds)}  seed {seed}")
                 t = time.time()
@@ -202,6 +236,58 @@ def main():
         result["ended_at"] = now()
         save()
     return exit_code
+
+
+class _NoPipe:
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *exc):
+        return False
+
+
+def make_scores(pipe, request, seeds, out, save):
+    """--stage plan: YuE2's score for each seed, saved with an inspection report and a plain-synth preview."""
+    import subprocess as sp
+    tools = Path(os.path.expanduser("~/Code/YuE/skills/yue2-music/scripts/abc_tools.py"))
+    synth = Path(__file__).resolve().parent / "score_synth.py"
+    scores = []
+    for n, seed in enumerate(seeds, 1):
+        stem = f"score-{n}_seed-{seed}"
+        banner(f"score {n}/{len(seeds)}  seed {seed}")
+        t = time.time()
+        plan = pipe.plan(id=stem, seed=seed, **request)
+        d = out / stem
+        d.mkdir(exist_ok=False)
+        plan.save(d)
+        item = {"n": n, "seed": seed, "dir": stem, "plan_s": round(time.time() - t, 2),
+                "truncated": bool(getattr(plan, "truncated", False)), "abc_tokens": len(plan.abc_ids or [])}
+        if (d / "score.abc").exists():
+            abc = (d / "score.abc").read_text(encoding="utf-8")
+            item["score"] = score_fields(abc)
+            ins = sp.run([sys.executable, "-I", str(tools), "inspect", str(d / "score.abc")], capture_output=True,
+                         text=True)
+            if ins.returncode == 0:
+                (d / "score_inspect.json").write_text(ins.stdout)
+                rep = json.loads(ins.stdout)
+                item["nominal_seconds"] = round(rep.get("nominal_duration_seconds") or 0, 2)
+                item["measures"] = rep["voices"]["Vocal"]["measures"]
+            else:
+                item["inspect_error"] = (ins.stderr or ins.stdout).strip()[-500:]
+            syn = sp.run([sys.executable, "-I", str(synth), str(d / "score.abc"), str(d / "preview.flac")],
+                         capture_output=True, text=True)
+            if syn.returncode == 0:
+                item["preview"] = f"{stem}/preview.flac"
+                item["preview_info"] = json.loads(syn.stdout)
+            else:
+                item["preview_error"] = (syn.stderr or syn.stdout).strip()[-500:]
+        scores.append(item)
+        save()
+        sc = item.get("score", {})
+        print(f"score {n}: {item['abc_tokens']} tokens in {item['plan_s']} s; truncated {item['truncated']}; "
+              f"K:{sc.get('key')} Q:{sc.get('tempo')} {sc.get('chord_count')} chords; "
+              f"nominal {item.get('nominal_seconds')} s" + ("" if "preview" in item else "; no preview"), flush=True)
+    return scores
 
 
 if __name__ == "__main__":

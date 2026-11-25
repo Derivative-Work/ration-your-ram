@@ -27,6 +27,7 @@ import csv
 import datetime as dt
 import hashlib
 import json
+import re
 import os
 import secrets
 import shlex
@@ -314,16 +315,16 @@ def reference_for(cfg, runs_dir, section_id):
 
 
 def do_run(args, box, section_id, seeds, kind, guard, extra_worker=(), fulfills=None, src_take=None,
-           reference_take=None, generator="acestep"):
+           reference_take=None, generator="acestep", src_score=None):
     cfg_path = Path(args.config).resolve()
     stamp = now().strftime("%Y%m%d-%H%M%S")
-    run_dir = Path(args.runs_dir) / box / section_id / (stamp + ("-repaint" if kind == "repaint" else ""))
+    run_dir = Path(args.runs_dir) / box / section_id / (stamp + {"repaint": "-repaint", "render": "-render"}.get(kind, ""))
     run_dir.mkdir(parents=True)
     shutil.copy2(cfg_path, run_dir / "config.toml")
     cfg_sha = sha256(cfg_path)
     run = {"run_id": str(run_dir.relative_to(args.runs_dir)), "box": box, "section": section_id, "kind": kind,
            "seeds": seeds, "config": str(cfg_path.relative_to(REPO)), "config_sha256": cfg_sha,
-           "dry_run": args.dry_run, "env": list(args.env), "guard": guard, "fulfills": fulfills, "src_take": src_take, "reference_take": reference_take, "generator": generator,
+           "dry_run": args.dry_run, "env": list(args.env), "guard": guard, "fulfills": fulfills, "src_take": src_take, "reference_take": reference_take, "generator": generator, "src_score": src_score,
            "model_label": GENERATORS[generator]["label"], "command": sys.argv,
            "created_at": iso(now())}
     (run_dir / "run.json").write_text(json.dumps(run, indent=2))
@@ -335,7 +336,7 @@ def do_run(args, box, section_id, seeds, kind, guard, extra_worker=(), fulfills=
              f"{cfg['generators'][generator]['model']} @ {cfg['generators'][generator]['model_revision'][:7]}")
     say("=" * 78)
     say(f"RATION YOUR RAM   {box.upper()} BOX ({'GTX 970, ' + OLD_HOST if box == 'old' else 'RTX 5090, this machine'})")
-    say(f"section   {section_id}    {kind}    takes {len(seeds)}    seeds {seeds}")
+    say(f"section   {section_id}    {kind}    {'scores' if kind == 'scores' else 'takes'} {len(seeds)}    seeds {seeds}")
     say(f"config    {run['config']}  sha256 {cfg_sha[:16]}")
     say(f"model     {model}   ({GENERATORS[generator]['label']})")
     say(f"run dir   {run_dir.relative_to(REPO)}")
@@ -344,6 +345,8 @@ def do_run(args, box, section_id, seeds, kind, guard, extra_worker=(), fulfills=
         say(f"reference {reference_take}  (previous section's chosen take, or [consistency] anchor_reference for the first; ACE-Step reference_audio)")
     elif generator == "yue2":
         say("reference none: YuE2 has no reference-audio input")
+    if src_score:
+        say(f"score     {src_score}  (approved in takes.json)")
     say("=" * 78)
 
     if box == "old":
@@ -388,6 +391,8 @@ def do_run(args, box, section_id, seeds, kind, guard, extra_worker=(), fulfills=
             run["energy_generate"] = summarize(run_dir, box, dt.datetime.fromisoformat(res["generate_started_at"]),
                                                dt.datetime.fromisoformat(res["generate_ended_at"]))
         run["takes"] = res.get("takes", [])
+        if res.get("scores") is not None:
+            run["scores"] = res["scores"]
         run["finished_at"] = iso(now())
         (run_dir / "run.json").write_text(json.dumps(run, indent=2))
         with open(Path(args.runs_dir) / "runs.jsonl", "a") as f:
@@ -397,7 +402,8 @@ def do_run(args, box, section_id, seeds, kind, guard, extra_worker=(), fulfills=
         e = run["energy_worker"]
         g = e[f"gpu_{box}"]
         say("=" * 78)
-        say(f"{run['status'].upper()}   {run['run_id']}   wall {run['wall_s']} s   generate {run['generate_s']} s")
+        say(f"{run['status'].upper()}   {run['run_id']}   wall {run['wall_s']} s   generate {run['generate_s']} s"
+            + (f"   {len(run['scores'])} scores (no audio until one is approved)" if run.get("scores") is not None else ""))
         if run["error"]:
             say(f"error     {run['error']}")
         say(f"GPU ({box})  {g['energy_wh']} Wh   peak {g['peak_power_w']} W   peak mem {g['peak_mem_mib']} MiB")
@@ -438,7 +444,7 @@ def cmd_run(args):
         get_section(cfg, args.section, args.box)  # raises the usual error
     get_section(cfg, args.section, args.box, off_box_ok=True)
     prior = [r for _, r in section_runs(args.runs_dir, args.box, args.section)
-             if r.get("kind") == "batch" and not r.get("dry_run")]
+             if r.get("kind") in ("batch", "scores") and not r.get("dry_run")]
     if args.box == "old":
         if args.more:
             raise SystemExit("--more is for the new box; the old box gets one run per section")
@@ -506,8 +512,50 @@ def cmd_run(args):
              else [secrets.randbelow(2**31 - 1) + 1 for _ in range(n)])
     if args.seeds:
         guard += "; fixed seeds"
-    return do_run(args, args.box, args.section, seeds, "batch", guard, extra_worker=extra, fulfills=fulfills,
+    kind = "batch"
+    if generator == "yue2":   # brief: YuE2 makes scores first; audio only from a score the user approves (gen.py render)
+        kind = "scores"
+        extra += ["--stage", "plan"]
+    return do_run(args, args.box, args.section, seeds, kind, guard, extra_worker=extra, fulfills=fulfills,
                   reference_take=reference, generator=generator)
+
+
+SCORE_ID = re.compile(r"new/[a-z0-9_]+/[0-9]{8}-[0-9]{6}(-edit)?/score-\d+_seed-\d+")
+
+
+def cmd_render(args):
+    """Takes from an approved YuE2 score, for a render request the user made in the review page."""
+    cfg = load_config(args.config)
+    takes = load_takes(args.runs_dir)
+    found = None
+    for sec_id, sec in takes.get("sections", {}).items():
+        for rq in sec.get("renders", []):
+            if rq.get("id") == args.request:
+                found = (sec_id, sec, rq)
+    if not found:
+        raise SystemExit(f"no render request {args.request!r} in takes.json")
+    sec_id, sec, rq = found
+    done = {r.get("fulfills") for _, r in section_runs(args.runs_dir, "new", sec_id)}
+    if rq["id"] in done:
+        raise SystemExit(f"render request {rq['id']} has already been run")
+    score = rq.get("score", "")
+    if not SCORE_ID.fullmatch(score) or score.split("/")[1] != sec_id:
+        raise SystemExit(f"render request {rq['id']}: {score!r} is not a score of {sec_id!r}")
+    if score not in (sec.get("scores") or {}).get("approved", []):
+        raise SystemExit(f"score {score} is not approved in takes.json; the user approves a score before it is rendered")
+    sdir = Path(args.runs_dir) / score
+    if not (sdir / "score.abc").exists():
+        raise SystemExit(f"{sdir}/score.abc not found")
+    get_section(cfg, sec_id, "new")
+    if not args.dry_run and not generator_installed("yue2"):
+        raise SystemExit("YuE2-3B is not installed on this machine (~/Code/YuE/.venv not found)")
+    n = int(rq.get("count", cfg["takes"]["new"]))
+    if not 1 <= n <= 8:
+        raise SystemExit("render count must be 1-8")
+    seeds = [secrets.randbelow(2**31 - 1) + 1 for _ in range(n)]
+    extra = ["--stage", "audio", "--score", str(sdir.resolve())]
+    return do_run(args, "new", sec_id, seeds, "render", f"render request {rq['id']} from takes.json: {rq.get('note', '')}".rstrip(": "),
+                  extra_worker=extra, fulfills=rq["id"], generator="yue2", src_score=score)
 
 
 def cmd_repaint(args):
@@ -580,6 +628,10 @@ def main():
     p.add_argument("request")
     p.add_argument("--dry-run", action="store_true")
     p.set_defaults(env=[], generator="acestep")
+    rn = sub.add_parser("render", help="YuE2: takes from a score approved in the review page (a render request)")
+    rn.add_argument("request")
+    rn.add_argument("--dry-run", action="store_true")
+    rn.set_defaults(env=[], generator="yue2")
     s = sub.add_parser("status")
     s.set_defaults(dry_run=False)
     args = ap.parse_args()
@@ -587,7 +639,7 @@ def main():
         args.runs_dir = str(REPO / ("runs_dry" if getattr(args, "dry_run", False) else "runs"))
     args.runs_dir = str(Path(args.runs_dir).resolve())
     Path(args.runs_dir).mkdir(exist_ok=True)
-    sys.exit({"run": cmd_run, "repaint": cmd_repaint, "status": cmd_status}[args.cmd](args) or 0)
+    sys.exit({"run": cmd_run, "repaint": cmd_repaint, "render": cmd_render, "status": cmd_status}[args.cmd](args) or 0)
 
 
 if __name__ == "__main__":

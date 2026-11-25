@@ -159,6 +159,7 @@ duration = 64.09    # verse1 35 s + chorus 29.09 s (16 bars)
 # restoration training time, not run yet) and the Tag (announcer; [WATTS]/[DAYS]/[DATE] unfilled). Lyrics joined
 # by the harness from the sections themselves.
 id = "song_take"
+note = "ACE-Step whole-song trial (production log 42-47, Act 2a). Its runs used the lyrics as they were then (each run folder's config.toml); the YuE2 whole song is section 'song'."
 tag = "[Verse 1] [Chorus] [Verse 2] [Bridge] [Final Chorus]"
 combines = ["verse1", "chorus", "verse2", "bridge", "final_chorus"]
 boxes = ["new"]
@@ -171,10 +172,13 @@ id = "verse2"
 tag = "[Verse 2 — the old card]"
 caption = "sung"   # production log 28
 boxes = ["new"]   # was ["old"]; M0 decision, production log 19
+# Brief, Nov 25 (production log 50): DDR3 -> DDR4, plus the requirements couplet.
 lyrics = """My card was sold with four whole gigs, a promise on the box,
 But half a gig ran slow as tar — I learned to count my blocks.
 My CPU's twelve winters old, it's never asked for more,
-It hums along on DDR3 like it's 1944."""
+It hums along on DDR4 like it's 1944.
+The new tune came with a ration card — "Twenty-four gigs or more" —
+And Grandpa's got three and a half; they stopped him at the door."""
 
 [[sections]]
 id = "chorus_attempted"
@@ -189,11 +193,23 @@ id = "verse3"
 tag = "[Verse 3 — the shop]"
 caption = "sung"   # production log 28
 boxes = ["new"]   # was ["old", "new"]; M0 decision, production log 19
-hold = "Open lines: 'doubled twice since spring' and 'twenty-thirty' wait on the sources file."
+# Brief, Nov 25: "climbed six times its low" (a Nov 23 tracker: 32GB DDR5-6000 at $439 against a historical low of $72;
+# recheck before release). "Twenty-thirty" still waits on the sources file; hold lifted 2026-11-25 so the whole-song
+# scores include the verse as written (production log 50). If the line changes, its scores are redone.
+note = "Open line: 'twenty-thirty' waits on the sources file; 'six times its low' is from a Nov 23 tracker (recheck before release)."
 lyrics = """I went down to the corner shop to buy a single stick,
-The price had doubled twice since spring, the shelves were bare and slick.
+The price had climbed six times its low, the shelves were bare and slick.
 The clerk just tipped his hat at me and said, "Now don't you fret,
 Come back in twenty-thirty, son, they haven't sold out yet." """
+
+[[sections]]
+id = "verse3b"
+tag = "[Verse 3b — the sheet music]"
+caption = "sung"
+boxes = ["new"]
+note = "Brief, Nov 25. 'Seventy times' is sung loosely (Act 2a made 73 takes, production log 23-47)."
+lyrics = """The first band played it seventy times and never found the key,
+Then the new one wrote the music down and sang it back to me."""
 
 [[sections]]
 id = "bridge"
@@ -206,19 +222,36 @@ It's worth more now than what I paid, just sitting in the case,
 So I'm singing you this rationing song from a well-stocked place."""
 
 [[sections]]
-id = "verse4"
+# The brief's Verse 4A (Act 3 branch A). Was id "verse4" (no runs). Tag without the "A", which is a brief label.
+id = "verse4a"
 tag = "[Verse 4 — the mender]"
 caption = "sung"   # production log 28
 boxes = ["new"]
-note = "Restored on the old box afterwards. If the restoration isn't clearly audible, the verse ends '…and not a soul could tell.'"
+note = "Act 3 branch A: restored on the old box afterwards. If the restoration isn't clearly audible, the verse ends '…and not a soul could tell.'"
 lyrics = """The fancy box's song came out a little dull and flat,
 The snare went thud, the cymbals hissed — now who'd have reckoned that?
-So Grandpa's card came out the shed, too old to sing a line,
-And darned the edges back by hand — it took him [DAYS] of time.
+So Grandpa's card came out the shed, too old to sing along,
+And darned the edges back by hand — just slower than the song.
 Three and a half good gigs, my dears, and half a gig of slack,
 He stitched the snap into the snare and sewed the sparkle back.
 So when the band plays sharp and bright upon the final chorus,
 That's the old man's needlework — he did it all for us."""
+
+[[sections]]
+# The brief's Verse 4B (Act 3 branch B: the old box plays the score). Brief, Nov 25.
+id = "verse4b"
+tag = "[Verse 4 — the reader]"
+caption = "sung"
+boxes = ["new"]
+note = "Act 3 branch B, used instead of Verse 4A if M2 finds YuE2's output clean."
+lyrics = """He couldn't sing a note of it — the new song's far too grand —
+But give him just the sheet of tune and he'll play it out by hand.
+It's just a page of letters, and a page is all it takes;
+He reads it off the screen and plays it, every note it makes.
+Three and a half good gigs, my dears, and half a gig of slack —
+Enough to read the music, though they'll never take him back.
+So when the band plays sharp and bright upon the final chorus,
+The tune the old man's humming is the one they wrote for us."""
 
 [[sections]]
 id = "final_chorus"
@@ -232,17 +265,44 @@ And my machine is helping too —
 So ration your RAM, darling, ration your RAM."""
 
 [[sections]]
-id = "tag"
+# Brief, Nov 25: the tag carries the Act 2a numbers; one version per Act 3 branch (was id "tag", no runs).
+id = "tag_a"
 tag = "[Tag — announcer, fast patter]"
 boxes = ["new"]
-lyrics = """This message was generated locally on one well-fed machine drawing [WATTS] watts,
-and mended on another drawing [WATTS] watts over [DAYS] days.
-Results not typical. Supplies limited. Supplies have been limited since [DATE].
+lyrics = """Seventy-three takes rejected. Fifty-six watt-hours spent. Then the sheet music came.
+This message was generated locally on one well-fed machine drawing [WATTS] watts,
+and mended on another drawing [WATTS] watts, just a little slower than the song.
+Results not typical. Supplies limited. Prices as of [DATE].
 Please do not hoard. Unless you already have."""
+
+[[sections]]
+id = "tag_b"
+tag = "[Tag — announcer, fast patter]"
+boxes = ["new"]
+lyrics = """Seventy-three takes rejected. Fifty-six watt-hours spent. Then the sheet music came.
+This message was generated locally on one well-fed machine drawing [WATTS] watts,
+and read back on another drawing [WATTS] watts.
+Results not typical. Supplies limited. Prices as of [DATE].
+Please do not hoard. Unless you already have."""
+
+[[sections]]
+# The whole song on YuE2, intro included (production log 50). User 2026-11-25: "I think I want to regenerate the
+# whole song using this model - the ACE step version is a viewer retention risk"; then "YuE2 does the intro too",
+# "Verse 4A for now", and for the tag's numbers "Use the previous generations' numbers, which you already have".
+# The top-level caption (with the announcer), since the intro and tag are the announcer's. Lyrics joined from the
+# sections by the harness. Scores first (4 seeds), audio only from a score the user approves (brief).
+id = "song"
+tag = "[Intro] … [Tag] (Verse 4A, branch-A tag)"
+combines = ["intro", "verse1", "chorus", "verse2", "verse3", "verse3b", "bridge", "verse4a", "final_chorus", "tag_a"]
+boxes = ["new"]
 
 # Values for the placeholders, each copied from a log or the sources file (with where it came from).
 # Two [WATTS] in the tag are different numbers, so they are filled in order of appearance.
 [placeholders]
-# DAYS  = { value = "", source = "" }
-# WATTS = [ { value = "", source = "" }, { value = "", source = "" } ]
-# DATE  = { value = "", source = "" }
+# Filled 2026-11-25 (production log 50), user: "Use the previous generations' numbers, which you already have".
+# Sung as words. Refresh at M6 if the YuE2 song's own runs or the price cards give different numbers.
+WATTS = [
+  { value = "eight hundred twenty-eight", source = "828.0 W: highest UPS reading over generate on a new-box run with a complete UPS log, runs/new/song_take/20261105-212402 (run.json energy_generate.ups.peak_power_w; 0 failed readings)" },
+  { value = "a hundred seventy-four", source = "173.81 W: GTX 970 GPU peak during the restoration model's runs on the 970, runs_aux/postfilter-970/20261105-050529 (run.json energy.gpu_old.peak_power_w; nvidia-smi, kepler has no UPS)" },
+]
+DATE = { value = "November twenty-fifth", source = "brief, Act 2 bridge price card (S31): 'As of Nov 25' (receipt lines against today's lowest prices; recapture on the price-card date)" }

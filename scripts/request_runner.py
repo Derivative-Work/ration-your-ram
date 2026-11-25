@@ -4,16 +4,18 @@
     python3 scripts/request_runner.py            # watch takes.json, one request at a time (Ctrl-C to stop)
     python3 scripts/request_runner.py --once     # run whatever is open now, then exit
 
-For each open more-takes request (or repaint request) that the user made on the review page:
+For each open request the user made on the review page (more takes / more YuE2 scores, a render of an approved
+YuE2 score, an ACE-Step repaint):
   1. logs the user's page actions since the last commit (takes.json history) in log/human_interventions.md;
-  2. runs it through scripts/gen.py (`run new <section> --more`, or `repaint <id>`): the same guards, run folder,
+  2. runs it through scripts/gen.py (`run new <section> --more`, `render <id>` or `repaint <id>`): the same guards, run folder,
      nvidia-smi, UPS and terminal.cast logging as any run; gen.py decides what the request authorizes;
   3. scores the takes the same way as before (scripts/intelligibility.py: Whisper span WER; scripts/key_estimate.py),
      makes the page's AAC previews, refreshes MANIFEST.sha256;
   4. appends a production log entry built only from the run folder (run.json, result.json, whisper_*, key_*), and
      commits and pushes (one commit per step).
 A request gen.py refuses (it exits before making a run folder) is logged with gen.py's message, shown on the page,
-and not retried. Nothing here chooses or rejects a take, changes settings, or runs anything the page didn't ask for.
+and not retried. Score edit requests are not carried out here: the brief has Claude make an edit only when the user
+asks, and the user approves the edited score before it is rendered. Nothing here chooses or rejects a take, changes settings, or runs anything the page didn't ask for.
 It waits while another process holds GPU memory (another job, training), and holds runner.lock while it works.
 Status for the page: runner_state.json (gitignored). Its own output: log/request_runner.log (tracked).
 """
@@ -106,6 +108,9 @@ def open_requests():
         for rp in sec.get("repaints") or []:
             if rp["id"] not in done and rp["id"] not in failed:
                 out.append(("repaint", sec_id, rp))
+        for rn in sec.get("renders") or []:
+            if rn["id"] not in done and rn["id"] not in failed:
+                out.append(("render", sec_id, rn))
     return sorted(out, key=lambda x: x[2].get("requested_at", ""))
 
 
@@ -148,6 +153,18 @@ def describe_action(h):
         return f"asked for {h.get('count')} more takes with {gen}" + (f" (note \"{h['note']}\")" if h.get("note") else "")
     if a == "repaint":
         return f"repaint {short} {h.get('start')}–{h.get('end')} s: \"{h.get('note', '')}\""
+    sc = (h.get("score") or "").split("/")
+    sshort = "/".join(sc[2:]) if len(sc) > 2 else h.get("score", "")
+    if a in ("approve_score", "unapprove_score", "reject_score", "unreject_score"):
+        return f"{a.replace('_score', '')} score {sshort}"
+    if a == "score_note":
+        return f"note on score {sshort}: \"{h.get('note', '')}\""
+    if a == "request_edit":
+        return f"asked for an edit of score {sshort}: \"{h.get('note', '')}\""
+    if a == "request_render":
+        return f"asked for {h.get('count')} takes rendered from score {sshort}" + (f" (note \"{h['note']}\")" if h.get("note") else "")
+    if a in ("cancel_edit", "cancel_render", "cancel_more_takes", "cancel_repaint"):
+        return f"{a.replace('_', ' ')} {h.get('id', '')}".strip()
     return a or "?"
 
 
@@ -193,10 +210,15 @@ def energy_line(e):
 def run_entry(n, kind, sec_id, req, rd, run):
     res = load_json(rd / "result.json", {}) or {}
     gen = GENERATORS.get(run.get("generator", "acestep"), {}).get("label", run.get("generator"))
-    title = {"more_takes": "batch", "repaint": "repaint"}[kind]
-    head = f"## {n}. {now().date().isoformat()} — {sec_id}: review-page {title} with {gen}, {len(run.get('takes') or [])} take(s)"
-    req_desc = (f"`{req['id']}` ({req.get('count')} takes" + (f", note \"{req['note']}\"" if req.get("note") else "")
-                + f", requested {req.get('requested_at')})")
+    title = {"more_takes": "batch", "repaint": "repaint", "render": "render"}[kind]
+    if run.get("kind") == "scores":
+        title, count = "score batch", f"{len(run.get('scores') or [])} score(s), no audio"
+    else:
+        count = f"{len(run.get('takes') or [])} take(s)"
+    head = f"## {n}. {now().date().isoformat()} — {sec_id}: review-page {title} with {gen}, {count}"
+    req_desc = (f"`{req['id']}` ({req.get('count')} " + ("scores" if run.get("kind") == "scores" else "takes")
+                + (f" from approved score `{req['score']}`" if req.get("score") else "")
+                + (f", note \"{req['note']}\"" if req.get("note") else "") + f", requested {req.get('requested_at')})")
     lines = [head, "",
              f"- Written by `scripts/request_runner.py` from the run folder. Review-page request {req_desc}. "
              f"`{' '.join(run.get('command') or [])}` → `runs/{run.get('run_id')}`, guard \"{run.get('guard')}\". "
@@ -210,6 +232,30 @@ def run_entry(n, kind, sec_id, req, rd, run):
                      + (f"; params {res.get('param_overrides')}" if res.get("param_overrides") else "")
                      + "; lyrics as `result.json` `request.lyrics` (section tags without their stage directions). "
                      "YuE2 has no duration or reference input (none used).")
+    for s in run.get("scores") or []:
+        sc = s.get("score") or {}
+        bits = [f"score {s['n']} (seed {s['seed']})", f"{s.get('abc_tokens')} ABC tokens in {s.get('plan_s')} s"]
+        if sc:
+            bits.append(f"K:{sc.get('key')}" + (f" (also {', '.join(k for k in sc.get('keys', []) if k != sc.get('key'))})"
+                                                if len(sc.get("keys") or []) > 1 else "")
+                        + f", Q:{sc.get('tempo')}, M:{sc.get('meter')}, {sc.get('chord_count')} chord symbols "
+                        f"({len(sc.get('chords') or [])} distinct: {' '.join((sc.get('chords') or [])[:10])}"
+                        + (" …" if len(sc.get("chords") or []) > 10 else "") + ")")
+        if s.get("nominal_seconds"):
+            bits.append(f"{s.get('measures')} bars, {s['nominal_seconds']} s as written")
+        if s.get("truncated"):
+            bits.append("**truncated**")
+        for k in ("inspect_error", "preview_error"):
+            if s.get(k):
+                bits.append(f"{k.replace('_', ' ')}: {s[k][-160:]}")
+        lines.append("- " + "; ".join(bits) + ".")
+    if run.get("kind") == "scores":
+        lines.append("- No audio rendered: the user approves a score in the review page first (brief, YuE2 score stage).")
+    if run.get("src_score"):
+        lines.append(f"- Rendered from score `{run['src_score']}` (approved in takes.json)"
+                     + ("; its ABC tokens match the saved plan exactly" if res.get("abc_ids_match_saved_plan") else
+                        "; ABC re-tokenized (an edited score, or the saved plan's tokens differ)"
+                        if res.get("abc_ids_match_saved_plan") is False else "") + ".")
     for t in run.get("takes") or []:
         stem = Path(t["file"]).stem
         w = load_json(rd / f"whisper_{stem}.json", {}) or {}
@@ -269,8 +315,9 @@ def carry_out(kind, sec_id, req):
     gen_label = GENERATORS.get(req.get("generator") or "acestep", {}).get("label")
     state(status="running", request=req["id"], section=sec_id, generator=gen_label, started_at=stamp(), message=None)
     say(f"request {req['id']} ({kind}, {sec_id}, {gen_label})")
-    cmd = (["python3", "scripts/gen.py", "run", "new", sec_id, "--more"] if kind == "more_takes"
-           else ["python3", "scripts/gen.py", "repaint", req["id"]])
+    cmd = {"more_takes": ["python3", "scripts/gen.py", "run", "new", sec_id, "--more"],
+           "repaint": ["python3", "scripts/gen.py", "repaint", req["id"]],
+           "render": ["python3", "scripts/gen.py", "render", req["id"]]}[kind]
     say("$ " + " ".join(cmd))
     with open(RUNLOG, "a") as f:
         p = subprocess.run(cmd, cwd=REPO, stdout=f, stderr=subprocess.STDOUT, text=True)
@@ -296,20 +343,21 @@ def carry_out(kind, sec_id, req):
                                capture_output=True, text=True)
             with open(RUNLOG, "a") as f:
                 f.write("\n".join(l for l in (q.stdout + q.stderr).splitlines() if "warn" not in l.lower()) + "\n")
-        for t in r["takes"]:
-            try:
-                preview_of(rd / t["file"])
-            except Exception as e:  # the page makes it on first play instead
-                say(f"preview of {t['file']} failed: {e}")
+    for f in [t["file"] for t in r.get("takes") or []] + [s["preview"] for s in r.get("scores") or [] if s.get("preview")]:
+        try:
+            preview_of(rd / f)
+        except Exception as e:  # the page makes it on first play instead
+            say(f"preview of {f} failed: {e}")
     subprocess.run(["bash", "scripts/manifest.sh"], cwd=REPO, capture_output=True)
     append_prod(run_entry(next_entry_number(), kind, sec_id, req, rd, r))
     gen = GENERATORS.get(r.get("generator", "acestep"), {}).get("label")
-    head = commit(f"{sec_id}: review-page {'batch' if kind == 'more_takes' else 'repaint'} {req['id']} "
-                  f"({gen}), {len(r.get('takes') or [])} take(s), {r.get('status')}")
+    what = ("score batch" if r.get("kind") == "scores" else {"more_takes": "batch", "repaint": "repaint", "render": "render"}[kind])
+    n_items = f"{len(r.get('scores') or [])} score(s)" if r.get("kind") == "scores" else f"{len(r.get('takes') or [])} take(s)"
+    head = commit(f"{sec_id}: review-page {what} {req['id']} ({gen}), {n_items}, {r.get('status')}")
     say(f"committed: {head}")
     state(status="idle", request=None, section=None, message=None,
           last={"request": req["id"], "section": sec_id, "result": r.get("status"), "run_id": r.get("run_id"),
-                "takes": len(r.get("takes") or []), "commit": head, "at": stamp()})
+                "takes": len(r.get("takes") or []), "scores": len(r.get("scores") or []), "commit": head, "at": stamp()})
 
 
 def main():

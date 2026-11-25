@@ -32,7 +32,7 @@ from urllib.parse import unquote, urlparse
 
 REPO = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO / "scripts"))
-from gen import GENERATORS, generator_installed  # noqa: E402  (stdlib only; no models load)
+from gen import GENERATORS, SCORE_ID, generator_installed  # noqa: E402  (stdlib only; no models load)
 
 LOCK = threading.Lock()
 RUNNER_STATE = REPO / "runner_state.json"   # written by scripts/request_runner.py (gitignored)
@@ -109,6 +109,18 @@ class State:
                     if t.get("audio_seconds"):
                         item["audio_seconds"] = t["audio_seconds"]
                     takes.append(item)
+            scores = []
+            for s in r.get("scores") or res.get("scores") or []:   # YuE2 score stage
+                sid = f"{r['run_id']}/{s['dir']}"
+                item = {"id": sid, "n": s.get("n"), "seed": s.get("seed"), "score": s.get("score"),
+                        "nominal_seconds": s.get("nominal_seconds"), "measures": s.get("measures"),
+                        "truncated": s.get("truncated"), "abc_tokens": s.get("abc_tokens"),
+                        "abc_url": f"/media/{sid}/score.abc", "parent": s.get("parent"), "edit_note": s.get("edit_note"),
+                        "error": s.get("inspect_error") or s.get("preview_error")}
+                if s.get("preview"):
+                    item["preview_url"] = f"/preview/{r['run_id']}/{s['preview']}"
+                    item["preview_flac"] = f"/media/{r['run_id']}/{s['preview']}"
+                scores.append(item)
             e = r.get("energy_generate") or r.get("energy_worker") or {}
             out.append({
                 "run_id": r.get("run_id"), "kind": r.get("kind"), "status": r.get("status", "running"),
@@ -119,7 +131,7 @@ class State:
                 "ups_wh": (e.get("ups") or {}).get("energy_wh"), "ups_peak_w": (e.get("ups") or {}).get("peak_power_w"),
                 "ups_failed": (e.get("ups") or {}).get("failed_samples"),
                 "model": (res.get("runtime") or {}).get("dit_model"), "takes": takes,
-                "generator": r.get("generator", "acestep"),
+                "generator": r.get("generator", "acestep"), "scores": scores, "src_score": r.get("src_score"),
                 "src_take": r.get("src_take"), "reference_take": r.get("reference_take"),
             })
         return out
@@ -145,8 +157,14 @@ class State:
         return {"title": cfg.get("title"), "takes_per_batch": cfg["takes"]["new"], "sections": sections,
                 "generators": gens, "runner": runner, "choices": self.load_takes(), "now": now()}
 
+    def check_score(self, score_id, section):
+        if not SCORE_ID.fullmatch(score_id or "") or score_id.split("/")[1] != section:
+            raise ValueError("bad score id for this section")
+        if not (self.runs / score_id / "score.abc").exists():
+            raise ValueError("score not found")
+
     def take_box(self, take_id):
-        if not re.fullmatch(r"(old|new)/[a-z0-9_]+/[0-9-]+(-repaint)?/take-\d+_seed-\d+\.\w+", take_id or ""):
+        if not re.fullmatch(r"(old|new)/[a-z0-9_]+/[0-9-]+(-repaint|-render)?/take-\d+_seed-\d+\.\w+", take_id or ""):
             raise ValueError("bad take id")
         if not (self.runs / take_id).exists():
             raise ValueError("take not found")
@@ -164,6 +182,13 @@ class State:
                                                      "more_takes": None, "repaints": []})
             kind = a.get("action")
             take = a.get("take")
+            score = a.get("score")
+            if kind in ("approve_score", "unapprove_score", "reject_score", "unreject_score", "score_note",
+                        "request_edit", "request_render"):
+                self.check_score(score, section)
+                sc = sec.setdefault("scores", {"approved": [], "rejected": [], "notes": {}})
+                sec.setdefault("edits", [])
+                sec.setdefault("renders", [])
             if kind in ("choose", "reject", "unreject", "note", "repaint"):
                 if self.take_box(take) != "new" or take.split("/")[1] != section:
                     raise ValueError("only new-box takes of this section can be chosen, rejected or repainted")
@@ -216,6 +241,49 @@ class State:
                                         "requested_at": now()})
             elif kind == "cancel_repaint":
                 sec["repaints"] = [r for r in sec["repaints"] if r["id"] != a.get("id")]
+            # ---- YuE2 score stage: the user's approval comes before any audio is rendered from a score ----
+            elif kind == "approve_score":
+                if score not in sc["approved"]:
+                    sc["approved"].append(score)
+                if score in sc["rejected"]:
+                    sc["rejected"].remove(score)
+            elif kind == "unapprove_score":
+                if any(r["score"] == score for r in sec["renders"]):
+                    raise ValueError("this score already has a render request; cancel it first (renders stay)")
+                if score in sc["approved"]:
+                    sc["approved"].remove(score)
+            elif kind == "reject_score":
+                if score not in sc["rejected"]:
+                    sc["rejected"].append(score)
+                if score in sc["approved"]:
+                    sc["approved"].remove(score)
+            elif kind == "unreject_score":
+                if score in sc["rejected"]:
+                    sc["rejected"].remove(score)
+            elif kind == "score_note":
+                note = str(a.get("note", "")).strip()
+                if note:
+                    sc["notes"][score] = note
+                else:
+                    sc["notes"].pop(score, None)
+            elif kind == "request_edit":
+                note = str(a.get("note", "")).strip()
+                if not note:
+                    raise ValueError("an edit request needs a note saying what to change")
+                sec["edits"].append({"id": "ed-" + dt.datetime.now().strftime("%Y%m%d-%H%M%S"), "score": score,
+                                     "note": note, "requested_at": now()})
+            elif kind == "cancel_edit":
+                sec["edits"] = [e for e in sec.get("edits", []) if e["id"] != a.get("id")]
+            elif kind == "request_render":
+                if score not in sc["approved"]:
+                    raise ValueError("approve the score first; audio is rendered only from an approved score")
+                count = int(a.get("count", 4))
+                if not 1 <= count <= 8:
+                    raise ValueError("count must be 1-8")
+                sec["renders"].append({"id": "rn-" + dt.datetime.now().strftime("%Y%m%d-%H%M%S"), "score": score,
+                                       "count": count, "note": str(a.get("note", "")).strip(), "requested_at": now()})
+            elif kind == "cancel_render":
+                sec["renders"] = [r for r in sec.get("renders", []) if r["id"] != a.get("id")]
             else:
                 raise ValueError(f"unknown action {kind!r}")
             t.setdefault("history", []).append({"at": now(), **{k: v for k, v in a.items() if v is not None}})

@@ -6,6 +6,7 @@
 <title>Take Review — Ration Your RAM</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/abcjs@6.4.4/dist/abcjs-basic-min.js"></script>
 <style>
   :root {
     --cream: #f3ead3; --paper: #fbf6e8; --ink: #1d1a14; --buff: #d8c39a; --buff-dark: #b59c6c;
@@ -69,6 +70,15 @@
   .score a { color: var(--ink); }
   .runner { margin-top: 8px; font-size: 13px; color: var(--buff); }
   .runner b { color: var(--cream); }
+  .scorecard { position: relative; border: 1.5px solid var(--ink); background: #fffdf6; padding: 8px; }
+  .scorecard.approved { outline: 4px solid var(--red); outline-offset: -1px; }
+  .scorecard.rejected { opacity: .45; }
+  .scorecard .stamp { position: absolute; top: 6px; right: 8px; transform: rotate(-6deg); color: var(--red);
+                 border: 2.5px solid var(--red); font: 700 14px var(--head); padding: 0 6px; letter-spacing: .1em; background: #fffdf6; }
+  .scores { display: grid; grid-template-columns: 1fr; gap: 12px; }
+  details.sheet summary { cursor: pointer; font-size: 13px; }
+  .sheetmusic { background: #fff; border: 1px solid var(--line); margin-top: 6px; overflow-x: auto; }
+  .stagehead { font: 500 13px var(--head); letter-spacing: .1em; text-transform: uppercase; color: var(--red); margin: 0 0 6px; }
   select { font: 13px var(--type); background: #fffdf6; border: 1px solid var(--buff-dark); padding: 3px 4px; color: var(--ink); }
   #toast { position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); background: var(--ink); color: var(--cream);
            padding: 8px 16px; border-left: 6px solid var(--red); display: none; }
@@ -137,7 +147,9 @@ function runnerLine() {
 }
 
 function runMeta(r, box) {
-  const kind = r.kind === "repaint" ? `REPAINT of ${esc((r.src_take || "").split("/").pop())}` : "BATCH";
+  const kind = r.kind === "repaint" ? `REPAINT of ${esc((r.src_take || "").split("/").pop())}`
+    : r.kind === "render" ? `TAKES FROM SCORE ${esc((r.src_score || "").split("/").slice(2).join("/"))}`
+    : r.kind === "scores" ? "SCORES" : r.kind === "score-edit" ? "EDITED SCORE" : "BATCH";
   return `<div class="meta"><span><b>${kind}</b> ${esc(r.run_id)}</span>
     <span>model <b>${esc(genLabel(r.generator))}</b> ${esc(r.model || "")}</span>
     ${r.reference_take ? `<span>reference ${esc(r.reference_take.split("/").slice(1).join("/"))}</span>` : ""}
@@ -176,6 +188,83 @@ function takeCard(t, r, sec, ch, locked) {
     <audio controls preload="metadata" src="${esc(src(t))}"></audio>${controls}</div>`;
 }
 
+// YuE2's ABC dialect carries an accidental to the same letter in every octave for the rest of the bar; standard ABC
+// (abcjs) applies it to one octave only. For drawing, write the carried accidentals out explicitly. Pitches in the
+// synth preview come from YuE2's own parser on the server, not from this.
+function displayAbc(text) {
+  return text.split("\n").map(line => {
+    if (/^\s*([A-Za-z]:|%)/.test(line)) return line;
+    let local = {}, out = "", i = 0;
+    while (i < line.length) {
+      const c = line[i];
+      if (c === '"') { const j = line.indexOf('"', i + 1); out += line.slice(i, j < 0 ? line.length : j + 1); i = j < 0 ? line.length : j + 1; continue; }
+      if (line.startsWith("[K:", i)) { const j = line.indexOf("]", i); out += line.slice(i, j + 1); i = j + 1; local = {}; continue; }
+      if (c === "|") { local = {}; out += c; i++; continue; }
+      const m = /^(\^\^|__|\^|_|=)?([A-Ga-g])/.exec(line.slice(i));
+      if (m) {
+        const L = m[2].toUpperCase();
+        if (m[1]) local[L] = m[1]; else if (local[L]) out += local[L];
+        out += m[0]; i += m[0].length; continue;
+      }
+      out += c; i++;
+    }
+    return out;
+  }).join("\n");
+}
+const abcCache = new Map();
+async function drawSheet(el) {
+  if (el.dataset.drawn) return;
+  el.dataset.drawn = "1";
+  try {
+    if (!abcCache.has(el.dataset.url)) abcCache.set(el.dataset.url, (await fetch(el.dataset.url)).text());
+    const text = await abcCache.get(el.dataset.url);
+    if (!window.ABCJS) { el.textContent = "abcjs did not load; open score.abc instead"; return; }
+    ABCJS.renderAbc(el, displayAbc(text), {responsive: "resize", staffwidth: 900, paddingtop: 4, paddingbottom: 4});
+  } catch (e) { el.textContent = "couldn't draw the score: " + e; }
+}
+const openSheets = new Set();
+
+function scoreCard(s, r, sec, ch) {
+  const sc = (ch.scores || {approved: [], rejected: [], notes: {}});
+  const approved = (sc.approved || []).includes(s.id), rejected = (sc.rejected || []).includes(s.id);
+  const note = (sc.notes || {})[s.id] || "";
+  const f = s.score || {};
+  const renders = (ch.renders || []).filter(x => x.score === s.id);
+  const edits = (ch.edits || []).filter(x => x.score === s.id);
+  const stamp = approved ? `<div class="stamp">APPROVED</div>` : rejected ? `<div class="stamp">REJECTED</div>` : "";
+  const src = lossless || !s.preview_url ? s.preview_flac : s.preview_url;
+  return `<div class="scorecard ${approved ? "approved" : ""} ${rejected ? "rejected" : ""}" data-score="${esc(s.id)}">${stamp}
+    <div class="row"><b>score ${esc(s.n)}</b><span>seed ${esc(s.seed)}</span>${s.parent ? `<span>edit of ${esc(s.parent.split("/").slice(2).join("/"))}: “${esc(s.edit_note)}”</span>` : ""}</div>
+    <div class="score">key <b>${esc(f.key)}</b>${f.keys && f.keys.length > 1 ? " (also " + esc(f.keys.filter(k => k !== f.key).join(", ")) + ")" : ""}
+      · tempo ${esc(f.tempo)} · ${esc(f.meter)} · ${esc(s.measures)} bars · ${s.nominal_seconds ? esc(s.nominal_seconds) + " s as written" : ""}
+      · ${esc(s.abc_tokens)} tokens${s.truncated ? ' · <b class="error">truncated</b>' : ""}<br>
+      ${esc(f.chord_count)} chords: ${esc((f.chords || []).join(" "))} · <a href="${esc(s.abc_url)}" target="_blank">score.abc</a></div>
+    ${s.error ? `<div class="error">${esc(s.error)}</div>` : ""}
+    ${src ? `<div class="score">plain-synth preview (the score as written: melody, second voice, chords)</div><audio controls preload="none" src="${esc(src)}"></audio>` : ""}
+    <details class="sheet" data-id="${esc(s.id)}" ${openSheets.has(s.id) ? "open" : ""}><summary>Sheet music</summary><div class="sheetmusic" data-url="${esc(s.abc_url)}"></div></details>
+    <div class="row">
+      ${approved ? `<button data-a="unapprove_score">Unapprove</button>` : `<button class="primary" data-a="approve_score">Approve score</button>`}
+      ${rejected ? `<button data-a="unreject_score">Unreject</button>` : `<button data-a="reject_score">Reject</button>`}
+    </div>
+    <div class="row"><input class="wide" data-f="snote" placeholder="note (saves when you leave the field)" value="${esc(note)}"></div>
+    <div class="row"><input class="wide" data-f="enote" placeholder="what to change (e.g. transpose to F# major)">
+      <button data-a="request_edit">Ask for an edit</button></div>
+    ${approved ? `<div class="row"><button class="primary" data-a="request_render">Render takes</button>
+      <input class="num" data-f="rcount" type="number" min="1" max="8" value="4"></div>` : ""}
+    ${edits.length || renders.length ? `<ul class="requests">${edits.map(e => `<li>Edit ${esc(e.id)}: “${esc(e.note)}” — ${editDone(sec, e.id)
+        ? "done, " + esc(editDone(sec, e.id).run_id) : `<b>waiting for Claude</b> <button data-a="cancel_edit" data-id="${esc(e.id)}">Cancel</button>`}</li>`).join("")}
+      ${renders.map(x => { const d = fulfilled(sec, x.id); const st = reqStateOf(x.id);
+        return `<li>Render ${esc(x.id)} (${esc(x.count)} takes) — ${d ? "done, " + esc(d.run_id) : st || `<b>requested</b> <button data-a="cancel_render" data-id="${esc(x.id)}">Cancel</button>`}</li>`; }).join("")}</ul>` : ""}
+  </div>`;
+}
+function editDone(sec, id) { for (const r of sec.runs.new) if (r.fulfills === id) return r; return null; }
+function reqStateOf(id) {
+  const rn = state.runner || {};
+  if (rn.request === id && ["running", "scoring"].includes(rn.status)) return `<b>${esc(rn.status)} now</b>`;
+  const f = (rn.refused || {})[id];
+  return f ? `<span class="error">not run: ${esc(f.message)}</span>` : null;
+}
+
 function render() {
   const secs = state.sections;
   const newSecs = secs.filter(s => s.boxes.includes("new"));
@@ -185,6 +274,8 @@ function render() {
   $("#runner").innerHTML = runnerLine();
   $("#summary").innerHTML = `<div><b>${nChosen} / ${newSecs.length}</b> sections chosen</div>
     <div><b>${nTakes}</b> new-box takes generated</div><div><b>${nRepaint}</b> repaints</div>
+    <div><b>${secs.reduce((a, s) => a + s.runs.new.reduce((b, r) => b + (r.scores || []).length, 0), 0)}</b> YuE2 scores ·
+      <b>${secs.reduce((a, s) => a + ((secChoices(s.id).scores || {}).approved || []).length, 0)}</b> approved</div>
     <div class="meta">updated ${esc(state.now)}</div>`;
 
   $("#sections").innerHTML = secs.map(sec => {
@@ -203,10 +294,12 @@ function render() {
         ${esc(rp.take.split("/").pop())} ${rp.start}–${rp.end} s: “${esc(rp.note)}” — ${d ? "done, " + esc(d.run_id) :
         `<b>requested</b> <button data-a="cancel-repaint" data-id="${esc(rp.id)}">Cancel</button>`}</li>`; })
     ].join("");
+    const runHtml = r => (r.scores && r.scores.length) || r.kind === "scores" || r.kind === "score-edit"
+      ? `<div class="batch"><div class="stagehead">Score stage</div>${runMeta(r, "new")}<div class="scores">${(r.scores || []).map(s => scoreCard(s, r, sec, ch)).join("")}</div></div>`
+      : `<div class="batch">${r.kind === "render" ? '<div class="stagehead">Take stage</div>' : ""}${runMeta(r, "new")}
+        <div class="takes">${r.takes.map(t => takeCard(t, r, sec, ch, false)).join("")}</div></div>`;
     const newCol = sec.boxes.includes("new") ? `
-      ${sec.runs.new.length ? sec.runs.new.map(r => `<div class="batch">${runMeta(r, "new")}
-        <div class="takes">${r.takes.map(t => takeCard(t, r, sec, ch, false)).join("")}</div></div>`).join("")
-        : `<div class="empty">no batch yet</div>`}
+      ${sec.runs.new.length ? sec.runs.new.map(runHtml).join("") : `<div class="empty">no batch yet</div>`}
       <div class="row" style="margin-top:12px">
         <button data-a="more">Ask for more takes</button> <input class="num" data-f="count" type="number" min="1" max="8" value="${sec.takes || state.takes_per_batch}">
         with <select data-f="generator">${Object.entries(state.generators || {}).map(([k, g]) =>
@@ -225,6 +318,7 @@ function render() {
     </section>`;
   }).join("");
   document.querySelectorAll("canvas.wave").forEach(setupWave);
+  document.querySelectorAll("details.sheet[open] .sheetmusic").forEach(drawSheet);
 }
 
 // ---- audio quality: AAC 128 kbps preview by default, lossless FLAC on request (kept per browser) ------------
@@ -316,15 +410,27 @@ document.addEventListener("click", async e => {
     return act({action: "more_takes", section, count: $("[data-f=count]", row).value, generator, note: $("[data-f=mtnote]", row).value});
   }
   if (a === "cancel-more") return act({action: "cancel_more_takes", section});
+  const sc = b.closest(".scorecard"), score = sc && sc.dataset.score;
+  if (["approve_score", "unapprove_score", "reject_score", "unreject_score"].includes(a)) return act({action: a, section, score});
+  if (a === "request_edit") return act({action: a, section, score, note: $("[data-f=enote]", sc).value});
+  if (a === "request_render") return act({action: a, section, score, count: $("[data-f=rcount]", sc).value});
+  if (a === "cancel_edit" || a === "cancel_render") return act({action: a, section, id: b.dataset.id});
   if (a === "cancel-repaint") return act({action: "cancel_repaint", section, id: b.dataset.id});
 });
 document.addEventListener("change", e => {
+  if (e.target.dataset.f === "snote") {
+    const sc = e.target.closest(".scorecard");
+    return act({action: "score_note", section: e.target.closest("section.sec").dataset.sec, score: sc.dataset.score, note: e.target.value});
+  }
   if (e.target.dataset.f !== "note") return;
   const card = e.target.closest(".take");
   act({action: "note", section: card.dataset.sec, take: card.dataset.take, note: e.target.value});
 });
 document.addEventListener("toggle", e => {
   if (e.target.matches("details.lyrics")) e.target.open ? openDetails.add(e.target.dataset.id) : openDetails.delete(e.target.dataset.id);
+  if (e.target.matches("details.sheet")) {
+    if (e.target.open) { openSheets.add(e.target.dataset.id); drawSheet($(".sheetmusic", e.target)); } else openSheets.delete(e.target.dataset.id);
+  }
 }, true);
 
 async function refresh() {

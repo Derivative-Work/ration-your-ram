@@ -41,11 +41,12 @@ def span_wer(ref, hyp):
 
 
 def section_text(cfg_path, section_id):
+    """The words as given to the generator: tags dropped, placeholders filled (scripts/worker.py build_lyrics)."""
+    sys.path.insert(0, str(REPO / "scripts"))
+    from worker import build_lyrics
     cfg = tomllib.load(open(cfg_path, "rb"))
     sec = next(s for s in cfg["sections"] if s["id"] == section_id)
-    if sec.get("combines"):
-        return " ".join(section_text(cfg_path, p) for p in sec["combines"])
-    return " ".join(l for l in sec["lyrics"].splitlines() if l.strip() and not l.strip().startswith("["))
+    return " ".join(l for l in build_lyrics(cfg, sec).splitlines() if l.strip() and not l.strip().startswith("["))
 
 
 def main():
