@@ -527,17 +527,24 @@ def cmd_render(args):
     """Takes from an approved YuE2 score, for a render request the user made in the review page."""
     cfg = load_config(args.config)
     takes = load_takes(args.runs_dir)
-    found = None
-    for sec_id, sec in takes.get("sections", {}).items():
-        for rq in sec.get("renders", []):
-            if rq.get("id") == args.request:
-                found = (sec_id, sec, rq)
-    if not found:
-        raise SystemExit(f"no render request {args.request!r} in takes.json")
-    sec_id, sec, rq = found
-    done = {r.get("fulfills") for _, r in section_runs(args.runs_dir, "new", sec_id)}
-    if rq["id"] in done:
-        raise SystemExit(f"render request {rq['id']} has already been run")
+    if args.score:   # the user's words in chat instead of a page render request; the score must still be approved
+        if args.request or not args.user_approved:
+            raise SystemExit("render --score needs --user-approved \"<their words>\" and no request id")
+        sec_id = args.score.split("/")[1] if args.score.count("/") >= 3 else ""
+        sec = takes.get("sections", {}).get(sec_id, {})
+        rq = {"id": None, "score": args.score, "count": args.count, "note": f"user approved: {args.user_approved}"}
+    else:
+        found = None
+        for sec_id, sec in takes.get("sections", {}).items():
+            for rq in sec.get("renders", []):
+                if rq.get("id") == args.request:
+                    found = (sec_id, sec, rq)
+        if not found:
+            raise SystemExit(f"no render request {args.request!r} in takes.json")
+        sec_id, sec, rq = found
+        done = {r.get("fulfills") for _, r in section_runs(args.runs_dir, "new", sec_id)}
+        if rq["id"] in done:
+            raise SystemExit(f"render request {rq['id']} has already been run")
     score = rq.get("score", "")
     if not SCORE_ID.fullmatch(score) or score.split("/")[1] != sec_id:
         raise SystemExit(f"render request {rq['id']}: {score!r} is not a score of {sec_id!r}")
@@ -554,7 +561,9 @@ def cmd_render(args):
         raise SystemExit("render count must be 1-8")
     seeds = [secrets.randbelow(2**31 - 1) + 1 for _ in range(n)]
     extra = ["--stage", "audio", "--score", str(sdir.resolve())]
-    return do_run(args, "new", sec_id, seeds, "render", f"render request {rq['id']} from takes.json: {rq.get('note', '')}".rstrip(": "),
+    guard = (f"render request {rq['id']} from takes.json: {rq.get('note', '')}".rstrip(": ") if rq["id"]
+             else f"render of approved score, {rq['note']}")
+    return do_run(args, "new", sec_id, seeds, "render", guard,
                   extra_worker=extra, fulfills=rq["id"], generator="yue2", src_score=score)
 
 
@@ -629,7 +638,10 @@ def main():
     p.add_argument("--dry-run", action="store_true")
     p.set_defaults(env=[], generator="acestep")
     rn = sub.add_parser("render", help="YuE2: takes from a score approved in the review page (a render request)")
-    rn.add_argument("request")
+    rn.add_argument("request", nargs="?", help="a render request id from takes.json (the page's Render takes)")
+    rn.add_argument("--score", help="instead of a request: an approved score id, with --user-approved")
+    rn.add_argument("--count", type=int, default=4)
+    rn.add_argument("--user-approved", metavar="QUOTE")
     rn.add_argument("--dry-run", action="store_true")
     rn.set_defaults(env=[], generator="yue2")
     s = sub.add_parser("status")

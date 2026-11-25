@@ -1,6 +1,6 @@
 # YuE2 license texts (brief: "Save the YuE2 license text, including the carve-out for generated content, alongside the run folders")
 
-Saved 2026-11-25 (production log 50). Both are copied unchanged.
+Saved 2026-11-25 (production log 51). Both are copied unchanged.
 
 | File | From | What it says |
 | --- | --- | --- |

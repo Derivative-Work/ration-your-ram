@@ -114,6 +114,27 @@
         "requested_at": "2026-11-25T05:51:18-05:00"
       },
       "repaints": []
+    },
+    "song": {
+      "chosen": null,
+      "rejected": [],
+      "notes": {},
+      "more_takes": null,
+      "repaints": [],
+      "scores": {
+        "approved": [
+          "new/song/20261125-101103/score-1_seed-435847401"
+        ],
+        "rejected": [
+          "new/song/20261125-101103/score-2_seed-1964580752",
+          "new/song/20261125-101103/score-3_seed-503888428"
+        ],
+        "notes": {
+          "new/song/20261125-101103/score-3_seed-503888428": "simplistic chord structure"
+        }
+      },
+      "edits": [],
+      "renders": []
     }
   },
   "history": [
@@ -646,7 +667,32 @@
       "count": "2",
       "generator": "yue2",
       "note": ""
+    },
+    {
+      "at": "2026-11-25T13:20:02-05:00",
+      "action": "reject_score",
+      "section": "song",
+      "score": "new/song/20261125-101103/score-2_seed-1964580752"
+    },
+    {
+      "at": "2026-11-25T13:21:01-05:00",
+      "action": "score_note",
+      "section": "song",
+      "score": "new/song/20261125-101103/score-3_seed-503888428",
+      "note": "simplistic chord structure"
+    },
+    {
+      "at": "2026-11-25T13:21:03-05:00",
+      "action": "reject_score",
+      "section": "song",
+      "score": "new/song/20261125-101103/score-3_seed-503888428"
+    },
+    {
+      "at": "2026-11-25T13:22:00-05:00",
+      "action": "approve_score",
+      "section": "song",
+      "score": "new/song/20261125-101103/score-1_seed-435847401"
     }
   ],
-  "updated_at": "2026-11-25T05:51:18-05:00"
+  "updated_at": "2026-11-25T13:22:00-05:00"
 }

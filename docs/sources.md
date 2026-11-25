@@ -5,12 +5,12 @@ entry with where it came from. Entries marked **needs link** have no URL in the 
 
 ## Model license
 
-- **YuE2 weights and the creator carve-out.** `runs/licenses/` (production log 50): the weights' bundled license
+- **YuE2 weights and the creator carve-out.** `runs/licenses/` (production log 51): the weights' bundled license
   (CC BY-NC 4.0) and the code repository's `MODEL_LICENSE` with the "Individual creator permission" (2026-09-16).
   The two differ; see `runs/licenses/README.md`. Repo: https://github.com/multimodal-art-projection/YuE ·
   weights: https://huggingface.co/m-a-p/YuE2-3B (revision `8f24312f`).
 
-## Tag numbers (config/song.toml [placeholders], production log 50)
+## Tag numbers (config/song.toml [placeholders], production log 51)
 
 - **828 watts** ("one well-fed machine drawing … watts"): the highest UPS reading over generate on a new-box run with a
   complete UPS log, `runs/new/song_take/20261105-212402/run.json` (`energy_generate.ups.peak_power_w`, 0 failed

@@ -172,7 +172,7 @@ id = "verse2"
 tag = "[Verse 2 — the old card]"
 caption = "sung"   # production log 28
 boxes = ["new"]   # was ["old"]; M0 decision, production log 19
-# Brief, Nov 25 (production log 50): DDR3 -> DDR4, plus the requirements couplet.
+# Brief, Nov 25 (production log 51): DDR3 -> DDR4, plus the requirements couplet.
 lyrics = """My card was sold with four whole gigs, a promise on the box,
 But half a gig ran slow as tar — I learned to count my blocks.
 My CPU's twelve winters old, it's never asked for more,
@@ -195,7 +195,7 @@ caption = "sung"   # production log 28
 boxes = ["new"]   # was ["old", "new"]; M0 decision, production log 19
 # Brief, Nov 25: "climbed six times its low" (a Nov 23 tracker: 32GB DDR5-6000 at $439 against a historical low of $72;
 # recheck before release). "Twenty-thirty" still waits on the sources file; hold lifted 2026-11-25 so the whole-song
-# scores include the verse as written (production log 50). If the line changes, its scores are redone.
+# scores include the verse as written (production log 51). If the line changes, its scores are redone.
 note = "Open line: 'twenty-thirty' waits on the sources file; 'six times its low' is from a Nov 23 tracker (recheck before release)."
 lyrics = """I went down to the corner shop to buy a single stick,
 The price had climbed six times its low, the shelves were bare and slick.
@@ -286,7 +286,7 @@ Results not typical. Supplies limited. Prices as of [DATE].
 Please do not hoard. Unless you already have."""
 
 [[sections]]
-# The whole song on YuE2, intro included (production log 50). User 2026-11-25: "I think I want to regenerate the
+# The whole song on YuE2, intro included (production log 51). User 2026-11-25: "I think I want to regenerate the
 # whole song using this model - the ACE step version is a viewer retention risk"; then "YuE2 does the intro too",
 # "Verse 4A for now", and for the tag's numbers "Use the previous generations' numbers, which you already have".
 # The top-level caption (with the announcer), since the intro and tag are the announcer's. Lyrics joined from the
@@ -299,7 +299,7 @@ boxes = ["new"]
 # Values for the placeholders, each copied from a log or the sources file (with where it came from).
 # Two [WATTS] in the tag are different numbers, so they are filled in order of appearance.
 [placeholders]
-# Filled 2026-11-25 (production log 50), user: "Use the previous generations' numbers, which you already have".
+# Filled 2026-11-25 (production log 51), user: "Use the previous generations' numbers, which you already have".
 # Sung as words. Refresh at M6 if the YuE2 song's own runs or the price cards give different numbers.
 WATTS = [
   { value = "eight hundred twenty-eight", source = "828.0 W: highest UPS reading over generate on a new-box run with a complete UPS log, runs/new/song_take/20261105-212402 (run.json energy_generate.ups.peak_power_w; 0 failed readings)" },
