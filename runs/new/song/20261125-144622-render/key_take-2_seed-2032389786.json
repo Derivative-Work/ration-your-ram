@@ -1,0 +1,365 @@
+{
+ "take": "take-2_seed-2032389786.flac",
+ "method": "Krumhansl-Kessler profiles on librosa chroma_cqt",
+ "librosa": "1.0.0",
+ "duration_s": 205.0,
+ "tuning_cents": 3.0,
+ "key": "C major",
+ "r": 0.869,
+ "runner_up": "E minor",
+ "margin": 0.172,
+ "window_s": 8.0,
+ "hop_s": 4.0,
+ "windows": [
+  {
+   "start": 0.0,
+   "end": 7.99,
+   "key": "C major",
+   "r": 0.739,
+   "margin": 0.169
+  },
+  {
+   "start": 3.99,
+   "end": 11.98,
+   "key": "C major",
+   "r": 0.869,
+   "margin": 0.222
+  },
+  {
+   "start": 7.99,
+   "end": 15.98,
+   "key": "E minor",
+   "r": 0.836,
+   "margin": 0.075
+  },
+  {
+   "start": 11.98,
+   "end": 19.97,
+   "key": "E minor",
+   "r": 0.71,
+   "margin": 0.018
+  },
+  {
+   "start": 15.98,
+   "end": 23.96,
+   "key": "C major",
+   "r": 0.94,
+   "margin": 0.295
+  },
+  {
+   "start": 19.97,
+   "end": 27.96,
+   "key": "C major",
+   "r": 0.699,
+   "margin": 0.066
+  },
+  {
+   "start": 23.96,
+   "end": 31.95,
+   "key": "G major",
+   "r": 0.779,
+   "margin": 0.16
+  },
+  {
+   "start": 27.96,
+   "end": 35.94,
+   "key": "E minor",
+   "r": 0.86,
+   "margin": 0.217
+  },
+  {
+   "start": 31.95,
+   "end": 39.94,
+   "key": "E minor",
+   "r": 0.613,
+   "margin": 0.226
+  },
+  {
+   "start": 35.94,
+   "end": 43.93,
+   "key": "C major",
+   "r": 0.587,
+   "margin": 0.147
+  },
+  {
+   "start": 39.94,
+   "end": 47.93,
+   "key": "C major",
+   "r": 0.555,
+   "margin": 0.113
+  },
+  {
+   "start": 43.93,
+   "end": 51.92,
+   "key": "C major",
+   "r": 0.752,
+   "margin": 0.185
+  },
+  {
+   "start": 47.93,
+   "end": 55.91,
+   "key": "E minor",
+   "r": 0.85,
+   "margin": 0.056
+  },
+  {
+   "start": 51.92,
+   "end": 59.91,
+   "key": "E minor",
+   "r": 0.709,
+   "margin": 0.118
+  },
+  {
+   "start": 55.91,
+   "end": 63.9,
+   "key": "C major",
+   "r": 0.626,
+   "margin": 0.212
+  },
+  {
+   "start": 59.91,
+   "end": 67.9,
+   "key": "D minor",
+   "r": 0.554,
+   "margin": 0.075
+  },
+  {
+   "start": 63.9,
+   "end": 71.89,
+   "key": "D minor",
+   "r": 0.601,
+   "margin": 0.084
+  },
+  {
+   "start": 67.9,
+   "end": 75.88,
+   "key": "C major",
+   "r": 0.615,
+   "margin": 0.096
+  },
+  {
+   "start": 71.89,
+   "end": 79.88,
+   "key": "G major",
+   "r": 0.856,
+   "margin": 0.12
+  },
+  {
+   "start": 75.88,
+   "end": 83.87,
+   "key": "E minor",
+   "r": 0.796,
+   "margin": 0.065
+  },
+  {
+   "start": 79.88,
+   "end": 87.86,
+   "key": "E minor",
+   "r": 0.7,
+   "margin": 0.124
+  },
+  {
+   "start": 83.87,
+   "end": 91.86,
+   "key": "C major",
+   "r": 0.92,
+   "margin": 0.194
+  },
+  {
+   "start": 87.86,
+   "end": 95.85,
+   "key": "A minor",
+   "r": 0.826,
+   "margin": 0.177
+  },
+  {
+   "start": 91.86,
+   "end": 99.85,
+   "key": "D major",
+   "r": 0.705,
+   "margin": 0.02
+  },
+  {
+   "start": 95.85,
+   "end": 103.84,
+   "key": "C major",
+   "r": 0.727,
+   "margin": 0.06
+  },
+  {
+   "start": 99.85,
+   "end": 107.83,
+   "key": "G major",
+   "r": 0.797,
+   "margin": 0.151
+  },
+  {
+   "start": 103.84,
+   "end": 111.83,
+   "key": "C major",
+   "r": 0.87,
+   "margin": 0.163
+  },
+  {
+   "start": 107.83,
+   "end": 115.82,
+   "key": "C major",
+   "r": 0.767,
+   "margin": 0.089
+  },
+  {
+   "start": 111.83,
+   "end": 119.81,
+   "key": "C major",
+   "r": 0.893,
+   "margin": 0.178
+  },
+  {
+   "start": 115.82,
+   "end": 123.81,
+   "key": "C major",
+   "r": 0.93,
+   "margin": 0.173
+  },
+  {
+   "start": 119.81,
+   "end": 127.8,
+   "key": "A minor",
+   "r": 0.647,
+   "margin": 0.102
+  },
+  {
+   "start": 123.81,
+   "end": 131.8,
+   "key": "E minor",
+   "r": 0.815,
+   "margin": 0.216
+  },
+  {
+   "start": 127.8,
+   "end": 135.79,
+   "key": "E minor",
+   "r": 0.786,
+   "margin": 0.027
+  },
+  {
+   "start": 131.8,
+   "end": 139.78,
+   "key": "C major",
+   "r": 0.758,
+   "margin": 0.307
+  },
+  {
+   "start": 135.79,
+   "end": 143.78,
+   "key": "C major",
+   "r": 0.491,
+   "margin": 0.037
+  },
+  {
+   "start": 139.78,
+   "end": 147.77,
+   "key": "G major",
+   "r": 0.592,
+   "margin": 0.032
+  },
+  {
+   "start": 143.78,
+   "end": 151.77,
+   "key": "C major",
+   "r": 0.708,
+   "margin": 0.005
+  },
+  {
+   "start": 147.77,
+   "end": 155.76,
+   "key": "E minor",
+   "r": 0.634,
+   "margin": 0.141
+  },
+  {
+   "start": 151.77,
+   "end": 159.75,
+   "key": "C major",
+   "r": 0.848,
+   "margin": 0.049
+  },
+  {
+   "start": 155.76,
+   "end": 163.75,
+   "key": "A minor",
+   "r": 0.863,
+   "margin": 0.209
+  },
+  {
+   "start": 159.75,
+   "end": 167.74,
+   "key": "G major",
+   "r": 0.831,
+   "margin": 0.089
+  },
+  {
+   "start": 163.75,
+   "end": 171.73,
+   "key": "E minor",
+   "r": 0.814,
+   "margin": 0.08
+  },
+  {
+   "start": 167.74,
+   "end": 175.73,
+   "key": "E minor",
+   "r": 0.757,
+   "margin": 0.26
+  },
+  {
+   "start": 171.73,
+   "end": 179.72,
+   "key": "C major",
+   "r": 0.626,
+   "margin": 0.152
+  },
+  {
+   "start": 175.73,
+   "end": 183.72,
+   "key": "C major",
+   "r": 0.509,
+   "margin": 0.147
+  },
+  {
+   "start": 179.72,
+   "end": 187.71,
+   "key": "C major",
+   "r": 0.593,
+   "margin": 0.119
+  },
+  {
+   "start": 183.72,
+   "end": 191.7,
+   "key": "C major",
+   "r": 0.573,
+   "margin": 0.014
+  },
+  {
+   "start": 187.71,
+   "end": 195.7,
+   "key": "E minor",
+   "r": 0.551,
+   "margin": 0.228
+  },
+  {
+   "start": 191.7,
+   "end": 199.69,
+   "key": "C major",
+   "r": 0.593,
+   "margin": 0.2
+  },
+  {
+   "start": 195.7,
+   "end": 203.69,
+   "key": "D minor",
+   "r": 0.518,
+   "margin": 0.075
+  }
+ ]
+}
