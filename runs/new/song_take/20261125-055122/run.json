@@ -1,0 +1,166 @@
+{
+  "run_id": "new/song_take/20261125-055122",
+  "box": "new",
+  "section": "song_take",
+  "kind": "batch",
+  "seeds": [
+    1584177183,
+    790698045
+  ],
+  "config": "config/song.toml",
+  "config_sha256": "57a556133a4c204fb4d3af0476313bea20bb97825d735573393f501d48b7a3a6",
+  "dry_run": false,
+  "env": [],
+  "guard": "more-takes request mt-20261125-055118 from takes.json",
+  "fulfills": "mt-20261125-055118",
+  "src_take": null,
+  "reference_take": null,
+  "generator": "yue2",
+  "model_label": "YuE2-3B",
+  "command": [
+    "scripts/gen.py",
+    "run",
+    "new",
+    "song_take",
+    "--more"
+  ],
+  "created_at": "2026-11-25T05:51:22.261-05:00",
+  "worker_started_at": "2026-11-25T05:51:25.263-05:00",
+  "worker_ended_at": "2026-11-25T05:52:53.128-05:00",
+  "worker_exit_code": 0,
+  "status": "ok",
+  "error": null,
+  "wall_s": 87.86,
+  "generate_s": 83.09,
+  "energy_worker": {
+    "window": [
+      "2026-11-25T05:51:25.263-05:00",
+      "2026-11-25T05:52:53.128-05:00"
+    ],
+    "gpu_old": {
+      "energy_wh": 0.0,
+      "samples": 0,
+      "peak_power_w": null,
+      "peak_mem_mib": null,
+      "peak_util_pct": null
+    },
+    "gpu_new": {
+      "energy_wh": 7.642,
+      "samples": 88,
+      "peak_power_w": 487.2,
+      "peak_mem_mib": 9969.0,
+      "peak_util_pct": 100.0
+    },
+    "ups": {
+      "energy_wh": 11.249,
+      "samples": 86,
+      "failed_samples": 1,
+      "peak_power_w": 738.0,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  },
+  "energy_generate": {
+    "window": [
+      "2026-11-25T05:51:29.410-05:00",
+      "2026-11-25T05:52:52.502-05:00"
+    ],
+    "gpu_old": {
+      "energy_wh": 0.0,
+      "samples": 0,
+      "peak_power_w": null,
+      "peak_mem_mib": null,
+      "peak_util_pct": null
+    },
+    "gpu_new": {
+      "energy_wh": 7.621,
+      "samples": 83,
+      "peak_power_w": 487.2,
+      "peak_mem_mib": 9969.0,
+      "peak_util_pct": 100.0
+    },
+    "ups": {
+      "energy_wh": 11.073,
+      "samples": 81,
+      "failed_samples": 1,
+      "peak_power_w": 738.0,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  },
+  "takes": [
+    {
+      "n": 1,
+      "seed": 1584177183,
+      "file": "take-1_seed-1584177183.flac",
+      "artifacts": "take-1_seed-1584177183",
+      "status": "complete",
+      "truncated": {
+        "abc": false,
+        "semantic": false
+      },
+      "audio_seconds": 162.92,
+      "sample_rate": 48000,
+      "e2e_s": 46.93,
+      "score": {
+        "key": "F",
+        "keys": [
+          "F"
+        ],
+        "tempo": "1/4=145",
+        "meter": "4/4",
+        "chord_count": 105,
+        "chords": [
+          "C",
+          "F#7",
+          "F",
+          "Fm/Ab",
+          "Gm7",
+          "C7",
+          "Bb"
+        ]
+      }
+    },
+    {
+      "n": 2,
+      "seed": 790698045,
+      "file": "take-2_seed-790698045.flac",
+      "artifacts": "take-2_seed-790698045",
+      "status": "complete",
+      "truncated": {
+        "abc": false,
+        "semantic": false
+      },
+      "audio_seconds": 122.04,
+      "sample_rate": 48000,
+      "e2e_s": 36.13,
+      "score": {
+        "key": "F",
+        "keys": [
+          "F"
+        ],
+        "tempo": "1/4=105",
+        "meter": "2/4",
+        "chord_count": 128,
+        "chords": [
+          "F",
+          "D7",
+          "Gm7",
+          "C7",
+          "F6",
+          "Gm",
+          "Dm7",
+          "Bb7",
+          "G7",
+          "G7/B",
+          "C",
+          "A7",
+          "Dm"
+        ]
+      }
+    }
+  ],
+  "finished_at": "2026-11-25T05:52:56.346-05:00"
+}

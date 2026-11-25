@@ -1,0 +1,105 @@
+{
+  "status": "complete",
+  "identity": "19beb5873c78e4802377348456c71c993b34e75c2193543257968a8f5e973be9",
+  "truncated": {
+    "abc": false,
+    "semantic": false
+  },
+  "sample_rate": 48000,
+  "audio_seconds": 162.91866666666667,
+  "weights": {
+    "mot": {
+      "files": {
+        "model.safetensors": {
+          "sha256": "1d55c42c1a9875c34f5d736e15078449992b044e807ce2a138e6cf289a1e59e9",
+          "bytes": 7261441640
+        }
+      },
+      "config_sha256": "ad3477bbef890bf98ae196c1e4b44779494a6231c4ab66f32708eabadf265329"
+    },
+    "vae": {
+      "files": {
+        "model.safetensors": {
+          "sha256": "807ce9d5149fa27c5ad3e6582058469852e908f6c5acc8c8aa338e7ab7751346",
+          "bytes": 530512720
+        }
+      },
+      "config_sha256": "f0191bb9694009956de44e0c361a6f1334760be4c8f848e599bde242a54a0970"
+    }
+  },
+  "timing": {
+    "abc": {
+      "seconds": 10.917922554071993,
+      "prefill_seconds": 0.21217755996622145,
+      "ttft_seconds": 0.2788992749992758,
+      "output_tokens": 1978,
+      "content_tokens": 1977,
+      "output_tps": 181.1699973327139,
+      "prefix_tokens": 422,
+      "cfg_branches": 1,
+      "execution": "cuda_graph",
+      "attention": "flash"
+    },
+    "semantic": {
+      "seconds": 22.734279026044533,
+      "prefill_seconds": 0.08698373707011342,
+      "ttft_seconds": 0.08771877200342715,
+      "output_tokens": 4074,
+      "content_tokens": 4073,
+      "output_tps": 179.2007565022317,
+      "prefix_tokens": 2401,
+      "cfg_branches": 1,
+      "execution": "cuda_graph",
+      "attention": "flash"
+    },
+    "nar_seconds": 8.690034496132284,
+    "vae_seconds": 2.6607281640172005,
+    "load": {
+      "resolve_and_integrity_seconds": 3.3320958940312266,
+      "mot_load_seconds": 0.1686259601265192
+    },
+    "e2e_seconds": 46.679766681976616
+  },
+  "artifacts": {
+    "abc_tokens.npy": {
+      "sha256": "16310d86d692741888eb51298c7f715bd0ba79ccc9038ffd9ebf65edbfe38952",
+      "bytes": 8036
+    },
+    "audio.flac": {
+      "sha256": "4af18f2e0ef992129bf5e395cae5b76e99a21359ebd4d4e66289694de50285aa",
+      "bytes": 32844176
+    },
+    "config.json": {
+      "sha256": "8466a59100d2c81c969db2482ac7662e9f9f496567efce9d7cb795ea71677ba1",
+      "bytes": 1078
+    },
+    "latent.npy": {
+      "sha256": "e0eb4e172a75c47461bf50fa5dd033c7195b983f7e24df616dd95281e883f11a",
+      "bytes": 1042816
+    },
+    "plan.json": {
+      "sha256": "7f22b1220a6a6bd3e73cd91bd5f89bd10a70992701a1c3029fc7c557624a4f77",
+      "bytes": 42166
+    },
+    "plan_manifest.json": {
+      "sha256": "f463b8b0a4c488e491c0a012ab5ab5148dc3fde8c666a91a959e37be92707522",
+      "bytes": 341
+    },
+    "prefix.npy": {
+      "sha256": "2b746247dc4194b84197490edfa8cd47920240b95c6f30ce460ad5b503dc296b",
+      "bytes": 9732
+    },
+    "request.json": {
+      "sha256": "eccddb734487f6664b5ce955ddd36b38a568aef1fd2bf2729b3c42c9885ee98c",
+      "bytes": 1646
+    },
+    "score.abc": {
+      "sha256": "eb7eaef31f27624a19ea995fccb54b5d759d89f8b26b2ed6e0428a1830efec10",
+      "bytes": 2513
+    },
+    "semantic.npy": {
+      "sha256": "4fb3fa3a9f5fab682950a95c72bc2ca8ca8873d5e55c12e11c5ba4261d3402b0",
+      "bytes": 16420
+    }
+  }
+}

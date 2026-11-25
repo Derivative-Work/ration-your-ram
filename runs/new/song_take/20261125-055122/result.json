@@ -1,0 +1,123 @@
+{
+  "status": "ok",
+  "generator": "yue2",
+  "box": "new",
+  "section": "song_take",
+  "started_at": "2026-11-25T05:51:25.294-05:00",
+  "pid": 28320,
+  "seeds": [
+    1584177183,
+    790698045
+  ],
+  "request": {
+    "style": "English, 1940s home-front jingle, bright swing tempo, small swing band, brass fanfares, clarinet, walking upright bass, crisp snappy snare, stride piano, one female lead vocal in 1940s radio style, cheerful wartime public service message, 132 BPM, F# major, 4/4 time",
+    "lyrics": "[Verse 1]\nThe foundries work the whole night through, the fabs have gone to war,\nThey're stacking memory to the sky for servers by the score.\nSo Mother's patching up the case and Father's dusting fans,\nWe'll all make do with what we've got \u2014 it's part of someone's plans.\n\n[Chorus]\nRation your RAM, darling, ration your RAM,\nClose all your tabs like a good citizen can.\nThe server needs it more than you \u2014\nWho's it serving? No one knew \u2014\nSo ration your RAM, darling, ration your RAM.\n\n[Verse 2]\nMy card was sold with four whole gigs, a promise on the box,\nBut half a gig ran slow as tar \u2014 I learned to count my blocks.\nMy CPU's twelve winters old, it's never asked for more,\nIt hums along on DDR3 like it's 1944.\n\n[Bridge]\nNow I've a cellar full of chips, I stocked it 'fore the rush,\nThirty-two gigs on the card alone \u2014 I keep it hush-hush.\nIt's worth more now than what I paid, just sitting in the case,\nSo I'm singing you this rationing song from a well-stocked place.\n\n[Final Chorus]\nRation your RAM, darling, ration your RAM,\nI've got plenty, but I'm doing the best that I can.\nThe server needs it more than you,\nAnd my machine is helping too \u2014\nSo ration your RAM, darling, ration your RAM.",
+    "cot": "full"
+  },
+  "source_lyrics": "[Verse 1]\nThe foundries work the whole night through, the fabs have gone to war,\nThey're stacking memory to the sky for servers by the score.\nSo Mother's patching up the case and Father's dusting fans,\nWe'll all make do with what we've got \u2014 it's part of someone's plans.\n\n[Chorus]\nRation your RAM, darling, ration your RAM,\nClose all your tabs like a good citizen can.\nThe server needs it more than you \u2014\nWho's it serving? No one knew \u2014\nSo ration your RAM, darling, ration your RAM.\n\n[Verse 2 \u2014 the old card]\nMy card was sold with four whole gigs, a promise on the box,\nBut half a gig ran slow as tar \u2014 I learned to count my blocks.\nMy CPU's twelve winters old, it's never asked for more,\nIt hums along on DDR3 like it's 1944.\n\n[Bridge \u2014 the lucky neighbor]\nNow I've a cellar full of chips, I stocked it 'fore the rush,\nThirty-two gigs on the card alone \u2014 I keep it hush-hush.\nIt's worth more now than what I paid, just sitting in the case,\nSo I'm singing you this rationing song from a well-stocked place.\n\n[Final Chorus]\nRation your RAM, darling, ration your RAM,\nI've got plenty, but I'm doing the best that I can.\nThe server needs it more than you,\nAnd my machine is helping too \u2014\nSo ration your RAM, darling, ration your RAM.",
+  "param_overrides": null,
+  "model": "m-a-p/YuE2-3B",
+  "model_revision": "8f24312f187763b9854adeec87e437e2b03bbff1",
+  "vae": "m-a-p/YuE2-Vae",
+  "vae_revision": "152733a19ad43aa67e367f9b5503ef8075bb5126",
+  "not_used": {
+    "duration": 145.45,
+    "why": "YuE2 has no duration, reference-audio or repaint input"
+  },
+  "runtime": {
+    "dit_model": "YuE2-3B @ 8f24312"
+  },
+  "versions": {
+    "python": "3.12.15",
+    "hostname": "antiai-aiclub",
+    "yue_code": "/home/antiai-aiclub/Code/YuE",
+    "yue_commit": "1116bea76032bee5668e5f097294d082fa0b84f0",
+    "torch": "2.10.0+cu128",
+    "cuda": "12.8",
+    "yue2": "0.1.6",
+    "gpu": "NVIDIA GeForce RTX 5090"
+  },
+  "load_s": 3.33,
+  "load_timing": {
+    "resolve_and_integrity_seconds": 3.3320958940312266,
+    "mot_load_seconds": 0.1686259601265192
+  },
+  "generate_started_at": "2026-11-25T05:51:29.410-05:00",
+  "takes": [
+    {
+      "n": 1,
+      "seed": 1584177183,
+      "file": "take-1_seed-1584177183.flac",
+      "artifacts": "take-1_seed-1584177183",
+      "status": "complete",
+      "truncated": {
+        "abc": false,
+        "semantic": false
+      },
+      "audio_seconds": 162.92,
+      "sample_rate": 48000,
+      "e2e_s": 46.93,
+      "score": {
+        "key": "F",
+        "keys": [
+          "F"
+        ],
+        "tempo": "1/4=145",
+        "meter": "4/4",
+        "chord_count": 105,
+        "chords": [
+          "C",
+          "F#7",
+          "F",
+          "Fm/Ab",
+          "Gm7",
+          "C7",
+          "Bb"
+        ]
+      }
+    },
+    {
+      "n": 2,
+      "seed": 790698045,
+      "file": "take-2_seed-790698045.flac",
+      "artifacts": "take-2_seed-790698045",
+      "status": "complete",
+      "truncated": {
+        "abc": false,
+        "semantic": false
+      },
+      "audio_seconds": 122.04,
+      "sample_rate": 48000,
+      "e2e_s": 36.13,
+      "score": {
+        "key": "F",
+        "keys": [
+          "F"
+        ],
+        "tempo": "1/4=105",
+        "meter": "2/4",
+        "chord_count": 128,
+        "chords": [
+          "F",
+          "D7",
+          "Gm7",
+          "C7",
+          "F6",
+          "Gm",
+          "Dm7",
+          "Bb7",
+          "G7",
+          "G7/B",
+          "C",
+          "A7",
+          "Dm"
+        ]
+      }
+    }
+  ],
+  "generate_ended_at": "2026-11-25T05:52:52.502-05:00",
+  "generate_s": 83.09,
+  "max_memory_allocated_mib": 8571.6,
+  "max_memory_reserved_mib": 9314.0,
+  "ended_at": "2026-11-25T05:52:52.502-05:00"
+}

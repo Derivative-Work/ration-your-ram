@@ -106,7 +106,13 @@
         "new/song_take/20261105-213007/take-1_seed-742330209.flac": "questionable chord structure",
         "new/song_take/20261105-213007/take-2_seed-1230095366.flac": "track itself stutters"
       },
-      "more_takes": null,
+      "more_takes": {
+        "id": "mt-20261125-055118",
+        "count": 2,
+        "generator": "yue2",
+        "note": "",
+        "requested_at": "2026-11-25T05:51:18-05:00"
+      },
       "repaints": []
     }
   },
@@ -632,7 +638,15 @@
       "action": "reject",
       "section": "song_take",
       "take": "new/song_take/20261105-213007/take-2_seed-1230095366.flac"
+    },
+    {
+      "at": "2026-11-25T05:51:18-05:00",
+      "action": "more_takes",
+      "section": "song_take",
+      "count": "2",
+      "generator": "yue2",
+      "note": ""
     }
   ],
-  "updated_at": "2026-11-05T21:35:25-05:00"
+  "updated_at": "2026-11-25T05:51:18-05:00"
 }
