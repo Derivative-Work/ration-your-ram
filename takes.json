@@ -116,14 +116,15 @@
       "repaints": []
     },
     "song": {
-      "chosen": null,
+      "chosen": "new/song/20261125-132337-render/take-4_seed-963161922.flac",
       "rejected": [],
       "notes": {},
       "more_takes": null,
       "repaints": [],
       "scores": {
         "approved": [
-          "new/song/20261125-101103/score-1_seed-435847401"
+          "new/song/20261125-101103/score-1_seed-435847401",
+          "new/song/20261125-135443-edit/score-1_seed-435847401"
         ],
         "rejected": [
           "new/song/20261125-101103/score-2_seed-1964580752",
@@ -692,7 +693,19 @@
       "action": "approve_score",
       "section": "song",
       "score": "new/song/20261125-101103/score-1_seed-435847401"
+    },
+    {
+      "at": "2026-11-25T14:44:21-05:00",
+      "action": "approve_score",
+      "section": "song",
+      "score": "new/song/20261125-135443-edit/score-1_seed-435847401"
+    },
+    {
+      "at": "2026-11-25T14:44:48-05:00",
+      "action": "choose",
+      "section": "song",
+      "take": "new/song/20261125-132337-render/take-4_seed-963161922.flac"
     }
   ],
-  "updated_at": "2026-11-25T13:22:00-05:00"
+  "updated_at": "2026-11-25T14:44:48-05:00"
 }
