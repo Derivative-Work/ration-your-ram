@@ -1,0 +1,252 @@
+{
+  "run_id": "new/song/20261125-101103",
+  "box": "new",
+  "section": "song",
+  "kind": "scores",
+  "seeds": [
+    435847401,
+    1964580752,
+    503888428,
+    1919146510
+  ],
+  "config": "config/song.toml",
+  "config_sha256": "da47e84963ee0077eab14c416ff9ed77dd44270dc1c44d415cb5dc417ee6e1e4",
+  "dry_run": false,
+  "env": [],
+  "guard": "first batch",
+  "fulfills": null,
+  "src_take": null,
+  "reference_take": null,
+  "generator": "yue2",
+  "src_score": null,
+  "model_label": "YuE2-3B",
+  "command": [
+    "scripts/gen.py",
+    "run",
+    "new",
+    "song",
+    "--generator",
+    "yue2"
+  ],
+  "created_at": "2026-11-25T10:11:03.393-05:00",
+  "worker_started_at": "2026-11-25T10:11:06.396-05:00",
+  "worker_ended_at": "2026-11-25T10:12:35.066-05:00",
+  "worker_exit_code": 0,
+  "status": "ok",
+  "error": null,
+  "wall_s": 88.67,
+  "generate_s": 83.35,
+  "energy_worker": {
+    "window": [
+      "2026-11-25T10:11:06.396-05:00",
+      "2026-11-25T10:12:35.066-05:00"
+    ],
+    "gpu_old": {
+      "energy_wh": 0.0,
+      "samples": 0,
+      "peak_power_w": null,
+      "peak_mem_mib": null,
+      "peak_util_pct": null
+    },
+    "gpu_new": {
+      "energy_wh": 6.827,
+      "samples": 89,
+      "peak_power_w": 327.42,
+      "peak_mem_mib": 8641.0,
+      "peak_util_pct": 98.0
+    },
+    "ups": {
+      "energy_wh": 10.071,
+      "samples": 86,
+      "failed_samples": 2,
+      "peak_power_w": 468.0,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  },
+  "energy_generate": {
+    "window": [
+      "2026-11-25T10:11:11.140-05:00",
+      "2026-11-25T10:12:34.493-05:00"
+    ],
+    "gpu_old": {
+      "energy_wh": 0.0,
+      "samples": 0,
+      "peak_power_w": null,
+      "peak_mem_mib": null,
+      "peak_util_pct": null
+    },
+    "gpu_new": {
+      "energy_wh": 6.806,
+      "samples": 84,
+      "peak_power_w": 327.42,
+      "peak_mem_mib": 8641.0,
+      "peak_util_pct": 98.0
+    },
+    "ups": {
+      "energy_wh": 9.869,
+      "samples": 81,
+      "failed_samples": 2,
+      "peak_power_w": 468.0,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  },
+  "takes": [],
+  "scores": [
+    {
+      "n": 1,
+      "seed": 435847401,
+      "dir": "score-1_seed-435847401",
+      "plan_s": 18.48,
+      "truncated": false,
+      "abc_tokens": 2942,
+      "score": {
+        "key": "C",
+        "keys": [
+          "C"
+        ],
+        "tempo": "1/4=102",
+        "meter": "2/4",
+        "chord_count": 227,
+        "chords": [
+          "F",
+          "C",
+          "Dm7",
+          "F6",
+          "F#m7b5",
+          "G",
+          "E7",
+          "Am",
+          "Gm7",
+          "C7",
+          "Fm",
+          "Cmaj7/B",
+          "A7",
+          "Dm",
+          "Gm"
+        ]
+      },
+      "nominal_seconds": 255.29,
+      "measures": 217,
+      "preview": "score-1_seed-435847401/preview.flac",
+      "preview_info": {
+        "preview": "/home/antiai-aiclub/Projects/ration-your-ram/runs/new/song/20261125-101103/score-1_seed-435847401/preview.flac",
+        "seconds": 256.29,
+        "bpm": 102,
+        "vocal_notes": 526,
+        "ins_notes": 160,
+        "chords": 227
+      }
+    },
+    {
+      "n": 2,
+      "seed": 1964580752,
+      "dir": "score-2_seed-1964580752",
+      "plan_s": 22.06,
+      "truncated": false,
+      "abc_tokens": 4000,
+      "score": {
+        "key": "C",
+        "keys": [
+          "C"
+        ],
+        "tempo": "1/4=133",
+        "meter": "2/4",
+        "chord_count": 292,
+        "chords": [
+          "C",
+          "Dm7",
+          "G7",
+          "F",
+          "G",
+          "Dm"
+        ]
+      },
+      "nominal_seconds": 265.26,
+      "measures": 294,
+      "preview": "score-2_seed-1964580752/preview.flac",
+      "preview_info": {
+        "preview": "/home/antiai-aiclub/Projects/ration-your-ram/runs/new/song/20261125-101103/score-2_seed-1964580752/preview.flac",
+        "seconds": 266.26,
+        "bpm": 133,
+        "vocal_notes": 571,
+        "ins_notes": 242,
+        "chords": 292
+      }
+    },
+    {
+      "n": 3,
+      "seed": 503888428,
+      "dir": "score-3_seed-503888428",
+      "plan_s": 18.1,
+      "truncated": false,
+      "abc_tokens": 3299,
+      "score": {
+        "key": "F",
+        "keys": [
+          "F"
+        ],
+        "tempo": "1/4=106",
+        "meter": "2/4",
+        "chord_count": 240,
+        "chords": [
+          "C",
+          "F",
+          "D7",
+          "Gm7",
+          "C7",
+          "G#dim7",
+          "Bb"
+        ]
+      },
+      "nominal_seconds": 223.02,
+      "measures": 197,
+      "preview": "score-3_seed-503888428/preview.flac",
+      "preview_info": {
+        "preview": "/home/antiai-aiclub/Projects/ration-your-ram/runs/new/song/20261125-101103/score-3_seed-503888428/preview.flac",
+        "seconds": 224.02,
+        "bpm": 106,
+        "vocal_notes": 498,
+        "ins_notes": 212,
+        "chords": 240
+      }
+    },
+    {
+      "n": 4,
+      "seed": 1919146510,
+      "dir": "score-4_seed-1919146510",
+      "plan_s": 19.93,
+      "truncated": false,
+      "abc_tokens": 3618,
+      "score": {
+        "key": "Bb",
+        "keys": [
+          "Bb"
+        ],
+        "tempo": "1/4=130",
+        "meter": "4/4",
+        "chord_count": 173,
+        "chords": [
+          "Bb",
+          "F",
+          "Eb"
+        ]
+      },
+      "nominal_seconds": 323.08,
+      "measures": 175,
+      "preview": "score-4_seed-1919146510/preview.flac",
+      "preview_info": {
+        "preview": "/home/antiai-aiclub/Projects/ration-your-ram/runs/new/song/20261125-101103/score-4_seed-1919146510/preview.flac",
+        "seconds": 324.08,
+        "bpm": 130,
+        "vocal_notes": 554,
+        "ins_notes": 302,
+        "chords": 173
+      }
+    }
+  ],
+  "finished_at": "2026-11-25T10:12:38.485-05:00"
+}
