@@ -1,0 +1,28 @@
+{
+  "kept_bars": 194,
+  "voices": {
+    "Vocal": {
+      "notes_parent": 495,
+      "notes_edit": 495,
+      "identical": 495,
+      "differences": [],
+      "chords_parent": 203,
+      "chords_edit": 203,
+      "chords_identical": true,
+      "ok": true
+    },
+    "Ins": {
+      "notes_parent": 139,
+      "notes_edit": 139,
+      "identical": 139,
+      "differences": [],
+      "chords_parent": 0,
+      "chords_edit": 0,
+      "chords_identical": true,
+      "ok": true
+    }
+  },
+  "end_quarters": "388",
+  "nominal_seconds": 228.24,
+  "ok": true
+}

@@ -58,7 +58,11 @@ def main():
     rc = 0
     for rd in map(Path, args.runs):
         run = json.loads((rd / "run.json").read_text())
-        ref = section_text(rd / "config.toml", run["section"])
+        res = json.loads((rd / "result.json").read_text()) if (rd / "result.json").exists() else {}
+        if (res.get("request") or {}).get("lyrics"):   # YuE2: the lyrics this run was actually given
+            ref = " ".join(l for l in res["request"]["lyrics"].splitlines() if l.strip() and not l.strip().startswith("["))
+        else:
+            ref = section_text(rd / "config.toml", run["section"])
         for t in run.get("takes", []):
             out = rd / f"whisper_{Path(t['file']).stem}.json"
             if out.exists():

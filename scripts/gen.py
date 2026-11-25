@@ -560,6 +560,11 @@ def cmd_render(args):
     if not 1 <= n <= 8:
         raise SystemExit("render count must be 1-8")
     seeds = [secrets.randbelow(2**31 - 1) + 1 for _ in range(n)]
+    if args.seeds:   # e.g. a chosen take's seed first, to stay close to it
+        if not args.user_approved:
+            raise SystemExit("render --seeds needs --user-approved")
+        fixed = [int(x) for x in args.seeds.split(",")]
+        seeds = (fixed + seeds)[:max(n, len(fixed))]
     extra = ["--stage", "audio", "--score", str(sdir.resolve())]
     guard = (f"render request {rq['id']} from takes.json: {rq.get('note', '')}".rstrip(": ") if rq["id"]
              else f"render of approved score, {rq['note']}")
@@ -642,6 +647,7 @@ def main():
     rn.add_argument("--score", help="instead of a request: an approved score id, with --user-approved")
     rn.add_argument("--count", type=int, default=4)
     rn.add_argument("--user-approved", metavar="QUOTE")
+    rn.add_argument("--seeds", help="seeds to use first (rest random), e.g. a chosen take's; needs --user-approved")
     rn.add_argument("--dry-run", action="store_true")
     rn.set_defaults(env=[], generator="yue2")
     s = sub.add_parser("status")

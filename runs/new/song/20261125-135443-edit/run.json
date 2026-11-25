@@ -1,0 +1,76 @@
+{
+  "run_id": "new/song/20261125-135443-edit",
+  "box": "new",
+  "section": "song",
+  "kind": "score-edit",
+  "generator": "yue2",
+  "model_label": "YuE2-3B",
+  "status": "ok",
+  "guard": "score edit, user asked: ensure that the output has exactly one voice (no harmony...), and remove the spoken parts...; intro: Keep the fanfare as a bed; ending: Trimmed tag bed, then stop",
+  "scores": [
+    {
+      "n": 1,
+      "seed": 435847401,
+      "dir": "score-1_seed-435847401",
+      "score": {
+        "key": "C",
+        "keys": [
+          "C"
+        ],
+        "tempo": "1/4=102",
+        "meter": "2/4",
+        "chord_count": 183,
+        "chords": [
+          "F",
+          "C",
+          "Dm7",
+          "F6",
+          "F#m7b5",
+          "G",
+          "E7",
+          "Am",
+          "Gm7",
+          "C7",
+          "Fm",
+          "Cmaj7/B",
+          "A7",
+          "Dm",
+          "Gm"
+        ]
+      },
+      "truncated": false,
+      "nominal_seconds": 205.88,
+      "measures": 175,
+      "preview": "score-1_seed-435847401/preview.flac",
+      "preview_info": {
+        "preview": "/home/antiai-aiclub/Projects/ration-your-ram/runs/new/song/20261125-135443-edit/score-1_seed-435847401/preview.flac",
+        "seconds": 206.88,
+        "bpm": 102,
+        "vocal_notes": 495,
+        "ins_notes": 77,
+        "chords": 183
+      },
+      "parent": "new/song/20261125-101103/score-1_seed-435847401",
+      "edit_note": "Score 1 without its spoken parts and outro: intro fanfare kept as a bed (bars 0-9), all sung bars unchanged (10-158), the tag's instrumental bed kept to its first resolution on C (bars 159-174, 18.8 s), the rest of the bed and the 'la la' outro dropped (bars 175-216). Lyrics: the sung sections only. Style: one solo voice, no harmonies, no spoken words."
+    }
+  ],
+  "takes": [],
+  "src_score": "new/song/20261125-101103/score-1_seed-435847401",
+  "created_at": "2026-11-25T13:54:43-05:00",
+  "command": [
+    "/home/antiai-aiclub/Projects/ration-your-ram/scripts/score_edit.py",
+    "--parent",
+    "new/song/20261125-101103/score-1_seed-435847401",
+    "--keep-bars",
+    "175",
+    "--sections",
+    "verse1,chorus,verse2,verse3,verse3b,bridge,verse4a,final_chorus",
+    "--style-replace",
+    "one female lead vocal in 1940s radio style, spoken newsreel announcer,=>one solo female vocal in 1940s radio style, a single voice with no backing vocals and no harmonies, no spoken words,",
+    "--user",
+    "ensure that the output has exactly one voice (no harmony...), and remove the spoken parts...; intro: Keep the fanfare as a bed; ending: Trimmed tag bed, then stop",
+    "--note",
+    "Score 1 without its spoken parts and outro: intro fanfare kept as a bed (bars 0-9), all sung bars unchanged (10-158), the tag's instrumental bed kept to its first resolution on C (bars 159-174, 18.8 s), the rest of the bed and the 'la la' outro dropped (bars 175-216). Lyrics: the sung sections only. Style: one solo voice, no harmonies, no spoken words."
+  ],
+  "gpu": "none (text edit, CPU parser and synth)"
+}
