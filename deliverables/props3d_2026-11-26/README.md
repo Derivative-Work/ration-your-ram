@@ -8,6 +8,18 @@ Made in Blender by `scripts/props3d.py` (rerun it to regenerate). Each STL is on
 prints flat, top face up, with no supports. `preview.png` and `preview_connectors.png` render these exact solids,
 coloured by height the way the filament changes will colour them.
 
+## No supports
+
+Every build checks each STL for faces above the bed that face down more steeply than 45° (`models.json`,
+`overhangs_over_45deg`):
+
+- **The three sticks and the M.2: none.** Each label sits on a black backing exactly its own size, at chip height,
+  so it never bridges the gap between two chips. Seen from above, the label covers the backing; from the side it
+  reads as one long chip under the sticker.
+- **The 2.5" SSD: only the tops of the four side screw holes** (36.9 mm² in all, 4.1–4.5 mm up), which print fine
+  as 3 mm holes. The four holes underneath end in 53° cones, so they have no flat ceiling. There is no SATA
+  connector: its recess needed support.
+
 ## Slicing
 
 - **Layer height 0.2 mm, first layer included.** The colour bands are whole multiples of 0.2 mm.
@@ -36,8 +48,7 @@ coloured by height the way the filament changes will colour them.
   - DIMMs 133.35 mm long; DDR3 30.0 mm tall, DDR4 and DDR5 31.25 mm.
   - DDR4 has its slightly bowed contact edge.
   - M.2 is 22 × 80 mm with the M key and the screw half-hole.
-  - The 2.5" SSD is 100 × 69.85 × 7 mm, with the SATA power and data blades in a recess and M3 holes on the sides
-    and underneath.
+  - The 2.5" SSD is 100 × 69.85 × 7 mm, with M3 holes on the sides and underneath (no SATA connector).
 - **Approximate, for looks:**
   - The key-notch positions: DDR3's at 54.675 mm from the pin-1 end is close; DDR4's and DDR5's are approximations.
   - The contact pitch, coarsened to print (1.27 mm on the DIMMs, 1.0 mm on the M.2).

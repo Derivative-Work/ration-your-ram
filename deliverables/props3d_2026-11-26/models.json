@@ -4,7 +4,7 @@
  "models": {
   "ddr3_dimm": {
    "stl": "ddr3_dimm.stl",
-   "triangles": 4960,
+   "triangles": 4940,
    "non_manifold_edges": 0,
    "size_mm": [
     133.35,
@@ -12,6 +12,12 @@
     2.6
    ],
    "min_z": 0.0,
+   "overhangs_over_45deg": {
+    "faces": 0,
+    "area_mm2": 0,
+    "z_mm": [],
+    "where": []
+   },
    "top_z": 2.6,
    "dims_mm": {
     "length": 133.35,
@@ -48,7 +54,7 @@
   },
   "ddr4_dimm": {
    "stl": "ddr4_dimm.stl",
-   "triangles": 3808,
+   "triangles": 3796,
    "non_manifold_edges": 0,
    "size_mm": [
     133.35,
@@ -56,6 +62,12 @@
     2.6
    ],
    "min_z": 0.0,
+   "overhangs_over_45deg": {
+    "faces": 0,
+    "area_mm2": 0,
+    "z_mm": [],
+    "where": []
+   },
    "top_z": 2.6,
    "dims_mm": {
     "length": 133.35,
@@ -92,7 +104,7 @@
   },
   "ddr5_dimm": {
    "stl": "ddr5_dimm.stl",
-   "triangles": 4630,
+   "triangles": 4610,
    "non_manifold_edges": 0,
    "size_mm": [
     133.35,
@@ -100,6 +112,12 @@
     2.6
    ],
    "min_z": 0.0,
+   "overhangs_over_45deg": {
+    "faces": 0,
+    "area_mm2": 0,
+    "z_mm": [],
+    "where": []
+   },
    "top_z": 2.6,
    "dims_mm": {
     "length": 133.35,
@@ -136,7 +154,7 @@
   },
   "nvme_m2_2280": {
    "stl": "nvme_m2_2280.stl",
-   "triangles": 1466,
+   "triangles": 1448,
    "non_manifold_edges": 0,
    "size_mm": [
     22.0,
@@ -144,6 +162,12 @@
     2.2
    ],
    "min_z": 0.0,
+   "overhangs_over_45deg": {
+    "faces": 0,
+    "area_mm2": 0,
+    "z_mm": [],
+    "where": []
+   },
    "top_z": 2.2,
    "dims_mm": {
     "width": 22.0,
@@ -180,7 +204,7 @@
   },
   "ssd_2_5in": {
    "stl": "ssd_2_5in.stl",
-   "triangles": 6254,
+   "triangles": 6398,
    "non_manifold_edges": 0,
    "size_mm": [
     69.85,
@@ -188,6 +212,78 @@
     7.4
    ],
    "min_z": 0.0,
+   "overhangs_over_45deg": {
+    "faces": 32,
+    "area_mm2": 36.9,
+    "z_mm": [
+     4.06,
+     4.25,
+     4.39,
+     4.47
+    ],
+    "where": [
+     [
+      2.0,
+      13.1,
+      4.2
+     ],
+     [
+      2.0,
+      13.3,
+      4.3
+     ],
+     [
+      2.0,
+      14.7,
+      4.3
+     ],
+     [
+      2.0,
+      14.9,
+      4.2
+     ],
+     [
+      2.0,
+      89.7,
+      4.2
+     ],
+     [
+      2.0,
+      89.9,
+      4.3
+     ],
+     [
+      2.0,
+      91.3,
+      4.3
+     ],
+     [
+      2.0,
+      91.5,
+      4.2
+     ],
+     [
+      2.8,
+      13.8,
+      4.5
+     ],
+     [
+      2.8,
+      14.2,
+      4.5
+     ],
+     [
+      2.8,
+      90.4,
+      4.5
+     ],
+     [
+      2.8,
+      90.8,
+      4.5
+     ]
+    ]
+   },
    "top_z": 7.4,
    "dims_mm": {
     "width": 69.85,

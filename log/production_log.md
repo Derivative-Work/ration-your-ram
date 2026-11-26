@@ -832,3 +832,17 @@ On the user's instruction to get it running at all (not an Act 1 decision). Brin
 - **Outlines are real**; contact pitch, chip layouts, the DDR4/DDR5 key positions and the SSD's hole positions are approximate, and the README says which. The text is generic ("DDR3", "NVMe", "SOLID STATE DRIVE"): no brands, no capacities.
 - **The previews** render the exported solids, coloured by height as the filament changes will colour them. The first versions rendered the parts before the SSD's cuts, and an empty material slot left them white; both are fixed.
 - STLs and PNGs are out of git (`.gitignore`) and listed in `MANIFEST.sha256`.
+
+## 89. 2026-11-26 — The 3D props made support-free
+
+- User: "Check for overhangs and things that might require supports -- this really shouldn't need them. It looks suspicious under the labels in particular, and get rid of the connector on the 2.5" SSD (the hole is fine and will print on my printer)".
+- **Checked on the STLs** (facets above the bed facing down more steeply than 45°), and the user was right:
+  - every label bridged the gaps between chips: z 2.18 on the sticks, 124–271 mm²; DDR5's label crossed the 26 mm gap over the power chip;
+  - the M.2's sticker bridged between its two NAND chips: z 1.78, 172 mm²;
+  - the SSD's connector recess and blades needed support: z 2.4–5.0, with the screw holes, 435 mm².
+- **Fixed** (`scripts/props3d.py`):
+  - Each DIMM label now spans two neighbouring chips (DDR5: the pair right of the power chip) and rests on a black backing its own size at chip height. The M.2's sticker rests on a backing too.
+  - The SSD's SATA connector is gone.
+  - The four holes underneath end in 53° cones instead of flat 3 mm ceilings.
+  - `overhangs()` runs on every build and goes into `models.json`. Faces under 0.01 mm² are skipped: the boolean leaves 48 zero-width slivers on the seam where each cone meets its hole, 0.03 mm² in all.
+- **Result:** the three sticks and the M.2 have no overhangs. The SSD keeps only the tops of its four side screw holes (36.9 mm², 4.1–4.5 mm up), which the user said print fine. 0 non-manifold edges throughout. The previous STLs, previews and `models.json` are in `archive/props3d_v1/`.

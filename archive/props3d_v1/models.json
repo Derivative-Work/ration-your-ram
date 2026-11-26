@@ -1,0 +1,216 @@
+{
+ "layer_height_mm": 0.2,
+ "units": "mm",
+ "models": {
+  "ddr3_dimm": {
+   "stl": "ddr3_dimm.stl",
+   "triangles": 4960,
+   "non_manifold_edges": 0,
+   "size_mm": [
+    133.35,
+    30.0,
+    2.6
+   ],
+   "min_z": 0.0,
+   "top_z": 2.6,
+   "dims_mm": {
+    "length": 133.35,
+    "height": 30.0,
+    "key_notch_from_left": 54.675
+   },
+   "colour_changes": [
+    {
+     "from_z_mm": 0.0,
+     "colour": "gray",
+     "what": "board"
+    },
+    {
+     "from_z_mm": 1.2,
+     "colour": "yellow",
+     "what": "contacts (and each chip's first layer)"
+    },
+    {
+     "from_z_mm": 1.4,
+     "colour": "black",
+     "what": "chips"
+    },
+    {
+     "from_z_mm": 2.2,
+     "colour": "white",
+     "what": "label"
+    },
+    {
+     "from_z_mm": 2.4,
+     "colour": "black",
+     "what": "label text"
+    }
+   ]
+  },
+  "ddr4_dimm": {
+   "stl": "ddr4_dimm.stl",
+   "triangles": 3808,
+   "non_manifold_edges": 0,
+   "size_mm": [
+    133.35,
+    31.7,
+    2.6
+   ],
+   "min_z": 0.0,
+   "top_z": 2.6,
+   "dims_mm": {
+    "length": 133.35,
+    "height": 31.25,
+    "key_notch_from_left": 66.0
+   },
+   "colour_changes": [
+    {
+     "from_z_mm": 0.0,
+     "colour": "gray",
+     "what": "board"
+    },
+    {
+     "from_z_mm": 1.2,
+     "colour": "yellow",
+     "what": "contacts (and each chip's first layer)"
+    },
+    {
+     "from_z_mm": 1.4,
+     "colour": "black",
+     "what": "chips"
+    },
+    {
+     "from_z_mm": 2.2,
+     "colour": "white",
+     "what": "label"
+    },
+    {
+     "from_z_mm": 2.4,
+     "colour": "black",
+     "what": "label text"
+    }
+   ]
+  },
+  "ddr5_dimm": {
+   "stl": "ddr5_dimm.stl",
+   "triangles": 4630,
+   "non_manifold_edges": 0,
+   "size_mm": [
+    133.35,
+    31.25,
+    2.6
+   ],
+   "min_z": 0.0,
+   "top_z": 2.6,
+   "dims_mm": {
+    "length": 133.35,
+    "height": 31.25,
+    "key_notch_from_left": 61.6
+   },
+   "colour_changes": [
+    {
+     "from_z_mm": 0.0,
+     "colour": "gray",
+     "what": "board"
+    },
+    {
+     "from_z_mm": 1.2,
+     "colour": "yellow",
+     "what": "contacts (and each chip's first layer)"
+    },
+    {
+     "from_z_mm": 1.4,
+     "colour": "black",
+     "what": "chips"
+    },
+    {
+     "from_z_mm": 2.2,
+     "colour": "white",
+     "what": "label"
+    },
+    {
+     "from_z_mm": 2.4,
+     "colour": "black",
+     "what": "label text"
+    }
+   ]
+  },
+  "nvme_m2_2280": {
+   "stl": "nvme_m2_2280.stl",
+   "triangles": 1466,
+   "non_manifold_edges": 0,
+   "size_mm": [
+    22.0,
+    80.0,
+    2.2
+   ],
+   "min_z": 0.0,
+   "top_z": 2.2,
+   "dims_mm": {
+    "width": 22.0,
+    "length": 80.0,
+    "m_key_from_left": 16.75
+   },
+   "colour_changes": [
+    {
+     "from_z_mm": 0.0,
+     "colour": "black",
+     "what": "board"
+    },
+    {
+     "from_z_mm": 0.8,
+     "colour": "yellow",
+     "what": "contacts (and each chip's first layer)"
+    },
+    {
+     "from_z_mm": 1.0,
+     "colour": "black",
+     "what": "chips"
+    },
+    {
+     "from_z_mm": 1.8,
+     "colour": "white",
+     "what": "label"
+    },
+    {
+     "from_z_mm": 2.0,
+     "colour": "black",
+     "what": "label text"
+    }
+   ]
+  },
+  "ssd_2_5in": {
+   "stl": "ssd_2_5in.stl",
+   "triangles": 6254,
+   "non_manifold_edges": 0,
+   "size_mm": [
+    69.85,
+    100.0,
+    7.4
+   ],
+   "min_z": 0.0,
+   "top_z": 7.4,
+   "dims_mm": {
+    "width": 69.85,
+    "length": 100.0,
+    "thickness": 7.0
+   },
+   "colour_changes": [
+    {
+     "from_z_mm": 0.0,
+     "colour": "black or gray",
+     "what": "body"
+    },
+    {
+     "from_z_mm": 7.0,
+     "colour": "white",
+     "what": "label"
+    },
+    {
+     "from_z_mm": 7.2,
+     "colour": "black",
+     "what": "label text"
+    }
+   ]
+  }
+ }
+}
