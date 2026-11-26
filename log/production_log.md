@@ -1026,3 +1026,16 @@ On the user's instruction to get it running at all (not an Act 1 decision). Brin
   - Speech ends at 164.75 / 163.65 / 163.51 / 163.32 s against the bed's end at 165.01 s.
   - Files run 165.09–165.27 s; peaks −2.1 to −3.0 dBFS.
 - Unheard by Claude. The song would be 165.1 s; with the 15 s end card, the video about 3:00 (now 3:38). Not changed: the mix, `timeline.json`, the brief.
+
+## 100. 2026-11-26 — Chosen tag take delivered; what the Act 3 training left on disk (listed, nothing deleted)
+
+- `deliverables/vo_tag_2026-11-26/`: the chosen take (`takes.json`: take 3 of `runs/new/vo_tag/20261126-155732`), sent to the user.
+  - `vo_tag_take-3_48k.wav`: 48 kHz 24-bit, via ffmpeg soxr as `scripts/package_mix.py` does; sha256 `b07b9ab9…`.
+  - `originals/`: the take as generated, 24 kHz; sha256 `1aa5554a…`.
+  - `README.md`: its placement in the preview. The file starts at 184.779 s on the uncut timeline (146.431 s cut); speech runs 0.35–17.08 s into the file.
+- Disk: 33 GB free (97%). Everything the Act 3 work (entries 79–96) put in `music-deslop-data`, measured file by file (GB = 10⁹ bytes, symlinks not counted):
+  - Audition sweep audio, FLAC only (the PNGs and `stats.json` are the rest): M8y 15k 12.9, M8y2 35k 12.8, M8y2 40k 12.8, M8ym 10k 13.5, M6f on the song (`_ryr`) 1.4.
+  - Checkpoints: the sweep copies in `e2e_eval/ckpts/` 2.2 (exact copies of step files); `step_*.pt` in `runs/m8y` 4.3, `runs/m8y2` 4.3, `runs/m8ym` 2.2; `runs/m8y_smoke` 0.7. Each run's `best_ema.pt` (0.13 each) is separate.
+  - Training data: `prepared_yue2` 38.9, `prepared_ace` 24.2, `prepared_mix` 8.8 (its pool, plus links into the other two), `raw/slakh2100_flac_redux` 18.0 (the mixes extracted from the archive, which stays).
+  - Rebuilding the data from the archive took about 44 min and 336 Wh on the 5090 (entries 79 and 93: 905.6 s and 127.2 Wh, 1,705.8 s and 209.2 Wh).
+- The user decides what goes. Older items in `music-deslop-data` predate this project and aren't assessed here: `raw/slakh_full`, `extracted`, runs m2–m7, the m3 and m6 sweep checkpoints, and M6f's own sweep.
