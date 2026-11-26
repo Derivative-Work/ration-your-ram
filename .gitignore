@@ -37,3 +37,7 @@ runner.lock
 
 # Packages for the user (deliverables/*.zip): large, listed in MANIFEST.sha256
 *.zip
+
+# Generated stills and their cutouts (MANIFEST.sha256)
+assets/gen/**/*.png
+video/public/gen/*.png

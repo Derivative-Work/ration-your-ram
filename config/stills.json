@@ -1,0 +1,14 @@
+{
+  "_doc": "FLUX.2 [dev] stills via ComfyUI (scripts/stills.py), the graph and settings of Effective Immediately's scripts/stills.py (read, not changed). Production log 69. Every word on screen is Remotion's: screens are prompted blank and the real text is composited onto them.",
+  "model": {"unet": "flux2_dev_fp8mixed.safetensors", "clip": "mistral_3_small_flux2_fp4_mixed.safetensors",
+            "vae": "flux2-vae.safetensors", "steps": 28, "guidance": 4.0, "sampler": "euler"},
+  "style": "clean studio photograph, plain light-gray backdrop, soft even light, clean image with no grain, no text, no logos, no signage",
+  "seeds": [1101, 1102, 1103, 1104],
+  "items": {
+    "monitor_cabinet": {
+      "shot": "S05 (beside S06)",
+      "size": [1024, 1344],
+      "subject": "A late-1940s wooden table-top television receiver, front view, straight on and centred, the whole set in frame with space around it: a walnut veneer cabinet with softly rounded corners, a rounded-rectangle picture tube set in a dark bezel, the screen blank and evenly glowing pale white, all four corners of the screen clearly visible, a woven cloth speaker grille and two round knobs below the screen, no brand name, no badge, nothing written anywhere"
+    }
+  }
+}

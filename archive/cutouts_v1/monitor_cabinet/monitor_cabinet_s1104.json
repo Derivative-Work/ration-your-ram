@@ -1,0 +1,24 @@
+{
+ "source": "assets/gen/stills/monitor_cabinet/monitor_cabinet_s1104.png",
+ "width": 1024,
+ "height": 1021,
+ "crop": [
+  0,
+  194,
+  1024,
+  1215
+ ],
+ "screen": {
+  "x": 236,
+  "y": 160,
+  "w": 547,
+  "h": 486
+ },
+ "screen_fill_of_box": 0.93,
+ "object_fraction": 0.645,
+ "backdrop_lab": [
+  214.0,
+  129.0,
+  127.0
+ ]
+}

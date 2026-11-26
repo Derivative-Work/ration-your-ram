@@ -1,5 +1,7 @@
 import {AbsoluteFill, Audio, Sequence, interpolate, staticFile, useCurrentFrame} from 'remotion';
 import cast from './data/cast_take.json';
+import cutouts from './data/monitor_cutouts.json';
+import {Img} from 'remotion';
 import {loadFont as loadOswald} from '@remotion/google-fonts/Oswald';
 import {loadFont as loadCourier} from '@remotion/google-fonts/CourierPrime';
 
@@ -126,8 +128,35 @@ const Monitor = ({text}) => (
   </div>
 );
 
+// S05's monitor as a generated still (FLUX.2 [dev], cut out by scripts/cutouts.py), with the real terminal text
+// composited onto its blank screen through the screen's own mask (production log 69). Every word on it is Remotion's.
+const CabinetMonitor = ({asset, text, height = 790}) => {
+  const c = cutouts[asset];
+  const k = height / c.height, w = c.width * k, b = c.screen;
+  const mask = `url(${staticFile(`gen/${asset}_screen_alpha.png`)})`;
+  return (
+    <div style={{position: 'relative', width: w, height}}>
+      <Img src={staticFile(`gen/${asset}_cabinet.png`)} style={{position: 'absolute', inset: 0, width: w, height}} />
+      <div style={{position: 'absolute', inset: 0, WebkitMaskImage: mask, maskImage: mask, WebkitMaskSize: '100% 100%',
+        maskSize: '100% 100%'}}>
+        <div style={{position: 'absolute', inset: 0, background: '#0b0e0b'}} />
+        <pre style={{position: 'absolute', left: (b.x + b.w * 0.07) * k, top: (b.y + b.h * 0.08) * k, width: b.w * 0.86 * k,
+          height: b.h * 0.84 * k, overflow: 'hidden', margin: 0, fontFamily: TYPE, fontSize: Math.round(b.w * k / 34),
+          lineHeight: 1.3, color: '#dcf3d6', whiteSpace: 'pre-wrap', wordBreak: 'break-all',
+          textShadow: '0 0 6px rgba(200,255,200,0.5)', display: 'flex', flexDirection: 'column', justifyContent: 'flex-end'}}>{text}</pre>
+        <div style={{position: 'absolute', inset: 0,
+          background: 'repeating-linear-gradient(0deg, rgba(0,0,0,0.22) 0px, rgba(0,0,0,0.22) 2px, transparent 2px, transparent 4px)'}} />
+        <div style={{position: 'absolute', left: b.x * k, top: b.y * k, width: b.w * k, height: b.h * k,
+          background: 'radial-gradient(ellipse at center, transparent 50%, rgba(0,0,0,0.65) 100%)'}} />
+        <div style={{position: 'absolute', left: b.x * k, top: b.y * k, width: b.w * k, height: b.h * k,
+          background: 'linear-gradient(125deg, rgba(255,255,255,0.14) 0%, transparent 36%)'}} />
+      </div>
+    </div>
+  );
+};
+
 // The monitor beside the newsreel, inside the gate; it slides out over the shot's last frames as Verse 1 starts.
-const MonitorSplit = ({shot, fps, children}) => {
+const MonitorSplit = ({shot, fps, asset, children}) => {
   const frame = useCurrentFrame();
   const dur = shot.to_frame - shot.from_frame, n = shot.panel.slide_out_frames;
   const p = Math.min(1, frame / Math.max(1, dur - n));
@@ -137,7 +166,7 @@ const MonitorSplit = ({shot, fps, children}) => {
     <AbsoluteFill>
       <div style={{position: 'absolute', inset: 0, transformOrigin: '100% 50%', transform: `scale(${1 - 0.42 * m})`}}>{children}</div>
       <div style={{position: 'absolute', left: 48 - 760 * (1 - m), top: 145, filter: 'grayscale(1) contrast(1.08)'}}>
-        <Monitor text={text} />
+        {asset ? <CabinetMonitor asset={asset} text={text} /> : <Monitor text={text} />}
         <div style={{fontFamily: TYPE, fontSize: 20, color: C.cream, marginTop: 10, textShadow: '0 1px 2px #000'}}>
           S05 · real terminal · {cast.source.split('/').slice(1, 4).join('/')}</div>
       </div>
@@ -179,7 +208,7 @@ const gateDock = (timeline, frame) => {
   return interpolate(frame, [end, s.to_frame], [1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
 };
 
-export const Animatic = ({timeline}) => {
+export const Animatic = ({timeline, monitorAsset}) => {
   const {fps} = timeline;
   const frame = useCurrentFrame();
   const d = gateDock(timeline, frame);   // 1: docked right at 75% beside a panel; 0: centred, full size
@@ -197,7 +226,7 @@ export const Animatic = ({timeline}) => {
         {timeline.shots.map((shot) => (
           <Sequence key={shot.id} from={shot.from_frame} durationInFrames={Math.max(1, shot.to_frame - shot.from_frame)} name={shot.id}>
             {shot.panel && shot.panel.style === 'monitor'
-              ? <MonitorSplit shot={shot} fps={fps}><Card shot={shot} fps={fps} />{shot.source.includes('V') && <Stamp />}</MonitorSplit>
+              ? <MonitorSplit shot={shot} fps={fps} asset={monitorAsset || shot.panel.cabinet}><Card shot={shot} fps={fps} />{shot.source.includes('V') && <Stamp />}</MonitorSplit>
               : <><Card shot={shot} fps={fps} />{shot.source.includes('V') && <Stamp />}</>}
           </Sequence>
         ))}

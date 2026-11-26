@@ -1,0 +1,7 @@
+=== 23:00:13 .venv/bin/python -I scripts/stills.py monitor_cabinet
+monitor_cabinet seed 1101: assets/gen/stills/monitor_cabinet/monitor_cabinet_s1101.png (52.4 s)
+monitor_cabinet seed 1102: assets/gen/stills/monitor_cabinet/monitor_cabinet_s1102.png (29.4 s)
+monitor_cabinet seed 1103: assets/gen/stills/monitor_cabinet/monitor_cabinet_s1103.png (30.0 s)
+monitor_cabinet seed 1104: assets/gen/stills/monitor_cabinet/monitor_cabinet_s1104.png (30.2 s)
+Memory: lowest available 2.0 GB, peak swap 8.3 GB, peak VRAM 30.9 GB
+After stop: 36334 MB available

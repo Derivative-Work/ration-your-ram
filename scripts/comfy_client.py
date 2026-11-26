@@ -1,0 +1,49 @@
+"""Minimal ComfyUI API client: queue an API-format graph, wait, download the outputs, free the models.
+Adapted from Effective Immediately's scripts/comfy_client.py (read, not changed). The server runs separately, started
+by scripts/comfy_batch.sh: ~/ComfyUI/.venv/bin/python ~/ComfyUI/main.py --listen 127.0.0.1 --port 8188
+"""
+import json
+import time
+import urllib.parse
+import urllib.request
+from pathlib import Path
+
+HOST = "http://127.0.0.1:8188"
+
+
+def _req(path, data=None, headers=None):
+    req = urllib.request.Request(HOST + path, data=data, headers=headers or {})
+    with urllib.request.urlopen(req, timeout=60) as r:
+        return r.read()
+
+
+def run(graph, poll=1.0, timeout=3600):
+    """Queue a graph and wait for it. Returns (outputs, seconds)."""
+    t0 = time.time()
+    body = json.dumps({"prompt": graph, "client_id": "ration-your-ram"}).encode()
+    resp = json.loads(_req("/prompt", body, {"Content-Type": "application/json"}))
+    if resp.get("node_errors"):
+        raise RuntimeError(f"node errors: {resp['node_errors']}")
+    pid = resp["prompt_id"]
+    while time.time() - t0 < timeout:
+        hist = json.loads(_req(f"/history/{pid}"))
+        if pid in hist:
+            status = hist[pid].get("status", {})
+            if status.get("status_str") == "error":
+                raise RuntimeError(f"generation failed: {json.dumps(status.get('messages'))[:2000]}")
+            if status.get("completed"):
+                return hist[pid]["outputs"], time.time() - t0
+        time.sleep(poll)
+    raise TimeoutError(f"prompt {pid} not done after {timeout} s")
+
+
+def download(image, dest):
+    q = urllib.parse.urlencode({"filename": image["filename"], "subfolder": image["subfolder"], "type": image["type"]})
+    dest = Path(dest)
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    dest.write_bytes(_req(f"/view?{q}"))
+    return dest
+
+
+def free():
+    _req("/free", json.dumps({"unload_models": True, "free_memory": True}).encode(), {"Content-Type": "application/json"})

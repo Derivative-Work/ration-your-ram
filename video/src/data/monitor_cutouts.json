@@ -1,0 +1,98 @@
+{
+ "monitor_cabinet_s1101": {
+  "source": "assets/gen/stills/monitor_cabinet/monitor_cabinet_s1101.png",
+  "width": 919,
+  "height": 1100,
+  "crop": [
+   57,
+   151,
+   976,
+   1251
+  ],
+  "screen": {
+   "x": 151,
+   "y": 143,
+   "w": 613,
+   "h": 520
+  },
+  "screen_fill_of_box": 0.922,
+  "object_fraction": 0.693,
+  "backdrop_lab": [
+   189.5,
+   129.0,
+   126.5
+  ]
+ },
+ "monitor_cabinet_s1102": {
+  "source": "assets/gen/stills/monitor_cabinet/monitor_cabinet_s1102.png",
+  "width": 896,
+  "height": 947,
+  "crop": [
+   63,
+   258,
+   959,
+   1205
+  ],
+  "screen": {
+   "x": 167,
+   "y": 127,
+   "w": 563,
+   "h": 453
+  },
+  "screen_fill_of_box": 0.894,
+  "object_fraction": 0.596,
+  "backdrop_lab": [
+   201.0,
+   129.0,
+   127.0
+  ]
+ },
+ "monitor_cabinet_s1103": {
+  "source": "assets/gen/stills/monitor_cabinet/monitor_cabinet_s1103.png",
+  "width": 911,
+  "height": 985,
+  "crop": [
+   55,
+   215,
+   966,
+   1200
+  ],
+  "screen": {
+   "x": 173,
+   "y": 128,
+   "w": 572,
+   "h": 483
+  },
+  "screen_fill_of_box": 0.928,
+  "object_fraction": 0.626,
+  "backdrop_lab": [
+   202.0,
+   129.0,
+   126.0
+  ]
+ },
+ "monitor_cabinet_s1104": {
+  "source": "assets/gen/stills/monitor_cabinet/monitor_cabinet_s1104.png",
+  "width": 817,
+  "height": 1020,
+  "crop": [
+   105,
+   195,
+   922,
+   1215
+  ],
+  "screen": {
+   "x": 131,
+   "y": 159,
+   "w": 547,
+   "h": 486
+  },
+  "screen_fill_of_box": 0.93,
+  "object_fraction": 0.573,
+  "backdrop_lab": [
+   210.0,
+   129.0,
+   126.0
+  ]
+ }
+}
