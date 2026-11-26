@@ -681,3 +681,29 @@ On the user's instruction to get it running at all (not an Act 1 decision). Brin
 ## 80. 2026-11-26 — M8y smoke test (60 steps)
 
 - `scripts/logged.py` → `runs_aux/m8y-smoke/20261126-011518`: `postfilter.train_flow --config postfilter/configs/m8y.yaml --init music-deslop-data/e2e_eval/ckpts/m6f_step0010000.pt --steps 60 --run-dir music-deslop-data/runs/m8y_smoke`. 7,740 training items (6 dropped for alignment), 33.7M parameters. Identity baseline on YuE2 validation crops: LSD 6.806, onset error 0.184, −1.07 dB above 8 kHz. Validation at step 60 ran (still in warm-up, worse than identity: LSD 7.088) and completed; PyTorch's allocator logged out-of-memory retries during validation (peak 29,133 MiB of 32 GB) without failing. Wall 293.3 s; GPU (new) 25.217 Wh, peak 524.35 W; UPS 39.468 Wh, peak 783 W (8 failed readings). The full 20k-step run started after.
+
+## 81. 2026-11-26 — M8y trained: M6f fine-tuned on YuE2's decoder, 20k steps
+
+- `scripts/logged.py` → `runs_aux/m8y-train/20261126-012030`: `postfilter.train_flow --config postfilter/configs/m8y.yaml --init music-deslop-data/e2e_eval/ckpts/m6f_step0010000.pt` (music-deslop branch `ryr-yue2` @ `d904ff8`). 20,000 steps, batch 16, 72–98 items/s; checkpoints `music-deslop-data/runs/m8y/ckpt/step_0002500.pt` … `step_0020000.pt` (all eight kept, 4.2 GB with `best_ema.pt`). Wall 5,777.6 s (1 h 36 min, with eight validations); GPU (new) 729.444 Wh, peak 578.84 W, 31,877 MiB; UPS 1,116.333 Wh, peak 927 W (54 of 5,671 readings failed). PyTorch's allocator logged out-of-memory retries during validations without failing.
+- Validation (model only, temperature 1, no post-processing; YuE2 validation crops; identity in brackets): plain set LSD 6.917 → 6.830 by 20k (6.806), MR-STFT 1.164 → 1.051 (1.243), onset error 0.199 → 0.198 (0.184), above 8 kHz −0.41 → −0.85 dB (−1.07); latent-blur set LSD 7.274 → 7.091 (7.294), onset error 0.278 → 0.254 (0.297), above 8 kHz −2.38 → −2.12 dB (−3.08). Its composite picks step 15,000 (`best.json`, score 1.0978). The deciding test is M2's ten unseen excerpts through the release chain (next entry).
+
+## 82. 2026-11-26 — M8y judged on M2's unseen excerpts and on take 4: a small gain on round trips, none on the song
+
+- `scripts/m2_roundtrip.py` step `checkpoints` (new): each checkpoint through music-deslop's release chain (`postfilter.infer --source other`, branch `ryr-yue2`) on YuE2's round trips of M2's ten unseen Slakh test excerpts and on take 4, scored against the clean audio → `analysis/m2/20261126-002717/results_checkpoints.json`. `scripts/logged.py` → `runs_aux/m8y-eval/20261126-025708`: 8 checkpoints × 11 files; wall 780.4 s; GPU (new) 42.379 Wh, peak 577.7 W, 4,661 MiB; UPS 75.614 Wh, peak 756 W (24 of 760 readings failed).
+- Means over the ten excerpts (lower is better; above 8 kHz, 0 dB = clean):
+
+| | LSD (dB) | MR-STFT | onset error | above 8 kHz |
+| --- | --- | --- | --- | --- |
+| YuE2 round trip | 6.4433 | 1.2746 | 0.1687 | −1.362 dB |
+| + M6f (existing) | 6.4415 | 1.2753 | 0.1689 | −1.276 dB |
+| + M8y 2,500 | 6.4421 | 1.2743 | 0.1689 | −1.294 dB |
+| + M8y 5,000 | 6.4399 | 1.2745 | 0.1688 | −1.235 dB |
+| + M8y 7,500 | 6.4365 | 1.2748 | 0.1687 | −1.114 dB |
+| + M8y 10,000 | 6.4350 | 1.2746 | 0.1686 | −1.022 dB |
+| + M8y 12,500 | 6.4333 | 1.2750 | 0.1685 | −1.038 dB |
+| + M8y 15,000 | 6.4315 | 1.2756 | 0.1685 | −1.006 dB |
+| + M8y 17,500 | 6.4309 | 1.2757 | 0.1686 | −1.095 dB |
+| + M8y 20,000 | 6.4307 | 1.2769 | 0.1685 | −1.115 dB |
+
+- On take 4 (measured from the audio against the raw take): the release chain's fallback passed the input through for 0 s (2,500) rising to 57 s (10,000), 103 s (15,000) and 81 s (20,000) of 203 s; the change stays −33 to −37 dB below the music, and the treble above 8 kHz moves −0.05 to −0.14 dB (M6f: −0.04 dB). `runs_aux/m8y-take4-nofallback/20261126-031836` (`--no-fallback`, steps 15,000 and 20,000; wall 35.2 s, GPU (new) 3.054 Wh): the change grows to −27.2 / −27.3 dB and the treble falls 0.49 / 0.42 dB.
+- Reading: fine-tuned on YuE2's decoder, the model gives back about a third of a dB of top end on round trips of real audio (−1.36 → −1.01 dB at 15,000, the validator's pick too) with LSD 0.012 lower and onset error unchanged; on the generated song it either backs off (the fallback) or darkens it. Branch A's gate is that the improvement is audible; on these numbers it isn't there yet. `analysis/m2/20261126-002717/listen_m8y.flac` (225.6 s; cue sheet `listen_m8y.txt`): per excerpt clean / YuE2 / YuE2 + M8y 15,000; then take 4 raw / with M8y 15,000 / with the fallback off, 10 s from 0:30, 1:35 and 2:30. Waiting for the user's listen and decision.

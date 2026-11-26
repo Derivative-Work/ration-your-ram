@@ -1,0 +1,40 @@
+{
+  "label": "m8y-train",
+  "box": "new",
+  "command": "cd ~/Code/music-deslop && export POSTFILTER_DATA=/home/antiai-aiclub/Code/music-deslop-data && .venv/bin/python -m postfilter.train_flow --config postfilter/configs/m8y.yaml --init /home/antiai-aiclub/Code/music-deslop-data/e2e_eval/ckpts/m6f_step0010000.pt",
+  "note": "",
+  "created_at": "2026-11-26T01:20:30.760-05:00",
+  "started_at": "2026-11-26T01:20:33.761-05:00",
+  "ended_at": "2026-11-26T02:56:51.324-05:00",
+  "exit_code": 0,
+  "wall_s": 5777.56,
+  "energy": {
+    "window": [
+      "2026-11-26T01:20:33.761-05:00",
+      "2026-11-26T02:56:51.324-05:00"
+    ],
+    "gpu_old": {
+      "energy_wh": 23.455,
+      "samples": 5747,
+      "peak_power_w": 14.99,
+      "peak_mem_mib": 150.0,
+      "peak_util_pct": 0.0
+    },
+    "gpu_new": {
+      "energy_wh": 729.444,
+      "samples": 5776,
+      "peak_power_w": 578.84,
+      "peak_mem_mib": 31877.0,
+      "peak_util_pct": 100.0
+    },
+    "ups": {
+      "energy_wh": 1116.333,
+      "samples": 5671,
+      "failed_samples": 54,
+      "peak_power_w": 927.0,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  }
+}

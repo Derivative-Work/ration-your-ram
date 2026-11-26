@@ -1,0 +1,11 @@
+{"version": 2, "width": 120, "height": 40, "timestamp": 1795681116.2668624, "env": {"TERM": "tmux-256color", "TZ": "America/New_York"}, "title": "scripts/logged.py --box new --label m8y-take4-nofallback -- cd ~/Code/music-deslop && for s in 15000 20000; do .venv/bin/python -m postfilter.infer --in ~/Projects/ration-your-ram/runs/new/song/20261125-144622-render/take-4_seed-1073551200.flac --out ~/Projects/ration-your-ram/analysis/m2/20261126-002717/take4_m8y_${s}_nofallback.wav --ckpt /home/antiai-aiclub/Code/music-deslop-data/runs/m8y/ckpt/step_00${s}.pt --source other --no-fallback || exit 1; done"}
+[0.000103, "o", "==============================================================================\r\n"]
+[0.000144, "o", "LOGGED RUN   NEW BOX   m8y-take4-nofallback\r\n"]
+[0.000167, "o", "$ cd ~/Code/music-deslop && for s in 15000 20000; do .venv/bin/python -m postfilter.infer --in ~/Projects/ration-your-ram/runs/new/song/20261125-144622-render/take-4_seed-1073551200.flac --out ~/Projects/ration-your-ram/analysis/m2/20261126-002717/take4_m8y_${s}_nofallback.wav --ckpt /home/antiai-aiclub/Code/music-deslop-data/runs/m8y/ckpt/step_00${s}.pt --source other --no-fallback || exit 1; done\r\n"]
+[0.00025, "o", "run dir   runs_aux/m8y-take4-nofallback/20261126-031836\r\n"]
+[0.000267, "o", "==============================================================================\r\n"]
+[20.455874, "o", "/home/antiai-aiclub/Projects/ration-your-ram/runs/new/song/20261125-144622-render/take-4_seed-1073551200.flac -> /home/antiai-aiclub/Projects/ration-your-ram/analysis/m2/20261126-002717/take4_m8y_15000_nofallback.wav (203.4 s, strength 1.0, latent null)\n"]
+[37.769999, "o", "/home/antiai-aiclub/Projects/ration-your-ram/runs/new/song/20261125-144622-render/take-4_seed-1073551200.flac -> /home/antiai-aiclub/Projects/ration-your-ram/analysis/m2/20261126-002717/take4_m8y_20000_nofallback.wav (203.4 s, strength 1.0, latent null)\n"]
+[42.059962, "o", "==============================================================================\r\n"]
+[42.060012, "o", "EXIT 0   wall 35.23 s   GPU (new) 3.054 Wh   peak 566.94 W   peak mem 4661.0 MiB   peak util 100.0 %\r\n"]
+[42.060042, "o", "==============================================================================\r\n"]
