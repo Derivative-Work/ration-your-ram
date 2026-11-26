@@ -986,3 +986,11 @@ On the user's instruction to get it running at all (not an Act 1 decision). Brin
 - M8ym never trips the fallback on the song. It trips it on less of the other generators' music than M6f does (1.1% against 3.3%), and it changes the song by as much as M6f does.
 - With the pool and ACE-Step's decoder back, the model holds steady everywhere, but it doesn't measurably mend YuE2's decoder (entry 95). Unheard by me. In the audition tool as "m8ym 10k …".
 - Disk: 33 GB free (97% used). music-deslop-data now holds the sweeps of entries 83, 92 and 96 (about 50 GB) and `prepared_ace` (23 GB). Nothing deleted; that's the user's call.
+
+## 97. 2026-11-26 — Where Verse 4A could come out of the rough mix (measured, nothing cut)
+
+- User, after the audition: the released model (M6f) is still the best, and its difference is too subtle to survive YouTube or ordinary speakers; asked what removing the Act 3 storyline would cut and lose. New `scripts/act3_cut_check.py` (CPU, reads the rough mix and stems, version A's score) → `analysis/act3_cut/20261126-154837/cut.json`.
+- Bar grid: 1.16206 s a bar (as `build_timeline.py`), bar 0 at +0.046 s. The beat grid fitted to the Instrumental stem's onsets is −0.535 or +0.046 s, a beat apart; +0.046 puts Verse 4A's sung pickup ("The", onset about 126.55 s) on bar 108's last sixteenth.
+- Verse 4A is bars 109–141: mix 126.712–165.060 s, 38.348 s. Both sides end on the same cadence (Dm, G, C), and the band hits on the C bar either way (Instrumental −16.1 dB in bar 108, −15.5 dB in bar 141). So a cut from bar 109's downbeat to bar 142's gives the Final Chorus the same lead-in it has now. Bar 108's pickup "The" (about 126.55–126.71 s on the Sung stem) would need muting. Song after the cut: 165.06 s; the animatic would be about 3:00 with the 15 s end card (now 3:38).
+- The tag's branch-A line, "and mended on another drawing a hundred seventy-four watts" (Whisper 190.2–193.74 s), sits between quiet runs in the Spoken stem at 190.26–190.32, 190.72–190.96 and 193.98–194.06 s. Line 1 ends "watts," on a continuing inflection, so whether the tag still reads well with line 2 out is for the user's ear.
+- Not changed: the mix, `timeline.json`, the brief. The take sings Verse 4A's words, not Verse 4B's, so branch B would need the song re-rendered.

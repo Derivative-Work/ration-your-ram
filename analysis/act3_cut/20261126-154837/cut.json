@@ -1,0 +1,149 @@
+{
+ "method": "Where Verse 4A (Act 3, branch A) could be cut out of the user's rough mix, measured, not decided: the bar grid,\nthe chords either side from version A's score, each stem's level by bar at both joins, and the gaps in the tag's\nvoice-over around its branch-A line. For the production log; the cut, if any, is the user's, in their mix. CPU only.",
+ "bar_s": 1.16207,
+ "bar0_s": 0.046,
+ "cut": {
+  "bars": [
+   109,
+   141
+  ],
+  "from_s": 126.712,
+  "to_s": 165.06,
+  "length_s": 38.348,
+  "song_after_s": 165.057
+ },
+ "joins": {
+  "into Verse 4A": [
+   {
+    "bar": 106,
+    "start_s": 123.225,
+    "chords": [
+     "Dm"
+    ],
+    "vocal": "\"Dm\"ddd2e4",
+    "Instrumental": -19.0,
+    "Sung": -19.8,
+    "mix": -19.3
+   },
+   {
+    "bar": 107,
+    "start_s": 124.388,
+    "chords": [
+     "G"
+    ],
+    "vocal": "\"G\"eg3e2d2",
+    "Instrumental": -23.6,
+    "Sung": -19.7,
+    "mix": -21.2
+   },
+   {
+    "bar": 108,
+    "start_s": 125.55,
+    "chords": [
+     "C"
+    ],
+    "vocal": "\"C\"c4z3c",
+    "Instrumental": -16.1,
+    "Sung": -28.9,
+    "mix": -18.9
+   },
+   {
+    "bar": 109,
+    "start_s": 126.712,
+    "chords": [
+     "C"
+    ],
+    "vocal": "\"C\"e2ee3c2",
+    "Instrumental": -20.6,
+    "Sung": -18.8,
+    "mix": -19.5
+   },
+   {
+    "bar": 110,
+    "start_s": 127.874,
+    "chords": [
+     "C"
+    ],
+    "vocal": "\"C\"d2e2g2c2",
+    "Instrumental": -21.2,
+    "Sung": -17.8,
+    "mix": -19.1
+   }
+  ],
+  "into the Final Chorus": [
+   {
+    "bar": 139,
+    "start_s": 161.574,
+    "chords": [
+     "Dm"
+    ],
+    "vocal": "\"Dm\"dd2e3d2",
+    "Instrumental": -66.2,
+    "Sung": -21.3,
+    "mix": -24.3
+   },
+   {
+    "bar": 140,
+    "start_s": 162.736,
+    "chords": [
+     "G"
+    ],
+    "vocal": "\"G\"eg3e2d2",
+    "Instrumental": -22.0,
+    "Sung": -19.7,
+    "mix": -20.7
+   },
+   {
+    "bar": 141,
+    "start_s": 163.898,
+    "chords": [
+     "C"
+    ],
+    "vocal": "\"C\"c2z6",
+    "Instrumental": -15.5,
+    "Sung": -27.6,
+    "mix": -18.3
+   },
+   {
+    "bar": 142,
+    "start_s": 165.06,
+    "chords": [
+     "C"
+    ],
+    "vocal": "\"C\"g3c3g2",
+    "Instrumental": -19.4,
+    "Sung": -16.8,
+    "mix": -17.9
+   },
+   {
+    "bar": 143,
+    "start_s": 166.222,
+    "chords": [
+     "C"
+    ],
+    "vocal": "\"C\"e4d2c2",
+    "Instrumental": -19.7,
+    "Sung": -17.9,
+    "mix": -18.6
+   }
+  ]
+ },
+ "tag_spoken_gaps_s": [
+  [
+   190.26,
+   190.32
+  ],
+  [
+   190.72,
+   190.96
+  ],
+  [
+   193.98,
+   194.06
+  ],
+  [
+   194.76,
+   194.84
+  ]
+ ]
+}
