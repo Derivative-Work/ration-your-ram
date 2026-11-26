@@ -16,6 +16,14 @@ Master timeline, as the brief lays it out (Shot list, Transitions, M0 result):
 Since 2026-11-25 (production log 65; user: "Let's cut that whole middle section, it's also a viewer retention risk.
 The final audio doesn't use ACE Step anyway") the Act 1 interlude S19-S23 is cut by default and the song plays straight
 through, S18b running into S24; --with-interlude restores the brief's original layout.
+Opening (production log 66; user: "The time it takes to get to the audio starting is also a retention risk. See about
+combining shots (captures, terminals, etc.) with the generated footage to reduce this. See how Effective Immediately
+did this"): by default the music starts at frame 0, as in Effective Immediately (decisions 34) and Distillation
+(Allegedly) (production log 22). S03's leader counts 5 to 1 on the fanfare's beats over S01's real room, its title
+card sits under "Attention, home builders!", then S06's newsreel plays with S05 as a panel beside it: the real
+terminal of the run that made the take (its terminal.cast), sliding out as Verse 1 starts. S02 (the settlement check)
+becomes an insert in S16, and S04 (the old box powering on) merges into S34, which shows the same thing.
+--opening preroll restores the 23 s cold open before the music.
 Non-song shots have no footage yet: they get PLACEHOLDER lengths (marked "placeholder": true), to be replaced by the
 real footage's length. The song's timing is the user's frozen mix and is never changed here.
 """
@@ -97,6 +105,9 @@ def main():
     ap.add_argument("--transcript", required=True)
     ap.add_argument("--out", required=True)
     ap.add_argument("--fps", type=int, default=24)
+    ap.add_argument("--opening", choices=["panel", "preroll"], default="panel")
+    ap.add_argument("--cast", default="runs/new/song/20261125-144622-render/terminal.cast",
+                    help="the terminal recording shown in S05's panel (the run that made the take)")
     ap.add_argument("--with-interlude", action="store_true",
                     help="the brief's original layout: hard cut at \"door\", Act 1 interlude S19-S23, then Verse 3")
     args = ap.parse_args()
@@ -154,15 +165,28 @@ def main():
                           "placeholder": placeholder, "mix_start": None if mix_from is None else round(mix_from, 3),
                           "from_frame": round(start * fps), "to_frame": round((start + dur) * fps)})
 
-    seg0 = now
-    for sid in ["S01", "S02", "S03", "S04"]:
-        add_shot(sid, now, PLACEHOLDER[sid], "cold open", placeholder=True)
-        now += PLACEHOLDER[sid]
-    s05 = now
-    now += PLACEHOLDER["S05"]
-    segments.append({"name": "cold open (before the music)", "start": seg0, "end": now})
-    song1_at = now   # master time where mix 0 s plays
-    add_shot("S05", s05, PLACEHOLDER["S05"] + t["S06"], "cold open + fanfare", placeholder=True)
+    merged = {}
+    if args.opening == "preroll" or args.with_interlude:
+        seg0 = now
+        for sid in ["S01", "S02", "S03", "S04"]:
+            add_shot(sid, now, PLACEHOLDER[sid], "cold open", placeholder=True)
+            now += PLACEHOLDER[sid]
+        s05 = now
+        now += PLACEHOLDER["S05"]
+        segments.append({"name": "cold open (before the music)", "start": seg0, "end": now})
+        song1_at = now   # master time where mix 0 s plays
+        add_shot("S05", s05, PLACEHOLDER["S05"] + t["S06"], "cold open + fanfare", placeholder=True)
+    else:   # music from frame 0: the cold open folds into the fanfare
+        song1_at = 0.0
+        beat = 60 / 102 * (203.36 / 205.88)
+        add_shot("S03", 0.0, t["S06"], "opening (over the fanfare)", mix_from=0.0)
+        shots[-1].update(countdown={"from": 5, "beat_s": round(beat, 4), "title_at": round(5 * beat, 3)},
+                         underlay={"id": "S01", **{k: rows["S01"][k] for k in ("cue", "picture", "source")}},
+                         combined="S03 over S01")
+        merged.update(S01="under S03 (the countdown and title play over the real room)",
+                      S05="a panel beside S06: the real terminal of the run that made the take",
+                      S02="an insert in S16 (the settlement check, on \"half a gig ran slow as tar\")",
+                      S04="merged into S34 (the old box powered on)")
     order1 = ["S06", "S07", "S08", "S09", "S10", "S11", "S12", "S13", "S14", "S15", "S16", "S17", "S18", "S18a", "S18b"]
     order2 = ["S24", "S25", "S26", "S27", "S27a", "S27b", "S27c", "S27d", "S28", "S29", "S30", "S31", "S32",
               "S33", "S34", "S35", "S36", "S37", "S38", "S39", "S40"]
@@ -171,6 +195,14 @@ def main():
         for k, sid in enumerate(order):
             end = t[order[k + 1]] if k + 1 < len(order) else mix_end
             add_shot(sid, song1_at + t[sid], end - t[sid], "song", mix_from=t[sid])
+            if merged and sid == "S06":
+                shots[-1]["panel"] = {"id": "S05", "source": "S", "cast": "cast_take.json", "slide_out_frames": 12,
+                                      "picture": "The real terminal of the run that made the song's take, replayed from "
+                                                 "its terminal.cast (" + args.cast + ")"}
+            if merged and sid == "S16":
+                shots[-1]["inserts"] = [{"id": "S02", "source": rows["S02"]["source"], "picture": rows["S02"]["picture"]}]
+            if merged and sid == "S34":
+                shots[-1]["merged_from"] = [{"id": "S04", "source": rows["S04"]["source"], "picture": rows["S04"]["picture"]}]
         audio.append({"src": "audio/rough_2026-11-25.wav", "at": round(song1_at, 3), "from": 0.0, "to": round(mix_end, 3),
                       "what": "the song, mix 0 s to the end"})
         segments.append({"name": "the song (straight through)", "start": song1_at, "end": song1_at + mix_end})
@@ -231,7 +263,7 @@ def main():
            "resume_mix_s": round(resume, 3) if args.with_interlude else None, "bar_s": round(BAR_S, 4),
            "segments": [s | {"start": round(s["start"], 3), "end": round(s["end"], 3)} for s in segments],
            "shots": [s | {"grade": grade[s["id"]]} for s in shots], "audio": audio, "captions": captions,
-           "placeholders_s": PLACEHOLDER,
+           "placeholders_s": PLACEHOLDER, "opening": args.opening, "merged_shots": merged,
            "notes": ["Shots marked placeholder have no footage yet; their lengths are guesses to be replaced.",
                      "S38-S40 grade: the brief says Act 3 returns to black-and-white and doesn't say otherwise for the final chorus."]}
     Path(REPO / args.out).parent.mkdir(parents=True, exist_ok=True)
