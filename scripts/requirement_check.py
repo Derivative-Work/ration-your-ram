@@ -39,7 +39,7 @@ def main():
     mib = int(re.match(r"(\d+)", mem).group(1))
     major, minor = (int(x) for x in cap.split("."))
     say()
-    say("$ python -c 'import torch; ...'")
+    say("PyTorch on this card (inside this script):")
     import torch
     t_cap = torch.cuda.get_device_capability(0)
     t_bf16 = torch.cuda.is_bf16_supported(including_emulation=False)
