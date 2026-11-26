@@ -846,3 +846,24 @@ On the user's instruction to get it running at all (not an Act 1 decision). Brin
   - The four holes underneath end in 53° cones instead of flat 3 mm ceilings.
   - `overhangs()` runs on every build and goes into `models.json`. Faces under 0.01 mm² are skipped: the boolean leaves 48 zero-width slivers on the seam where each cone meets its hole, 0.03 mm² in all.
 - **Result:** the three sticks and the M.2 have no overhangs. The SSD keeps only the tops of its four side screw holes (36.9 mm², 4.1–4.5 mm up), which the user said print fine. 0 non-manifold edges throughout. The previous STLs, previews and `models.json` are in `archive/props3d_v1/`.
+
+## 90. 2026-11-26 — M8y2: M8y trained 40k more steps
+
+- User, after the A/B in the audition tool: "I'm able to hear the difference between the input and the previous version of the model. The noise artifacts in the retrained model seem like something that would go away with more iteration; try it."
+- music-deslop `postfilter/configs/m8y2.yaml` (local branch `ryr-yue2` @ `e3bde98`): M8y's settings and data, `--init` from M8y's step-20,000 weights (generator and EMA; a fresh optimizer and schedule, 1,000-step warm-up to 1e-4, cosine to 1e-5), 40,000 steps, validation and checkpoints every 5,000, all kept.
+- `scripts/logged.py` → `runs_aux/m8y2-train/20261126-084835`: exit 0. Wall 8,598.7 s (2 h 23 min); GPU (new) 1,243.492 Wh, peak 579.8 W, 31,583 MiB; UPS 1,873.557 Wh, peak 936 W, past its 900 W rating (59 of 8,452 readings failed). The allocator logged a recoverable out-of-memory retry at the start, as M8y's run did (3 times there); training went on.
+- Validation (model only, temperature 1, no post-processing; same sets as entry 81):
+
+| step | composite | LSD | MR-STFT | onset error | above 8 kHz | wobble |
+| --- | --- | --- | --- | --- | --- | --- |
+| M8y 20k (start) | 1.0978 | 6.830 | 1.051 | 0.1985 | −0.85 dB | 0.845 |
+| 5k | 1.0899 | 6.830 | 1.047 | 0.1982 | −0.81 dB | 0.845 |
+| 10k | 1.0959 | 6.828 | 1.043 | 0.1977 | −0.82 dB | 0.836 |
+| 15k | 1.1007 | 6.820 | 1.029 | 0.1974 | −0.89 dB | 0.827 |
+| 20k | 1.0978 | 6.809 | 1.029 | 0.1971 | −0.88 dB | 0.808 |
+| 25k | 1.0897 | 6.802 | 1.027 | 0.1968 | −0.84 dB | 0.805 |
+| 30k | 1.0849 | 6.800 | 1.032 | 0.1967 | −0.84 dB | 0.797 |
+| 35k | 1.0833 | 6.795 | 1.036 | 0.1966 | −0.84 dB | 0.789 |
+| 40k | 1.0857 | 6.794 | 1.029 | 0.1966 | −0.89 dB | 0.788 |
+
+- Small, steady gains on validation, and the wobble measure falls through the run. The composite picks step 35,000 (`runs/m8y2/best.json`). Step 5k's row and M8y's last row differ only by the fresh optimizer. The deciding tests are next: M2's unseen excerpts and take 4 through the release chain, then the audition sweeps for the user's ears.
