@@ -100,3 +100,5 @@ Append-only. Every action the human takes, in their words where possible.
 - **Act 3 branch:** "Do A, and let's try the existing model" (branch A, the mender; first run the existing restoration model, music-deslop M6f, on YuE2's output before any retraining).
 - **Retrain:** "Yes, retrain" (branch A: retrain the restoration model on YuE2-decoder pairs, after the existing model made no measurable difference).
 - **Audition:** "Put both the model and the song in music-deslop's audition tool so I can compare honestly" (M8y at step 15,000, and the song as take 4 and the rough mix of 2026-11-25, added to music-deslop's audition set; served at http://192.168.122.107:8765/).
+- **A/B listen:** "I'm able to hear the difference between the input and the previous version of the model. The noise artifacts in the retrained model seem like something that would go away with more iteration; try it." (M8y continued as M8y2: 40k more steps from its 20k weights, `runs_aux/m8y2-train/20261126-084835`.)
+- **Video status:** "While that's going, summarize what's left video wise, particularly wrt real shots".
