@@ -84,3 +84,4 @@ Append-only. Every action the human takes, in their words where possible.
 - **Brief:** "Go ahead and update the brief" (after Claude listed the brief's parts left describing the cut interlude, the old opening and the spoken parts).
 - **S05 panel style:** "Try the monitor frame" (the period monitor inside the film, graded, per the brief's Visual system, rather than Effective Immediately's ungraded side panel).
 - **S05 monitor look:** "Not a huge fan of that look. Per the generation and compositing plan from the other projects (most recently Effective Immediately), generate a still of such a cabinet, segment away the background, and composite in the text".
+- **S05 cabinet:** "Let's go with 1103" (`assets/gen/stills/monitor_cabinet/monitor_cabinet_s1103.png`), recorded in `config/picks.json`.

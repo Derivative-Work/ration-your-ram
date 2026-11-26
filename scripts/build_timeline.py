@@ -200,6 +200,8 @@ def main():
                 # user 2026-11-25 "Try the monitor frame", production log 68)
                 shots[-1]["panel"] = {"id": "S05", "source": "S", "cast": "cast_take.json", "slide_out_frames": 12,
                                       "style": "monitor",
+                                      # the cabinet still the user picked (config/picks.json), cut out by scripts/cutouts.py
+                                      "cabinet": json.loads((REPO / "config/picks.json").read_text())["stills"].get("monitor_cabinet"),
                                       "picture": "The real terminal of the run that made the song's take, replayed from "
                                                  "its terminal.cast (" + args.cast + ")"}
             if merged and sid == "S16":
