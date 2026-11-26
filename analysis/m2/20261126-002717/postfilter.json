@@ -1,0 +1,112 @@
+{
+ "model": "/home/antiai-aiclub/Code/music-deslop-data/release/m6f_10k.safetensors",
+ "music_deslop": "m1-data-pipeline @ 68441e2c57381d09a180d20a57830f2ab8605db3",
+ "args": "--source other (release chain defaults)",
+ "runs": [
+  {
+   "in": "/home/antiai-aiclub/Projects/ration-your-ram/analysis/m2/20261126-002717/Track01888_yue2.wav",
+   "out": "analysis/m2/20261126-002717/Track01888_yue2_m6f.wav",
+   "seconds": 5.63
+  },
+  {
+   "in": "/home/antiai-aiclub/Projects/ration-your-ram/analysis/m2/20261126-002717/Track01968_yue2.wav",
+   "out": "analysis/m2/20261126-002717/Track01968_yue2_m6f.wav",
+   "seconds": 4.54
+  },
+  {
+   "in": "/home/antiai-aiclub/Projects/ration-your-ram/analysis/m2/20261126-002717/Track01985_yue2.wav",
+   "out": "analysis/m2/20261126-002717/Track01985_yue2_m6f.wav",
+   "seconds": 4.52
+  },
+  {
+   "in": "/home/antiai-aiclub/Projects/ration-your-ram/analysis/m2/20261126-002717/Track02003_yue2.wav",
+   "out": "analysis/m2/20261126-002717/Track02003_yue2_m6f.wav",
+   "seconds": 4.55
+  },
+  {
+   "in": "/home/antiai-aiclub/Projects/ration-your-ram/analysis/m2/20261126-002717/Track02014_yue2.wav",
+   "out": "analysis/m2/20261126-002717/Track02014_yue2_m6f.wav",
+   "seconds": 4.54
+  },
+  {
+   "in": "/home/antiai-aiclub/Projects/ration-your-ram/analysis/m2/20261126-002717/Track02020_yue2.wav",
+   "out": "analysis/m2/20261126-002717/Track02020_yue2_m6f.wav",
+   "seconds": 4.53
+  },
+  {
+   "in": "/home/antiai-aiclub/Projects/ration-your-ram/analysis/m2/20261126-002717/Track02029_yue2.wav",
+   "out": "analysis/m2/20261126-002717/Track02029_yue2_m6f.wav",
+   "seconds": 4.51
+  },
+  {
+   "in": "/home/antiai-aiclub/Projects/ration-your-ram/analysis/m2/20261126-002717/Track02050_yue2.wav",
+   "out": "analysis/m2/20261126-002717/Track02050_yue2_m6f.wav",
+   "seconds": 4.55
+  },
+  {
+   "in": "/home/antiai-aiclub/Projects/ration-your-ram/analysis/m2/20261126-002717/Track02052_yue2.wav",
+   "out": "analysis/m2/20261126-002717/Track02052_yue2_m6f.wav",
+   "seconds": 4.57
+  },
+  {
+   "in": "/home/antiai-aiclub/Projects/ration-your-ram/analysis/m2/20261126-002717/Track02063_yue2.wav",
+   "out": "analysis/m2/20261126-002717/Track02063_yue2_m6f.wav",
+   "seconds": 4.58
+  },
+  {
+   "in": "/home/antiai-aiclub/Code/music-deslop-data/m0_out/audio/Track01888_vae_mean.wav",
+   "out": "analysis/m2/20261126-002717/Track01888_acestep_m6f.wav",
+   "seconds": 4.5
+  },
+  {
+   "in": "/home/antiai-aiclub/Code/music-deslop-data/m0_out/audio/Track01968_vae_mean.wav",
+   "out": "analysis/m2/20261126-002717/Track01968_acestep_m6f.wav",
+   "seconds": 4.56
+  },
+  {
+   "in": "/home/antiai-aiclub/Code/music-deslop-data/m0_out/audio/Track01985_vae_mean.wav",
+   "out": "analysis/m2/20261126-002717/Track01985_acestep_m6f.wav",
+   "seconds": 4.55
+  },
+  {
+   "in": "/home/antiai-aiclub/Code/music-deslop-data/m0_out/audio/Track02003_vae_mean.wav",
+   "out": "analysis/m2/20261126-002717/Track02003_acestep_m6f.wav",
+   "seconds": 4.55
+  },
+  {
+   "in": "/home/antiai-aiclub/Code/music-deslop-data/m0_out/audio/Track02014_vae_mean.wav",
+   "out": "analysis/m2/20261126-002717/Track02014_acestep_m6f.wav",
+   "seconds": 4.57
+  },
+  {
+   "in": "/home/antiai-aiclub/Code/music-deslop-data/m0_out/audio/Track02020_vae_mean.wav",
+   "out": "analysis/m2/20261126-002717/Track02020_acestep_m6f.wav",
+   "seconds": 4.54
+  },
+  {
+   "in": "/home/antiai-aiclub/Code/music-deslop-data/m0_out/audio/Track02029_vae_mean.wav",
+   "out": "analysis/m2/20261126-002717/Track02029_acestep_m6f.wav",
+   "seconds": 4.59
+  },
+  {
+   "in": "/home/antiai-aiclub/Code/music-deslop-data/m0_out/audio/Track02050_vae_mean.wav",
+   "out": "analysis/m2/20261126-002717/Track02050_acestep_m6f.wav",
+   "seconds": 4.56
+  },
+  {
+   "in": "/home/antiai-aiclub/Code/music-deslop-data/m0_out/audio/Track02052_vae_mean.wav",
+   "out": "analysis/m2/20261126-002717/Track02052_acestep_m6f.wav",
+   "seconds": 4.54
+  },
+  {
+   "in": "/home/antiai-aiclub/Code/music-deslop-data/m0_out/audio/Track02063_vae_mean.wav",
+   "out": "analysis/m2/20261126-002717/Track02063_acestep_m6f.wav",
+   "seconds": 4.57
+  },
+  {
+   "in": "/home/antiai-aiclub/Projects/ration-your-ram/runs/new/song/20261125-144622-render/take-4_seed-1073551200.flac",
+   "out": "analysis/m2/20261126-002717/take4_m6f.wav",
+   "seconds": 17.69
+  }
+ ]
+}

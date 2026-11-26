@@ -1,0 +1,12 @@
+{"version": 2, "width": 120, "height": 40, "timestamp": 1795671418.8827288, "env": {"TERM": "tmux-256color", "TZ": "America/New_York"}, "title": "scripts/logged.py --box new --label m2-existing-model -- cd ~/Projects/ration-your-ram && python3 scripts/m2_roundtrip.py postfilter --out analysis/m2/20261126-002717"}
+[7.6e-05, "o", "==============================================================================\r\n"]
+[0.000123, "o", "LOGGED RUN   NEW BOX   m2-existing-model\r\n"]
+[0.000149, "o", "$ cd ~/Projects/ration-your-ram && python3 scripts/m2_roundtrip.py postfilter --out analysis/m2/20261126-002717\r\n"]
+[0.000215, "o", "run dir   runs_aux/m2-existing-model/20261126-003658\r\n"]
+[0.000252, "o", "==============================================================================\r\n"]
+[3.061872, "o", "Traceback (most recent call last):\n"]
+[3.061939, "o", "  File \"/home/antiai-aiclub/Projects/ration-your-ram/scripts/m2_roundtrip.py\", line 33, in <module>\n    import numpy as np\n"]
+[3.061963, "o", "ModuleNotFoundError: No module named 'numpy'\n"]
+[7.041282, "o", "==============================================================================\r\n"]
+[7.04132, "o", "EXIT 1   wall 0.07 s   GPU (new) 0.0 Wh   peak 15.65 W   peak mem 311.0 MiB   peak util 0.0 %\r\n"]
+[7.04134, "o", "==============================================================================\r\n"]

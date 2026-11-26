@@ -654,3 +654,19 @@ On the user's instruction to get it running at all (not an Act 1 decision). Brin
 
 - Reading: YuE2's decoder smears onsets about as much as ACE-Step's (onset error 0.169 against 0.175; lower on 9 of 10 tracks), 3.2 times MP3 128k's and close to MP3 64k's, and it takes more off the top end than ACE-Step's (−1.36 dB above 8 kHz against −0.26; lower on all ten). A round trip is the decoder's best case (YuE2's songs decode latents its language model writes). Waiting for the user's listen and their choice of branch.
 - `scripts/manifest.sh` now covers `analysis/`.
+
+## 78. 2026-11-26 — Act 3 is branch A (user); the existing restoration model on YuE2's output makes no measurable difference
+
+- User: "Do A, and let's try the existing model". `scripts/m2_roundtrip.py` step `postfilter`: music-deslop's release chain (`postfilter.infer`, unmodified, branch `m1-data-pipeline` @ `68441e2`, its own venv), M6f (`music-deslop-data/release/m6f_10k.safetensors`), `--source other` (YuE2 isn't a named source; every source has strength 1.0 and the null latent embedding), on YuE2's ten round trips, ACE-Step's ten (its own decoder, for reference) and the raw take 4.
+- `scripts/logged.py` → `runs_aux/m2-existing-model/`: failed in 0.07 s before any GPU work (the step was started with system Python, which has no numpy). → `runs_aux/m2-existing-model/` with music-deslop's venv: 21 files, about 4.5 s per 30 s track, 17.7 s for take 4 (203.4 s); wall 109.85 s; GPU (new) 7.712 Wh, peak 576.21 W, 4,121 MiB; UPS 11.299 Wh, peak 738 W (48 readings, 3 failed). `postfilter.json` records the runs.
+- Measured from the audio (output minus input, against the input's level): YuE2 round trips changed by −39.0 to −40.6 dB, processed throughout (no second passed through); take 4 by −36.2 dB. ACE-Step round trips: −34.8 to −50.9 dB, with the chain's fallback passing the input through for 2–26 s of 30 on seven of ten tracks.
+- Scored against the clean audio (`metrics` again → `results_m6f.json`; `results.json` unchanged), means over ten tracks:
+
+| | LSD (dB) | MR-STFT | onset error | energy above 8 kHz |
+| --- | --- | --- | --- | --- |
+| YuE2 round trip | 6.443 | 1.275 | 0.169 | −1.362 dB |
+| YuE2 + existing model | 6.441 | 1.275 | 0.169 | −1.276 dB |
+| ACE-Step round trip | 6.874 | 1.238 | 0.175 | −0.260 dB |
+| ACE-Step + existing model | 6.859 | 1.237 | 0.173 | −0.260 dB |
+
+- Reading: on YuE2's output the existing model changes almost nothing measurable (onset error unchanged, +0.09 dB above 8 kHz), and little more on ACE-Step's, the decoder it was trained for; its model card says as much ("No transient gain on average"; its gain is less warble). Brief branch A calls for retraining on YuE2-decoder pairs. That needs the training audio rebuilt: music-deslop's prepared Slakh audio was deleted (manifests kept), the archive (`music-deslop-data/raw/slakh_full/slakh2100_flac_redux.tar.gz`, 104 GB) remains; its notes put a full 200k-step run at about 8–9 h on the 5090, and M6f shipped at 10k steps. Waiting for the user's listen (`analysis/m2/20261126-002717/listen_m6f.flac`, 194.4 s: per track clean / YuE2 / YuE2 + model, then take 4 raw and with the model, 10 s from 30, 95 and 150 s) and go-ahead.

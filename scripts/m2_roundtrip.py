@@ -17,6 +17,12 @@ Two steps, two environments:
   2. metrics (music-deslop's venv, CPU; its postfilter/eval/metrics.py, imported read-only):
        ~/Code/music-deslop/.venv/bin/python -I scripts/m2_roundtrip.py metrics --out analysis/m2/<stamp>
 Writes <out>/<track>_yue2.wav (gitignored), roundtrip.json, results.json, listen.flac and listen.txt.
+
+  3. postfilter (the existing restoration model, music-deslop M6f, unmodified code on its current branch, run from its own
+     venv; user: "Do A, and let's try the existing model"), inside scripts/logged.py:
+       python3 scripts/m2_roundtrip.py postfilter --out analysis/m2/<stamp>
+     runs it on YuE2's and ACE-Step's round trips (<track>_yue2_m6f.wav, <track>_acestep_m6f.wav) and on the raw take 4
+     (take4_m6f.wav); then `metrics` again scores them too, and writes listen_m6f.flac.
 """
 import argparse
 import json
@@ -28,6 +34,9 @@ import numpy as np
 import soundfile as sf
 
 REPO = Path(__file__).resolve().parent.parent
+DESLOP = Path.home() / "Code/music-deslop"
+M6F = Path.home() / "Code/music-deslop-data/release/m6f_10k.safetensors"
+TAKE4 = REPO / "runs/new/song/20261125-144622-render/take-4_seed-1073551200.flac"
 CLEAN = Path.home() / "Code/music-deslop-data/m0_out/audio"
 VAE = Path.home() / ".cache/huggingface/hub/models--m-a-p--YuE2-Vae/snapshots/152733a19ad43aa67e367f9b5503ef8075bb5126"
 SR = 48000
@@ -85,6 +94,28 @@ def roundtrip(out):
                                                     "clean": str(CLEAN), "tracks": rows}, indent=1))
 
 
+def postfilter(out):
+    """The existing model, release chain defaults, --source other (YuE2 isn't a named source; all use strength 1.0 and
+    the null latent embedding)."""
+    import subprocess
+    jobs = [(out / f"{t}_yue2.wav", out / f"{t}_yue2_m6f.wav") for t in tracks()]
+    jobs += [(CLEAN / f"{t}_vae_mean.wav", out / f"{t}_acestep_m6f.wav") for t in tracks()]
+    jobs += [(TAKE4, out / "take4_m6f.wav")]
+    rows = []
+    for src, dst in jobs:
+        if dst.exists():
+            continue
+        t0 = time.time()
+        subprocess.run([str(DESLOP / ".venv/bin/python"), "-m", "postfilter.infer", "--in", str(src), "--out", str(dst),
+                        "--ckpt", str(M6F), "--source", "other"], cwd=DESLOP, check=True)
+        rows.append({"in": str(src), "out": str(dst.relative_to(REPO)), "seconds": round(time.time() - t0, 2)})
+        print(f"{dst.name}: {rows[-1]['seconds']} s", flush=True)
+    commit = subprocess.run(["git", "rev-parse", "HEAD"], cwd=DESLOP, capture_output=True, text=True).stdout.strip()
+    branch = subprocess.run(["git", "branch", "--show-current"], cwd=DESLOP, capture_output=True, text=True).stdout.strip()
+    (out / "postfilter.json").write_text(json.dumps({"model": str(M6F), "music_deslop": f"{branch} @ {commit}",
+                                                     "args": "--source other (release chain defaults)", "runs": rows}, indent=1))
+
+
 def metrics(out):
     sys.path.insert(0, str(Path.home() / "Code/music-deslop"))
     from postfilter.eval.metrics import paired_metrics
@@ -93,6 +124,12 @@ def metrics(out):
              "acestep_vae": lambda t: CLEAN / f"{t}_vae_mean.wav",
              "mp3_128k": lambda t: CLEAN / f"{t}_mp3_128k.wav",
              "mp3_64k": lambda t: CLEAN / f"{t}_mp3_64k.wav"}
+    m6f = (out / "postfilter.json").exists()   # step 3 ran: score the existing restoration model's outputs too,
+    if m6f:                                     # into results_m6f.json / listen_m6f.flac (the first files stay)
+        conds["yue2_vae_m6f"] = lambda t: out / f"{t}_yue2_m6f.wav"
+        conds["acestep_vae_m6f"] = lambda t: out / f"{t}_acestep_m6f.wav"
+    order = ((("clean", "clean"), ("yue2_vae", "YuE2 round trip"), ("yue2_vae_m6f", "YuE2 round trip + existing model"))
+             if m6f else (("clean", "clean"), ("yue2_vae", "YuE2 round trip"), ("acestep_vae", "ACE-Step round trip")))
     per, listen, cues = [], [], []
     gap = np.zeros((2, int(0.4 * SR)), dtype=np.float32)
     for t in tracks():
@@ -113,17 +150,28 @@ def metrics(out):
         env = librosa.onset.onset_strength(y=r.mean(0), sr=SR, hop_length=240)
         w = int(4 * SR / 240)
         best = int(np.argmax(np.convolve(env, np.ones(w), "valid"))) * 240
-        for c, label in (("clean", "clean"), ("yue2_vae", "YuE2 round trip"), ("acestep_vae", "ACE-Step round trip")):
+        for c, label in order:
             seg = (cut["yue2_vae"][0] if c == "clean" else cut[c][1])[:, best:best + 4 * SR]
             cues.append(f"{sum(x.shape[1] for x in listen) / SR:7.1f} s  {t}  {label}  (from {best / SR:.1f} s)")
             listen += [seg, gap]
         print(t, {c: (row[c]["lsd"], row[c]["onset_err"]) for c in conds}, flush=True)
     keys = [k for k in per[0]["yue2_vae"] if k != "lag_samples"]
     summary = {c: {k: round(float(np.mean([r[c][k] for r in per])), 4) for k in keys} for c in conds}
-    sf.write(out / "listen.flac", np.concatenate(listen, axis=1).T, SR, subtype="PCM_24")
-    (out / "listen.txt").write_text("listen.flac: for each track, 4 s of clean, then YuE2's round trip, then ACE-Step's "
-                                    "(0.4 s gaps)\n\n" + "\n".join(cues) + "\n")
-    (out / "results.json").write_text(json.dumps({
+    sfx = "_m6f" if m6f else ""
+    if m6f:   # the raw take 4 against the existing model's output: the same three 10 s passages of each, alternating
+        raw, _ = sf.read(TAKE4, dtype="float32", always_2d=True)
+        fix, _ = sf.read(out / "take4_m6f.wav", dtype="float32", always_2d=True)
+        raw, fix, _ = aligned(raw.T, fix.T)
+        for start in (30, 95, 150):   # Verse 1, the bridge's run-up, the final chorus (seconds into the take)
+            for label, x in (("take 4 raw", raw), ("take 4 + existing model", fix)):
+                cues.append(f"{sum(y.shape[1] for y in listen) / SR:7.1f} s  {label}  (from {start} s)")
+                listen += [x[:, start * SR:(start + 10) * SR], gap]
+    sf.write(out / f"listen{sfx}.flac", np.concatenate(listen, axis=1).T, SR, subtype="PCM_24")
+    head = (f"listen{sfx}.flac: for each track, 4 s of clean, then " +
+            ("YuE2's round trip, then that through the existing restoration model (M6f); then the raw take 4 and the "
+             "model's output, 10 s each from three places" if m6f else "YuE2's round trip, then ACE-Step's") + " (0.4 s gaps)")
+    (out / f"listen{sfx}.txt").write_text(head + "\n\n" + "\n".join(cues) + "\n")
+    (out / f"results{sfx}.json").write_text(json.dumps({
         "metric_code": "~/Code/music-deslop postfilter/eval/metrics.py paired_metrics (read only)",
         "note": "Lower is better for lsd, lsd_lo, lsd_hi, mrstft, onset_err; hi_energy_db is the 8 kHz+ energy against "
                 "the clean audio (0 = same). Means over the ten tracks.",
@@ -133,12 +181,12 @@ def metrics(out):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("step", choices=["roundtrip", "metrics"])
+    ap.add_argument("step", choices=["roundtrip", "metrics", "postfilter"])
     ap.add_argument("--out", required=True)
     a = ap.parse_args()
     out = REPO / a.out
     out.mkdir(parents=True, exist_ok=True)
-    (roundtrip if a.step == "roundtrip" else metrics)(out)
+    {"roundtrip": roundtrip, "metrics": metrics, "postfilter": postfilter}[a.step](out)
 
 
 if __name__ == "__main__":

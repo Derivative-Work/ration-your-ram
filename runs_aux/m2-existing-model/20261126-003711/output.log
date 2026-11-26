@@ -1,0 +1,50 @@
+/home/antiai-aiclub/Projects/ration-your-ram/analysis/m2/20261126-002717/Track01888_yue2.wav -> /home/antiai-aiclub/Projects/ration-your-ram/analysis/m2/20261126-002717/Track01888_yue2_m6f.wav (30.0 s, strength 1.0, latent null)
+Track01888_yue2_m6f.wav: 5.63 s
+/home/antiai-aiclub/Projects/ration-your-ram/analysis/m2/20261126-002717/Track01968_yue2.wav -> /home/antiai-aiclub/Projects/ration-your-ram/analysis/m2/20261126-002717/Track01968_yue2_m6f.wav (30.0 s, strength 1.0, latent null)
+Track01968_yue2_m6f.wav: 4.54 s
+/home/antiai-aiclub/Projects/ration-your-ram/analysis/m2/20261126-002717/Track01985_yue2.wav -> /home/antiai-aiclub/Projects/ration-your-ram/analysis/m2/20261126-002717/Track01985_yue2_m6f.wav (30.0 s, strength 1.0, latent null)
+Track01985_yue2_m6f.wav: 4.52 s
+/home/antiai-aiclub/Projects/ration-your-ram/analysis/m2/20261126-002717/Track02003_yue2.wav -> /home/antiai-aiclub/Projects/ration-your-ram/analysis/m2/20261126-002717/Track02003_yue2_m6f.wav (30.0 s, strength 1.0, latent null)
+Track02003_yue2_m6f.wav: 4.55 s
+/home/antiai-aiclub/Projects/ration-your-ram/analysis/m2/20261126-002717/Track02014_yue2.wav -> /home/antiai-aiclub/Projects/ration-your-ram/analysis/m2/20261126-002717/Track02014_yue2_m6f.wav (30.0 s, strength 1.0, latent null)
+Track02014_yue2_m6f.wav: 4.54 s
+/home/antiai-aiclub/Projects/ration-your-ram/analysis/m2/20261126-002717/Track02020_yue2.wav -> /home/antiai-aiclub/Projects/ration-your-ram/analysis/m2/20261126-002717/Track02020_yue2_m6f.wav (30.0 s, strength 1.0, latent null)
+Track02020_yue2_m6f.wav: 4.53 s
+/home/antiai-aiclub/Projects/ration-your-ram/analysis/m2/20261126-002717/Track02029_yue2.wav -> /home/antiai-aiclub/Projects/ration-your-ram/analysis/m2/20261126-002717/Track02029_yue2_m6f.wav (30.0 s, strength 1.0, latent null)
+Track02029_yue2_m6f.wav: 4.51 s
+/home/antiai-aiclub/Projects/ration-your-ram/analysis/m2/20261126-002717/Track02050_yue2.wav -> /home/antiai-aiclub/Projects/ration-your-ram/analysis/m2/20261126-002717/Track02050_yue2_m6f.wav (30.0 s, strength 1.0, latent null)
+Track02050_yue2_m6f.wav: 4.55 s
+/home/antiai-aiclub/Projects/ration-your-ram/analysis/m2/20261126-002717/Track02052_yue2.wav -> /home/antiai-aiclub/Projects/ration-your-ram/analysis/m2/20261126-002717/Track02052_yue2_m6f.wav (30.0 s, strength 1.0, latent null)
+Track02052_yue2_m6f.wav: 4.57 s
+/home/antiai-aiclub/Projects/ration-your-ram/analysis/m2/20261126-002717/Track02063_yue2.wav -> /home/antiai-aiclub/Projects/ration-your-ram/analysis/m2/20261126-002717/Track02063_yue2_m6f.wav (30.0 s, strength 1.0, latent null)
+Track02063_yue2_m6f.wav: 4.58 s
+  fallback 0:02.9-0:05.3: model output was noisy there, faded to 98% of its change
+/home/antiai-aiclub/Code/music-deslop-data/m0_out/audio/Track01888_vae_mean.wav -> /home/antiai-aiclub/Projects/ration-your-ram/analysis/m2/20261126-002717/Track01888_acestep_m6f.wav (30.0 s, strength 1.0, latent null)
+Track01888_acestep_m6f.wav: 4.5 s
+  fallback 0:01.2-0:30.0: model output was noisy there, passed through unprocessed
+/home/antiai-aiclub/Code/music-deslop-data/m0_out/audio/Track01968_vae_mean.wav -> /home/antiai-aiclub/Projects/ration-your-ram/analysis/m2/20261126-002717/Track01968_acestep_m6f.wav (30.0 s, strength 1.0, latent null)
+Track01968_acestep_m6f.wav: 4.56 s
+/home/antiai-aiclub/Code/music-deslop-data/m0_out/audio/Track01985_vae_mean.wav -> /home/antiai-aiclub/Projects/ration-your-ram/analysis/m2/20261126-002717/Track01985_acestep_m6f.wav (30.0 s, strength 1.0, latent null)
+Track01985_acestep_m6f.wav: 4.55 s
+  fallback 0:01.2-0:30.0: model output was noisy there, passed through unprocessed
+/home/antiai-aiclub/Code/music-deslop-data/m0_out/audio/Track02003_vae_mean.wav -> /home/antiai-aiclub/Projects/ration-your-ram/analysis/m2/20261126-002717/Track02003_acestep_m6f.wav (30.0 s, strength 1.0, latent null)
+Track02003_acestep_m6f.wav: 4.55 s
+  fallback 0:01.2-0:07.1: model output was noisy there, passed through unprocessed
+/home/antiai-aiclub/Code/music-deslop-data/m0_out/audio/Track02014_vae_mean.wav -> /home/antiai-aiclub/Projects/ration-your-ram/analysis/m2/20261126-002717/Track02014_acestep_m6f.wav (30.0 s, strength 1.0, latent null)
+Track02014_acestep_m6f.wav: 4.57 s
+  fallback 0:16.6-0:23.3: model output was noisy there, passed through unprocessed
+/home/antiai-aiclub/Code/music-deslop-data/m0_out/audio/Track02020_vae_mean.wav -> /home/antiai-aiclub/Projects/ration-your-ram/analysis/m2/20261126-002717/Track02020_acestep_m6f.wav (30.0 s, strength 1.0, latent null)
+Track02020_acestep_m6f.wav: 4.54 s
+/home/antiai-aiclub/Code/music-deslop-data/m0_out/audio/Track02029_vae_mean.wav -> /home/antiai-aiclub/Projects/ration-your-ram/analysis/m2/20261126-002717/Track02029_acestep_m6f.wav (30.0 s, strength 1.0, latent null)
+Track02029_acestep_m6f.wav: 4.59 s
+  fallback 0:01.7-0:26.8: model output was noisy there, passed through unprocessed
+/home/antiai-aiclub/Code/music-deslop-data/m0_out/audio/Track02050_vae_mean.wav -> /home/antiai-aiclub/Projects/ration-your-ram/analysis/m2/20261126-002717/Track02050_acestep_m6f.wav (30.0 s, strength 1.0, latent null)
+Track02050_acestep_m6f.wav: 4.56 s
+  fallback 0:12.5-0:23.8: model output was noisy there, passed through unprocessed
+/home/antiai-aiclub/Code/music-deslop-data/m0_out/audio/Track02052_vae_mean.wav -> /home/antiai-aiclub/Projects/ration-your-ram/analysis/m2/20261126-002717/Track02052_acestep_m6f.wav (30.0 s, strength 1.0, latent null)
+Track02052_acestep_m6f.wav: 4.54 s
+  fallback 0:00.8-0:30.0: model output was noisy there, passed through unprocessed
+/home/antiai-aiclub/Code/music-deslop-data/m0_out/audio/Track02063_vae_mean.wav -> /home/antiai-aiclub/Projects/ration-your-ram/analysis/m2/20261126-002717/Track02063_acestep_m6f.wav (30.0 s, strength 1.0, latent null)
+Track02063_acestep_m6f.wav: 4.57 s
+/home/antiai-aiclub/Projects/ration-your-ram/runs/new/song/20261125-144622-render/take-4_seed-1073551200.flac -> /home/antiai-aiclub/Projects/ration-your-ram/analysis/m2/20261126-002717/take4_m6f.wav (203.4 s, strength 1.0, latent null)
+take4_m6f.wav: 17.69 s
