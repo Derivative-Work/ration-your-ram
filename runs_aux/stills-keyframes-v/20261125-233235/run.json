@@ -1,0 +1,40 @@
+{
+  "label": "stills-keyframes-v",
+  "box": "new",
+  "command": "cd ~/Projects/ration-your-ram && scripts/comfy_batch.sh stills-keyframes-v '.venv/bin/python -I scripts/stills.py kf_S06_freight kf_S07_fab kf_S25_queue'",
+  "note": "",
+  "created_at": "2026-11-25T23:32:35.613-05:00",
+  "started_at": "2026-11-25T23:32:38.615-05:00",
+  "ended_at": "2026-11-25T23:39:05.024-05:00",
+  "exit_code": 0,
+  "wall_s": 386.41,
+  "energy": {
+    "window": [
+      "2026-11-25T23:32:38.615-05:00",
+      "2026-11-25T23:39:05.024-05:00"
+    ],
+    "gpu_old": {
+      "energy_wh": 0.0,
+      "samples": 0,
+      "peak_power_w": null,
+      "peak_mem_mib": null,
+      "peak_util_pct": null
+    },
+    "gpu_new": {
+      "energy_wh": 54.812,
+      "samples": 387,
+      "peak_power_w": 581.34,
+      "peak_mem_mib": 32023.0,
+      "peak_util_pct": 100.0
+    },
+    "ups": {
+      "energy_wh": 72.333,
+      "samples": 381,
+      "failed_samples": 1,
+      "peak_power_w": 765.0,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  }
+}

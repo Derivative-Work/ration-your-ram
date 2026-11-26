@@ -1,0 +1,15 @@
+=== 23:32:44 .venv/bin/python -I scripts/stills.py kf_S06_freight kf_S07_fab kf_S25_queue
+kf_S06_freight seed 1101: assets/gen/stills/kf_S06_freight/kf_S06_freight_s1101.png (49.8 s)
+kf_S06_freight seed 1102: assets/gen/stills/kf_S06_freight/kf_S06_freight_s1102.png (28.1 s)
+kf_S06_freight seed 1103: assets/gen/stills/kf_S06_freight/kf_S06_freight_s1103.png (29.1 s)
+kf_S06_freight seed 1104: assets/gen/stills/kf_S06_freight/kf_S06_freight_s1104.png (29.0 s)
+kf_S07_fab seed 1101: assets/gen/stills/kf_S07_fab/kf_S07_fab_s1101.png (32.1 s)
+kf_S07_fab seed 1102: assets/gen/stills/kf_S07_fab/kf_S07_fab_s1102.png (29.1 s)
+kf_S07_fab seed 1103: assets/gen/stills/kf_S07_fab/kf_S07_fab_s1103.png (29.0 s)
+kf_S07_fab seed 1104: assets/gen/stills/kf_S07_fab/kf_S07_fab_s1104.png (29.1 s)
+kf_S25_queue seed 1101: assets/gen/stills/kf_S25_queue/kf_S25_queue_s1101.png (31.1 s)
+kf_S25_queue seed 1102: assets/gen/stills/kf_S25_queue/kf_S25_queue_s1102.png (29.1 s)
+kf_S25_queue seed 1103: assets/gen/stills/kf_S25_queue/kf_S25_queue_s1103.png (29.2 s)
+kf_S25_queue seed 1104: assets/gen/stills/kf_S25_queue/kf_S25_queue_s1104.png (29.0 s)
+Memory: lowest available 1.9 GB, peak swap 8.5 GB, peak VRAM 31.3 GB
+After stop: 36333 MB available
