@@ -196,7 +196,10 @@ def main():
             end = t[order[k + 1]] if k + 1 < len(order) else mix_end
             add_shot(sid, song1_at + t[sid], end - t[sid], "song", mix_from=t[sid])
             if merged and sid == "S06":
+                # style "monitor": inside the film, in a period monitor frame, graded with it (brief, Visual system;
+                # user 2026-11-25 "Try the monitor frame", production log 68)
                 shots[-1]["panel"] = {"id": "S05", "source": "S", "cast": "cast_take.json", "slide_out_frames": 12,
+                                      "style": "monitor",
                                       "picture": "The real terminal of the run that made the song's take, replayed from "
                                                  "its terminal.cast (" + args.cast + ")"}
             if merged and sid == "S16":

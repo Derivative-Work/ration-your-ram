@@ -199,7 +199,7 @@ Cues are lyric lines or real events; the timing map resolves them to frames. Bla
 | ID | Cue | Picture | Source |
 | --- | --- | --- | --- |
 | S04 | Merged into S34 | The old box powering on with its real POST screen now plays in S34, which shows the same thing | C |
-| S05 | Beside S06 (4.2–10.7 s) | A panel beside the newsreel: the real terminal of the run that made the song's take, typeset from its `terminal.cast` and played fast. It slides out over 12 frames as Verse 1 starts. Panel style to decide: inside a period monitor frame and graded (Visual system), or an ungraded panel outside the film as in Effective Immediately | S |
+| S05 | Beside S06 (4.2–10.7 s) | A period monitor beside the newsreel, inside the film: the real terminal of the run that made the song's take, typeset from its `terminal.cast` and played fast. It slides out over 12 frames as Verse 1 starts. The monitor frame is drawn in Remotion and graded with the film (Visual system; user, Nov 25: "Try the monitor frame") | S |
 | S06 | "Your memory is needed at the front" | Newsreel: chips marching up a ramp into a freight car bound for a windowless hall | V |
 | S07 | "The foundries work the whole night through" | Newsreel: a generic fab at night, no logos | V |
 | S08 | "stacking memory to the sky for servers by the score" | Poster graphic: memory chips stacking into a skyscraper with a server-rack crown; a caption gives the server share of DRAM demand from the sources file | G |
@@ -304,7 +304,7 @@ Default is a straight cut on the beat. These are the exceptions.
 | From → To | Transition | Why |
 | --- | --- | --- |
 | Start → S03 | The leader countdown starts on the music's first beat, over S01 | Opens the newsreel frame with the music already playing |
-| S03 → S06 | Iris wipe into the newsreel as the S05 terminal panel slides in beside it; the panel slides out over 12 frames as Verse 1 starts | Period convention for entering the newsreel world; the real terminal shows the song being made |
+| S03 → S06 | Iris wipe into the newsreel as the S05 monitor slides in beside it; the monitor slides out over 12 frames as Verse 1 starts | Period convention for entering the newsreel world; the real terminal shows the song being made |
 | S10 → S11 | Spinning-newspaper headline: "RATIONING BEGINS" | Marks the first chorus |
 | S27 → S28 | Black-and-white blooms into Technicolor over 12 frames as the band enters | The new box can afford color |
 | S32 → S33 | Color drains back to black-and-white as the UPS alarm stops | Act 3 belongs to the old box |

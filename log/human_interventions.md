@@ -82,3 +82,4 @@ Append-only. Every action the human takes, in their words where possible.
 - **Act 1 interlude cut:** after the animatic (5:17): "Let's cut that whole middle section, it's also a viewer retention risk. The final audio doesn't use ACE Step anyway". S19–S23 (the failure, the silence, the bring-up time-lapse, the 970's ACE-Step intro) out; the song plays straight through. The brief itself not edited by Claude.
 - **Opening:** "The time it takes to get to the audio starting is also a retention risk. See about combining shots (captures, terminals, etc.) with the generated footage to reduce this. See how Effective Immediately did this".
 - **Brief:** "Go ahead and update the brief" (after Claude listed the brief's parts left describing the cut interlude, the old opening and the spoken parts).
+- **S05 panel style:** "Try the monitor frame" (the period monitor inside the film, graded, per the brief's Visual system, rather than Effective Immediately's ungraded side panel).

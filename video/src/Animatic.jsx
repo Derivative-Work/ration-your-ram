@@ -98,6 +98,53 @@ const Panel = ({shot, fps}) => {
   );
 };
 
+// S05 inside the film: a period monitor drawn in code, graded with the picture (brief, Visual system: "OBS captures are
+// shown inside a period monitor frame drawn in Remotion and graded with the rest, but never re-created"). The text on
+// its screen is the run's real terminal output, typeset from terminal.cast.
+const Monitor = ({text}) => (
+  <div style={{width: 600, height: 790, position: 'relative', borderRadius: 30, padding: '38px 38px 0',
+    background: 'linear-gradient(160deg, #6b5338 0%, #3f2f1f 55%, #2b2015 100%)',
+    boxShadow: 'inset 0 0 0 6px #241a10, inset 0 2px 0 8px rgba(255,255,255,0.06), 0 22px 44px rgba(0,0,0,0.55)'}}>
+    <div style={{background: '#16120d', borderRadius: 46, padding: 18, boxShadow: 'inset 0 0 22px #000'}}>
+      <div style={{position: 'relative', height: 520, borderRadius: 64, overflow: 'hidden', background: '#0a0d0a'}}>
+        <pre style={{margin: 0, padding: '30px 34px', fontFamily: TYPE, fontSize: 13, lineHeight: 1.32, color: '#d9f2d2',
+          whiteSpace: 'pre-wrap', wordBreak: 'break-all', textShadow: '0 0 6px rgba(200,255,200,0.45)'}}>{text}</pre>
+        <div style={{position: 'absolute', inset: 0,
+          background: 'repeating-linear-gradient(0deg, rgba(0,0,0,0.28) 0px, rgba(0,0,0,0.28) 2px, transparent 2px, transparent 4px)'}} />
+        <div style={{position: 'absolute', inset: 0, background: 'radial-gradient(ellipse at center, transparent 52%, rgba(0,0,0,0.7) 100%)'}} />
+        <div style={{position: 'absolute', inset: 0, background: 'linear-gradient(125deg, rgba(255,255,255,0.10) 0%, transparent 38%)'}} />
+      </div>
+    </div>
+    <div style={{display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '30px 24px 0'}}>
+      <div style={{width: 300, height: 120, borderRadius: 14, boxShadow: 'inset 0 0 0 4px #241a10',
+        background: 'repeating-linear-gradient(90deg, #2a1f14 0px, #2a1f14 5px, #4a3824 5px, #4a3824 9px)'}} />
+      <div style={{display: 'flex', gap: 26}}>
+        {[0, 1].map((k) => (<div key={k} style={{width: 74, height: 74, borderRadius: '50%',
+          background: 'radial-gradient(circle at 35% 30%, #e6cf9a, #8a6a34 60%, #3b2b14 100%)', boxShadow: '0 4px 8px rgba(0,0,0,0.6)'}} />))}
+      </div>
+    </div>
+  </div>
+);
+
+// The monitor beside the newsreel, inside the gate; it slides out over the shot's last frames as Verse 1 starts.
+const MonitorSplit = ({shot, fps, children}) => {
+  const frame = useCurrentFrame();
+  const dur = shot.to_frame - shot.from_frame, n = shot.panel.slide_out_frames;
+  const p = Math.min(1, frame / Math.max(1, dur - n));
+  const m = interpolate(frame, [dur - n, dur], [1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});   // 1: shown
+  const text = castText(p * cast.duration_s).split('\n').slice(-24).join('\n');
+  return (
+    <AbsoluteFill>
+      <div style={{position: 'absolute', inset: 0, transformOrigin: '100% 50%', transform: `scale(${1 - 0.42 * m})`}}>{children}</div>
+      <div style={{position: 'absolute', left: 48 - 760 * (1 - m), top: 145, filter: 'grayscale(1) contrast(1.08)'}}>
+        <Monitor text={text} />
+        <div style={{fontFamily: TYPE, fontSize: 20, color: C.cream, marginTop: 10, textShadow: '0 1px 2px #000'}}>
+          S05 · real terminal · {cast.source.split('/').slice(1, 4).join('/')}</div>
+      </div>
+    </AbsoluteFill>
+  );
+};
+
 const Stamp = () => (
   <div style={{position: 'absolute', top: 40, right: 44, transform: 'rotate(-7deg)', color: C.red,
     border: `5px solid ${C.red}`, fontFamily: HEAD, fontWeight: 700, fontSize: 44, padding: '2px 16px',
@@ -126,7 +173,7 @@ const Strip = ({timeline}) => {
 };
 
 const gateDock = (timeline, frame) => {
-  const s = timeline.shots.find((x) => x.panel && frame >= x.from_frame && frame < x.to_frame);
+  const s = timeline.shots.find((x) => x.panel && x.panel.style !== 'monitor' && frame >= x.from_frame && frame < x.to_frame);
   if (!s) return 0;
   const end = s.to_frame - s.panel.slide_out_frames;
   return interpolate(frame, [end, s.to_frame], [1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
@@ -136,7 +183,7 @@ export const Animatic = ({timeline}) => {
   const {fps} = timeline;
   const frame = useCurrentFrame();
   const d = gateDock(timeline, frame);   // 1: docked right at 75% beside a panel; 0: centred, full size
-  const panelShot = timeline.shots.find((x) => x.panel);
+  const panelShot = timeline.shots.find((x) => x.panel && x.panel.style !== 'monitor');   // an ungraded side panel
   return (
     <AbsoluteFill style={{background: '#000'}}>
       {panelShot && (
@@ -149,8 +196,9 @@ export const Animatic = ({timeline}) => {
         transform: `translate(${240 + 570 * d}px, ${135 * d}px) scale(${1 - 0.25 * d})`}}>
         {timeline.shots.map((shot) => (
           <Sequence key={shot.id} from={shot.from_frame} durationInFrames={Math.max(1, shot.to_frame - shot.from_frame)} name={shot.id}>
-            <Card shot={shot} fps={fps} />
-            {shot.source.includes('V') && <Stamp />}
+            {shot.panel && shot.panel.style === 'monitor'
+              ? <MonitorSplit shot={shot} fps={fps}><Card shot={shot} fps={fps} />{shot.source.includes('V') && <Stamp />}</MonitorSplit>
+              : <><Card shot={shot} fps={fps} />{shot.source.includes('V') && <Stamp />}</>}
           </Sequence>
         ))}
         {timeline.captions.map((c, i) => (

@@ -66,6 +66,7 @@
     "source": "S",
     "cast": "cast_take.json",
     "slide_out_frames": 12,
+    "style": "monitor",
     "picture": "The real terminal of the run that made the song's take, replayed from its terminal.cast (runs/new/song/20261125-144622-render/terminal.cast)"
    },
    "grade": "bw"
