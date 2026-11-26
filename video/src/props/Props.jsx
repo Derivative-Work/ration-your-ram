@@ -1,4 +1,4 @@
-import {AbsoluteFill} from 'remotion';
+import {AbsoluteFill, useCurrentFrame} from 'remotion';
 import {C, HEAD, Halftone, TYPE} from '../theme.js';
 import facts from '../data/facts.json';
 
@@ -159,6 +159,69 @@ export const BookInside = () => (
   </AbsoluteFill>
 );
 
+// ---- S38: the hoarder's drawer (user: "Let's go with 1+3. Make the books"). The new box's memory in books the size
+// of the 970's: each book holds the 970's whole 4 GB in 512 MB stamps, none slow, and the drawer holds as many books
+// as the new box's RAM and graphics card add up to (facts newbox_memory: 64 + 32 GB = 24 books). One composition
+// frame per book: frame n is book n + 1, numbered "n OF 24", the RAM's books first.
+const nb = facts.newbox_memory;
+const hoardStamps = Math.round((nb.book_gb * 1024) / STAMP_MB);
+const ramBooks = nb.ram_gb / nb.book_gb;
+const Typed = ({children}) => (
+  <span style={{position: 'absolute', right: 0, bottom: 6, fontFamily: TYPE, fontWeight: 700, fontSize: 64, color: C.red}}>{children}</span>
+);
+export const HoardBookOutside = () => {
+  const n = useCurrentFrame() + 1;
+  const kind = n <= ramBooks ? 'SYSTEM MEMORY' : 'GRAPHICS CARD';
+  return (
+    <AbsoluteFill style={{background: C.cream}}>
+      <Half left style={{background: C.cream}}>
+        <div style={{position: 'absolute', left: 170, right: 170, top: 1000, fontFamily: TYPE, fontSize: 62, lineHeight: 1.5, color: C.ink, textAlign: 'center'}}>
+          I've got plenty, but I'm doing<br />the best that I can.</div>
+        <div style={{position: 'absolute', left: 0, right: 0, bottom: 160, textAlign: 'center', fontFamily: TYPE, fontSize: 44, color: C.muted}}>{ISSUER}</div>
+      </Half>
+      <Half style={{background: C.buff}}>
+        <Halftone color="rgba(0,0,0,0.10)" size={26} />
+        <div style={{position: 'absolute', inset: 90, border: `14px solid ${C.ink}`}} />
+        <div style={{position: 'absolute', left: 0, right: 0, top: 330, textAlign: 'center', fontFamily: HEAD, fontWeight: 700, fontSize: 250, lineHeight: 0.95, color: C.ink}}>
+          MEMORY<br />RATION<br />BOOK</div>
+        <div style={{position: 'absolute', left: 0, right: 0, top: 1170, textAlign: 'center', fontFamily: HEAD, fontWeight: 700, fontSize: 90,
+          color: C.cream, background: C.red, padding: '16px 0', letterSpacing: '0.08em'}}>HOME BUILDERS' ISSUE</div>
+        <div style={{position: 'absolute', left: 230, right: 230, top: 1520, fontFamily: TYPE, fontSize: 60, color: C.ink, lineHeight: 2.1}}>
+          <div style={{position: 'relative', borderBottom: `5px solid ${C.ink}`}}>Issued to</div>
+          <div style={{position: 'relative', borderBottom: `5px solid ${C.ink}`}}>Machine<Typed>THE NEW BOX</Typed></div>
+          <div style={{position: 'relative', borderBottom: `5px solid ${C.ink}`}}>Memory on hand<Typed>{nb.book_gb} GB</Typed></div>
+          <div style={{position: 'relative', borderBottom: `5px solid ${C.ink}`}}>From<Typed>{kind}</Typed></div>
+        </div>
+        <div style={{position: 'absolute', right: 250, top: 2070, transform: 'rotate(-6deg)', border: `12px solid ${C.red}`, color: C.red,
+          padding: '14px 34px', fontFamily: HEAD, fontWeight: 700, fontSize: 92, letterSpacing: '0.06em', background: 'rgba(240,233,216,0.6)'}}>
+          BOOK {n} OF {nb.books}</div>
+        <div style={{position: 'absolute', left: 0, right: 0, bottom: 200, textAlign: 'center', fontFamily: TYPE, fontWeight: 700, fontSize: 48, color: C.ink}}>
+          NOT TRANSFERABLE TO DATA CENTERS</div>
+      </Half>
+      <Fold />
+    </AbsoluteFill>
+  );
+};
+export const HoardBookInside = () => (
+  <AbsoluteFill style={{background: C.cream}}>
+    <Half left>
+      <div style={{position: 'absolute', left: 170, right: 170, top: 220, fontFamily: HEAD, fontWeight: 700, fontSize: 120, color: C.ink}}>RULES</div>
+      <div style={{position: 'absolute', left: 170, right: 170, top: 420, fontFamily: TYPE, fontSize: 56, lineHeight: 1.55, color: C.ink}}>
+        <p>1. Tear out one stamp for every tab you open.</p>
+        <p>2. When the stamps are gone, open the next book.</p>
+        <p>3. Keep the other books hush-hush.</p>
+        <p>4. Ration your RAM, darling.</p>
+      </div>
+    </Half>
+    <Half>
+      <div style={{position: 'absolute', left: 150, top: 110, display: 'grid', gridTemplateColumns: '620px 620px', columnGap: 110, rowGap: 92}}>
+        {Array.from({length: hoardStamps}, (_, i) => <Stamp key={i} />)}
+      </div>
+    </Half>
+    <Fold />
+  </AbsoluteFill>
+);
+
 // ---- S18: the scrap-drive bin's label ("For the data centers").
 export const ScrapLabel = () => (
   <AbsoluteFill style={{background: C.cream, overflow: 'hidden'}}>
@@ -179,4 +242,6 @@ export const PROPS = [
   {id: 'PropBookOutside', component: BookOutside, ...LETTER_LAND, file: 'ration-book_1-outside', shots: 'S11, S14'},
   {id: 'PropBookInside', component: BookInside, ...LETTER_LAND, file: 'ration-book_2-inside', shots: 'S11, S14'},
   {id: 'PropScrapLabel', component: ScrapLabel, ...LETTER_LAND, file: 'scrap-bin-label', shots: 'S18'},
+  {id: 'PropHoardOutside', component: HoardBookOutside, ...LETTER_LAND, file: 'hoard-book_1-outside', shots: 'S38', frames: nb.books},
+  {id: 'PropHoardInside', component: HoardBookInside, ...LETTER_LAND, file: 'hoard-book_2-inside', shots: 'S38'},
 ];

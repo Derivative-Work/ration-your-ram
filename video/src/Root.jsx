@@ -10,6 +10,6 @@ export const Root = () => (
   <>
     <Composition id="Animatic" component={Animatic} durationInFrames={timeline.duration_frames}
       fps={timeline.fps} width={timeline.width} height={timeline.height} defaultProps={{timeline}} />
-    {PROPS.map((p) => <Composition key={p.id} id={p.id} component={p.component} durationInFrames={1} fps={24} width={p.width} height={p.height} />)}
+    {PROPS.map((p) => <Composition key={p.id} id={p.id} component={p.component} durationInFrames={p.frames || 1} fps={24} width={p.width} height={p.height} />)}
   </>
 );

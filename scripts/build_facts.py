@@ -53,6 +53,16 @@ def main():
                        "source": "docs/setup.md machine table (nvidia-smi on kepler); bf16: production log 7 "
                                  "('Pre-Ampere cards get fp16 because they have no bf16'); the 3.5 + 0.5 GB split "
                                  "needs a link in docs/sources.md"}
+    # S38: the hoarder's drawer, the new box's memory in books the size of the 970's (production log 102). RAM from
+    # the receipt's line, the card's memory from the setup notes' table.
+    ram = re.search(r"(\d+)GB", rc["rows"]["ram"]["label"])
+    vram = re.search(r"RTX 5090, (\d+) GB", setup)
+    facts["newbox_memory"] = {"ram_gb": int(ram.group(1)), "vram_gb": int(vram.group(1)),
+                              "book_gb": facts["gtx970"]["total_gb"],
+                              "books": (int(ram.group(1)) + int(vram.group(1))) // facts["gtx970"]["total_gb"],
+                              "source": "RAM: the receipt's line (video/src/data/receipt.json, "
+                                        f"'{rc['rows']['ram']['label']}'); graphics card: docs/setup.md machine table "
+                                        "('RTX 5090, 32 GB'); one book = the GTX 970's memory (facts gtx970)"}
     # S27b: every Act 2a batch (ACE-Step on the new box, all sections; user: "S27b: use every section"), the key it was
     # asked for and the key each take landed in (scripts/key_estimate.py), in the order they ran.
     batches = []

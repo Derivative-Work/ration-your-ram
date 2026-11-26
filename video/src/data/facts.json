@@ -78,6 +78,13 @@
   "cite": "Source: nvidia-smi on the GTX 970; production log",
   "source": "docs/setup.md machine table (nvidia-smi on kepler); bf16: production log 7 ('Pre-Ampere cards get fp16 because they have no bf16'); the 3.5 + 0.5 GB split needs a link in docs/sources.md"
  },
+ "newbox_memory": {
+  "ram_gb": 64,
+  "vram_gb": 32,
+  "book_gb": 4,
+  "books": 24,
+  "source": "RAM: the receipt's line (video/src/data/receipt.json, '64GB DDR5-6000 CL30'); graphics card: docs/setup.md machine table ('RTX 5090, 32 GB'); one book = the GTX 970's memory (facts gtx970)"
+ },
  "act2a_keys": {
   "batches": [
    {
@@ -540,7 +547,25 @@
    "80. 2026-11-26 \u2014 M8y smoke test (60 steps)",
    "81. 2026-11-26 \u2014 M8y trained: M6f fine-tuned on YuE2's decoder, 20k steps",
    "82. 2026-11-26 \u2014 M8y judged on M2's unseen excerpts and on take 4: a small gain on round trips, none on the song",
-   "83. 2026-11-26 \u2014 M8y and the song in music-deslop's audition tool, for the user's own A/B"
+   "83. 2026-11-26 \u2014 M8y and the song in music-deslop's audition tool, for the user's own A/B",
+   "84. 2026-11-26 \u2014 nvidia-smi on the new box while M8y2 trains (for the S shots)",
+   "85. 2026-11-26 \u2014 Animatic v11: S10, S24 and S27a from real recordings, the grade and transitions, a first end card",
+   "86. 2026-11-26 \u2014 Props for the camera shots",
+   "87. 2026-11-26 \u2014 Animatic v12: the censor stamp made round, \"GENERATED LOCALLY\" around a chip",
+   "88. 2026-11-26 \u2014 Brief rev 67 (the round stamp); 3D-printable memory and SSDs for the S18 scrap bin",
+   "89. 2026-11-26 \u2014 The 3D props made support-free",
+   "90. 2026-11-26 \u2014 M8y2: M8y trained 40k more steps",
+   "91. 2026-11-26 \u2014 M8y2 judged on M2's unseen excerpts and on take 4: more training made the song's noise worse",
+   "92. 2026-11-26 \u2014 M8y2 35k and 40k in music-deslop's audition tool",
+   "93. 2026-11-26 \u2014 M8ym's data: YuE2 and ACE-Step round trips of the same segments, and the generalisation pool back",
+   "94. 2026-11-26 \u2014 M8ym trained: M6f's recipe, 10k steps, on the mixed data",
+   "95. 2026-11-26 \u2014 M8ym judged on M2's unseen excerpts and on take 4: no noise, and no gain",
+   "96. 2026-11-26 \u2014 M8ym 10k in music-deslop's audition tool",
+   "97. 2026-11-26 \u2014 Where Verse 4A could come out of the rough mix (measured, nothing cut)",
+   "98. 2026-11-26 \u2014 Tag without Act 3: 4 voice-over takes with \"Supplies have been limited since the fall of twenty twenty-five\"",
+   "99. 2026-11-26 \u2014 Preview: the song with Verse 4A cut and each new tag take (for the user's ear; the real cut is theirs)",
+   "100. 2026-11-26 \u2014 Chosen tag take delivered; what the Act 3 training left on disk (listed, nothing deleted)",
+   "101. 2026-11-26 \u2014 Disk: the M8 audition audio and training data deleted (user: \"yes go ahead\")"
   ],
   "old_box": {
    "runs": 3,
@@ -571,16 +596,17 @@
    "what": "RTX 5090 \u00b7 YuE2: the song"
   },
   "announcer": {
-   "runs": 5,
+   "runs": 6,
    "failed": 0,
-   "wall_s": 210.92,
-   "gpu_wh": 7.294,
+   "wall_s": 257.46,
+   "gpu_wh": 8.886,
    "run_dirs": [
     "runs/new/vo_intro/20261125-200108",
     "runs/new/vo_tag/20261125-200135",
     "runs/new/vo_tag/20261125-211851",
     "runs/new/vo_tag/20261125-211950",
-    "runs/new/vo_tag/20261125-212907"
+    "runs/new/vo_tag/20261125-212907",
+    "runs/new/vo_tag/20261126-155732"
    ],
    "what": "RTX 5090 \u00b7 Qwen3-TTS: the announcer"
   },
@@ -592,7 +618,7 @@
   },
   "counts": {
    "music_takes": 83,
-   "voice_takes": 20,
+   "voice_takes": 24,
    "scores": 6,
    "score_edits": 2,
    "scores_approved": 2,
@@ -645,6 +671,10 @@
    },
    {
     "what": "S40, the tag",
+    "status": "sourced"
+   },
+   {
+    "what": "The tag without Act 3, \"Supplies have been limited since the fall of twenty twenty-five\"",
     "status": "sourced"
    },
    {

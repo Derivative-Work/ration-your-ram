@@ -69,6 +69,12 @@ entry with where it came from. Entries marked **needs link** have no URL in the 
   `video/src/scenes/Sheet.jsx`; the cover's "price" is that file's size (3,530 bytes); the publisher is invented.
 - **S40, the tag** (828 W, 174 W): as in "Tag numbers" above, read from the same `run.json` files; each box's build
   price today: `config/prices.json` `builds`, **for the user to fill** (shown as "PRICE TO COME").
+- **S38, the hoarder's ration books** ("BOOK n OF 24", "4 GB", 512 MB stamps): `facts.json` `newbox_memory`, by
+  `scripts/build_facts.py`. RAM 64 GB is the receipt's line ("64GB DDR5-6000 CL30"); the graphics card's 32 GB is from
+  `docs/setup.md` ("RTX 5090, 32 GB"). One book holds the GTX 970's 4 GB (`gtx970`), so 96 GB makes 24 books; the
+  props are in `deliverables/props_hoard_2026-11-26/` (production log 102).
+- **S38's insert, the 5090's memory bar**: the song render's peak, 10,292 MiB (`runs/new/song/20261125-144622-render`,
+  production log 56: GPU (new) peak memory over generate). Not built yet.
 - **The tag without Act 3, "Supplies have been limited since the fall of twenty twenty-five"** (`config/song.toml`
   `SINCE`, voice-over run `runs/new/vo_tag/20261126-155732`, production log 98): The Register, 14 Nov 2025, "Memory
   boom-bust cycle booms again as Samsung reportedly jacks memory prices 60%",

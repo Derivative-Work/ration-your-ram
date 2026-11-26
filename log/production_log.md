@@ -1055,3 +1055,20 @@ On the user's instruction to get it running at all (not an Act 1 decision). Brin
   - Order: entry 79 (extract 3.4 min, prepare 5.9 min, the YuE2 round trips 905.6 s), then entry 93 (1,705.8 s).
 - **Group 2 kept:** the M8 checkpoints, the sweep copies and `runs/m8y_smoke`, 13.7 GB.
 - **Disk:** 133 GiB freed (49 + 84); 166 GB free, 83% used (was 33 GB, 97%).
+
+## 102. 2026-11-26 — S38's props: the hoarder's 24 ration books
+
+- User: "Let's go with 1+3. Make the books and update the brief". S38 becomes the hoarder's drawer, with the 5090's memory bar as an insert on "I've got plenty".
+- **The count:** each book is the size of the 970's book: its whole 4 GB in eight 512 MB stamps, none of them black. The drawer holds the new box's memory in those books:
+  - 64 GB of RAM (the receipt's line) plus the 32 GB graphics card (`docs/setup.md`) = 96 GB = 24 books;
+  - books 1–16 are system memory and books 17–24 the graphics card.
+  - New `facts.json` `newbox_memory` (`scripts/build_facts.py` parses both sources). The same rebuild refreshed the end card's log titles, the announcer totals (now with `runs/new/vo_tag/20261126-155732`: 6 runs, 24 voice takes, 257.46 s, 8.886 Wh) and the claims list.
+- `video/src/props/Props.jsx`:
+  - `HoardBookOutside`, one composition frame per book. Back: "I've got plenty, but I'm doing the best that I can." Front: the S11 cover with its fields typed in red (THE NEW BOX · 4 GB · SYSTEM MEMORY or GRAPHICS CARD) and a red "BOOK n OF 24" stamp.
+  - `HoardBookInside`: rules ("When the stamps are gone, open the next book." "Keep the other books hush-hush.") and eight 512 MB stamps.
+  - `video/src/Root.jsx` gives a prop composition as many frames as it has books.
+- Rendered to `deliverables/props_hoard_2026-11-26/`:
+  - 24 covers (`remotion render --sequence`) and the inside sheet (`remotion still`);
+  - `hoard-books_duplex_letter_300dpi.pdf`: 48 pages, cover then inside for each book, 31.7 MB;
+  - a README. The images and PDF are out of git, in `MANIFEST.sha256`.
+- Checked at quarter size. The book-number stamp first crowded the headline; it now sits above "NOT TRANSFERABLE TO DATA CENTERS". `docs/sources.md` gains S38's books and the insert's 10,292 MiB, the song render's peak from production log 56; the insert itself isn't built yet.
