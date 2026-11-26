@@ -1,0 +1,40 @@
+{
+  "label": "m8y2-eval",
+  "box": "new",
+  "command": "cd ~/Projects/ration-your-ram && export POSTFILTER_DATA=/home/antiai-aiclub/Code/music-deslop-data && ~/Code/music-deslop/.venv/bin/python scripts/m2_roundtrip.py checkpoints --out analysis/m2/20261126-002717 --take4  --ckpt m8y2_5000=/home/antiai-aiclub/Code/music-deslop-data/runs/m8y2/ckpt/step_0005000.pt --ckpt m8y2_10000=/home/antiai-aiclub/Code/music-deslop-data/runs/m8y2/ckpt/step_0010000.pt --ckpt m8y2_15000=/home/antiai-aiclub/Code/music-deslop-data/runs/m8y2/ckpt/step_0015000.pt --ckpt m8y2_20000=/home/antiai-aiclub/Code/music-deslop-data/runs/m8y2/ckpt/step_0020000.pt --ckpt m8y2_25000=/home/antiai-aiclub/Code/music-deslop-data/runs/m8y2/ckpt/step_0025000.pt --ckpt m8y2_30000=/home/antiai-aiclub/Code/music-deslop-data/runs/m8y2/ckpt/step_0030000.pt --ckpt m8y2_35000=/home/antiai-aiclub/Code/music-deslop-data/runs/m8y2/ckpt/step_0035000.pt --ckpt m8y2_40000=/home/antiai-aiclub/Code/music-deslop-data/runs/m8y2/ckpt/step_0040000.pt",
+  "note": "M8y2 checkpoints through the release chain on M2's ten round trips and take 4 (user: 'try it' - more iteration)",
+  "created_at": "2026-11-26T11:12:41.065-05:00",
+  "started_at": "2026-11-26T11:12:44.066-05:00",
+  "ended_at": "2026-11-26T11:27:28.029-05:00",
+  "exit_code": 0,
+  "wall_s": 883.96,
+  "energy": {
+    "window": [
+      "2026-11-26T11:12:44.066-05:00",
+      "2026-11-26T11:27:28.029-05:00"
+    ],
+    "gpu_old": {
+      "energy_wh": 3.591,
+      "samples": 881,
+      "peak_power_w": 14.89,
+      "peak_mem_mib": 150.0,
+      "peak_util_pct": 0.0
+    },
+    "gpu_new": {
+      "energy_wh": 42.995,
+      "samples": 884,
+      "peak_power_w": 577.43,
+      "peak_mem_mib": 4661.0,
+      "peak_util_pct": 100.0
+    },
+    "ups": {
+      "energy_wh": 83.111,
+      "samples": 851,
+      "failed_samples": 33,
+      "peak_power_w": 747.0,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  }
+}

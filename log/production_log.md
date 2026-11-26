@@ -867,3 +867,28 @@ On the user's instruction to get it running at all (not an Act 1 decision). Brin
 | 40k | 1.0857 | 6.794 | 1.029 | 0.1966 | −0.89 dB | 0.788 |
 
 - Small, steady gains on validation, and the wobble measure falls through the run. The composite picks step 35,000 (`runs/m8y2/best.json`). Step 5k's row and M8y's last row differ only by the fresh optimizer. The deciding tests are next: M2's unseen excerpts and take 4 through the release chain, then the audition sweeps for the user's ears.
+
+## 91. 2026-11-26 — M8y2 judged on M2's unseen excerpts and on take 4: more training made the song's noise worse
+
+- `scripts/m2_roundtrip.py` step `checkpoints`: the summary now keeps every checkpoint scored before (their outputs are on disk) instead of only that run's. All eight M8y2 checkpoints went through the release chain (`postfilter.infer --source other`) on YuE2's round trips of the ten unseen Slakh excerpts and on take 4 → `analysis/m2/20261126-002717/results_checkpoints.json`. `scripts/logged.py` → `runs_aux/m8y2-eval/20261126-111241`: wall 884.0 s; GPU (new) 42.995 Wh, peak 577.4 W, 4,661 MiB; UPS 83.111 Wh, peak 747 W (33 of 884 readings failed).
+- Means over the ten excerpts (lower is better; above 8 kHz, 0 dB = clean). YuE2's round trip alone: LSD 6.4433, MR-STFT 1.2746, onset error 0.1687, −1.362 dB.
+- Take 4: measured from the audio against the raw take, in 1 s windows. A window whose change is below −100 dBFS was passed through untouched; this reproduces entry 82's 103 s for M8y 15k, and gives 80 s for M8y 20k where entry 82 had 81.
+
+| checkpoint | LSD | MR-STFT | onset error | above 8 kHz | take 4 passed through | take 4 change | take 4 above 8 kHz |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| M6f (released) | 6.4415 | 1.2753 | 0.1689 | −1.276 dB | 0 of 203 s | −36.2 dB | +0.017 dB |
+| M8y 15k | 6.4315 | 1.2756 | 0.1685 | −1.006 dB | 103 s | −36.9 dB | −0.027 dB |
+| M8y 20k | 6.4307 | 1.2769 | 0.1685 | −1.115 dB | 80 s | −35.1 dB | −0.025 dB |
+| M8y2 5k | 6.4299 | 1.2745 | 0.1684 | −0.947 dB | 125 s | −41.1 dB | −0.036 dB |
+| M8y2 10k | 6.4347 | 1.2743 | 0.1691 | −1.059 dB | 145 s | −45.2 dB | −0.019 dB |
+| M8y2 15k | 6.4376 | 1.2749 | 0.1690 | −1.221 dB | 156 s | −46.5 dB | −0.012 dB |
+| M8y2 20k | 6.4385 | 1.2755 | 0.1688 | −1.196 dB | 166 s | −47.3 dB | −0.010 dB |
+| M8y2 25k | 6.4269 | 1.2757 | 0.1699 | −1.307 dB | 165 s | −47.1 dB | −0.010 dB |
+| M8y2 30k | 6.4306 | 1.2751 | 0.1703 | −1.285 dB | 169 s | −48.4 dB | −0.006 dB |
+| M8y2 35k (validator's pick) | 6.4364 | 1.2752 | 0.1691 | −1.231 dB | 169 s | −49.1 dB | −0.005 dB |
+| M8y2 40k | 6.4348 | 1.2749 | 0.1698 | −1.239 dB | 182 s | −49.7 dB | −0.004 dB |
+
+- **On take 4,** the release chain's fallback (it hands back the input wherever the raw output's 2 s warble turns noisy) passed more of the song through the longer the model trained: 103 s at M8y 15k, 169 s at M8y2 35k, 182 of 203 s at 40k. So by the chain's own detector, more training made the noise on the song worse, not better.
+- **On the unseen excerpts,** the top-end gain shrank back toward the round trip's −1.362 dB (−1.006 → −1.231 dB at 35k), and onset error rose a little (0.1685 → 0.1691).
+- **Only the validation crops kept improving** (entry 90), and they come from the training data's own distribution. That reads as fitting the training set, not converging on the song.
+- Unheard by me. Next: M8y2 35k and 40k into the audition tool, with and without the fallback, so the user can hear what the numbers say.

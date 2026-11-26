@@ -8,7 +8,15 @@
   "m8y_12500": "/home/antiai-aiclub/Code/music-deslop-data/runs/m8y/ckpt/step_0012500.pt",
   "m8y_15000": "/home/antiai-aiclub/Code/music-deslop-data/runs/m8y/ckpt/step_0015000.pt",
   "m8y_17500": "/home/antiai-aiclub/Code/music-deslop-data/runs/m8y/ckpt/step_0017500.pt",
-  "m8y_20000": "/home/antiai-aiclub/Code/music-deslop-data/runs/m8y/ckpt/step_0020000.pt"
+  "m8y_20000": "/home/antiai-aiclub/Code/music-deslop-data/runs/m8y/ckpt/step_0020000.pt",
+  "m8y2_5000": "/home/antiai-aiclub/Code/music-deslop-data/runs/m8y2/ckpt/step_0005000.pt",
+  "m8y2_10000": "/home/antiai-aiclub/Code/music-deslop-data/runs/m8y2/ckpt/step_0010000.pt",
+  "m8y2_15000": "/home/antiai-aiclub/Code/music-deslop-data/runs/m8y2/ckpt/step_0015000.pt",
+  "m8y2_20000": "/home/antiai-aiclub/Code/music-deslop-data/runs/m8y2/ckpt/step_0020000.pt",
+  "m8y2_25000": "/home/antiai-aiclub/Code/music-deslop-data/runs/m8y2/ckpt/step_0025000.pt",
+  "m8y2_30000": "/home/antiai-aiclub/Code/music-deslop-data/runs/m8y2/ckpt/step_0030000.pt",
+  "m8y2_35000": "/home/antiai-aiclub/Code/music-deslop-data/runs/m8y2/ckpt/step_0035000.pt",
+  "m8y2_40000": "/home/antiai-aiclub/Code/music-deslop-data/runs/m8y2/ckpt/step_0040000.pt"
  },
  "runs": [
   {
@@ -538,6 +546,534 @@
    "ckpt": "/home/antiai-aiclub/Code/music-deslop-data/runs/m8y/ckpt/step_0020000.pt",
    "out": "analysis/m2/20261126-002717/take4_m8y_20000.wav",
    "seconds": 19.19
+  },
+  {
+   "tag": "m8y2_5000",
+   "ckpt": "/home/antiai-aiclub/Code/music-deslop-data/runs/m8y2/ckpt/step_0005000.pt",
+   "out": "analysis/m2/20261126-002717/Track01888_yue2_m8y2_5000.wav",
+   "seconds": 5.17
+  },
+  {
+   "tag": "m8y2_5000",
+   "ckpt": "/home/antiai-aiclub/Code/music-deslop-data/runs/m8y2/ckpt/step_0005000.pt",
+   "out": "analysis/m2/20261126-002717/Track01968_yue2_m8y2_5000.wav",
+   "seconds": 4.76
+  },
+  {
+   "tag": "m8y2_5000",
+   "ckpt": "/home/antiai-aiclub/Code/music-deslop-data/runs/m8y2/ckpt/step_0005000.pt",
+   "out": "analysis/m2/20261126-002717/Track01985_yue2_m8y2_5000.wav",
+   "seconds": 4.74
+  },
+  {
+   "tag": "m8y2_5000",
+   "ckpt": "/home/antiai-aiclub/Code/music-deslop-data/runs/m8y2/ckpt/step_0005000.pt",
+   "out": "analysis/m2/20261126-002717/Track02003_yue2_m8y2_5000.wav",
+   "seconds": 4.75
+  },
+  {
+   "tag": "m8y2_5000",
+   "ckpt": "/home/antiai-aiclub/Code/music-deslop-data/runs/m8y2/ckpt/step_0005000.pt",
+   "out": "analysis/m2/20261126-002717/Track02014_yue2_m8y2_5000.wav",
+   "seconds": 4.79
+  },
+  {
+   "tag": "m8y2_5000",
+   "ckpt": "/home/antiai-aiclub/Code/music-deslop-data/runs/m8y2/ckpt/step_0005000.pt",
+   "out": "analysis/m2/20261126-002717/Track02020_yue2_m8y2_5000.wav",
+   "seconds": 4.76
+  },
+  {
+   "tag": "m8y2_5000",
+   "ckpt": "/home/antiai-aiclub/Code/music-deslop-data/runs/m8y2/ckpt/step_0005000.pt",
+   "out": "analysis/m2/20261126-002717/Track02029_yue2_m8y2_5000.wav",
+   "seconds": 4.78
+  },
+  {
+   "tag": "m8y2_5000",
+   "ckpt": "/home/antiai-aiclub/Code/music-deslop-data/runs/m8y2/ckpt/step_0005000.pt",
+   "out": "analysis/m2/20261126-002717/Track02050_yue2_m8y2_5000.wav",
+   "seconds": 4.79
+  },
+  {
+   "tag": "m8y2_5000",
+   "ckpt": "/home/antiai-aiclub/Code/music-deslop-data/runs/m8y2/ckpt/step_0005000.pt",
+   "out": "analysis/m2/20261126-002717/Track02052_yue2_m8y2_5000.wav",
+   "seconds": 4.74
+  },
+  {
+   "tag": "m8y2_5000",
+   "ckpt": "/home/antiai-aiclub/Code/music-deslop-data/runs/m8y2/ckpt/step_0005000.pt",
+   "out": "analysis/m2/20261126-002717/Track02063_yue2_m8y2_5000.wav",
+   "seconds": 4.79
+  },
+  {
+   "tag": "m8y2_5000",
+   "ckpt": "/home/antiai-aiclub/Code/music-deslop-data/runs/m8y2/ckpt/step_0005000.pt",
+   "out": "analysis/m2/20261126-002717/take4_m8y2_5000.wav",
+   "seconds": 24.76
+  },
+  {
+   "tag": "m8y2_10000",
+   "ckpt": "/home/antiai-aiclub/Code/music-deslop-data/runs/m8y2/ckpt/step_0010000.pt",
+   "out": "analysis/m2/20261126-002717/Track01888_yue2_m8y2_10000.wav",
+   "seconds": 4.9
+  },
+  {
+   "tag": "m8y2_10000",
+   "ckpt": "/home/antiai-aiclub/Code/music-deslop-data/runs/m8y2/ckpt/step_0010000.pt",
+   "out": "analysis/m2/20261126-002717/Track01968_yue2_m8y2_10000.wav",
+   "seconds": 4.75
+  },
+  {
+   "tag": "m8y2_10000",
+   "ckpt": "/home/antiai-aiclub/Code/music-deslop-data/runs/m8y2/ckpt/step_0010000.pt",
+   "out": "analysis/m2/20261126-002717/Track01985_yue2_m8y2_10000.wav",
+   "seconds": 4.76
+  },
+  {
+   "tag": "m8y2_10000",
+   "ckpt": "/home/antiai-aiclub/Code/music-deslop-data/runs/m8y2/ckpt/step_0010000.pt",
+   "out": "analysis/m2/20261126-002717/Track02003_yue2_m8y2_10000.wav",
+   "seconds": 4.77
+  },
+  {
+   "tag": "m8y2_10000",
+   "ckpt": "/home/antiai-aiclub/Code/music-deslop-data/runs/m8y2/ckpt/step_0010000.pt",
+   "out": "analysis/m2/20261126-002717/Track02014_yue2_m8y2_10000.wav",
+   "seconds": 4.73
+  },
+  {
+   "tag": "m8y2_10000",
+   "ckpt": "/home/antiai-aiclub/Code/music-deslop-data/runs/m8y2/ckpt/step_0010000.pt",
+   "out": "analysis/m2/20261126-002717/Track02020_yue2_m8y2_10000.wav",
+   "seconds": 4.73
+  },
+  {
+   "tag": "m8y2_10000",
+   "ckpt": "/home/antiai-aiclub/Code/music-deslop-data/runs/m8y2/ckpt/step_0010000.pt",
+   "out": "analysis/m2/20261126-002717/Track02029_yue2_m8y2_10000.wav",
+   "seconds": 4.75
+  },
+  {
+   "tag": "m8y2_10000",
+   "ckpt": "/home/antiai-aiclub/Code/music-deslop-data/runs/m8y2/ckpt/step_0010000.pt",
+   "out": "analysis/m2/20261126-002717/Track02050_yue2_m8y2_10000.wav",
+   "seconds": 4.78
+  },
+  {
+   "tag": "m8y2_10000",
+   "ckpt": "/home/antiai-aiclub/Code/music-deslop-data/runs/m8y2/ckpt/step_0010000.pt",
+   "out": "analysis/m2/20261126-002717/Track02052_yue2_m8y2_10000.wav",
+   "seconds": 4.75
+  },
+  {
+   "tag": "m8y2_10000",
+   "ckpt": "/home/antiai-aiclub/Code/music-deslop-data/runs/m8y2/ckpt/step_0010000.pt",
+   "out": "analysis/m2/20261126-002717/Track02063_yue2_m8y2_10000.wav",
+   "seconds": 4.72
+  },
+  {
+   "tag": "m8y2_10000",
+   "ckpt": "/home/antiai-aiclub/Code/music-deslop-data/runs/m8y2/ckpt/step_0010000.pt",
+   "out": "analysis/m2/20261126-002717/take4_m8y2_10000.wav",
+   "seconds": 24.04
+  },
+  {
+   "tag": "m8y2_15000",
+   "ckpt": "/home/antiai-aiclub/Code/music-deslop-data/runs/m8y2/ckpt/step_0015000.pt",
+   "out": "analysis/m2/20261126-002717/Track01888_yue2_m8y2_15000.wav",
+   "seconds": 4.79
+  },
+  {
+   "tag": "m8y2_15000",
+   "ckpt": "/home/antiai-aiclub/Code/music-deslop-data/runs/m8y2/ckpt/step_0015000.pt",
+   "out": "analysis/m2/20261126-002717/Track01968_yue2_m8y2_15000.wav",
+   "seconds": 4.75
+  },
+  {
+   "tag": "m8y2_15000",
+   "ckpt": "/home/antiai-aiclub/Code/music-deslop-data/runs/m8y2/ckpt/step_0015000.pt",
+   "out": "analysis/m2/20261126-002717/Track01985_yue2_m8y2_15000.wav",
+   "seconds": 4.75
+  },
+  {
+   "tag": "m8y2_15000",
+   "ckpt": "/home/antiai-aiclub/Code/music-deslop-data/runs/m8y2/ckpt/step_0015000.pt",
+   "out": "analysis/m2/20261126-002717/Track02003_yue2_m8y2_15000.wav",
+   "seconds": 4.83
+  },
+  {
+   "tag": "m8y2_15000",
+   "ckpt": "/home/antiai-aiclub/Code/music-deslop-data/runs/m8y2/ckpt/step_0015000.pt",
+   "out": "analysis/m2/20261126-002717/Track02014_yue2_m8y2_15000.wav",
+   "seconds": 4.81
+  },
+  {
+   "tag": "m8y2_15000",
+   "ckpt": "/home/antiai-aiclub/Code/music-deslop-data/runs/m8y2/ckpt/step_0015000.pt",
+   "out": "analysis/m2/20261126-002717/Track02020_yue2_m8y2_15000.wav",
+   "seconds": 4.81
+  },
+  {
+   "tag": "m8y2_15000",
+   "ckpt": "/home/antiai-aiclub/Code/music-deslop-data/runs/m8y2/ckpt/step_0015000.pt",
+   "out": "analysis/m2/20261126-002717/Track02029_yue2_m8y2_15000.wav",
+   "seconds": 4.73
+  },
+  {
+   "tag": "m8y2_15000",
+   "ckpt": "/home/antiai-aiclub/Code/music-deslop-data/runs/m8y2/ckpt/step_0015000.pt",
+   "out": "analysis/m2/20261126-002717/Track02050_yue2_m8y2_15000.wav",
+   "seconds": 4.71
+  },
+  {
+   "tag": "m8y2_15000",
+   "ckpt": "/home/antiai-aiclub/Code/music-deslop-data/runs/m8y2/ckpt/step_0015000.pt",
+   "out": "analysis/m2/20261126-002717/Track02052_yue2_m8y2_15000.wav",
+   "seconds": 4.75
+  },
+  {
+   "tag": "m8y2_15000",
+   "ckpt": "/home/antiai-aiclub/Code/music-deslop-data/runs/m8y2/ckpt/step_0015000.pt",
+   "out": "analysis/m2/20261126-002717/Track02063_yue2_m8y2_15000.wav",
+   "seconds": 4.75
+  },
+  {
+   "tag": "m8y2_15000",
+   "ckpt": "/home/antiai-aiclub/Code/music-deslop-data/runs/m8y2/ckpt/step_0015000.pt",
+   "out": "analysis/m2/20261126-002717/take4_m8y2_15000.wav",
+   "seconds": 25.41
+  },
+  {
+   "tag": "m8y2_20000",
+   "ckpt": "/home/antiai-aiclub/Code/music-deslop-data/runs/m8y2/ckpt/step_0020000.pt",
+   "out": "analysis/m2/20261126-002717/Track01888_yue2_m8y2_20000.wav",
+   "seconds": 4.76
+  },
+  {
+   "tag": "m8y2_20000",
+   "ckpt": "/home/antiai-aiclub/Code/music-deslop-data/runs/m8y2/ckpt/step_0020000.pt",
+   "out": "analysis/m2/20261126-002717/Track01968_yue2_m8y2_20000.wav",
+   "seconds": 4.72
+  },
+  {
+   "tag": "m8y2_20000",
+   "ckpt": "/home/antiai-aiclub/Code/music-deslop-data/runs/m8y2/ckpt/step_0020000.pt",
+   "out": "analysis/m2/20261126-002717/Track01985_yue2_m8y2_20000.wav",
+   "seconds": 4.72
+  },
+  {
+   "tag": "m8y2_20000",
+   "ckpt": "/home/antiai-aiclub/Code/music-deslop-data/runs/m8y2/ckpt/step_0020000.pt",
+   "out": "analysis/m2/20261126-002717/Track02003_yue2_m8y2_20000.wav",
+   "seconds": 4.73
+  },
+  {
+   "tag": "m8y2_20000",
+   "ckpt": "/home/antiai-aiclub/Code/music-deslop-data/runs/m8y2/ckpt/step_0020000.pt",
+   "out": "analysis/m2/20261126-002717/Track02014_yue2_m8y2_20000.wav",
+   "seconds": 4.77
+  },
+  {
+   "tag": "m8y2_20000",
+   "ckpt": "/home/antiai-aiclub/Code/music-deslop-data/runs/m8y2/ckpt/step_0020000.pt",
+   "out": "analysis/m2/20261126-002717/Track02020_yue2_m8y2_20000.wav",
+   "seconds": 4.7
+  },
+  {
+   "tag": "m8y2_20000",
+   "ckpt": "/home/antiai-aiclub/Code/music-deslop-data/runs/m8y2/ckpt/step_0020000.pt",
+   "out": "analysis/m2/20261126-002717/Track02029_yue2_m8y2_20000.wav",
+   "seconds": 4.63
+  },
+  {
+   "tag": "m8y2_20000",
+   "ckpt": "/home/antiai-aiclub/Code/music-deslop-data/runs/m8y2/ckpt/step_0020000.pt",
+   "out": "analysis/m2/20261126-002717/Track02050_yue2_m8y2_20000.wav",
+   "seconds": 4.72
+  },
+  {
+   "tag": "m8y2_20000",
+   "ckpt": "/home/antiai-aiclub/Code/music-deslop-data/runs/m8y2/ckpt/step_0020000.pt",
+   "out": "analysis/m2/20261126-002717/Track02052_yue2_m8y2_20000.wav",
+   "seconds": 4.68
+  },
+  {
+   "tag": "m8y2_20000",
+   "ckpt": "/home/antiai-aiclub/Code/music-deslop-data/runs/m8y2/ckpt/step_0020000.pt",
+   "out": "analysis/m2/20261126-002717/Track02063_yue2_m8y2_20000.wav",
+   "seconds": 4.68
+  },
+  {
+   "tag": "m8y2_20000",
+   "ckpt": "/home/antiai-aiclub/Code/music-deslop-data/runs/m8y2/ckpt/step_0020000.pt",
+   "out": "analysis/m2/20261126-002717/take4_m8y2_20000.wav",
+   "seconds": 27.95
+  },
+  {
+   "tag": "m8y2_25000",
+   "ckpt": "/home/antiai-aiclub/Code/music-deslop-data/runs/m8y2/ckpt/step_0025000.pt",
+   "out": "analysis/m2/20261126-002717/Track01888_yue2_m8y2_25000.wav",
+   "seconds": 4.79
+  },
+  {
+   "tag": "m8y2_25000",
+   "ckpt": "/home/antiai-aiclub/Code/music-deslop-data/runs/m8y2/ckpt/step_0025000.pt",
+   "out": "analysis/m2/20261126-002717/Track01968_yue2_m8y2_25000.wav",
+   "seconds": 4.67
+  },
+  {
+   "tag": "m8y2_25000",
+   "ckpt": "/home/antiai-aiclub/Code/music-deslop-data/runs/m8y2/ckpt/step_0025000.pt",
+   "out": "analysis/m2/20261126-002717/Track01985_yue2_m8y2_25000.wav",
+   "seconds": 4.7
+  },
+  {
+   "tag": "m8y2_25000",
+   "ckpt": "/home/antiai-aiclub/Code/music-deslop-data/runs/m8y2/ckpt/step_0025000.pt",
+   "out": "analysis/m2/20261126-002717/Track02003_yue2_m8y2_25000.wav",
+   "seconds": 4.65
+  },
+  {
+   "tag": "m8y2_25000",
+   "ckpt": "/home/antiai-aiclub/Code/music-deslop-data/runs/m8y2/ckpt/step_0025000.pt",
+   "out": "analysis/m2/20261126-002717/Track02014_yue2_m8y2_25000.wav",
+   "seconds": 4.67
+  },
+  {
+   "tag": "m8y2_25000",
+   "ckpt": "/home/antiai-aiclub/Code/music-deslop-data/runs/m8y2/ckpt/step_0025000.pt",
+   "out": "analysis/m2/20261126-002717/Track02020_yue2_m8y2_25000.wav",
+   "seconds": 4.66
+  },
+  {
+   "tag": "m8y2_25000",
+   "ckpt": "/home/antiai-aiclub/Code/music-deslop-data/runs/m8y2/ckpt/step_0025000.pt",
+   "out": "analysis/m2/20261126-002717/Track02029_yue2_m8y2_25000.wav",
+   "seconds": 4.66
+  },
+  {
+   "tag": "m8y2_25000",
+   "ckpt": "/home/antiai-aiclub/Code/music-deslop-data/runs/m8y2/ckpt/step_0025000.pt",
+   "out": "analysis/m2/20261126-002717/Track02050_yue2_m8y2_25000.wav",
+   "seconds": 4.69
+  },
+  {
+   "tag": "m8y2_25000",
+   "ckpt": "/home/antiai-aiclub/Code/music-deslop-data/runs/m8y2/ckpt/step_0025000.pt",
+   "out": "analysis/m2/20261126-002717/Track02052_yue2_m8y2_25000.wav",
+   "seconds": 4.67
+  },
+  {
+   "tag": "m8y2_25000",
+   "ckpt": "/home/antiai-aiclub/Code/music-deslop-data/runs/m8y2/ckpt/step_0025000.pt",
+   "out": "analysis/m2/20261126-002717/Track02063_yue2_m8y2_25000.wav",
+   "seconds": 4.71
+  },
+  {
+   "tag": "m8y2_25000",
+   "ckpt": "/home/antiai-aiclub/Code/music-deslop-data/runs/m8y2/ckpt/step_0025000.pt",
+   "out": "analysis/m2/20261126-002717/take4_m8y2_25000.wav",
+   "seconds": 30.41
+  },
+  {
+   "tag": "m8y2_30000",
+   "ckpt": "/home/antiai-aiclub/Code/music-deslop-data/runs/m8y2/ckpt/step_0030000.pt",
+   "out": "analysis/m2/20261126-002717/Track01888_yue2_m8y2_30000.wav",
+   "seconds": 5.76
+  },
+  {
+   "tag": "m8y2_30000",
+   "ckpt": "/home/antiai-aiclub/Code/music-deslop-data/runs/m8y2/ckpt/step_0030000.pt",
+   "out": "analysis/m2/20261126-002717/Track01968_yue2_m8y2_30000.wav",
+   "seconds": 5.56
+  },
+  {
+   "tag": "m8y2_30000",
+   "ckpt": "/home/antiai-aiclub/Code/music-deslop-data/runs/m8y2/ckpt/step_0030000.pt",
+   "out": "analysis/m2/20261126-002717/Track01985_yue2_m8y2_30000.wav",
+   "seconds": 5.54
+  },
+  {
+   "tag": "m8y2_30000",
+   "ckpt": "/home/antiai-aiclub/Code/music-deslop-data/runs/m8y2/ckpt/step_0030000.pt",
+   "out": "analysis/m2/20261126-002717/Track02003_yue2_m8y2_30000.wav",
+   "seconds": 5.47
+  },
+  {
+   "tag": "m8y2_30000",
+   "ckpt": "/home/antiai-aiclub/Code/music-deslop-data/runs/m8y2/ckpt/step_0030000.pt",
+   "out": "analysis/m2/20261126-002717/Track02014_yue2_m8y2_30000.wav",
+   "seconds": 5.56
+  },
+  {
+   "tag": "m8y2_30000",
+   "ckpt": "/home/antiai-aiclub/Code/music-deslop-data/runs/m8y2/ckpt/step_0030000.pt",
+   "out": "analysis/m2/20261126-002717/Track02020_yue2_m8y2_30000.wav",
+   "seconds": 5.4
+  },
+  {
+   "tag": "m8y2_30000",
+   "ckpt": "/home/antiai-aiclub/Code/music-deslop-data/runs/m8y2/ckpt/step_0030000.pt",
+   "out": "analysis/m2/20261126-002717/Track02029_yue2_m8y2_30000.wav",
+   "seconds": 5.51
+  },
+  {
+   "tag": "m8y2_30000",
+   "ckpt": "/home/antiai-aiclub/Code/music-deslop-data/runs/m8y2/ckpt/step_0030000.pt",
+   "out": "analysis/m2/20261126-002717/Track02050_yue2_m8y2_30000.wav",
+   "seconds": 5.48
+  },
+  {
+   "tag": "m8y2_30000",
+   "ckpt": "/home/antiai-aiclub/Code/music-deslop-data/runs/m8y2/ckpt/step_0030000.pt",
+   "out": "analysis/m2/20261126-002717/Track02052_yue2_m8y2_30000.wav",
+   "seconds": 5.45
+  },
+  {
+   "tag": "m8y2_30000",
+   "ckpt": "/home/antiai-aiclub/Code/music-deslop-data/runs/m8y2/ckpt/step_0030000.pt",
+   "out": "analysis/m2/20261126-002717/Track02063_yue2_m8y2_30000.wav",
+   "seconds": 5.43
+  },
+  {
+   "tag": "m8y2_30000",
+   "ckpt": "/home/antiai-aiclub/Code/music-deslop-data/runs/m8y2/ckpt/step_0030000.pt",
+   "out": "analysis/m2/20261126-002717/take4_m8y2_30000.wav",
+   "seconds": 38.73
+  },
+  {
+   "tag": "m8y2_35000",
+   "ckpt": "/home/antiai-aiclub/Code/music-deslop-data/runs/m8y2/ckpt/step_0035000.pt",
+   "out": "analysis/m2/20261126-002717/Track01888_yue2_m8y2_35000.wav",
+   "seconds": 7.5
+  },
+  {
+   "tag": "m8y2_35000",
+   "ckpt": "/home/antiai-aiclub/Code/music-deslop-data/runs/m8y2/ckpt/step_0035000.pt",
+   "out": "analysis/m2/20261126-002717/Track01968_yue2_m8y2_35000.wav",
+   "seconds": 7.45
+  },
+  {
+   "tag": "m8y2_35000",
+   "ckpt": "/home/antiai-aiclub/Code/music-deslop-data/runs/m8y2/ckpt/step_0035000.pt",
+   "out": "analysis/m2/20261126-002717/Track01985_yue2_m8y2_35000.wav",
+   "seconds": 7.53
+  },
+  {
+   "tag": "m8y2_35000",
+   "ckpt": "/home/antiai-aiclub/Code/music-deslop-data/runs/m8y2/ckpt/step_0035000.pt",
+   "out": "analysis/m2/20261126-002717/Track02003_yue2_m8y2_35000.wav",
+   "seconds": 7.3
+  },
+  {
+   "tag": "m8y2_35000",
+   "ckpt": "/home/antiai-aiclub/Code/music-deslop-data/runs/m8y2/ckpt/step_0035000.pt",
+   "out": "analysis/m2/20261126-002717/Track02014_yue2_m8y2_35000.wav",
+   "seconds": 7.45
+  },
+  {
+   "tag": "m8y2_35000",
+   "ckpt": "/home/antiai-aiclub/Code/music-deslop-data/runs/m8y2/ckpt/step_0035000.pt",
+   "out": "analysis/m2/20261126-002717/Track02020_yue2_m8y2_35000.wav",
+   "seconds": 7.41
+  },
+  {
+   "tag": "m8y2_35000",
+   "ckpt": "/home/antiai-aiclub/Code/music-deslop-data/runs/m8y2/ckpt/step_0035000.pt",
+   "out": "analysis/m2/20261126-002717/Track02029_yue2_m8y2_35000.wav",
+   "seconds": 7.39
+  },
+  {
+   "tag": "m8y2_35000",
+   "ckpt": "/home/antiai-aiclub/Code/music-deslop-data/runs/m8y2/ckpt/step_0035000.pt",
+   "out": "analysis/m2/20261126-002717/Track02050_yue2_m8y2_35000.wav",
+   "seconds": 7.3
+  },
+  {
+   "tag": "m8y2_35000",
+   "ckpt": "/home/antiai-aiclub/Code/music-deslop-data/runs/m8y2/ckpt/step_0035000.pt",
+   "out": "analysis/m2/20261126-002717/Track02052_yue2_m8y2_35000.wav",
+   "seconds": 7.47
+  },
+  {
+   "tag": "m8y2_35000",
+   "ckpt": "/home/antiai-aiclub/Code/music-deslop-data/runs/m8y2/ckpt/step_0035000.pt",
+   "out": "analysis/m2/20261126-002717/Track02063_yue2_m8y2_35000.wav",
+   "seconds": 7.27
+  },
+  {
+   "tag": "m8y2_35000",
+   "ckpt": "/home/antiai-aiclub/Code/music-deslop-data/runs/m8y2/ckpt/step_0035000.pt",
+   "out": "analysis/m2/20261126-002717/take4_m8y2_35000.wav",
+   "seconds": 41.97
+  },
+  {
+   "tag": "m8y2_40000",
+   "ckpt": "/home/antiai-aiclub/Code/music-deslop-data/runs/m8y2/ckpt/step_0040000.pt",
+   "out": "analysis/m2/20261126-002717/Track01888_yue2_m8y2_40000.wav",
+   "seconds": 7.08
+  },
+  {
+   "tag": "m8y2_40000",
+   "ckpt": "/home/antiai-aiclub/Code/music-deslop-data/runs/m8y2/ckpt/step_0040000.pt",
+   "out": "analysis/m2/20261126-002717/Track01968_yue2_m8y2_40000.wav",
+   "seconds": 5.74
+  },
+  {
+   "tag": "m8y2_40000",
+   "ckpt": "/home/antiai-aiclub/Code/music-deslop-data/runs/m8y2/ckpt/step_0040000.pt",
+   "out": "analysis/m2/20261126-002717/Track01985_yue2_m8y2_40000.wav",
+   "seconds": 5.51
+  },
+  {
+   "tag": "m8y2_40000",
+   "ckpt": "/home/antiai-aiclub/Code/music-deslop-data/runs/m8y2/ckpt/step_0040000.pt",
+   "out": "analysis/m2/20261126-002717/Track02003_yue2_m8y2_40000.wav",
+   "seconds": 4.91
+  },
+  {
+   "tag": "m8y2_40000",
+   "ckpt": "/home/antiai-aiclub/Code/music-deslop-data/runs/m8y2/ckpt/step_0040000.pt",
+   "out": "analysis/m2/20261126-002717/Track02014_yue2_m8y2_40000.wav",
+   "seconds": 4.8
+  },
+  {
+   "tag": "m8y2_40000",
+   "ckpt": "/home/antiai-aiclub/Code/music-deslop-data/runs/m8y2/ckpt/step_0040000.pt",
+   "out": "analysis/m2/20261126-002717/Track02020_yue2_m8y2_40000.wav",
+   "seconds": 4.73
+  },
+  {
+   "tag": "m8y2_40000",
+   "ckpt": "/home/antiai-aiclub/Code/music-deslop-data/runs/m8y2/ckpt/step_0040000.pt",
+   "out": "analysis/m2/20261126-002717/Track02029_yue2_m8y2_40000.wav",
+   "seconds": 4.76
+  },
+  {
+   "tag": "m8y2_40000",
+   "ckpt": "/home/antiai-aiclub/Code/music-deslop-data/runs/m8y2/ckpt/step_0040000.pt",
+   "out": "analysis/m2/20261126-002717/Track02050_yue2_m8y2_40000.wav",
+   "seconds": 4.76
+  },
+  {
+   "tag": "m8y2_40000",
+   "ckpt": "/home/antiai-aiclub/Code/music-deslop-data/runs/m8y2/ckpt/step_0040000.pt",
+   "out": "analysis/m2/20261126-002717/Track02052_yue2_m8y2_40000.wav",
+   "seconds": 4.74
+  },
+  {
+   "tag": "m8y2_40000",
+   "ckpt": "/home/antiai-aiclub/Code/music-deslop-data/runs/m8y2/ckpt/step_0040000.pt",
+   "out": "analysis/m2/20261126-002717/Track02063_yue2_m8y2_40000.wav",
+   "seconds": 4.79
+  },
+  {
+   "tag": "m8y2_40000",
+   "ckpt": "/home/antiai-aiclub/Code/music-deslop-data/runs/m8y2/ckpt/step_0040000.pt",
+   "out": "analysis/m2/20261126-002717/take4_m8y2_40000.wav",
+   "seconds": 24.99
   }
  ],
  "summary": {
@@ -620,6 +1156,70 @@
    "mrstft": 1.2769,
    "onset_err": 0.1685,
    "hi_energy_db": -1.1154
+  },
+  "yue2_vae_m8y2_5000": {
+   "lsd": 6.4299,
+   "lsd_lo": 7.8604,
+   "lsd_hi": 5.1959,
+   "mrstft": 1.2745,
+   "onset_err": 0.1684,
+   "hi_energy_db": -0.9466
+  },
+  "yue2_vae_m8y2_10000": {
+   "lsd": 6.4347,
+   "lsd_lo": 7.8703,
+   "lsd_hi": 5.1957,
+   "mrstft": 1.2743,
+   "onset_err": 0.1691,
+   "hi_energy_db": -1.0588
+  },
+  "yue2_vae_m8y2_15000": {
+   "lsd": 6.4376,
+   "lsd_lo": 7.8809,
+   "lsd_hi": 5.1918,
+   "mrstft": 1.2749,
+   "onset_err": 0.169,
+   "hi_energy_db": -1.2212
+  },
+  "yue2_vae_m8y2_20000": {
+   "lsd": 6.4385,
+   "lsd_lo": 7.8817,
+   "lsd_hi": 5.1925,
+   "mrstft": 1.2755,
+   "onset_err": 0.1688,
+   "hi_energy_db": -1.1963
+  },
+  "yue2_vae_m8y2_25000": {
+   "lsd": 6.4269,
+   "lsd_lo": 7.8716,
+   "lsd_hi": 5.1766,
+   "mrstft": 1.2757,
+   "onset_err": 0.1699,
+   "hi_energy_db": -1.307
+  },
+  "yue2_vae_m8y2_30000": {
+   "lsd": 6.4306,
+   "lsd_lo": 7.8704,
+   "lsd_hi": 5.1868,
+   "mrstft": 1.2751,
+   "onset_err": 0.1703,
+   "hi_energy_db": -1.2849
+  },
+  "yue2_vae_m8y2_35000": {
+   "lsd": 6.4364,
+   "lsd_lo": 7.8787,
+   "lsd_hi": 5.1914,
+   "mrstft": 1.2752,
+   "onset_err": 0.1691,
+   "hi_energy_db": -1.2312
+  },
+  "yue2_vae_m8y2_40000": {
+   "lsd": 6.4348,
+   "lsd_lo": 7.873,
+   "lsd_hi": 5.1926,
+   "mrstft": 1.2749,
+   "onset_err": 0.1698,
+   "hi_energy_db": -1.239
   }
  },
  "tracks": [
@@ -714,6 +1314,78 @@
     "mrstft": 1.3427,
     "onset_err": 0.1662,
     "hi_energy_db": -0.939
+   },
+   "yue2_vae_m8y2_5000": {
+    "lag_samples": 0,
+    "lsd": 7.2386,
+    "lsd_lo": 7.7269,
+    "lsd_hi": 6.9307,
+    "mrstft": 1.3412,
+    "onset_err": 0.1657,
+    "hi_energy_db": -0.6394
+   },
+   "yue2_vae_m8y2_10000": {
+    "lag_samples": 0,
+    "lsd": 7.2539,
+    "lsd_lo": 7.7585,
+    "lsd_hi": 6.9353,
+    "mrstft": 1.3411,
+    "onset_err": 0.1678,
+    "hi_energy_db": -0.9268
+   },
+   "yue2_vae_m8y2_15000": {
+    "lag_samples": 0,
+    "lsd": 7.2768,
+    "lsd_lo": 7.8047,
+    "lsd_hi": 6.9434,
+    "mrstft": 1.3423,
+    "onset_err": 0.1656,
+    "hi_energy_db": -1.1417
+   },
+   "yue2_vae_m8y2_20000": {
+    "lag_samples": 0,
+    "lsd": 7.2692,
+    "lsd_lo": 7.7883,
+    "lsd_hi": 6.9415,
+    "mrstft": 1.3423,
+    "onset_err": 0.1662,
+    "hi_energy_db": -1.0845
+   },
+   "yue2_vae_m8y2_25000": {
+    "lag_samples": 0,
+    "lsd": 7.2755,
+    "lsd_lo": 7.7991,
+    "lsd_hi": 6.9449,
+    "mrstft": 1.3418,
+    "onset_err": 0.1677,
+    "hi_energy_db": -1.1844
+   },
+   "yue2_vae_m8y2_30000": {
+    "lag_samples": 0,
+    "lsd": 7.2691,
+    "lsd_lo": 7.7819,
+    "lsd_hi": 6.9453,
+    "mrstft": 1.3416,
+    "onset_err": 0.17,
+    "hi_energy_db": -1.1826
+   },
+   "yue2_vae_m8y2_35000": {
+    "lag_samples": 0,
+    "lsd": 7.2784,
+    "lsd_lo": 7.8063,
+    "lsd_hi": 6.9451,
+    "mrstft": 1.3422,
+    "onset_err": 0.1656,
+    "hi_energy_db": -1.156
+   },
+   "yue2_vae_m8y2_40000": {
+    "lag_samples": 0,
+    "lsd": 7.2615,
+    "lsd_lo": 7.7536,
+    "lsd_hi": 6.951,
+    "mrstft": 1.3412,
+    "onset_err": 0.1716,
+    "hi_energy_db": -1.2464
    }
   },
   {
@@ -807,6 +1479,78 @@
     "mrstft": 1.3984,
     "onset_err": 0.1557,
     "hi_energy_db": -1.5358
+   },
+   "yue2_vae_m8y2_5000": {
+    "lag_samples": 0,
+    "lsd": 8.3273,
+    "lsd_lo": 9.1697,
+    "lsd_hi": 7.6261,
+    "mrstft": 1.3963,
+    "onset_err": 0.155,
+    "hi_energy_db": -1.7008
+   },
+   "yue2_vae_m8y2_10000": {
+    "lag_samples": 0,
+    "lsd": 8.3365,
+    "lsd_lo": 9.1686,
+    "lsd_hi": 7.6418,
+    "mrstft": 1.3969,
+    "onset_err": 0.1548,
+    "hi_energy_db": -1.7529
+   },
+   "yue2_vae_m8y2_15000": {
+    "lag_samples": 0,
+    "lsd": 8.3364,
+    "lsd_lo": 9.1685,
+    "lsd_hi": 7.6417,
+    "mrstft": 1.3969,
+    "onset_err": 0.1548,
+    "hi_energy_db": -1.7529
+   },
+   "yue2_vae_m8y2_20000": {
+    "lag_samples": 0,
+    "lsd": 8.3365,
+    "lsd_lo": 9.1686,
+    "lsd_hi": 7.6418,
+    "mrstft": 1.3969,
+    "onset_err": 0.1548,
+    "hi_energy_db": -1.7529
+   },
+   "yue2_vae_m8y2_25000": {
+    "lag_samples": 0,
+    "lsd": 8.3365,
+    "lsd_lo": 9.1686,
+    "lsd_hi": 7.6418,
+    "mrstft": 1.3969,
+    "onset_err": 0.1548,
+    "hi_energy_db": -1.7532
+   },
+   "yue2_vae_m8y2_30000": {
+    "lag_samples": 0,
+    "lsd": 8.3364,
+    "lsd_lo": 9.1685,
+    "lsd_hi": 7.6418,
+    "mrstft": 1.3969,
+    "onset_err": 0.1548,
+    "hi_energy_db": -1.7538
+   },
+   "yue2_vae_m8y2_35000": {
+    "lag_samples": 0,
+    "lsd": 8.3365,
+    "lsd_lo": 9.1686,
+    "lsd_hi": 7.6418,
+    "mrstft": 1.3969,
+    "onset_err": 0.1548,
+    "hi_energy_db": -1.7539
+   },
+   "yue2_vae_m8y2_40000": {
+    "lag_samples": 0,
+    "lsd": 8.3364,
+    "lsd_lo": 9.1685,
+    "lsd_hi": 7.6418,
+    "mrstft": 1.3969,
+    "onset_err": 0.1548,
+    "hi_energy_db": -1.7541
    }
   },
   {
@@ -900,6 +1644,78 @@
     "mrstft": 1.1977,
     "onset_err": 0.1965,
     "hi_energy_db": -1.1372
+   },
+   "yue2_vae_m8y2_5000": {
+    "lag_samples": 0,
+    "lsd": 6.0579,
+    "lsd_lo": 7.6035,
+    "lsd_hi": 4.7795,
+    "mrstft": 1.1954,
+    "onset_err": 0.1962,
+    "hi_energy_db": -0.9603
+   },
+   "yue2_vae_m8y2_10000": {
+    "lag_samples": 0,
+    "lsd": 6.0618,
+    "lsd_lo": 7.6049,
+    "lsd_hi": 4.7872,
+    "mrstft": 1.1958,
+    "onset_err": 0.1961,
+    "hi_energy_db": -0.8442
+   },
+   "yue2_vae_m8y2_15000": {
+    "lag_samples": 0,
+    "lsd": 6.0552,
+    "lsd_lo": 7.6065,
+    "lsd_hi": 4.7705,
+    "mrstft": 1.1956,
+    "onset_err": 0.1969,
+    "hi_energy_db": -1.3198
+   },
+   "yue2_vae_m8y2_20000": {
+    "lag_samples": 0,
+    "lsd": 6.0582,
+    "lsd_lo": 7.6051,
+    "lsd_hi": 4.7786,
+    "mrstft": 1.1964,
+    "onset_err": 0.1968,
+    "hi_energy_db": -1.0411
+   },
+   "yue2_vae_m8y2_25000": {
+    "lag_samples": 0,
+    "lsd": 6.032,
+    "lsd_lo": 7.5953,
+    "lsd_hi": 4.7295,
+    "mrstft": 1.1951,
+    "onset_err": 0.1975,
+    "hi_energy_db": -1.2176
+   },
+   "yue2_vae_m8y2_30000": {
+    "lag_samples": 0,
+    "lsd": 6.0541,
+    "lsd_lo": 7.6069,
+    "lsd_hi": 4.7673,
+    "mrstft": 1.1966,
+    "onset_err": 0.1968,
+    "hi_energy_db": -0.9902
+   },
+   "yue2_vae_m8y2_35000": {
+    "lag_samples": 0,
+    "lsd": 6.0523,
+    "lsd_lo": 7.6067,
+    "lsd_hi": 4.7634,
+    "mrstft": 1.1958,
+    "onset_err": 0.1971,
+    "hi_energy_db": -1.353
+   },
+   "yue2_vae_m8y2_40000": {
+    "lag_samples": 0,
+    "lsd": 6.0499,
+    "lsd_lo": 7.6059,
+    "lsd_hi": 4.7592,
+    "mrstft": 1.1957,
+    "onset_err": 0.1969,
+    "hi_energy_db": -1.3625
    }
   },
   {
@@ -993,6 +1809,78 @@
     "mrstft": 1.2464,
     "onset_err": 0.1606,
     "hi_energy_db": -1.3155
+   },
+   "yue2_vae_m8y2_5000": {
+    "lag_samples": 0,
+    "lsd": 5.9422,
+    "lsd_lo": 7.6039,
+    "lsd_hi": 4.3981,
+    "mrstft": 1.2453,
+    "onset_err": 0.1591,
+    "hi_energy_db": -0.9102
+   },
+   "yue2_vae_m8y2_10000": {
+    "lag_samples": 0,
+    "lsd": 5.9275,
+    "lsd_lo": 7.5864,
+    "lsd_hi": 4.3818,
+    "mrstft": 1.2447,
+    "onset_err": 0.1638,
+    "hi_energy_db": -0.8839
+   },
+   "yue2_vae_m8y2_15000": {
+    "lag_samples": 0,
+    "lsd": 5.9474,
+    "lsd_lo": 7.6297,
+    "lsd_hi": 4.3812,
+    "mrstft": 1.2454,
+    "onset_err": 0.1606,
+    "hi_energy_db": -1.3509
+   },
+   "yue2_vae_m8y2_20000": {
+    "lag_samples": 0,
+    "lsd": 5.9464,
+    "lsd_lo": 7.6289,
+    "lsd_hi": 4.3798,
+    "mrstft": 1.2456,
+    "onset_err": 0.1608,
+    "hi_energy_db": -1.3481
+   },
+   "yue2_vae_m8y2_25000": {
+    "lag_samples": 0,
+    "lsd": 5.9151,
+    "lsd_lo": 7.5896,
+    "lsd_hi": 4.3475,
+    "mrstft": 1.2458,
+    "onset_err": 0.1664,
+    "hi_energy_db": -1.2004
+   },
+   "yue2_vae_m8y2_30000": {
+    "lag_samples": 0,
+    "lsd": 5.9215,
+    "lsd_lo": 7.5934,
+    "lsd_hi": 4.3613,
+    "mrstft": 1.2454,
+    "onset_err": 0.1661,
+    "hi_energy_db": -1.27
+   },
+   "yue2_vae_m8y2_35000": {
+    "lag_samples": 0,
+    "lsd": 5.9329,
+    "lsd_lo": 7.6106,
+    "lsd_hi": 4.3687,
+    "mrstft": 1.2449,
+    "onset_err": 0.162,
+    "hi_energy_db": -1.3505
+   },
+   "yue2_vae_m8y2_40000": {
+    "lag_samples": 0,
+    "lsd": 5.9302,
+    "lsd_lo": 7.6091,
+    "lsd_hi": 4.3641,
+    "mrstft": 1.2445,
+    "onset_err": 0.1631,
+    "hi_energy_db": -1.3993
    }
   },
   {
@@ -1086,6 +1974,78 @@
     "mrstft": 1.1651,
     "onset_err": 0.1454,
     "hi_energy_db": -1.2836
+   },
+   "yue2_vae_m8y2_5000": {
+    "lag_samples": 0,
+    "lsd": 5.2218,
+    "lsd_lo": 6.7899,
+    "lsd_hi": 3.6059,
+    "mrstft": 1.1632,
+    "onset_err": 0.1454,
+    "hi_energy_db": -1.3336
+   },
+   "yue2_vae_m8y2_10000": {
+    "lag_samples": 0,
+    "lsd": 5.2223,
+    "lsd_lo": 6.7895,
+    "lsd_hi": 3.6072,
+    "mrstft": 1.1628,
+    "onset_err": 0.1462,
+    "hi_energy_db": -1.2792
+   },
+   "yue2_vae_m8y2_15000": {
+    "lag_samples": 0,
+    "lsd": 5.2216,
+    "lsd_lo": 6.7916,
+    "lsd_hi": 3.604,
+    "mrstft": 1.1619,
+    "onset_err": 0.1461,
+    "hi_energy_db": -1.4427
+   },
+   "yue2_vae_m8y2_20000": {
+    "lag_samples": 0,
+    "lsd": 5.2172,
+    "lsd_lo": 6.786,
+    "lsd_hi": 3.5991,
+    "mrstft": 1.1624,
+    "onset_err": 0.1464,
+    "hi_energy_db": -1.4441
+   },
+   "yue2_vae_m8y2_25000": {
+    "lag_samples": 0,
+    "lsd": 5.216,
+    "lsd_lo": 6.7847,
+    "lsd_hi": 3.5992,
+    "mrstft": 1.1636,
+    "onset_err": 0.1463,
+    "hi_energy_db": -1.4197
+   },
+   "yue2_vae_m8y2_30000": {
+    "lag_samples": 0,
+    "lsd": 5.2125,
+    "lsd_lo": 6.779,
+    "lsd_hi": 3.5971,
+    "mrstft": 1.1645,
+    "onset_err": 0.1475,
+    "hi_energy_db": -1.3922
+   },
+   "yue2_vae_m8y2_35000": {
+    "lag_samples": 0,
+    "lsd": 5.2172,
+    "lsd_lo": 6.786,
+    "lsd_hi": 3.5992,
+    "mrstft": 1.1629,
+    "onset_err": 0.1466,
+    "hi_energy_db": -1.4822
+   },
+   "yue2_vae_m8y2_40000": {
+    "lag_samples": 0,
+    "lsd": 5.2181,
+    "lsd_lo": 6.7873,
+    "lsd_hi": 3.6001,
+    "mrstft": 1.1627,
+    "onset_err": 0.1464,
+    "hi_energy_db": -1.4928
    }
   },
   {
@@ -1179,6 +2139,78 @@
     "mrstft": 1.3342,
     "onset_err": 0.1541,
     "hi_energy_db": -0.9027
+   },
+   "yue2_vae_m8y2_5000": {
+    "lag_samples": 0,
+    "lsd": 6.9526,
+    "lsd_lo": 8.218,
+    "lsd_hi": 5.7718,
+    "mrstft": 1.329,
+    "onset_err": 0.1552,
+    "hi_energy_db": -0.9684
+   },
+   "yue2_vae_m8y2_10000": {
+    "lag_samples": 0,
+    "lsd": 6.954,
+    "lsd_lo": 8.2214,
+    "lsd_hi": 5.7686,
+    "mrstft": 1.3283,
+    "onset_err": 0.1544,
+    "hi_energy_db": -0.8179
+   },
+   "yue2_vae_m8y2_15000": {
+    "lag_samples": 0,
+    "lsd": 6.9471,
+    "lsd_lo": 8.2184,
+    "lsd_hi": 5.7615,
+    "mrstft": 1.3275,
+    "onset_err": 0.1555,
+    "hi_energy_db": -1.3307
+   },
+   "yue2_vae_m8y2_20000": {
+    "lag_samples": 0,
+    "lsd": 6.9471,
+    "lsd_lo": 8.2184,
+    "lsd_hi": 5.7614,
+    "mrstft": 1.3275,
+    "onset_err": 0.1555,
+    "hi_energy_db": -1.3321
+   },
+   "yue2_vae_m8y2_25000": {
+    "lag_samples": 0,
+    "lsd": 6.9315,
+    "lsd_lo": 8.2067,
+    "lsd_hi": 5.7346,
+    "mrstft": 1.331,
+    "onset_err": 0.1538,
+    "hi_energy_db": -1.179
+   },
+   "yue2_vae_m8y2_30000": {
+    "lag_samples": 0,
+    "lsd": 6.9474,
+    "lsd_lo": 8.2188,
+    "lsd_hi": 5.7617,
+    "mrstft": 1.3272,
+    "onset_err": 0.1555,
+    "hi_energy_db": -1.3372
+   },
+   "yue2_vae_m8y2_35000": {
+    "lag_samples": 0,
+    "lsd": 6.9477,
+    "lsd_lo": 8.2197,
+    "lsd_hi": 5.7615,
+    "mrstft": 1.3272,
+    "onset_err": 0.1557,
+    "hi_energy_db": -1.3488
+   },
+   "yue2_vae_m8y2_40000": {
+    "lag_samples": 0,
+    "lsd": 6.9476,
+    "lsd_lo": 8.2198,
+    "lsd_hi": 5.7613,
+    "mrstft": 1.3272,
+    "onset_err": 0.1558,
+    "hi_energy_db": -1.3512
    }
   },
   {
@@ -1272,6 +2304,78 @@
     "mrstft": 1.2482,
     "onset_err": 0.1835,
     "hi_energy_db": -1.0272
+   },
+   "yue2_vae_m8y2_5000": {
+    "lag_samples": 0,
+    "lsd": 5.4637,
+    "lsd_lo": 7.0032,
+    "lsd_hi": 4.2126,
+    "mrstft": 1.2453,
+    "onset_err": 0.1844,
+    "hi_energy_db": -0.9402
+   },
+   "yue2_vae_m8y2_10000": {
+    "lag_samples": 0,
+    "lsd": 5.448,
+    "lsd_lo": 6.983,
+    "lsd_hi": 4.2011,
+    "mrstft": 1.244,
+    "onset_err": 0.1834,
+    "hi_energy_db": -1.1837
+   },
+   "yue2_vae_m8y2_15000": {
+    "lag_samples": 0,
+    "lsd": 5.4601,
+    "lsd_lo": 7.0028,
+    "lsd_hi": 4.2053,
+    "mrstft": 1.247,
+    "onset_err": 0.1843,
+    "hi_energy_db": -0.9837
+   },
+   "yue2_vae_m8y2_20000": {
+    "lag_samples": 0,
+    "lsd": 5.4458,
+    "lsd_lo": 6.9922,
+    "lsd_hi": 4.1844,
+    "mrstft": 1.2505,
+    "onset_err": 0.1828,
+    "hi_energy_db": -1.0107
+   },
+   "yue2_vae_m8y2_25000": {
+    "lag_samples": 0,
+    "lsd": 5.4218,
+    "lsd_lo": 6.9626,
+    "lsd_hi": 4.1652,
+    "mrstft": 1.2486,
+    "onset_err": 0.1851,
+    "hi_energy_db": -1.6719
+   },
+   "yue2_vae_m8y2_30000": {
+    "lag_samples": 0,
+    "lsd": 5.426,
+    "lsd_lo": 6.9678,
+    "lsd_hi": 4.1686,
+    "mrstft": 1.2482,
+    "onset_err": 0.1844,
+    "hi_energy_db": -1.6224
+   },
+   "yue2_vae_m8y2_35000": {
+    "lag_samples": 0,
+    "lsd": 5.4457,
+    "lsd_lo": 6.9893,
+    "lsd_hi": 4.1876,
+    "mrstft": 1.2501,
+    "onset_err": 0.184,
+    "hi_energy_db": -1.1629
+   },
+   "yue2_vae_m8y2_40000": {
+    "lag_samples": 0,
+    "lsd": 5.4477,
+    "lsd_lo": 6.9917,
+    "lsd_hi": 4.1891,
+    "mrstft": 1.2492,
+    "onset_err": 0.1844,
+    "hi_energy_db": -1.1583
    }
   },
   {
@@ -1365,6 +2469,78 @@
     "mrstft": 1.2595,
     "onset_err": 0.1838,
     "hi_energy_db": -0.4178
+   },
+   "yue2_vae_m8y2_5000": {
+    "lag_samples": 0,
+    "lsd": 6.2472,
+    "lsd_lo": 8.3879,
+    "lsd_hi": 4.4583,
+    "mrstft": 1.2567,
+    "onset_err": 0.1837,
+    "hi_energy_db": 0.0048
+   },
+   "yue2_vae_m8y2_10000": {
+    "lag_samples": 0,
+    "lsd": 6.2608,
+    "lsd_lo": 8.4097,
+    "lsd_hi": 4.4652,
+    "mrstft": 1.2571,
+    "onset_err": 0.1838,
+    "hi_energy_db": -0.0941
+   },
+   "yue2_vae_m8y2_15000": {
+    "lag_samples": 0,
+    "lsd": 6.2754,
+    "lsd_lo": 8.4502,
+    "lsd_hi": 4.4519,
+    "mrstft": 1.259,
+    "onset_err": 0.1839,
+    "hi_energy_db": -0.4271
+   },
+   "yue2_vae_m8y2_20000": {
+    "lag_samples": 0,
+    "lsd": 6.2788,
+    "lsd_lo": 8.4577,
+    "lsd_hi": 4.4508,
+    "mrstft": 1.2596,
+    "onset_err": 0.1838,
+    "hi_energy_db": -0.4485
+   },
+   "yue2_vae_m8y2_25000": {
+    "lag_samples": 0,
+    "lsd": 6.27,
+    "lsd_lo": 8.4424,
+    "lsd_hi": 4.4472,
+    "mrstft": 1.2597,
+    "onset_err": 0.1839,
+    "hi_energy_db": -0.3706
+   },
+   "yue2_vae_m8y2_30000": {
+    "lag_samples": 0,
+    "lsd": 6.2605,
+    "lsd_lo": 8.4075,
+    "lsd_hi": 4.4652,
+    "mrstft": 1.2566,
+    "onset_err": 0.1841,
+    "hi_energy_db": -0.1356
+   },
+   "yue2_vae_m8y2_35000": {
+    "lag_samples": 0,
+    "lsd": 6.2803,
+    "lsd_lo": 8.4611,
+    "lsd_hi": 4.4505,
+    "mrstft": 1.2594,
+    "onset_err": 0.1838,
+    "hi_energy_db": -0.4611
+   },
+   "yue2_vae_m8y2_40000": {
+    "lag_samples": 0,
+    "lsd": 6.2805,
+    "lsd_lo": 8.4614,
+    "lsd_hi": 4.4505,
+    "mrstft": 1.2594,
+    "onset_err": 0.1838,
+    "hi_energy_db": -0.4615
    }
   },
   {
@@ -1458,6 +2634,78 @@
     "mrstft": 1.3053,
     "onset_err": 0.164,
     "hi_energy_db": -1.2415
+   },
+   "yue2_vae_m8y2_5000": {
+    "lag_samples": 0,
+    "lsd": 6.7375,
+    "lsd_lo": 7.9527,
+    "lsd_hi": 5.7772,
+    "mrstft": 1.3038,
+    "onset_err": 0.1639,
+    "hi_energy_db": -1.0631
+   },
+   "yue2_vae_m8y2_10000": {
+    "lag_samples": 0,
+    "lsd": 6.7544,
+    "lsd_lo": 7.989,
+    "lsd_hi": 5.7789,
+    "mrstft": 1.3028,
+    "onset_err": 0.1648,
+    "hi_energy_db": -1.4192
+   },
+   "yue2_vae_m8y2_15000": {
+    "lag_samples": 0,
+    "lsd": 6.744,
+    "lsd_lo": 7.9742,
+    "lsd_hi": 5.7709,
+    "mrstft": 1.304,
+    "onset_err": 0.1648,
+    "hi_energy_db": -1.2437
+   },
+   "yue2_vae_m8y2_20000": {
+    "lag_samples": 0,
+    "lsd": 6.7572,
+    "lsd_lo": 7.9981,
+    "lsd_hi": 5.7754,
+    "mrstft": 1.304,
+    "onset_err": 0.1643,
+    "hi_energy_db": -1.4762
+   },
+   "yue2_vae_m8y2_25000": {
+    "lag_samples": 0,
+    "lsd": 6.7487,
+    "lsd_lo": 7.9865,
+    "lsd_hi": 5.7682,
+    "mrstft": 1.3042,
+    "onset_err": 0.167,
+    "hi_energy_db": -1.6687
+   },
+   "yue2_vae_m8y2_30000": {
+    "lag_samples": 0,
+    "lsd": 6.7489,
+    "lsd_lo": 7.984,
+    "lsd_hi": 5.7706,
+    "mrstft": 1.3038,
+    "onset_err": 0.1671,
+    "hi_energy_db": -1.7027
+   },
+   "yue2_vae_m8y2_35000": {
+    "lag_samples": 0,
+    "lsd": 6.7569,
+    "lsd_lo": 8.0006,
+    "lsd_hi": 5.7728,
+    "mrstft": 1.3036,
+    "onset_err": 0.1643,
+    "hi_energy_db": -1.5306
+   },
+   "yue2_vae_m8y2_40000": {
+    "lag_samples": 0,
+    "lsd": 6.7589,
+    "lsd_lo": 8.0038,
+    "lsd_hi": 5.774,
+    "mrstft": 1.3038,
+    "onset_err": 0.164,
+    "hi_energy_db": -1.5331
    }
   },
   {
@@ -1551,6 +2799,78 @@
     "mrstft": 1.2712,
     "onset_err": 0.1757,
     "hi_energy_db": -1.3537
+   },
+   "yue2_vae_m8y2_5000": {
+    "lag_samples": 0,
+    "lsd": 6.1103,
+    "lsd_lo": 8.148,
+    "lsd_hi": 4.3983,
+    "mrstft": 1.2692,
+    "onset_err": 0.1758,
+    "hi_energy_db": -0.9549
+   },
+   "yue2_vae_m8y2_10000": {
+    "lag_samples": 0,
+    "lsd": 6.1277,
+    "lsd_lo": 8.1915,
+    "lsd_hi": 4.3896,
+    "mrstft": 1.2697,
+    "onset_err": 0.1763,
+    "hi_energy_db": -1.3857
+   },
+   "yue2_vae_m8y2_15000": {
+    "lag_samples": 0,
+    "lsd": 6.1125,
+    "lsd_lo": 8.1624,
+    "lsd_hi": 4.3876,
+    "mrstft": 1.2689,
+    "onset_err": 0.1776,
+    "hi_energy_db": -1.2189
+   },
+   "yue2_vae_m8y2_20000": {
+    "lag_samples": 0,
+    "lsd": 6.1287,
+    "lsd_lo": 8.1742,
+    "lsd_hi": 4.4118,
+    "mrstft": 1.27,
+    "onset_err": 0.1764,
+    "hi_energy_db": -1.0244
+   },
+   "yue2_vae_m8y2_25000": {
+    "lag_samples": 0,
+    "lsd": 6.1216,
+    "lsd_lo": 8.1807,
+    "lsd_hi": 4.3876,
+    "mrstft": 1.2701,
+    "onset_err": 0.1768,
+    "hi_energy_db": -1.405
+   },
+   "yue2_vae_m8y2_30000": {
+    "lag_samples": 0,
+    "lsd": 6.1295,
+    "lsd_lo": 8.196,
+    "lsd_hi": 4.3887,
+    "mrstft": 1.27,
+    "onset_err": 0.1763,
+    "hi_energy_db": -1.462
+   },
+   "yue2_vae_m8y2_35000": {
+    "lag_samples": 0,
+    "lsd": 6.116,
+    "lsd_lo": 8.138,
+    "lsd_hi": 4.4236,
+    "mrstft": 1.2685,
+    "onset_err": 0.1773,
+    "hi_energy_db": -0.713
+   },
+   "yue2_vae_m8y2_40000": {
+    "lag_samples": 0,
+    "lsd": 6.1171,
+    "lsd_lo": 8.1292,
+    "lsd_hi": 4.4352,
+    "mrstft": 1.2684,
+    "onset_err": 0.1774,
+    "hi_energy_db": -0.6307
    }
   }
  ]

@@ -137,7 +137,9 @@ def checkpoints(out, ckpts, take4=False):
                             "--ckpt", path, "--source", "other"], cwd=DESLOP, check=True)
             runs.append({"tag": tag, "ckpt": path, "out": str(dst.relative_to(REPO)), "seconds": round(time.time() - t0, 2)})
             print(f"{dst.name}: {runs[-1]['seconds']} s", flush=True)
-    tags = ["m6f"] + [s.split("=", 1)[0] for s in ckpts]
+    prev = json.loads((out / "results_checkpoints.json").read_text()) if (out / "results_checkpoints.json").exists() else {}
+    # Every checkpoint scored so far stays in the summary (its outputs are on disk), then the new ones.
+    tags = list(dict.fromkeys(["m6f"] + list(prev.get("ckpts", {})) + [s.split("=", 1)[0] for s in ckpts]))
     per = []
     for t in tracks():
         ref = sf.read(CLEAN / f"{t}_clean.wav", dtype="float32", always_2d=True)[0].T
@@ -148,7 +150,6 @@ def checkpoints(out, ckpts, take4=False):
         per.append(row)
     keys = [k for k in per[0]["yue2_vae"] if k != "lag_samples"]
     summary = {c: {k: round(float(np.mean([r[c][k] for r in per])), 4) for k in keys} for c in per[0] if c != "track"}
-    prev = json.loads((out / "results_checkpoints.json").read_text()) if (out / "results_checkpoints.json").exists() else {}
     (out / "results_checkpoints.json").write_text(json.dumps({
         "metric_code": "~/Code/music-deslop postfilter/eval/metrics.py paired_metrics (read only)",
         "ckpts": {**prev.get("ckpts", {}), **{s.split("=", 1)[0]: s.split("=", 1)[1] for s in ckpts}},
