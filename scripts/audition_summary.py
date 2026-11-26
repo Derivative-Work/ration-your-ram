@@ -3,7 +3,9 @@
 seconds each chain left untouched, how loud its change is, and how it moved the treble. For the production log only;
 the judging is the user's, by ear, in music-deslop's audition tool. CPU only.
 
-    ~/Code/music-deslop/.venv/bin/python -I scripts/audition_summary.py
+    ~/Code/music-deslop/.venv/bin/python -I scripts/audition_summary.py [--ckpt m8y2_step0035000 ...]
+
+--ckpt adds a checkpoint swept by scripts/audition_sweeps_ckpt.sh (its release chain and its no-fallback chain).
 
 Writes analysis/audition/<YYYYmmdd-HHMMSS>/summary.json and prints a table.
 """
@@ -51,6 +53,15 @@ def measure(sweep, track):
 
 
 def main():
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--ckpt", action="append", default=[], help="<run>_step<N> swept by audition_sweeps_ckpt.sh")
+    args = ap.parse_args()
+    for c in args.ckpt:
+        run, step = c.split("_step")
+        label = f"{run.upper()} {int(step) // 1000}k"
+        ROWS.append((f"{label} release", f"{c}_t0_lp18{CHAIN}_fb", f"{c}_t0_lp18{CHAIN}_fb"))
+        ROWS.append((f"{label} no fallback", f"{c}_t0_lp18{CHAIN}", f"{c}_t0_lp18{CHAIN}"))
     tracks = sorted({p.name for p in (SWEEPS / ROWS[1][1]).iterdir() if p.is_dir()})
     out = {"method": f"per 1 s window, change (output - input, diff_s1.00.flac) below {UNTOUCHED_DBFS:g} dBFS = "
                      "untouched; change_db = change energy against the input's; hi_8k_db = output's energy above 8 kHz "
@@ -61,15 +72,17 @@ def main():
     run = REPO / "analysis/audition" / time.strftime("%Y%m%d-%H%M%S")
     run.mkdir(parents=True)
     (run / "summary.json").write_text(json.dumps(out, indent=1))
-    print(f"{'track':34s}" + "".join(f"{label:>26s}" for label, *_ in ROWS))
-    for t in tracks:
-        cells = []
-        for label, *_ in ROWS:
+    for label, *_ in ROWS:
+        print(f"== {label}  (untouched s / s, change dB, >8 kHz dB)")
+        for t in tracks:
             m = out["rows"][label][t]
-            cells.append(f"{m['untouched_s']:>4d}/{m['seconds']:<4d}s {m['change_db']:6.1f} {m['hi_8k_db']:+6.2f}"
-                         if m else "")
-        print(f"{t:34s}" + "".join(f"{c:>26s}" for c in cells))
-    print(f"(untouched s / s, change dB, >8 kHz dB) -> {run.relative_to(REPO)}/summary.json")
+            if m:
+                print(f"   {t:34s} {m['untouched_s']:>4d}/{m['seconds']:<4d}s {m['change_db']:6.1f} {m['hi_8k_db']:+6.2f}")
+        own = [m for t, m in out["rows"][label].items() if m and t not in SONG]
+        if own:
+            u, n = sum(m["untouched_s"] for m in own), sum(m["seconds"] for m in own)
+            print(f"   music-deslop's {len(own)} tracks: {u}/{n} s untouched ({100 * u / n:.1f}%)")
+    print(f"-> {run.relative_to(REPO)}/summary.json")
 
 
 if __name__ == "__main__":

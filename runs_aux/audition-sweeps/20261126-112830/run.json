@@ -1,0 +1,40 @@
+{
+  "label": "audition-sweeps",
+  "box": "new",
+  "command": "bash ~/Projects/ration-your-ram/scripts/audition_sweeps_ckpt.sh m8y2 35000 40000",
+  "note": "M8y2 35k (validator's pick) and 40k (last) in music-deslop's audition tool, as M8y 15k (production log 83)",
+  "created_at": "2026-11-26T11:28:30.555-05:00",
+  "started_at": "2026-11-26T11:28:33.557-05:00",
+  "ended_at": "2026-11-26T12:01:01.119-05:00",
+  "exit_code": 0,
+  "wall_s": 1947.56,
+  "energy": {
+    "window": [
+      "2026-11-26T11:28:33.557-05:00",
+      "2026-11-26T12:01:01.119-05:00"
+    ],
+    "gpu_old": {
+      "energy_wh": 7.913,
+      "samples": 1941,
+      "peak_power_w": 14.99,
+      "peak_mem_mib": 150.0,
+      "peak_util_pct": 0.0
+    },
+    "gpu_new": {
+      "energy_wh": 71.818,
+      "samples": 1947,
+      "peak_power_w": 579.41,
+      "peak_mem_mib": 9204.0,
+      "peak_util_pct": 100.0
+    },
+    "ups": {
+      "energy_wh": 143.415,
+      "samples": 1932,
+      "failed_samples": 16,
+      "peak_power_w": 783.0,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  }
+}

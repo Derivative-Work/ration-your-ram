@@ -1,0 +1,233 @@
+/home/antiai-aiclub/Code/music-deslop/.venv/lib/python3.12/site-packages/huggingface_hub/utils/_validators.py:206: UserWarning: The `local_dir_use_symlinks` argument is deprecated and ignored in `hf_hub_download`. Downloading to a local directory does not use symlinks anymore.
+  warnings.warn(
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+/home/antiai-aiclub/Code/music-deslop/.venv/lib/python3.12/site-packages/torch/nn/utils/weight_norm.py:145: FutureWarning: `torch.nn.utils.weight_norm` is deprecated in favor of `torch.nn.utils.parametrizations.weight_norm`.
+  WeightNorm.apply(module, name, dim)
+end-of-the-show-suno (suno, 360 s)
+lgtm-suno (suno, 305 s)
+nine-hundred-acres-ace (ace-step, 365 s)
+nine-hundred-acres-elevenmusic (elevenmusic, 255 s)
+run-it-again-suno (suno, 288 s)
+field-of-humming-things-suno (suno, 238 s)
+nobody-wrote-this-song-suno (suno, 156 s)
+sanding-the-truth-suno (suno, 293 s)
+folks-like-us-suno (suno, 141 s)
+ghost-in-the-machine-suno (suno, 190 s)
+grading-ghosts-suno (suno, 196 s)
+sandbox-rhapsody-suno (suno, 323 s)
+read-only-suno (suno, 196 s)
+ration-your-ram-rough-mix (other, 256 s)
+ration-your-ram-take-4 (other, 203 s)
+wrote ../music-deslop-data/e2e_eval/sweeps/m8y2_step0035000_t0_lp18
+  end-of-the-show-suno: fallback 0:00.0-5:59.9 (min 0.00)
+m8y2_step0035000_t0_lp18_dp_cut1.5_sm0.333x5_fb/end-of-the-show-suno
+  lgtm-suno: fallback 0:00.0-5:05.0 (min 0.00)
+m8y2_step0035000_t0_lp18_dp_cut1.5_sm0.333x5_fb/lgtm-suno
+  nine-hundred-acres-ace: fallback 0:00.0-0:03.7 (min 0.00)
+  nine-hundred-acres-ace: fallback 0:04.2-0:08.6 (min 0.00)
+  nine-hundred-acres-ace: fallback 0:15.5-4:16.9 (min 0.00)
+  nine-hundred-acres-ace: fallback 4:17.4-4:28.6 (min 0.00)
+  nine-hundred-acres-ace: fallback 4:29.1-5:11.8 (min 0.00)
+  nine-hundred-acres-ace: fallback 5:13.8-5:22.6 (min 0.01)
+  nine-hundred-acres-ace: fallback 5:23.6-6:01.4 (min -0.00)
+  nine-hundred-acres-ace_vaelat: fallback 0:00.0-0:03.7 (min 0.00)
+  nine-hundred-acres-ace_vaelat: fallback 0:04.2-0:08.6 (min 0.00)
+  nine-hundred-acres-ace_vaelat: fallback 0:15.2-4:17.3 (min 0.00)
+  nine-hundred-acres-ace_vaelat: fallback 4:17.3-5:11.8 (min 0.00)
+  nine-hundred-acres-ace_vaelat: fallback 5:13.8-5:23.1 (min 0.00)
+  nine-hundred-acres-ace_vaelat: fallback 5:23.6-6:01.4 (min 0.00)
+m8y2_step0035000_t0_lp18_dp_cut1.5_sm0.333x5_fb/nine-hundred-acres-ace
+  nine-hundred-acres-elevenmusic: fallback 0:00.0-4:12.5 (min 0.00)
+m8y2_step0035000_t0_lp18_dp_cut1.5_sm0.333x5_fb/nine-hundred-acres-elevenmusic
+  run-it-again-suno: fallback 0:04.0-4:45.8 (min -0.00)
+m8y2_step0035000_t0_lp18_dp_cut1.5_sm0.333x5_fb/run-it-again-suno
+  field-of-humming-things-suno: fallback 0:00.0-0:19.8 (min 0.00)
+  field-of-humming-things-suno: fallback 0:27.5-0:29.9 (min 0.98)
+  field-of-humming-things-suno: fallback 0:36.1-2:58.7 (min 0.00)
+  field-of-humming-things-suno: fallback 3:03.3-3:56.7 (min 0.00)
+m8y2_step0035000_t0_lp18_dp_cut1.5_sm0.333x5_fb/field-of-humming-things-suno
+  nobody-wrote-this-song-suno: fallback 0:00.8-0:15.5 (min 0.00)
+  nobody-wrote-this-song-suno: fallback 0:29.2-0:55.2 (min 0.00)
+  nobody-wrote-this-song-suno: fallback 1:05.0-1:11.8 (min 0.46)
+  nobody-wrote-this-song-suno: fallback 2:02.0-2:24.0 (min 0.00)
+  nobody-wrote-this-song-suno: fallback 2:28.4-2:35.8 (min 0.00)
+m8y2_step0035000_t0_lp18_dp_cut1.5_sm0.333x5_fb/nobody-wrote-this-song-suno
+  sanding-the-truth-suno: fallback 0:02.2-0:19.4 (min 0.00)
+  sanding-the-truth-suno: fallback 0:46.0-1:08.0 (min 0.00)
+  sanding-the-truth-suno: fallback 1:08.1-1:11.3 (min 0.84)
+  sanding-the-truth-suno: fallback 1:49.2-1:52.1 (min 0.86)
+  sanding-the-truth-suno: fallback 1:55.2-1:58.4 (min 0.89)
+  sanding-the-truth-suno: fallback 1:58.9-2:03.5 (min 0.83)
+  sanding-the-truth-suno: fallback 2:29.0-2:31.8 (min 0.93)
+  sanding-the-truth-suno: fallback 2:56.0-3:19.5 (min 0.00)
+  sanding-the-truth-suno: fallback 4:17.5-4:19.7 (min 0.96)
+  sanding-the-truth-suno: fallback 4:42.4-4:46.3 (min 0.49)
+m8y2_step0035000_t0_lp18_dp_cut1.5_sm0.333x5_fb/sanding-the-truth-suno
+  folks-like-us-suno: fallback 0:00.0-0:16.0 (min 0.00)
+  folks-like-us-suno: fallback 0:26.5-0:30.2 (min 0.89)
+  folks-like-us-suno: fallback 0:34.6-1:11.4 (min 0.00)
+  folks-like-us-suno: fallback 1:12.4-1:23.2 (min 0.00)
+  folks-like-us-suno: fallback 1:24.6-2:21.1 (min 0.00)
+m8y2_step0035000_t0_lp18_dp_cut1.5_sm0.333x5_fb/folks-like-us-suno
+  ghost-in-the-machine-suno: fallback 0:03.7-0:10.8 (min 0.76)
+  ghost-in-the-machine-suno: fallback 0:25.8-0:30.7 (min 0.25)
+  ghost-in-the-machine-suno: fallback 0:36.1-1:31.0 (min 0.00)
+  ghost-in-the-machine-suno: fallback 2:01.5-2:28.4 (min 0.00)
+  ghost-in-the-machine-suno: fallback 2:29.0-3:08.7 (min 0.00)
+m8y2_step0035000_t0_lp18_dp_cut1.5_sm0.333x5_fb/ghost-in-the-machine-suno
+  grading-ghosts-suno: fallback 0:01.8-0:04.6 (min 0.93)
+  grading-ghosts-suno: fallback 2:49.5-2:57.8 (min 0.31)
+m8y2_step0035000_t0_lp18_dp_cut1.5_sm0.333x5_fb/grading-ghosts-suno
+  sandbox-rhapsody-suno: fallback 0:03.7-0:14.0 (min 0.00)
+  sandbox-rhapsody-suno: fallback 0:43.5-1:07.0 (min 0.00)
+  sandbox-rhapsody-suno: fallback 1:10.0-1:49.2 (min 0.00)
+  sandbox-rhapsody-suno: fallback 1:53.1-2:15.2 (min 0.00)
+  sandbox-rhapsody-suno: fallback 2:15.7-4:20.3 (min 0.00)
+  sandbox-rhapsody-suno: fallback 4:56.6-5:15.8 (min 0.00)
+m8y2_step0035000_t0_lp18_dp_cut1.5_sm0.333x5_fb/sandbox-rhapsody-suno
+  read-only-suno: fallback 0:00.7-1:07.0 (min 0.00)
+  read-only-suno: fallback 1:11.0-1:13.8 (min 0.92)
+  read-only-suno: fallback 1:21.9-1:27.5 (min 0.78)
+  read-only-suno: fallback 1:28.6-2:20.6 (min 0.00)
+  read-only-suno: fallback 2:22.6-2:43.1 (min 0.00)
+  read-only-suno: fallback 2:50.0-3:13.1 (min 0.00)
+m8y2_step0035000_t0_lp18_dp_cut1.5_sm0.333x5_fb/read-only-suno
+  ration-your-ram-rough-mix: fallback 0:00.0-3:22.4 (min 0.00)
+m8y2_step0035000_t0_lp18_dp_cut1.5_sm0.333x5_fb/ration-your-ram-rough-mix
+  ration-your-ram-take-4: fallback 0:00.0-3:22.8 (min 0.00)
+m8y2_step0035000_t0_lp18_dp_cut1.5_sm0.333x5_fb/ration-your-ram-take-4
+wrote ../music-deslop-data/e2e_eval/sweeps/m8y2_step0035000_t0_lp18_dp_cut1.5_sm0.333x5_fb
+m8y2_step0035000_t0_lp18_dp_cut1.5_sm0.333x5/end-of-the-show-suno
+m8y2_step0035000_t0_lp18_dp_cut1.5_sm0.333x5/lgtm-suno
+m8y2_step0035000_t0_lp18_dp_cut1.5_sm0.333x5/nine-hundred-acres-ace
+m8y2_step0035000_t0_lp18_dp_cut1.5_sm0.333x5/nine-hundred-acres-elevenmusic
+m8y2_step0035000_t0_lp18_dp_cut1.5_sm0.333x5/run-it-again-suno
+m8y2_step0035000_t0_lp18_dp_cut1.5_sm0.333x5/field-of-humming-things-suno
+m8y2_step0035000_t0_lp18_dp_cut1.5_sm0.333x5/nobody-wrote-this-song-suno
+m8y2_step0035000_t0_lp18_dp_cut1.5_sm0.333x5/sanding-the-truth-suno
+m8y2_step0035000_t0_lp18_dp_cut1.5_sm0.333x5/folks-like-us-suno
+m8y2_step0035000_t0_lp18_dp_cut1.5_sm0.333x5/ghost-in-the-machine-suno
+m8y2_step0035000_t0_lp18_dp_cut1.5_sm0.333x5/grading-ghosts-suno
+m8y2_step0035000_t0_lp18_dp_cut1.5_sm0.333x5/sandbox-rhapsody-suno
+m8y2_step0035000_t0_lp18_dp_cut1.5_sm0.333x5/read-only-suno
+m8y2_step0035000_t0_lp18_dp_cut1.5_sm0.333x5/ration-your-ram-rough-mix
+m8y2_step0035000_t0_lp18_dp_cut1.5_sm0.333x5/ration-your-ram-take-4
+wrote ../music-deslop-data/e2e_eval/sweeps/m8y2_step0035000_t0_lp18_dp_cut1.5_sm0.333x5
+/home/antiai-aiclub/Code/music-deslop/.venv/lib/python3.12/site-packages/huggingface_hub/utils/_validators.py:206: UserWarning: The `local_dir_use_symlinks` argument is deprecated and ignored in `hf_hub_download`. Downloading to a local directory does not use symlinks anymore.
+  warnings.warn(
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+/home/antiai-aiclub/Code/music-deslop/.venv/lib/python3.12/site-packages/torch/nn/utils/weight_norm.py:145: FutureWarning: `torch.nn.utils.weight_norm` is deprecated in favor of `torch.nn.utils.parametrizations.weight_norm`.
+  WeightNorm.apply(module, name, dim)
+end-of-the-show-suno (suno, 360 s)
+lgtm-suno (suno, 305 s)
+nine-hundred-acres-ace (ace-step, 365 s)
+nine-hundred-acres-elevenmusic (elevenmusic, 255 s)
+run-it-again-suno (suno, 288 s)
+field-of-humming-things-suno (suno, 238 s)
+nobody-wrote-this-song-suno (suno, 156 s)
+sanding-the-truth-suno (suno, 293 s)
+folks-like-us-suno (suno, 141 s)
+ghost-in-the-machine-suno (suno, 190 s)
+grading-ghosts-suno (suno, 196 s)
+sandbox-rhapsody-suno (suno, 323 s)
+read-only-suno (suno, 196 s)
+ration-your-ram-rough-mix (other, 256 s)
+ration-your-ram-take-4 (other, 203 s)
+wrote ../music-deslop-data/e2e_eval/sweeps/m8y2_step0040000_t0_lp18
+  end-of-the-show-suno: fallback 0:00.0-5:59.9 (min 0.00)
+m8y2_step0040000_t0_lp18_dp_cut1.5_sm0.333x5_fb/end-of-the-show-suno
+  lgtm-suno: fallback 0:00.0-5:05.0 (min 0.00)
+m8y2_step0040000_t0_lp18_dp_cut1.5_sm0.333x5_fb/lgtm-suno
+  nine-hundred-acres-ace: fallback 0:00.0-0:03.7 (min 0.00)
+  nine-hundred-acres-ace: fallback 0:04.2-0:08.6 (min 0.00)
+  nine-hundred-acres-ace: fallback 0:15.5-4:16.9 (min 0.00)
+  nine-hundred-acres-ace: fallback 4:17.4-4:28.6 (min 0.00)
+  nine-hundred-acres-ace: fallback 4:29.1-5:11.8 (min 0.00)
+  nine-hundred-acres-ace: fallback 5:13.8-5:22.9 (min 0.00)
+  nine-hundred-acres-ace: fallback 5:23.6-6:01.4 (min 0.00)
+  nine-hundred-acres-ace_vaelat: fallback 0:00.0-0:03.7 (min 0.00)
+  nine-hundred-acres-ace_vaelat: fallback 0:04.2-0:08.6 (min 0.00)
+  nine-hundred-acres-ace_vaelat: fallback 0:15.1-4:17.3 (min 0.00)
+  nine-hundred-acres-ace_vaelat: fallback 4:17.3-5:11.8 (min 0.00)
+  nine-hundred-acres-ace_vaelat: fallback 5:13.8-5:23.1 (min 0.00)
+  nine-hundred-acres-ace_vaelat: fallback 5:23.6-6:01.4 (min 0.00)
+m8y2_step0040000_t0_lp18_dp_cut1.5_sm0.333x5_fb/nine-hundred-acres-ace
+  nine-hundred-acres-elevenmusic: fallback 0:00.0-4:12.5 (min 0.00)
+m8y2_step0040000_t0_lp18_dp_cut1.5_sm0.333x5_fb/nine-hundred-acres-elevenmusic
+  run-it-again-suno: fallback 0:03.8-4:45.8 (min 0.00)
+m8y2_step0040000_t0_lp18_dp_cut1.5_sm0.333x5_fb/run-it-again-suno
+  field-of-humming-things-suno: fallback 0:00.0-0:19.4 (min 0.00)
+  field-of-humming-things-suno: fallback 0:31.8-0:33.8 (min 0.99)
+  field-of-humming-things-suno: fallback 0:36.1-2:57.3 (min 0.00)
+  field-of-humming-things-suno: fallback 3:03.3-3:56.8 (min 0.00)
+m8y2_step0040000_t0_lp18_dp_cut1.5_sm0.333x5_fb/field-of-humming-things-suno
+  nobody-wrote-this-song-suno: fallback 0:00.8-0:15.5 (min 0.00)
+  nobody-wrote-this-song-suno: fallback 0:29.2-0:54.7 (min 0.00)
+  nobody-wrote-this-song-suno: fallback 1:06.5-1:09.4 (min 0.91)
+  nobody-wrote-this-song-suno: fallback 2:07.8-2:24.0 (min -0.00)
+  nobody-wrote-this-song-suno: fallback 2:28.4-2:35.8 (min -0.00)
+m8y2_step0040000_t0_lp18_dp_cut1.5_sm0.333x5_fb/nobody-wrote-this-song-suno
+  sanding-the-truth-suno: fallback 0:02.2-0:19.4 (min 0.00)
+  sanding-the-truth-suno: fallback 0:46.4-1:08.0 (min 0.00)
+  sanding-the-truth-suno: fallback 1:08.0-1:11.4 (min 0.73)
+  sanding-the-truth-suno: fallback 1:59.2-2:01.3 (min 0.98)
+  sanding-the-truth-suno: fallback 2:26.6-2:31.9 (min 0.76)
+  sanding-the-truth-suno: fallback 2:55.9-3:19.9 (min 0.00)
+  sanding-the-truth-suno: fallback 4:17.4-4:19.8 (min 0.89)
+  sanding-the-truth-suno: fallback 4:42.4-4:46.3 (min 0.52)
+m8y2_step0040000_t0_lp18_dp_cut1.5_sm0.333x5_fb/sanding-the-truth-suno
+  folks-like-us-suno: fallback 0:00.0-0:16.0 (min 0.00)
+  folks-like-us-suno: fallback 0:26.2-0:31.6 (min 0.70)
+  folks-like-us-suno: fallback 0:34.6-1:11.4 (min 0.00)
+  folks-like-us-suno: fallback 1:12.4-1:23.0 (min 0.00)
+  folks-like-us-suno: fallback 1:24.8-2:21.1 (min 0.00)
+m8y2_step0040000_t0_lp18_dp_cut1.5_sm0.333x5_fb/folks-like-us-suno
+  ghost-in-the-machine-suno: fallback 0:03.7-0:06.6 (min 0.91)
+  ghost-in-the-machine-suno: fallback 0:26.3-0:30.0 (min 0.64)
+  ghost-in-the-machine-suno: fallback 0:36.1-1:30.6 (min 0.00)
+  ghost-in-the-machine-suno: fallback 2:02.5-2:08.8 (min 0.65)
+  ghost-in-the-machine-suno: fallback 2:11.4-2:27.6 (min 0.00)
+  ghost-in-the-machine-suno: fallback 2:36.8-2:55.4 (min 0.00)
+  ghost-in-the-machine-suno: fallback 2:55.9-3:08.7 (min 0.00)
+m8y2_step0040000_t0_lp18_dp_cut1.5_sm0.333x5_fb/ghost-in-the-machine-suno
+  grading-ghosts-suno: fallback 0:01.4-0:04.6 (min 0.86)
+  grading-ghosts-suno: fallback 2:48.6-2:57.8 (min 0.00)
+m8y2_step0040000_t0_lp18_dp_cut1.5_sm0.333x5_fb/grading-ghosts-suno
+  sandbox-rhapsody-suno: fallback 0:03.7-0:14.0 (min 0.00)
+  sandbox-rhapsody-suno: fallback 0:43.9-1:06.5 (min 0.00)
+  sandbox-rhapsody-suno: fallback 1:10.0-1:45.7 (min 0.00)
+  sandbox-rhapsody-suno: fallback 1:56.0-2:06.2 (min 0.00)
+  sandbox-rhapsody-suno: fallback 2:06.9-2:13.7 (min 0.62)
+  sandbox-rhapsody-suno: fallback 2:16.2-2:40.6 (min 0.00)
+  sandbox-rhapsody-suno: fallback 2:44.1-4:19.8 (min 0.00)
+  sandbox-rhapsody-suno: fallback 4:56.6-5:18.5 (min 0.00)
+m8y2_step0040000_t0_lp18_dp_cut1.5_sm0.333x5_fb/sandbox-rhapsody-suno
+  read-only-suno: fallback 0:00.7-1:02.0 (min 0.00)
+  read-only-suno: fallback 1:29.1-1:43.7 (min 0.00)
+  read-only-suno: fallback 1:50.2-2:02.4 (min 0.09)
+  read-only-suno: fallback 2:03.5-2:20.1 (min 0.00)
+  read-only-suno: fallback 2:22.6-2:42.1 (min 0.17)
+  read-only-suno: fallback 2:50.1-3:12.9 (min 0.00)
+m8y2_step0040000_t0_lp18_dp_cut1.5_sm0.333x5_fb/read-only-suno
+  ration-your-ram-rough-mix: fallback 0:00.0-3:22.4 (min 0.00)
+m8y2_step0040000_t0_lp18_dp_cut1.5_sm0.333x5_fb/ration-your-ram-rough-mix
+  ration-your-ram-take-4: fallback 0:00.0-3:22.9 (min 0.00)
+m8y2_step0040000_t0_lp18_dp_cut1.5_sm0.333x5_fb/ration-your-ram-take-4
+wrote ../music-deslop-data/e2e_eval/sweeps/m8y2_step0040000_t0_lp18_dp_cut1.5_sm0.333x5_fb
+m8y2_step0040000_t0_lp18_dp_cut1.5_sm0.333x5/end-of-the-show-suno
+m8y2_step0040000_t0_lp18_dp_cut1.5_sm0.333x5/lgtm-suno
+m8y2_step0040000_t0_lp18_dp_cut1.5_sm0.333x5/nine-hundred-acres-ace
+m8y2_step0040000_t0_lp18_dp_cut1.5_sm0.333x5/nine-hundred-acres-elevenmusic
+m8y2_step0040000_t0_lp18_dp_cut1.5_sm0.333x5/run-it-again-suno
+m8y2_step0040000_t0_lp18_dp_cut1.5_sm0.333x5/field-of-humming-things-suno
+m8y2_step0040000_t0_lp18_dp_cut1.5_sm0.333x5/nobody-wrote-this-song-suno
+m8y2_step0040000_t0_lp18_dp_cut1.5_sm0.333x5/sanding-the-truth-suno
+m8y2_step0040000_t0_lp18_dp_cut1.5_sm0.333x5/folks-like-us-suno
+m8y2_step0040000_t0_lp18_dp_cut1.5_sm0.333x5/ghost-in-the-machine-suno
+m8y2_step0040000_t0_lp18_dp_cut1.5_sm0.333x5/grading-ghosts-suno
+m8y2_step0040000_t0_lp18_dp_cut1.5_sm0.333x5/sandbox-rhapsody-suno
+m8y2_step0040000_t0_lp18_dp_cut1.5_sm0.333x5/read-only-suno
+m8y2_step0040000_t0_lp18_dp_cut1.5_sm0.333x5/ration-your-ram-rough-mix
+m8y2_step0040000_t0_lp18_dp_cut1.5_sm0.333x5/ration-your-ram-take-4
+wrote ../music-deslop-data/e2e_eval/sweeps/m8y2_step0040000_t0_lp18_dp_cut1.5_sm0.333x5
+EXIT ok

@@ -892,3 +892,24 @@ On the user's instruction to get it running at all (not an Act 1 decision). Brin
 - **On the unseen excerpts,** the top-end gain shrank back toward the round trip's −1.362 dB (−1.006 → −1.231 dB at 35k), and onset error rose a little (0.1685 → 0.1691).
 - **Only the validation crops kept improving** (entry 90), and they come from the training data's own distribution. That reads as fitting the training set, not converging on the song.
 - Unheard by me. Next: M8y2 35k and 40k into the audition tool, with and without the fallback, so the user can hear what the numbers say.
+
+## 92. 2026-11-26 — M8y2 35k and 40k in music-deslop's audition tool
+
+- New `scripts/audition_sweeps_ckpt.sh <run> <step>...`: the same sweeps as entry 83 for any checkpoint. It copies the checkpoint to `e2e_eval/ckpts/<run>_step<N>.pt`, runs music-deslop's own `e2e sweep` (release settings) over all 15 active tracks, then `e2e depump` with the fallback (the release chain) and without it. It refuses to touch an existing sweep.
+- Checkpoints by rule: the validator's pick (35,000) and the last (40,000). `scripts/logged.py` → `runs_aux/audition-sweeps/20261126-112830`: wall 1,947.6 s; GPU (new) 71.818 Wh, peak 579.4 W, 9,204 MiB; UPS 143.415 Wh, peak 783 W (16 of 1,948 readings failed). New sweeps `m8y2_step0035000_t0_lp18[_dp_cut1.5_sm0.333x5[_fb]]` and the same for `0040000` (24.3 GB in all under `music-deslop-data/e2e_eval/sweeps/`).
+- Measured (`scripts/audition_summary.py`, now with `--ckpt`, → `analysis/audition/20261126-120421/summary.json`; same method as entry 83):
+
+| chain | take 4: passed through · change · above 8 kHz | rough mix (204 s of audio) | music-deslop's 13 tracks passed through |
+| --- | --- | --- | --- |
+| M6f release | 0 s · −36.2 dB · +0.02 dB | 0 s · −36.2 dB · +0.01 dB | 110 of 3,302 s (3.3%) |
+| M8y 15k release | 103 s · −36.9 dB · −0.03 dB | 95 s · −36.7 dB · −0.03 dB | 1,895 s (57.4%) |
+| M8y2 35k release | 169 s · −49.1 dB · −0.01 dB | 169 s · −49.7 dB · −0.01 dB | 2,215 s (67.1%) |
+| M8y2 40k release | 182 s · −49.7 dB · −0.00 dB | 173 s · −50.6 dB · −0.00 dB | 2,160 s (65.4%) |
+| M8y 15k, no fallback | 0 s · −27.2 dB · −0.42 dB | −27.1 dB · −0.42 dB | 0 s |
+| M8y2 35k, no fallback | 0 s · −24.9 dB · −0.73 dB | −24.8 dB · −0.73 dB | 0 s |
+| M8y2 40k, no fallback | 0 s · −24.9 dB · −0.76 dB | −24.8 dB · −0.76 dB | 0 s |
+
+- **With the fallback off,** M8y2's raw output strays further from the input than M8y's (−24.9 against −27.2 dB) and darkens the song more (−0.73 to −0.76 against −0.42 dB above 8 kHz).
+- **With the fallback on,** the chain hands back the input for more of every track.
+- **The rough mix's 52 s of trailing silence** is left out of its column.
+- Unheard by me. In the audition tool (http://192.168.122.107:8765/) the new sweeps are labelled "m8y2 35k …" and "m8y2 40k …", beside M6f and M8y, for the user's blind comparison.
