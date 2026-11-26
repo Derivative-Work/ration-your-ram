@@ -806,3 +806,14 @@ On the user's instruction to get it running at all (not an Act 1 decision). Brin
   - The stamps add up to the GTX 970's memory from `facts.json` (`docs/setup.md`): seven 512 MB stamps for the 3.5 GB at full speed, and one black 512 MB stamp, "slow as tar", for the last half-gig.
 - **Scrap-bin label** (US Letter landscape): "SCRAP DRIVE · FOR THE DATA CENTERS", S18.
 - The issuer, "Home Builders' Memory Board", is invented. No real agency, seal or masthead appears, and no slogan is credited to anyone. Previewed at quarter size and fixed twice: "SINK SHIPS" was cream on cream, and the title poster's stamp overlapped its headline.
+
+## 87. 2026-11-26 — Animatic v12: the censor stamp made round, "GENERATED LOCALLY" around a chip
+
+- User: "The real censor stamps are round, and read "PASSED BY CENSOR" in circular lettering around a seal. Make the GENERATED stamp closer to this: "GENERATED LOCALLY" around a seal evoking a GPU or RAM".
+- `video/src/Animatic.jsx` `Stamp`: an SVG rubber stamp in the brief's red, rotated −11°, 290 px across in the 1440 px picture, at the top right of every V shot for the whole shot.
+  - A double outer ring, with "GENERATED" around the top arc and "LOCALLY" around the bottom, a star at each side.
+  - Inside an inner ring, the seal: a chip with six pins on each side and a 4 × 4 grid of cores on its die.
+  - Worn-ink texture from a fixed noise, so it doesn't crawl.
+- **Fixed, a regression from v11:** v11's grade wrapped the whole shot, so the stamp went grey with the footage. The stamp now has its own layer above the grade (`StampLayer`), so it stays red. In S06 the layer follows the picture as it docks beside the S05 monitor and opens with the picture's iris, so it can't sit on black before the picture is there.
+- Checked at S06 (docked, and in the iris), S07 and S25. Rendered `video/out/animatic_v12_540p.mp4` (218.43 s, 47 MB).
+- The brief's Visual system still describes "a red, slightly rotated rectangular stamp reading 'GENERATED'". Not changed; that waits on the user.

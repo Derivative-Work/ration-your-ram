@@ -135,12 +135,16 @@ const Monitor = ({text}) => (
 // CabinetMonitor (S05's generated cabinet with a real screen composited in) lives in Monitor.jsx.
 
 // The monitor beside the newsreel, inside the gate; it slides out over the shot's last frames as Verse 1 starts.
+const splitAmount = (shot, frame) => {   // 1: the monitor is in and the picture docked right; 0: picture full frame
+  const dur = shot.to_frame - shot.from_frame, n = shot.panel.slide_out_frames;
+  return Math.min(interpolate(frame, [0, n], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}),   // slides in
+    interpolate(frame, [dur - n, dur], [1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}));          // slides out
+};
 const MonitorSplit = ({shot, fps, asset, children}) => {
   const frame = useCurrentFrame();
   const dur = shot.to_frame - shot.from_frame, n = shot.panel.slide_out_frames;
   const p = Math.min(1, frame / Math.max(1, dur - n));
-  const m = Math.min(interpolate(frame, [0, n], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}),   // slides in
-    interpolate(frame, [dur - n, dur], [1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}));    // 1: shown
+  const m = splitAmount(shot, frame);
   const text = castText(p * cast.duration_s).split('\n').slice(-24).join('\n');
   return (
     <AbsoluteFill>
@@ -191,11 +195,60 @@ const Clip = ({shot}) => (
 );
 const Picture = ({shot, fps}) => (shot.clip ? <Clip shot={shot} /> : <Card shot={shot} fps={fps} />);
 
-const Stamp = () => (
-  <div style={{position: 'absolute', top: 40, right: 44, transform: 'rotate(-7deg)', color: C.red,
-    border: `5px solid ${C.red}`, fontFamily: HEAD, fontWeight: 700, fontSize: 44, padding: '2px 16px',
-    letterSpacing: '0.12em', background: 'rgba(251,246,232,0.85)'}}>GENERATED</div>
-);
+// The censor stamp on every V shot, held for the whole shot (brief, Visual system), after the real ones: round, with
+// circular lettering around a seal (user: "GENERATED LOCALLY" around a seal evoking a GPU or RAM). The seal is a chip
+// with its pins and a grid of cores. Worn-ink texture from a fixed noise, so it doesn't crawl. Drawn above the grade,
+// so it stays red on black-and-white footage.
+const Stamp = ({size = 290}) => {
+  const c = 150, rTop = 93, rBot = 118, ink = C.red;
+  const pins = [-30, -18, -6, 6, 18, 30];
+  return (
+    <svg width={size} height={size} viewBox="0 0 300 300" style={{position: 'absolute', top: 26, right: 30,
+      transform: 'rotate(-11deg)', opacity: 0.9}}>
+      <defs>
+        <path id="stampTop" d={`M ${c - rTop} ${c} A ${rTop} ${rTop} 0 0 1 ${c + rTop} ${c}`} />
+        <path id="stampBot" d={`M ${c - rBot} ${c} A ${rBot} ${rBot} 0 0 0 ${c + rBot} ${c}`} />
+        <filter id="stampInk" x="-5%" y="-5%" width="110%" height="110%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="2" seed="11" result="n" />
+          <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -5 3.4" result="wear" />
+          <feComposite in="SourceGraphic" in2="wear" operator="in" result="worn" />
+          <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="1" seed="3" result="w" />
+          <feDisplacementMap in="worn" in2="w" scale="3" />
+        </filter>
+      </defs>
+      <g filter="url(#stampInk)">
+        <circle cx={c} cy={c} r={140} fill="none" stroke={ink} strokeWidth={8} />
+        <circle cx={c} cy={c} r={128} fill="none" stroke={ink} strokeWidth={2.5} />
+        <circle cx={c} cy={c} r={80} fill="none" stroke={ink} strokeWidth={4} />
+        <text fill={ink} fontFamily={HEAD} fontWeight={700} fontSize={36} letterSpacing="4">
+          <textPath href="#stampTop" startOffset="50%" textAnchor="middle">GENERATED</textPath></text>
+        <text fill={ink} fontFamily={HEAD} fontWeight={700} fontSize={36} letterSpacing="4">
+          <textPath href="#stampBot" startOffset="50%" textAnchor="middle">LOCALLY</textPath></text>
+        {[-1, 1].map((k) => (
+          <text key={k} x={c + k * 106} y={c + 9} fill={ink} fontSize={24} textAnchor="middle">★</text>))}
+        {/* the seal: a chip, pins on all four sides, a 4 x 4 grid of cores on its die */}
+        <rect x={c - 38} y={c - 38} width={76} height={76} rx={6} fill="none" stroke={ink} strokeWidth={5} />
+        {pins.map((d) => (
+          <g key={d} stroke={ink} strokeWidth={4} strokeLinecap="round">
+            <line x1={c + d} y1={c - 40} x2={c + d} y2={c - 54} /><line x1={c + d} y1={c + 40} x2={c + d} y2={c + 54} />
+            <line x1={c - 40} y1={c + d} x2={c - 54} y2={c + d} /><line x1={c + 40} y1={c + d} x2={c + 54} y2={c + d} />
+          </g>))}
+        {[0, 1, 2, 3].flatMap((i) => [0, 1, 2, 3].map((j) => (
+          <rect key={`${i}${j}`} x={c - 26 + i * 13.5} y={c - 26 + j * 13.5} width={10} height={10} fill={ink} />)))}
+      </g>
+    </svg>
+  );
+};
+// The stamp sits on the picture: in S06 it follows the picture as it docks beside the monitor and opens with its iris.
+const StampLayer = ({shot}) => {
+  const f = useCurrentFrame();
+  const m = shot.panel && shot.panel.style === 'monitor' ? splitAmount(shot, f) : 0;
+  return (
+    <AbsoluteFill style={{transformOrigin: '100% 50%', transform: m ? `scale(${1 - 0.42 * m})` : undefined}}>
+      <Iris shot={shot} which="in"><Stamp /></Iris>
+    </AbsoluteFill>
+  );
+};
 
 const Caption = ({text}) => (
   <div style={{position: 'absolute', left: 0, right: 0, bottom: 64, display: 'flex', justifyContent: 'center'}}>
@@ -325,13 +378,14 @@ export const Animatic = ({timeline, monitorAsset}) => {
               <ShotDuration.Provider value={Math.max(1, shot.to_frame - shot.from_frame)}>
               <Graded shot={shot}><Iris shot={shot} which="out">
                 {shot.panel && shot.panel.style === 'monitor'
-                  ? <MonitorSplit shot={shot} fps={fps} asset={monitorAsset || shot.panel.cabinet}><Picture shot={shot} fps={fps} />{shot.source.includes('V') && <Stamp />}</MonitorSplit>
+                  ? <MonitorSplit shot={shot} fps={fps} asset={monitorAsset || shot.panel.cabinet}><Picture shot={shot} fps={fps} /></MonitorSplit>
                   : TERMINAL_SHOTS[shot.id] && (monitorAsset || cabinetOf(timeline))
                     ? <TerminalShot shot={shot} rec={TERMINAL_SHOTS[shot.id]} asset={monitorAsset || cabinetOf(timeline)} />
                   : SCENES[shot.id]
                     ? <>{(() => { const S = SCENES[shot.id]; return <S shot={shot} />; })()}<SceneTag shot={shot} /></>
-                    : <><Picture shot={shot} fps={fps} />{shot.source.includes('V') && <Stamp />}</>}
+                    : <Picture shot={shot} fps={fps} />}
               </Iris></Graded>
+              {shot.source.includes('V') && <StampLayer shot={shot} />}
               </ShotDuration.Provider>
             </Sequence>
           ))}
