@@ -1,19 +1,39 @@
 {
- "_doc": "V shots: LTX-2.3 image-to-video from the user's picked keyframes (scripts/clips.py), Effective Immediately's graph and method (read, not changed; comfy/api/video_ltx2_3_i2v.api.json copied from there). Prompt = the clip's motion + the shared style with its camera words. Generated black-and-white and clean; the film grade and the GENERATED stamp are added in Remotion. Each clip runs a little longer than its shot so the cut can be placed. Production log 72.",
+ "_doc": "V shots: LTX-2.3 image-to-video from the user's picked keyframes (scripts/clips.py), Effective Immediately's graph and method (read, not changed; comfy/api/video_ltx2_3_i2v.api.json copied from there). Prompt = the clip's motion + the shared style with its camera words. Generated black-and-white and clean; the film grade and the GENERATED stamp are added in Remotion. Each clip runs a little longer than its shot so the cut can be placed. Production log 72-73 (S06 now the cargo ship, user's choice).",
  "style_template": "1940s black-and-white newsreel footage, 35mm period cinematography, {camera}, natural steady motion, 4:3 frame, no logos, no brand names, {text}",
  "negative": "color, colour, modern cars, logo, brand, watermark, subtitles, caption, text overlay, cartoon, childish, video game, distorted faces, close-up faces, morphing, flicker",
- "size": [1024, 768],
+ "size": [
+  1024,
+  768
+ ],
  "fps": 24,
- "seeds": [1201, 1202, 1203, 1204],
+ "seeds": [
+  1201,
+  1202,
+  1203,
+  1204
+ ],
  "clips": {
-  "S06": {"keyframe": "kf_S06_freight", "seconds": 7, "text": "no writing anywhere",
-          "camera": "camera locked off on a tripod with a slow gentle push-in",
-          "motion": "The columns of upright memory modules march in step up the wooden ramp and into the open boxcar, steady and orderly, rank after rank"},
-  "S07": {"keyframe": "kf_S07_fab", "seconds": 6, "text": "no writing anywhere",
-          "camera": "a slow steady pan to the right from a tripod",
-          "motion": "Plumes of white steam rise and drift from the rooftop stacks of the factory at night, floodlights glowing, the buildings still"},
-  "S25": {"keyframe": "kf_S25_queue", "seconds": 3, "text": "the sign keeps its words unchanged and no other writing appears",
-          "camera": "camera locked off on a tripod",
-          "motion": "The people in the queue shift their weight and shuffle forward a step, coats stirring in the wind"}
+  "S06": {
+   "keyframe": "kf_S06_ship",
+   "seconds": 7,
+   "text": "no writing anywhere",
+   "camera": "camera locked off on a tripod with a slow gentle push-in",
+   "motion": "The dockside crane swings the cargo net of crates up and over into the freighter's open hold while dockworkers steady it with ropes and gulls wheel overhead"
+  },
+  "S07": {
+   "keyframe": "kf_S07_fab",
+   "seconds": 6,
+   "text": "no writing anywhere",
+   "camera": "a slow steady pan to the right from a tripod",
+   "motion": "Plumes of white steam rise and drift from the rooftop stacks of the factory at night, floodlights glowing, the buildings still"
+  },
+  "S25": {
+   "keyframe": "kf_S25_queue",
+   "seconds": 3,
+   "text": "the sign keeps its words unchanged and no other writing appears",
+   "camera": "camera locked off on a tripod",
+   "motion": "The people in the queue shift their weight and shuffle forward a step, coats stirring in the wind"
+  }
  }
 }

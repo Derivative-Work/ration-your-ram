@@ -1,4 +1,4 @@
-import {AbsoluteFill, Audio, Sequence, interpolate, staticFile, useCurrentFrame} from 'remotion';
+import {AbsoluteFill, Audio, OffthreadVideo, Sequence, interpolate, staticFile, useCurrentFrame} from 'remotion';
 import cast from './data/cast_take.json';
 import cutouts from './data/monitor_cutouts.json';
 import {SCENES} from './scenes/Scenes.jsx';
@@ -181,6 +181,16 @@ const SceneTag = ({shot}) => (
     padding: '2px 10px'}}>{shot.id} · {shot.source}{(shot.inserts || []).length ? ` · insert to come: ${shot.inserts.map((x) => x.id).join(', ')}` : ''}</div>
 );
 
+// A V shot's generated clip, once the user has picked it (timeline "clip", from config/picks.json): the LTX-2.3 take,
+// hard-linked into public/gen/clips/, filling the 4:3 picture from its first frame, muted, black-and-white with its act.
+const Clip = ({shot}) => (
+  <AbsoluteFill style={{background: '#000'}}>
+    <OffthreadVideo src={staticFile(`gen/clips/${shot.clip}.mp4`)} muted
+      style={{width: '100%', height: '100%', objectFit: 'cover', filter: shot.grade === 'bw' ? 'grayscale(1)' : undefined}} />
+  </AbsoluteFill>
+);
+const Picture = ({shot, fps}) => (shot.clip ? <Clip shot={shot} /> : <Card shot={shot} fps={fps} />);
+
 const Stamp = () => (
   <div style={{position: 'absolute', top: 40, right: 44, transform: 'rotate(-7deg)', color: C.red,
     border: `5px solid ${C.red}`, fontFamily: HEAD, fontWeight: 700, fontSize: 44, padding: '2px 16px',
@@ -233,10 +243,10 @@ export const Animatic = ({timeline, monitorAsset}) => {
         {timeline.shots.map((shot) => (
           <Sequence key={shot.id} from={shot.from_frame} durationInFrames={Math.max(1, shot.to_frame - shot.from_frame)} name={shot.id}>
             {shot.panel && shot.panel.style === 'monitor'
-              ? <MonitorSplit shot={shot} fps={fps} asset={monitorAsset || shot.panel.cabinet}><Card shot={shot} fps={fps} />{shot.source.includes('V') && <Stamp />}</MonitorSplit>
+              ? <MonitorSplit shot={shot} fps={fps} asset={monitorAsset || shot.panel.cabinet}><Picture shot={shot} fps={fps} />{shot.source.includes('V') && <Stamp />}</MonitorSplit>
               : SCENES[shot.id]
                 ? <>{(() => { const S = SCENES[shot.id]; return <S shot={shot} />; })()}<SceneTag shot={shot} /></>
-                : <><Card shot={shot} fps={fps} />{shot.source.includes('V') && <Stamp />}</>}
+                : <><Picture shot={shot} fps={fps} />{shot.source.includes('V') && <Stamp />}</>}
           </Sequence>
         ))}
         {timeline.captions.map((c, i) => (

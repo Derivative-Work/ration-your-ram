@@ -50,6 +50,15 @@
    ],
    "style": "newsreel_sign",
    "subject": "A long line of people in 1940s overcoats and hats queueing along the pavement outside a small corner shop selling radio parts on a city street; in the shop window a hand-lettered cardboard sign reads SOLD OUT in thick brush letters; the people seen from behind and in profile at a distance, no faces in close-up; eye-level wide shot from across the street"
+  },
+  "kf_S06_ship": {
+   "shot": "S06 \"Your memory is needed at the front\" (keyframe for LTX-2.3; replaces kf_S06_freight, which read Holocaust-adjacent; user chose the cargo ship)",
+   "size": [
+    1280,
+    960
+   ],
+   "style": "newsreel",
+   "subject": "Wide shot of a busy harbour quay in daylight: a tall dockside crane swings a cargo net loaded with open wooden crates full of computer memory modules, long thin circuit boards each lined with a row of black chips, up toward the open hold of a large 1940s cargo freighter moored alongside; dockworkers in flat caps and work clothes guide the load with ropes, seen from behind and at a distance; more crates of memory modules stacked on the quay; gulls overhead"
   }
  },
  "styles": {

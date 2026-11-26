@@ -1,6 +1,8 @@
 {
-  "_doc": "The user's picks of generated stills and clips (Claude never picks). Production log 70.",
-  "stills": {
-    "monitor_cabinet": "monitor_cabinet_s1103"
-  }
+ "_doc": "The user's picks of generated stills and clips (Claude never picks). Production log 70, 73.",
+ "stills": {
+  "monitor_cabinet": "monitor_cabinet_s1103",
+  "kf_S07_fab": "kf_S07_fab_s1101",
+  "kf_S25_queue": "kf_S25_queue_s1101"
+ }
 }

@@ -24,3 +24,22 @@ Model `flux2_dev_fp8mixed.safetensors`, text encoder `mistral_3_small_flux2_fp4_
 | kf_S25_queue | 1102 | 1280×960 | `assets/gen/stills/kf_S25_queue/kf_S25_queue_s1102.png` | 29.1 | 2026-11-25T23:38:00-05:00 |
 | kf_S25_queue | 1103 | 1280×960 | `assets/gen/stills/kf_S25_queue/kf_S25_queue_s1103.png` | 29.2 | 2026-11-25T23:38:29-05:00 |
 | kf_S25_queue | 1104 | 1280×960 | `assets/gen/stills/kf_S25_queue/kf_S25_queue_s1104.png` | 29.0 | 2026-11-25T23:38:58-05:00 |
+
+## Clips: LTX-2.3
+
+ComfyUI template `video_ltx2_3_i2v` (`ltx-2.3-22b-dev-fp8` + distilled LoRA, Gemma 3 12B fp4 encoder, x2 spatial upscaler), prompt enhancer off, negatives from `config/clips.json`. Prompts verbatim in `shots/prompts/<shot>_clip.txt`.
+
+| Shot | Keyframe | Seed | Output | Seconds | When |
+| --- | --- | --- | --- | --- | --- |
+| S07 | `assets/gen/stills/kf_S07_fab/kf_S07_fab_s1101.png` | 1201 | `assets/gen/clips/S07/S07_s1201.mp4` | 43.7 | 2026-11-25T23:52:22-05:00 |
+| S07 | `assets/gen/stills/kf_S07_fab/kf_S07_fab_s1101.png` | 1202 | `assets/gen/clips/S07/S07_s1202.mp4` | 20.1 | 2026-11-25T23:52:42-05:00 |
+| S07 | `assets/gen/stills/kf_S07_fab/kf_S07_fab_s1101.png` | 1203 | `assets/gen/clips/S07/S07_s1203.mp4` | 17.0 | 2026-11-25T23:52:59-05:00 |
+| S07 | `assets/gen/stills/kf_S07_fab/kf_S07_fab_s1101.png` | 1204 | `assets/gen/clips/S07/S07_s1204.mp4` | 17.1 | 2026-11-25T23:53:17-05:00 |
+| S25 | `assets/gen/stills/kf_S25_queue/kf_S25_queue_s1101.png` | 1201 | `assets/gen/clips/S25/S25_s1201.mp4` | 13.2 | 2026-11-25T23:53:30-05:00 |
+| S25 | `assets/gen/stills/kf_S25_queue/kf_S25_queue_s1101.png` | 1202 | `assets/gen/clips/S25/S25_s1202.mp4` | 9.0 | 2026-11-25T23:53:39-05:00 |
+| S25 | `assets/gen/stills/kf_S25_queue/kf_S25_queue_s1101.png` | 1203 | `assets/gen/clips/S25/S25_s1203.mp4` | 10.0 | 2026-11-25T23:53:49-05:00 |
+| S25 | `assets/gen/stills/kf_S25_queue/kf_S25_queue_s1101.png` | 1204 | `assets/gen/clips/S25/S25_s1204.mp4` | 10.0 | 2026-11-25T23:53:59-05:00 |
+| kf_S06_ship | 1101 | 1280×960 | `assets/gen/stills/kf_S06_ship/kf_S06_ship_s1101.png` | 48.4 | 2026-11-25T23:55:20-05:00 |
+| kf_S06_ship | 1102 | 1280×960 | `assets/gen/stills/kf_S06_ship/kf_S06_ship_s1102.png` | 29.0 | 2026-11-25T23:55:49-05:00 |
+| kf_S06_ship | 1103 | 1280×960 | `assets/gen/stills/kf_S06_ship/kf_S06_ship_s1103.png` | 29.2 | 2026-11-25T23:56:18-05:00 |
+| kf_S06_ship | 1104 | 1280×960 | `assets/gen/stills/kf_S06_ship/kf_S06_ship_s1104.png` | 29.1 | 2026-11-25T23:56:47-05:00 |

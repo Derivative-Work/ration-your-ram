@@ -1,0 +1,7 @@
+=== 23:54:31 .venv/bin/python -I scripts/stills.py kf_S06_ship
+kf_S06_ship seed 1101: assets/gen/stills/kf_S06_ship/kf_S06_ship_s1101.png (48.4 s)
+kf_S06_ship seed 1102: assets/gen/stills/kf_S06_ship/kf_S06_ship_s1102.png (29.0 s)
+kf_S06_ship seed 1103: assets/gen/stills/kf_S06_ship/kf_S06_ship_s1103.png (29.2 s)
+kf_S06_ship seed 1104: assets/gen/stills/kf_S06_ship/kf_S06_ship_s1104.png (29.1 s)
+Memory: lowest available 2.1 GB, peak swap 7.8 GB, peak VRAM 31.3 GB
+After stop: 36374 MB available

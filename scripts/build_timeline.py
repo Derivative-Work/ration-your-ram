@@ -262,6 +262,12 @@ def main():
     for s in shots:
         n = s["id"]
         grade[n] = "technicolor" if n in ("S28", "S29", "S30", "S31", "S32") else "bw"
+    # V shots: the generated clip the user picked (config/picks.json "clips", e.g. "S07_s1201"), played in place of
+    # the shot's card; None until picked. Production log 73.
+    clip_picks = json.loads((REPO / "config/picks.json").read_text()).get("clips", {})
+    for s in shots:
+        if "V" in s["source"]:
+            s["clip"] = clip_picks.get(s["id"])
     out = {"fps": fps, "width": 1920, "height": 1080, "duration_s": round(total, 3),
            "duration_frames": round(total * fps), "mix": args.mix, "mix_end_s": round(mix_end, 3),
            "interlude": args.with_interlude, "cut_after_door_mix_s": round(cut1, 3) if args.with_interlude else None,

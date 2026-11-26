@@ -90,3 +90,6 @@ Append-only. Every action the human takes, in their words where possible.
 - **"Never found the key" stays:** "'Never found the key' for the later batches: leave it alone, it took more work to get there than it should have".
 - **Prices:** "I'll update the prices later."
 - **Keep going:** "Keep going with the rest of the Remotion shots and still/video generation".
+- **V keyframes:** "1101 for the datacenter and the storefront" (S07 `kf_S07_fab_s1101`, S25 `kf_S25_queue_s1101`), recorded in `config/picks.json`.
+- **S06 rethink:** "Make suggestions for alternatives for the train scene -- it is currently reading Holocaust-adjacent" (no S06 keyframe picked; the four freight-car stills stay in `assets/gen/stills/kf_S06_freight/`, unused).
+- **S06 is the cargo ship:** chose "Cargo ship" from Claude's four alternatives (cargo ship, truck convoy, cargo plane, send-off parade): crates of memory swung aboard a freighter by a dockside crane. New keyframe item `kf_S06_ship`.

@@ -70,6 +70,7 @@
     "cabinet": "monitor_cabinet_s1103",
     "picture": "The real terminal of the run that made the song's take, replayed from its terminal.cast (runs/new/song/20261125-144622-render/terminal.cast)"
    },
+   "clip": null,
    "grade": "bw"
   },
   {
@@ -84,6 +85,7 @@
    "mix_start": 10.72,
    "from_frame": 257,
    "to_frame": 381,
+   "clip": null,
    "grade": "bw"
   },
   {
@@ -301,6 +303,7 @@
    "mix_start": 80.7,
    "from_frame": 1937,
    "to_frame": 1970,
+   "clip": null,
    "grade": "bw"
   },
   {

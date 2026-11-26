@@ -1,0 +1,11 @@
+=== 23:51:39 .venv/bin/python -I scripts/clips.py S07 S25
+S07 seed 1201: assets/gen/clips/S07/S07_s1201.mp4 (43.7 s)
+S07 seed 1202: assets/gen/clips/S07/S07_s1202.mp4 (20.1 s)
+S07 seed 1203: assets/gen/clips/S07/S07_s1203.mp4 (17.0 s)
+S07 seed 1204: assets/gen/clips/S07/S07_s1204.mp4 (17.1 s)
+S25 seed 1201: assets/gen/clips/S25/S25_s1201.mp4 (13.2 s)
+S25 seed 1202: assets/gen/clips/S25/S25_s1202.mp4 (9.0 s)
+S25 seed 1203: assets/gen/clips/S25/S25_s1203.mp4 (10.0 s)
+S25 seed 1204: assets/gen/clips/S25/S25_s1204.mp4 (10.0 s)
+Memory: lowest available 1.7 GB, peak swap 8.9 GB, peak VRAM 31.3 GB
+After stop: 35862 MB available
