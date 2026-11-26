@@ -746,3 +746,9 @@ On the user's instruction to get it running at all (not an Act 1 decision). Brin
   - With the fallback off, M8y changes the music by −20.8 to −31.3 dB and lowers the energy above 8 kHz on 12 of 15 tracks (−0.72 to +0.23 dB).
   - M6f's fallback never engaged on take 4, so its two chains are the same there.
 - Unheard by me. Which (if any) sounds better is the user's call in the tool; Act 3 waits on it.
+
+## 84. 2026-11-26 — nvidia-smi on the new box while M8y2 trains (for the S shots)
+
+- User, mid-run: "you may also want an `nvidia-smi` capture from right now, while the training is running", with their own capture pasted (08:57:40), saved verbatim to `assets/captures/20261126-085740_nvidia-smi_user.txt`: RTX 5090 at 573 W of 575 W, 82 °C, fan 80%, 100% utilization, 31,583 of 32,607 MiB, the training's `.venv/bin/python` holding 31,258 MiB.
+- `scripts/logged.py` → `runs_aux/nvidia-smi-training/20261126-085954` (`nvidia-smi; sleep 5; nvidia-smi`, so there's a `terminal.cast` to typeset): 574 W of 575 W, 98%, 75–80 °C. The UPS read 95–100% of its 900 W rating over those 5 s (peak 900 W, status ONLINE). The figures cover the whole GPU, so they're the training's: wall 5.07 s, GPU (new) 0.795 Wh, UPS 0.967 Wh.
+- Candidates (the user's call): S28 (the new box under load, "wattmeter on the wall") and S32 (the UPS near its rating). The last training run (entry 81) held the UPS at or above 100% for 56 readings (peak 103%) without an overload status.
