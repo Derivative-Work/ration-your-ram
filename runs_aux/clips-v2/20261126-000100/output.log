@@ -1,0 +1,13 @@
+=== 00:01:10 .venv/bin/python -I scripts/clips.py S06
+S06 seed 1201: assets/gen/clips/S06/S06_s1201.mp4 (46.4 s)
+S06 seed 1202: assets/gen/clips/S06/S06_s1202.mp4 (23.5 s)
+S06 seed 1203: assets/gen/clips/S06/S06_s1203.mp4 (20.1 s)
+S06 seed 1204: assets/gen/clips/S06/S06_s1204.mp4 (20.0 s)
+=== 00:03:03 .venv/bin/python -I scripts/clips.py S07 --seeds 1205,1206,1207,1208
+S07: previous prompt kept in archive/prompts/S07_clip_20261126-000303.txt
+S07 seed 1205: assets/gen/clips/S07/S07_s1205.mp4 (39.3 s)
+S07 seed 1206: assets/gen/clips/S07/S07_s1206.mp4 (20.1 s)
+S07 seed 1207: assets/gen/clips/S07/S07_s1207.mp4 (17.0 s)
+S07 seed 1208: assets/gen/clips/S07/S07_s1208.mp4 (17.5 s)
+Memory: lowest available 1.1 GB, peak swap 9.9 GB, peak VRAM 31.3 GB
+After stop: 35922 MB available

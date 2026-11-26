@@ -2,7 +2,8 @@
 """A review grid of a V shot's clip takes: up to four takes side by side (2 x 2), each labelled with its seed, played
 together, for the user to pick from. Nothing here picks.
 
-    python3 scripts/clip_sheet.py S07 [S25 ...]      -> video/out/clips-<shot>.mp4
+    python3 scripts/clip_sheet.py S07 [S25 ...]      -> video/out/clips-<shot>.mp4 (its first four takes)
+    python3 scripts/clip_sheet.py S07=1205,1206,1207,1208   -> video/out/clips-S07_s1205-1208.mp4 (those seeds)
 """
 import subprocess
 import sys
@@ -12,12 +13,16 @@ REPO = Path(__file__).resolve().parent.parent
 
 
 def main():
-    for shot in sys.argv[1:]:
-        takes = sorted((REPO / "assets/gen/clips" / shot).glob(f"{shot}_s*.mp4"))[:4]
+    for arg in sys.argv[1:]:
+        shot, _, seeds = arg.partition("=")
+        if seeds:
+            takes = [REPO / "assets/gen/clips" / shot / f"{shot}_s{s}.mp4" for s in seeds.split(",")][:4]
+        else:
+            takes = sorted((REPO / "assets/gen/clips" / shot).glob(f"{shot}_s*.mp4"))[:4]
         if not takes:
             print(shot, "no takes")
             continue
-        out = REPO / "video/out" / f"clips-{shot}.mp4"
+        out = REPO / "video/out" / (f"clips-{shot}_s{seeds.split(',')[0]}-{seeds.split(',')[-1]}.mp4" if seeds else f"clips-{shot}.mp4")
         inputs, parts = [], []
         for i, t in enumerate(takes):
             inputs += ["-i", str(t)]

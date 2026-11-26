@@ -54,7 +54,14 @@ def main():
         src = REPO / f"assets/gen/stills/{kf}/{PICKS[kf]}.png"
         name = cc.upload_image(src)
         prompt = prompt_for(spec)
-        (PROMPTS / f"{clip}_clip.txt").write_text(prompt + "\n")
+        text = prompt + "\nNegative: " + CFG["negative"] + "\n"
+        pf = PROMPTS / f"{clip}_clip.txt"
+        if pf.exists() and pf.read_text() != text:   # a changed prompt: keep the old one (CLAUDE.md: superseded -> archive/)
+            old = REPO / "archive/prompts" / f"{clip}_clip_{datetime.datetime.now():%Y%m%d-%H%M%S}.txt"
+            old.parent.mkdir(parents=True, exist_ok=True)
+            pf.rename(old)
+            print(f"{clip}: previous prompt kept in {old.relative_to(REPO)}", flush=True)
+        pf.write_text(text)
         for seed in seeds:
             dest = OUT / clip / f"{clip}_s{seed}.mp4"
             if dest.exists():

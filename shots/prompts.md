@@ -43,3 +43,11 @@ ComfyUI template `video_ltx2_3_i2v` (`ltx-2.3-22b-dev-fp8` + distilled LoRA, Gem
 | kf_S06_ship | 1102 | 1280×960 | `assets/gen/stills/kf_S06_ship/kf_S06_ship_s1102.png` | 29.0 | 2026-11-25T23:55:49-05:00 |
 | kf_S06_ship | 1103 | 1280×960 | `assets/gen/stills/kf_S06_ship/kf_S06_ship_s1103.png` | 29.2 | 2026-11-25T23:56:18-05:00 |
 | kf_S06_ship | 1104 | 1280×960 | `assets/gen/stills/kf_S06_ship/kf_S06_ship_s1104.png` | 29.1 | 2026-11-25T23:56:47-05:00 |
+| S06 | `assets/gen/stills/kf_S06_ship/kf_S06_ship_s1104.png` | 1201 | `assets/gen/clips/S06/S06_s1201.mp4` | 46.4 | 2026-11-26T00:01:56-05:00 |
+| S06 | `assets/gen/stills/kf_S06_ship/kf_S06_ship_s1104.png` | 1202 | `assets/gen/clips/S06/S06_s1202.mp4` | 23.5 | 2026-11-26T00:02:20-05:00 |
+| S06 | `assets/gen/stills/kf_S06_ship/kf_S06_ship_s1104.png` | 1203 | `assets/gen/clips/S06/S06_s1203.mp4` | 20.1 | 2026-11-26T00:02:40-05:00 |
+| S06 | `assets/gen/stills/kf_S06_ship/kf_S06_ship_s1104.png` | 1204 | `assets/gen/clips/S06/S06_s1204.mp4` | 20.0 | 2026-11-26T00:03:00-05:00 |
+| S07 | `assets/gen/stills/kf_S07_fab/kf_S07_fab_s1101.png` | 1205 | `assets/gen/clips/S07/S07_s1205.mp4` | 39.3 | 2026-11-26T00:03:42-05:00 |
+| S07 | `assets/gen/stills/kf_S07_fab/kf_S07_fab_s1101.png` | 1206 | `assets/gen/clips/S07/S07_s1206.mp4` | 20.1 | 2026-11-26T00:04:02-05:00 |
+| S07 | `assets/gen/stills/kf_S07_fab/kf_S07_fab_s1101.png` | 1207 | `assets/gen/clips/S07/S07_s1207.mp4` | 17.0 | 2026-11-26T00:04:19-05:00 |
+| S07 | `assets/gen/stills/kf_S07_fab/kf_S07_fab_s1101.png` | 1208 | `assets/gen/clips/S07/S07_s1208.mp4` | 17.5 | 2026-11-26T00:04:37-05:00 |

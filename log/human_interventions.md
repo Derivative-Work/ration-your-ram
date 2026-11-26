@@ -93,3 +93,4 @@ Append-only. Every action the human takes, in their words where possible.
 - **V keyframes:** "1101 for the datacenter and the storefront" (S07 `kf_S07_fab_s1101`, S25 `kf_S25_queue_s1101`), recorded in `config/picks.json`.
 - **S06 rethink:** "Make suggestions for alternatives for the train scene -- it is currently reading Holocaust-adjacent" (no S06 keyframe picked; the four freight-car stills stay in `assets/gen/stills/kf_S06_freight/`, unused).
 - **S06 is the cargo ship:** chose "Cargo ship" from Claude's four alternatives (cargo ship, truck convoy, cargo plane, send-off parade): crates of memory swung aboard a freighter by a dockside crane. New keyframe item `kf_S06_ship`.
+- **V picks:** "S07: regenerate / S25: 1201 / S06: 1104" (clip `S25_s1201`; S06 keyframe `kf_S06_ship_s1104`; S07's four clips rejected, regenerated), recorded in `config/picks.json`.
