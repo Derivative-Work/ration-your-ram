@@ -1069,7 +1069,7 @@ On the user's instruction to get it running at all (not an Act 1 decision). Brin
   - `video/src/Root.jsx` gives a prop composition as many frames as it has books.
 - Rendered to `deliverables/props_hoard_2026-11-26/`:
   - 24 covers (`remotion render --sequence`) and the inside sheet (`remotion still`);
-  - `hoard-books_duplex_letter_300dpi.pdf`: 48 pages, cover then inside for each book, 31.7 MB;
+  - `hoard-books_duplex_letter_300dpi.pdf`: 48 pages, cover then inside for each book, 31.7 MB. It was over the 30 MiB send limit, so it's also split into `hoard-books_01-12_…` and `hoard-books_13-24_…` (15.9 MB each, the same pages), and those two were sent;
   - a README. The images and PDF are out of git, in `MANIFEST.sha256`.
 - Checked at quarter size. The book-number stamp first crowded the headline; it now sits above "NOT TRANSFERABLE TO DATA CENTERS". `docs/sources.md` gains S38's books and the insert's 10,292 MiB, the song render's peak from production log 56; the insert itself isn't built yet.
 

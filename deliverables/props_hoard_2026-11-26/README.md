@@ -4,7 +4,7 @@ S38, the final chorus: the hoarder's drawer, packed with full ration books. Prin
 
 | File | What | Print |
 | --- | --- | --- |
-| `hoard-books_duplex_letter_300dpi.pdf` | All 24 books, 48 pages: cover sheet, then inside sheet, for each book | Duplex, flip on the short edge, card stock; fold each sheet in half |
+| `hoard-books_duplex_letter_300dpi.pdf` | All 24 books, 48 pages: cover sheet, then inside sheet, for each book. The same pages are split in two for sending: `hoard-books_01-12_…` and `hoard-books_13-24_…` (24 pages each) | Duplex, flip on the short edge, card stock; fold each sheet in half |
 | `covers/hoard-book_1-outside_book-01.png` … `-24.png` | The outside of each book. Back: "I've got plenty, but I'm doing the best that I can." Front: MEMORY RATION BOOK, HOME BUILDERS' ISSUE, with the fields typed in red (Machine: THE NEW BOX; Memory on hand: 4 GB; From: SYSTEM MEMORY or GRAPHICS CARD) and a red BOOK n OF 24 stamp | Letter landscape |
 | `hoard-book_2-inside.png` | The inside, the same for every book. Rules ("When the stamps are gone, open the next book." "Keep the other books hush-hush.") and eight 512 MB stamps, none of them black | Print on the back of each cover |
 
