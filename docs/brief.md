@@ -37,7 +37,7 @@ The old box's struggle is the honesty of the piece, so nothing about it may be s
 **Content guardrails**
 
 - No real company logos, retailer pages or product renders in generated footage. Real company names and the real quote, if used, appear only in the end card with sources.
-- Generated shots carry the "GENERATED" censor stamp. Real footage never does.
+- Generated shots carry the "GENERATED LOCALLY" censor stamp. Real footage never does.
 - Every on-screen number (price, wattage, days, percentage) comes from a log or a cited source. No estimates.
 - The 5090's build date is shown on screen; the bridge owns the hardware rather than hiding it.
 
@@ -96,7 +96,7 @@ The old box's struggle is the honesty of the piece, so nothing about it may be s
 - **Grade, applied to everything:** black-and-white for Acts 1 and 3. Act 2 switches to faded two-strip Technicolor when the full band arrives, as if the new box can afford color. Film grain, slight gate weave and occasional dust on all of it, so real and generated footage sit together.
 - **Type:** a condensed poster sans for headlines (all caps) and a typewriter face for data, logs and captions. No modern UI fonts on graphics.
 - **Graphics style:** flat two-tone poster art: bold shapes, halftone dots and strong diagonals, in cream, black, ration-book buff and a single red. Gauges and counters are drawn as period instruments (dial needles, thermometers, mechanical counters), fed from the logs.
-- **Censor stamp:** a red, slightly rotated rectangular stamp reading "GENERATED" in the top-right of every **V** shot, held for the whole shot.
+- **Censor stamp:** a red, slightly rotated round rubber stamp after the period "Passed by Censor" stamps: "GENERATED LOCALLY" in circular lettering around a seal of a GPU chip (its die, pins and cores), in the top-right of every **V** shot, held for the whole shot.
 - **Captions:** lower third, typewriter face, cream on a black bar, as in a newsreel subtitle.
 - **Real screens:** OBS captures are shown inside a period monitor frame drawn in Remotion and graded with the rest, but never re-created: the text on them must stay the real text.
 
