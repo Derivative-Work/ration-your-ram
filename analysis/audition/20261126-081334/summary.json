@@ -1,0 +1,309 @@
+{
+ "method": "per 1 s window, change (output - input, diff_s1.00.flac) below -100 dBFS = untouched; change_db = change energy against the input's; hi_8k_db = output's energy above 8 kHz against the input's",
+ "sweeps": "/home/antiai-aiclub/Code/music-deslop-data/e2e_eval/sweeps",
+ "rows": {
+  "M6f release": {
+   "end-of-the-show-suno": {
+    "untouched_s": 0,
+    "seconds": 359,
+    "change_db": -34.13,
+    "hi_8k_db": -0.054
+   },
+   "field-of-humming-things-suno": {
+    "untouched_s": 38,
+    "seconds": 238,
+    "change_db": -33.95,
+    "hi_8k_db": -0.079
+   },
+   "folks-like-us-suno": {
+    "untouched_s": 3,
+    "seconds": 141,
+    "change_db": -33.42,
+    "hi_8k_db": -0.003
+   },
+   "ghost-in-the-machine-suno": {
+    "untouched_s": 0,
+    "seconds": 190,
+    "change_db": -34.19,
+    "hi_8k_db": 0.012
+   },
+   "grading-ghosts-suno": {
+    "untouched_s": 0,
+    "seconds": 196,
+    "change_db": -36.54,
+    "hi_8k_db": 0.02
+   },
+   "lgtm-suno": {
+    "untouched_s": 0,
+    "seconds": 305,
+    "change_db": -32.98,
+    "hi_8k_db": -0.053
+   },
+   "nine-hundred-acres-ace": {
+    "untouched_s": 36,
+    "seconds": 365,
+    "change_db": -33.89,
+    "hi_8k_db": -0.134
+   },
+   "nine-hundred-acres-elevenmusic": {
+    "untouched_s": 33,
+    "seconds": 255,
+    "change_db": -32.37,
+    "hi_8k_db": -0.124
+   },
+   "nobody-wrote-this-song-suno": {
+    "untouched_s": 0,
+    "seconds": 155,
+    "change_db": -34.47,
+    "hi_8k_db": 0.019
+   },
+   "ration-your-ram-rough-mix": {
+    "untouched_s": 52,
+    "seconds": 256,
+    "change_db": -36.24,
+    "hi_8k_db": 0.015
+   },
+   "ration-your-ram-take-4": {
+    "untouched_s": 0,
+    "seconds": 203,
+    "change_db": -36.25,
+    "hi_8k_db": 0.017
+   },
+   "read-only-suno": {
+    "untouched_s": 0,
+    "seconds": 196,
+    "change_db": -35.13,
+    "hi_8k_db": 0.005
+   },
+   "run-it-again-suno": {
+    "untouched_s": 0,
+    "seconds": 287,
+    "change_db": -34.22,
+    "hi_8k_db": -0.039
+   },
+   "sandbox-rhapsody-suno": {
+    "untouched_s": 0,
+    "seconds": 323,
+    "change_db": -34.11,
+    "hi_8k_db": -0.001
+   },
+   "sanding-the-truth-suno": {
+    "untouched_s": 0,
+    "seconds": 292,
+    "change_db": -32.33,
+    "hi_8k_db": -0.086
+   }
+  },
+  "M8y release": {
+   "end-of-the-show-suno": {
+    "untouched_s": 293,
+    "seconds": 359,
+    "change_db": -43.87,
+    "hi_8k_db": -0.007
+   },
+   "field-of-humming-things-suno": {
+    "untouched_s": 157,
+    "seconds": 238,
+    "change_db": -36.95,
+    "hi_8k_db": 0.047
+   },
+   "folks-like-us-suno": {
+    "untouched_s": 75,
+    "seconds": 141,
+    "change_db": -35.92,
+    "hi_8k_db": 0.021
+   },
+   "ghost-in-the-machine-suno": {
+    "untouched_s": 73,
+    "seconds": 190,
+    "change_db": -32.99,
+    "hi_8k_db": 0.058
+   },
+   "grading-ghosts-suno": {
+    "untouched_s": 0,
+    "seconds": 196,
+    "change_db": -31.33,
+    "hi_8k_db": 0.231
+   },
+   "lgtm-suno": {
+    "untouched_s": 285,
+    "seconds": 305,
+    "change_db": -49.45,
+    "hi_8k_db": -0.001
+   },
+   "nine-hundred-acres-ace": {
+    "untouched_s": 256,
+    "seconds": 365,
+    "change_db": -43.15,
+    "hi_8k_db": -0.017
+   },
+   "nine-hundred-acres-elevenmusic": {
+    "untouched_s": 218,
+    "seconds": 255,
+    "change_db": -42.07,
+    "hi_8k_db": 0.006
+   },
+   "nobody-wrote-this-song-suno": {
+    "untouched_s": 57,
+    "seconds": 155,
+    "change_db": -33.12,
+    "hi_8k_db": 0.068
+   },
+   "ration-your-ram-rough-mix": {
+    "untouched_s": 147,
+    "seconds": 256,
+    "change_db": -36.74,
+    "hi_8k_db": -0.027
+   },
+   "ration-your-ram-take-4": {
+    "untouched_s": 103,
+    "seconds": 203,
+    "change_db": -36.85,
+    "hi_8k_db": -0.027
+   },
+   "read-only-suno": {
+    "untouched_s": 116,
+    "seconds": 196,
+    "change_db": -36.16,
+    "hi_8k_db": 0.012
+   },
+   "run-it-again-suno": {
+    "untouched_s": 189,
+    "seconds": 287,
+    "change_db": -38.7,
+    "hi_8k_db": -0.016
+   },
+   "sandbox-rhapsody-suno": {
+    "untouched_s": 157,
+    "seconds": 323,
+    "change_db": -35.57,
+    "hi_8k_db": 0.01
+   },
+   "sanding-the-truth-suno": {
+    "untouched_s": 19,
+    "seconds": 292,
+    "change_db": -29.63,
+    "hi_8k_db": 0.181
+   }
+  },
+  "M6f no fallback": {
+   "end-of-the-show-suno": null,
+   "field-of-humming-things-suno": null,
+   "folks-like-us-suno": null,
+   "ghost-in-the-machine-suno": null,
+   "grading-ghosts-suno": null,
+   "lgtm-suno": null,
+   "nine-hundred-acres-ace": null,
+   "nine-hundred-acres-elevenmusic": null,
+   "nobody-wrote-this-song-suno": null,
+   "ration-your-ram-rough-mix": {
+    "untouched_s": 52,
+    "seconds": 256,
+    "change_db": -36.24,
+    "hi_8k_db": 0.015
+   },
+   "ration-your-ram-take-4": {
+    "untouched_s": 0,
+    "seconds": 203,
+    "change_db": -36.25,
+    "hi_8k_db": 0.017
+   },
+   "read-only-suno": null,
+   "run-it-again-suno": null,
+   "sandbox-rhapsody-suno": null,
+   "sanding-the-truth-suno": null
+  },
+  "M8y no fallback": {
+   "end-of-the-show-suno": {
+    "untouched_s": 0,
+    "seconds": 359,
+    "change_db": -22.63,
+    "hi_8k_db": -0.45
+   },
+   "field-of-humming-things-suno": {
+    "untouched_s": 0,
+    "seconds": 238,
+    "change_db": -22.1,
+    "hi_8k_db": -0.13
+   },
+   "folks-like-us-suno": {
+    "untouched_s": 0,
+    "seconds": 141,
+    "change_db": -22.51,
+    "hi_8k_db": -0.206
+   },
+   "ghost-in-the-machine-suno": {
+    "untouched_s": 0,
+    "seconds": 190,
+    "change_db": -23.47,
+    "hi_8k_db": 0.006
+   },
+   "grading-ghosts-suno": {
+    "untouched_s": 0,
+    "seconds": 196,
+    "change_db": -31.33,
+    "hi_8k_db": 0.231
+   },
+   "lgtm-suno": {
+    "untouched_s": 0,
+    "seconds": 305,
+    "change_db": -20.78,
+    "hi_8k_db": -0.47
+   },
+   "nine-hundred-acres-ace": {
+    "untouched_s": 0,
+    "seconds": 365,
+    "change_db": -24.14,
+    "hi_8k_db": -0.721
+   },
+   "nine-hundred-acres-elevenmusic": {
+    "untouched_s": 0,
+    "seconds": 255,
+    "change_db": -21.68,
+    "hi_8k_db": -0.52
+   },
+   "nobody-wrote-this-song-suno": {
+    "untouched_s": 0,
+    "seconds": 155,
+    "change_db": -22.5,
+    "hi_8k_db": -0.007
+   },
+   "ration-your-ram-rough-mix": {
+    "untouched_s": 52,
+    "seconds": 256,
+    "change_db": -27.11,
+    "hi_8k_db": -0.416
+   },
+   "ration-your-ram-take-4": {
+    "untouched_s": 0,
+    "seconds": 203,
+    "change_db": -27.19,
+    "hi_8k_db": -0.424
+   },
+   "read-only-suno": {
+    "untouched_s": 0,
+    "seconds": 196,
+    "change_db": -22.47,
+    "hi_8k_db": -0.098
+   },
+   "run-it-again-suno": {
+    "untouched_s": 0,
+    "seconds": 287,
+    "change_db": -22.63,
+    "hi_8k_db": -0.469
+   },
+   "sandbox-rhapsody-suno": {
+    "untouched_s": 0,
+    "seconds": 323,
+    "change_db": -22.03,
+    "hi_8k_db": -0.137
+   },
+   "sanding-the-truth-suno": {
+    "untouched_s": 0,
+    "seconds": 292,
+    "change_db": -27.66,
+    "hi_8k_db": 0.166
+   }
+  }
+ }
+}

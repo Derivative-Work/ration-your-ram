@@ -707,3 +707,42 @@ On the user's instruction to get it running at all (not an Act 1 decision). Brin
 
 - On take 4 (measured from the audio against the raw take): the release chain's fallback passed the input through for 0 s (2,500) rising to 57 s (10,000), 103 s (15,000) and 81 s (20,000) of 203 s; the change stays −33 to −37 dB below the music, and the treble above 8 kHz moves −0.05 to −0.14 dB (M6f: −0.04 dB). `runs_aux/m8y-take4-nofallback/20261126-031836` (`--no-fallback`, steps 15,000 and 20,000; wall 35.2 s, GPU (new) 3.054 Wh): the change grows to −27.2 / −27.3 dB and the treble falls 0.49 / 0.42 dB.
 - Reading: fine-tuned on YuE2's decoder, the model gives back about a third of a dB of top end on round trips of real audio (−1.36 → −1.01 dB at 15,000, the validator's pick too) with LSD 0.012 lower and onset error unchanged; on the generated song it either backs off (the fallback) or darkens it. Branch A's gate is that the improvement is audible; on these numbers it isn't there yet. `analysis/m2/20261126-002717/listen_m8y.flac` (225.6 s; cue sheet `listen_m8y.txt`): per excerpt clean / YuE2 / YuE2 + M8y 15,000; then take 4 raw / with M8y 15,000 / with the fallback off, 10 s from 0:30, 1:35 and 2:30. Waiting for the user's listen and decision.
+
+## 83. 2026-11-26 — M8y and the song in music-deslop's audition tool, for the user's own A/B
+
+- User: "Put both the model and the song in music-deslop's audition tool so I can compare honestly".
+- **Tracks:** music-deslop's `postfilter.eval.e2e import` added take 4 (`runs/new/song/20261125-144622-render/take-4_seed-1073551200.flac`, sha256 `6e3e62bf…`) and the user's rough mix of 2026-11-25 (`audio/mix/rough_2026-11-25/ration-your-ram.wav`, `3c974927…`) to its audition set as `ration-your-ram-take-4` and `ration-your-ram-rough-mix` (generator "other", as in entry 82; `music-deslop-data/e2e_eval/manifest.json`, now 15 active tracks). M8y step 15,000 (the validator's pick, entry 81) copied to `e2e_eval/ckpts/m8y_step0015000.pt` (sha256 matches `runs/m8y/ckpt/step_0015000.pt`).
+- **Sweeps:** new `scripts/audition_sweeps.sh`, which runs only music-deslop's own `e2e sweep` and `e2e depump`, with the settings of its M6f release sweep: batch 4, 18 kHz input lowpass, energy_match up, temperature 0; de-pump with a 1.5 dB cut cap, gain smoothed 0.333 oct × 5 frames, fallback 0.25–0.4. `scripts/logged.py` → `runs_aux/audition-sweeps/20261126-075251`: wall 1,180.6 s; GPU (new) 40.164 Wh, peak 578.7 W, 9,183 MiB; UPS 79.053 Wh, peak 756 W (37 of 1,181 readings failed).
+- **New sweeps** under `music-deslop-data/e2e_eval/sweeps/` (13.5 GB):
+  - M8y over all 15 tracks: model only (`m8y_step0015000_t0_lp18`), the release chain (`…_dp_cut1.5_sm0.333x5_fb`), and the same with the fallback off (`…_dp_cut1.5_sm0.333x5`).
+  - M6f over the song's two: `m6f_step0010000_t0_lp18_ryr`, `…_ryr_dp_cut1.5_sm0.333x5_fb`, `…_ryr_dp_cut1.5_sm0.333x5`.
+  - M6f's release sweep of music-deslop's 13 tracks already existed (`m6f_step0010000_t0_lp18_dp_cut1.5_sm0.333x5_fb`). No existing sweep was written to.
+  - M6f's no-fallback sweep of those 13 has no audio (deleted in music-deslop on 2026-10-19), so that pair can only be heard on the song's two.
+- **Tool change** (music-deslop `postfilter/eval/audition.html`, local branch `ryr-yue2` @ `39ea383`, not pushed): slot labels name the run and chain as well as the step (e.g. "m8y 15k t0_lp18_dp_cut1.5_sm0.333x5_fb · s1.00"). Before, the release chain and the no-fallback chain of one checkpoint were both "15k · s1.00", in the blind reveal and in logged picks too.
+- **Server:** http://192.168.122.107:8765/ (`postfilter.eval.audition --host 192.168.122.107`). Checked headless: take 4 loads with input + 3 chains, each label distinct, and blind mode hides the labels. Blind picks and notes go to `music-deslop-data/e2e_eval/listening_log.jsonl`.
+- **Measured from the audio** (new `scripts/audition_summary.py` → `analysis/audition/20261126-081334/summary.json`, CPU). Each cell: seconds left untouched (1 s windows whose change is below −100 dBFS) / track seconds, change against the input in dB, change in energy above 8 kHz in dB:
+
+| track | M6f release | M8y release | M6f no fallback | M8y no fallback |
+| --- | --- | --- | --- | --- |
+| end-of-the-show-suno | 0/359 s, −34.1, −0.05 | 293/359 s, −43.9, −0.01 | — | 0/359 s, −22.6, −0.45 |
+| field-of-humming-things-suno | 38/238 s, −34.0, −0.08 | 157/238 s, −37.0, +0.05 | — | 0/238 s, −22.1, −0.13 |
+| folks-like-us-suno | 3/141 s, −33.4, −0.00 | 75/141 s, −35.9, +0.02 | — | 0/141 s, −22.5, −0.21 |
+| ghost-in-the-machine-suno | 0/190 s, −34.2, +0.01 | 73/190 s, −33.0, +0.06 | — | 0/190 s, −23.5, +0.01 |
+| grading-ghosts-suno | 0/196 s, −36.5, +0.02 | 0/196 s, −31.3, +0.23 | — | 0/196 s, −31.3, +0.23 |
+| lgtm-suno | 0/305 s, −33.0, −0.05 | 285/305 s, −49.5, −0.00 | — | 0/305 s, −20.8, −0.47 |
+| nine-hundred-acres-ace | 36/365 s, −33.9, −0.13 | 256/365 s, −43.1, −0.02 | — | 0/365 s, −24.1, −0.72 |
+| nine-hundred-acres-elevenmusic | 33/255 s, −32.4, −0.12 | 218/255 s, −42.1, +0.01 | — | 0/255 s, −21.7, −0.52 |
+| nobody-wrote-this-song-suno | 0/155 s, −34.5, +0.02 | 57/155 s, −33.1, +0.07 | — | 0/155 s, −22.5, −0.01 |
+| read-only-suno | 0/196 s, −35.1, +0.01 | 116/196 s, −36.2, +0.01 | — | 0/196 s, −22.5, −0.10 |
+| run-it-again-suno | 0/287 s, −34.2, −0.04 | 189/287 s, −38.7, −0.02 | — | 0/287 s, −22.6, −0.47 |
+| sandbox-rhapsody-suno | 0/323 s, −34.1, −0.00 | 157/323 s, −35.6, +0.01 | — | 0/323 s, −22.0, −0.14 |
+| sanding-the-truth-suno | 0/292 s, −32.3, −0.09 | 19/292 s, −29.6, +0.18 | — | 0/292 s, −27.7, +0.17 |
+| ration-your-ram-take-4 | 0/203 s, −36.2, +0.02 | 103/203 s, −36.9, −0.03 | 0/203 s, −36.2, +0.02 | 0/203 s, −27.2, −0.42 |
+| ration-your-ram-rough-mix | 52/256 s, −36.2, +0.01 | 147/256 s, −36.7, −0.03 | 52/256 s, −36.2, +0.01 | 52/256 s, −27.1, −0.42 |
+
+- **Notes on the table:**
+  - The rough mix's last 52 s (204–256 s) are digital silence, untouched by every chain. Of its 204 s of audio, M8y's release chain passes 95 s through.
+  - On music-deslop's 13 tracks, the release chain's fallback passes the input through for 110 of 3,302 s with M6f (3.3%, at most 38 s on one track) and 1,895 s with M8y (57.4%; over half the track on 8 of 13). So fine-tuned on YuE2's decoder, the model's raw output turns noisy on the other generators' music far more often, and the chain hands back the input there.
+  - With the fallback off, M8y changes the music by −20.8 to −31.3 dB and lowers the energy above 8 kHz on 12 of 15 tracks (−0.72 to +0.23 dB).
+  - M6f's fallback never engaged on take 4, so its two chains are the same there.
+- Unheard by me. Which (if any) sounds better is the user's call in the tool; Act 3 waits on it.

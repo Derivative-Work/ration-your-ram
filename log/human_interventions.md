@@ -99,3 +99,4 @@ Append-only. Every action the human takes, in their words where possible.
 - **Kepler:** "Kepler is back, keep going" (the user brought the old box back online; Claude pulled kepler's repo from `a76a465` to current).
 - **Act 3 branch:** "Do A, and let's try the existing model" (branch A, the mender; first run the existing restoration model, music-deslop M6f, on YuE2's output before any retraining).
 - **Retrain:** "Yes, retrain" (branch A: retrain the restoration model on YuE2-decoder pairs, after the existing model made no measurable difference).
+- **Audition:** "Put both the model and the song in music-deslop's audition tool so I can compare honestly" (M8y at step 15,000, and the song as take 4 and the rough mix of 2026-11-25, added to music-deslop's audition set; served at http://192.168.122.107:8765/).
