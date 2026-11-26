@@ -32,3 +32,6 @@ review_cache/
 # Request runner status for the review page (scripts/request_runner.py)
 runner_state.json
 runner.lock
+
+# Packages for the user (deliverables/*.zip): large, listed in MANIFEST.sha256
+*.zip

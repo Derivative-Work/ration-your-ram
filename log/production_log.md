@@ -530,3 +530,10 @@ On the user's instruction to get it running at all (not an Act 1 decision). Brin
   - take 3: 17.52 s (bed 20.5 s); Whisper WER 0.22 (digits only); last phrase "Unless you already have" falls 9.6 semitones (pYIN, start third to end, range 10.8 st).
   - take 4: 17.52 s (bed 20.5 s); Whisper WER 0.22 (digits only); last phrase "Unless you already have" falls 14.1 semitones (pYIN, start third to end, range 14.6 st).
 - The rejected take is 15.76 s with a 5.0-semitone fall over the same phrase; every ending falls, so the measure doesn't show what the user heard. Take 4's 14.1 may be vocal fry or a pitch-tracking octave error. Unheard by Claude; on the review page (section vo_tag).
+
+## 63. 2026-11-25 — Mix package for the user's other machine
+
+- User: "Selected a take. Package up the accepted parts of the audio (stems, voiceovers) for me to do my mix on a different machine". New `scripts/package_mix.py` (reads the chosen takes from takes.json; chooses nothing) → `deliverables/ration-your-ram_mix_2026-11-25/` and `.zip` (129.0 MB, 16 files, zip test OK, sha256 `209e59cd…`). No GPU.
+- Contents: `mix/` 48 kHz 24-bit WAV from 0 s: the chosen song take (`runs/new/song/20261125-144622-render/take-4_seed-1073551200.flac`; the WAV is sample-identical to it), its vocal and instrumental stems (entry 57), and the chosen voice-overs (`vo_intro` take 2 of `20261125-200108`, `vo_tag` take 4 of `20261125-212907`), resampled from 24 kHz with ffmpeg's soxr; `originals/` the voice-overs as generated; `score/` version A's score.abc and inspection; `licenses/`; `README.md` (timing, key, beds, notes) and `manifest.json` (sources and sha256 of everything).
+- Facts in the README: key C major (score K:C; key estimate C major); written 102 BPM 2/4, the take averaging about 103.3 BPM (203.36 s against 205.88 s as written); intro bed to about 10.7 s; tag bed 182.8–203.36 s (20.5 s); voice-overs 4.32 s and 17.52 s.
+- `.gitignore`: `*.zip` (in MANIFEST.sha256 instead).

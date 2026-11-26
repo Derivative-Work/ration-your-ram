@@ -1,0 +1,183 @@
+{
+  "made_by": "scripts/package_mix.py",
+  "chosen": {
+    "song": "new/song/20261125-144622-render/take-4_seed-1073551200.flac",
+    "vo_intro": "new/vo_intro/20261125-200108/take-2_seed-1804750603.wav",
+    "vo_tag": "new/vo_tag/20261125-212907/take-4_seed-1805541714.wav"
+  },
+  "song_run": "new/song/20261125-144622-render",
+  "song_seed": 1073551200,
+  "score": "new/song/20261125-135443-edit/score-1_seed-435847401",
+  "vo_runs": {
+    "vo_intro": "new/vo_intro/20261125-200108",
+    "vo_tag": "new/vo_tag/20261125-212907"
+  },
+  "files": [
+    {
+      "file": "mix/01_song_full-mix.wav",
+      "kind": "song, full mix (reference)",
+      "source": "runs/new/song/20261125-144622-render/take-4_seed-1073551200.flac",
+      "source_sha256": "6e3e62bffadee26114d934b5a3892cf101cb3828793d63367e34726bc1383c11",
+      "sha256": "ebd82b78fb4c9aca99a203c6a72533e73f0babfdb4a0f576b0ede48fb051c771",
+      "take": "new/song/20261125-144622-render/take-4_seed-1073551200.flac",
+      "audio": {
+        "sample_rate": 48000,
+        "channels": 2,
+        "seconds": 203.359
+      },
+      "source_audio": {
+        "sample_rate": 48000,
+        "channels": 2,
+        "seconds": 203.359
+      }
+    },
+    {
+      "file": "mix/02_song_vocals.wav",
+      "kind": "song, vocal stem",
+      "source": "audio/stems/song/20261125-144622-render_take-4/vocals_mel_band_roformer/take-4_seed-1073551200_(vocals)_vocals_mel_band_roformer.flac",
+      "source_sha256": "b4e0870a58b162b3bc9f324c633341ee0ae836fd44bfb3dadc201e85285a9449",
+      "sha256": "db8dbe7931c44f321bdb5d9745cecee93ed13c9bce4664d809890c6f7dd13bfd",
+      "separation": "vocals_mel_band_roformer.ckpt via audio-separator 0.48.0",
+      "audio": {
+        "sample_rate": 48000,
+        "channels": 2,
+        "seconds": 203.359
+      },
+      "source_audio": {
+        "sample_rate": 48000,
+        "channels": 2,
+        "seconds": 203.359
+      }
+    },
+    {
+      "file": "mix/03_song_instrumental.wav",
+      "kind": "song, instrumental stem",
+      "source": "audio/stems/song/20261125-144622-render_take-4/vocals_mel_band_roformer/take-4_seed-1073551200_(other)_vocals_mel_band_roformer.flac",
+      "source_sha256": "47b2ea599c198b826e31b669c77023f5ad232c9517c9394d051e74e1f97caaa1",
+      "sha256": "8069735bf1ec12ac8343ac8743f2521b96dd6a72889dcd0fabd89401f68765c7",
+      "separation": "vocals_mel_band_roformer.ckpt via audio-separator 0.48.0",
+      "audio": {
+        "sample_rate": 48000,
+        "channels": 2,
+        "seconds": 203.359
+      },
+      "source_audio": {
+        "sample_rate": 48000,
+        "channels": 2,
+        "seconds": 203.359
+      }
+    },
+    {
+      "file": "mix/04_vo_intro.wav",
+      "kind": "intro voice-over (resampled 24 -> 48 kHz)",
+      "source": "runs/new/vo_intro/20261125-200108/take-2_seed-1804750603.wav",
+      "source_sha256": "4a50b0746f564cede2c13f26c02e3ffc5466b45bb81bd2c9d888786abe20d9a6",
+      "sha256": "02bec6621703d6bc42dae838c05ab6b54e4b370c0ff39ee130a3ba180ca983c6",
+      "take": "new/vo_intro/20261125-200108/take-2_seed-1804750603.wav",
+      "audio": {
+        "sample_rate": 48000,
+        "channels": 1,
+        "seconds": 4.32
+      },
+      "source_audio": {
+        "sample_rate": 24000,
+        "channels": 1,
+        "seconds": 4.32
+      }
+    },
+    {
+      "file": "mix/05_vo_tag.wav",
+      "kind": "tag voice-over (resampled 24 -> 48 kHz)",
+      "source": "runs/new/vo_tag/20261125-212907/take-4_seed-1805541714.wav",
+      "source_sha256": "c2fa1bc5d959f09209ada3f0f926025ae7785ea01755dce538e2af7e477190e2",
+      "sha256": "74f029c3d076b039b4067c6a3fa439490a3cfd6e45d10de3b6f9f380d3429545",
+      "take": "new/vo_tag/20261125-212907/take-4_seed-1805541714.wav",
+      "audio": {
+        "sample_rate": 48000,
+        "channels": 1,
+        "seconds": 17.52
+      },
+      "source_audio": {
+        "sample_rate": 24000,
+        "channels": 1,
+        "seconds": 17.52
+      }
+    },
+    {
+      "file": "originals/vo_intro_as-generated.wav",
+      "kind": "intro voice-over as generated",
+      "source": "runs/new/vo_intro/20261125-200108/take-2_seed-1804750603.wav",
+      "source_sha256": "4a50b0746f564cede2c13f26c02e3ffc5466b45bb81bd2c9d888786abe20d9a6",
+      "sha256": "4a50b0746f564cede2c13f26c02e3ffc5466b45bb81bd2c9d888786abe20d9a6",
+      "take": "new/vo_intro/20261125-200108/take-2_seed-1804750603.wav",
+      "audio": {
+        "sample_rate": 24000,
+        "channels": 1,
+        "seconds": 4.32
+      },
+      "source_audio": {
+        "sample_rate": 24000,
+        "channels": 1,
+        "seconds": 4.32
+      }
+    },
+    {
+      "file": "originals/vo_tag_as-generated.wav",
+      "kind": "tag voice-over as generated",
+      "source": "runs/new/vo_tag/20261125-212907/take-4_seed-1805541714.wav",
+      "source_sha256": "c2fa1bc5d959f09209ada3f0f926025ae7785ea01755dce538e2af7e477190e2",
+      "sha256": "c2fa1bc5d959f09209ada3f0f926025ae7785ea01755dce538e2af7e477190e2",
+      "take": "new/vo_tag/20261125-212907/take-4_seed-1805541714.wav",
+      "audio": {
+        "sample_rate": 24000,
+        "channels": 1,
+        "seconds": 17.52
+      },
+      "source_audio": {
+        "sample_rate": 24000,
+        "channels": 1,
+        "seconds": 17.52
+      }
+    },
+    {
+      "file": "score/score.abc",
+      "kind": "approved YuE2 score (ABC)",
+      "source": "runs/new/song/20261125-135443-edit/score-1_seed-435847401/score.abc",
+      "source_sha256": "1667ef3255734fae6b97a82d8ed3a7a292eda3dd451364c99549e6e98740741b",
+      "sha256": "1667ef3255734fae6b97a82d8ed3a7a292eda3dd451364c99549e6e98740741b",
+      "score": "new/song/20261125-135443-edit/score-1_seed-435847401"
+    },
+    {
+      "file": "score/score_inspect.json",
+      "kind": "YuE2's inspection of the score (notes, chords, bars)",
+      "source": "runs/new/song/20261125-135443-edit/score-1_seed-435847401/score_inspect.json",
+      "source_sha256": "e7fdbe6846a56743951f6fc7c1b1c235dde158a7b382e7f20d544b2b57c8c49a",
+      "sha256": "e7fdbe6846a56743951f6fc7c1b1c235dde158a7b382e7f20d544b2b57c8c49a"
+    },
+    {
+      "file": "licenses/YuE2-weights-LICENSE.txt",
+      "kind": "license",
+      "sha256": "060985741d20e70613b4c189c7de106cabd3fb2109fbbfb6d705c9d619417dd0"
+    },
+    {
+      "file": "licenses/YuE2-MODEL_LICENSE_with-creator-permission.txt",
+      "kind": "license",
+      "sha256": "c7a0e99360555513ff56815b5dbbc8f0b27a3ad762ceaeeab6838baea9743b3a"
+    },
+    {
+      "file": "licenses/YuE2-licenses-README.md",
+      "kind": "license",
+      "sha256": "a0bb566f4e9e630da979cf7059557dcb945699cf515a405ba3bd9099318571a7"
+    },
+    {
+      "file": "licenses/Qwen3-TTS-LICENSE_Apache-2.0.txt",
+      "kind": "license",
+      "sha256": "a44a6081c73ad75f0255bb2bb5cab74ef1829565a895a24e53a4f11290ab7655"
+    },
+    {
+      "file": "licenses/audio-separator-LICENSE_MIT.txt",
+      "kind": "license",
+      "sha256": "0623e284f0f187120f131eb203155f0258c3e41866fd71b6b5e09b3c48ff9b46"
+    }
+  ]
+}

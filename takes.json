@@ -145,7 +145,7 @@
       "repaints": []
     },
     "vo_tag": {
-      "chosen": null,
+      "chosen": "new/vo_tag/20261125-212907/take-4_seed-1805541714.wav",
       "rejected": [
         "new/vo_tag/20261125-211950/take-2_seed-859399898.wav"
       ],
@@ -786,7 +786,13 @@
       "action": "reject",
       "section": "vo_tag",
       "take": "new/vo_tag/20261125-211950/take-2_seed-859399898.wav"
+    },
+    {
+      "at": "2026-11-25T21:31:30-05:00",
+      "action": "choose",
+      "section": "vo_tag",
+      "take": "new/vo_tag/20261125-212907/take-4_seed-1805541714.wav"
     }
   ],
-  "updated_at": "2026-11-25T21:28:07-05:00"
+  "updated_at": "2026-11-25T21:31:30-05:00"
 }
