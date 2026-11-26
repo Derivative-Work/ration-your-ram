@@ -1,0 +1,9 @@
+{
+  "_doc": "S31 'today' prices: what the user gave in the brief (S31 row, 'As of Nov 25'). Each needs a link in docs/sources.md before release (brief: recapture on the price-card date). The 'paid' side comes from the receipt itself (video/src/data/receipt.json). Production log 71.",
+  "as_of": "2026-11-25",
+  "today": {
+    "rtx5090": {"low": 6200, "high": 6550, "approx": true, "source": "brief S31 (user): 'about $6,200 to $6,550 now'; link needed"},
+    "ram": {"value": 1154.99, "approx": false, "source": "brief S31 (user): '$1,154.99 now'; link needed"},
+    "ssd": {"value": 771, "approx": true, "source": "brief S31 (user): 'about $771 now'; link needed"}
+  }
+}

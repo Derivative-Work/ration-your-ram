@@ -1,0 +1,9 @@
+{
+  "_doc": "S29/S31: which receipt lines the shots use (brief S29: the date and the 5090, RAM and SSD lines stay legible; S31: each line against today's lowest price). SKUs are the store's product codes, not personal data. scripts/receipt_render.mjs reads this. Production log 71.",
+  "lines": {
+    "rtx5090": {"sku": "805234", "label": "RTX 5090"},
+    "ram": {"sku": "829085", "label": "64GB DDR5-6000 CL30"},
+    "ssd": {"sku": "815241", "label": "4TB 9100 Pro"}
+  },
+  "date_label": "Transaction Date"
+}

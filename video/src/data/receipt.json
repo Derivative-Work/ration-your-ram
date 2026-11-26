@@ -1,0 +1,74 @@
+{
+ "counts": {
+  "name": 14,
+  "staff name": 2,
+  "reference number": 1,
+  "serial number": 6,
+  "card digits": 1,
+  "voucher code": 1,
+  "barcode": 1
+ },
+ "clip": {
+  "x": 0,
+  "y": 364,
+  "width": 760,
+  "height": 685
+ },
+ "rows": {
+  "rtx5090": {
+   "sku": "805234",
+   "label": "RTX 5090",
+   "box": {
+    "x": 83,
+    "y": 264,
+    "w": 594,
+    "h": 42
+   },
+   "description": "MSI RTX5090 32G VENTUS 3X OC",
+   "quantity": "1",
+   "price_per": "2299.99",
+   "total": "2299.99"
+  },
+  "ram": {
+   "sku": "829085",
+   "label": "64GB DDR5-6000 CL30",
+   "box": {
+    "x": 83,
+    "y": 369,
+    "w": 594,
+    "h": 18
+   },
+   "description": "CORSAIR 64GB 2X32 6000 30 R B",
+   "quantity": "1",
+   "price_per": "223.26",
+   "total": "223.26"
+  },
+  "ssd": {
+   "sku": "815241",
+   "label": "4TB 9100 Pro",
+   "box": {
+    "x": 83,
+    "y": 407,
+    "w": 594,
+    "h": 42
+   },
+   "description": "SAMSUNG E 4TB 9100PRO NVME GEN5 SSD",
+   "quantity": "1",
+   "price_per": "389.99",
+   "total": "389.99"
+  }
+ },
+ "date": {
+  "value": "08/20/2025",
+  "box": {
+   "x": 83,
+   "y": 110,
+   "w": 594,
+   "h": 18
+  }
+ },
+ "network_requests_blocked": 18,
+ "image": "video/public/gen/receipt_redacted.png",
+ "scale": 2,
+ "source": "private/ (the user's Micro Center receipt email, not in git)"
+}

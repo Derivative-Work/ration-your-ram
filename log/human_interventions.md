@@ -85,3 +85,4 @@ Append-only. Every action the human takes, in their words where possible.
 - **S05 panel style:** "Try the monitor frame" (the period monitor inside the film, graded, per the brief's Visual system, rather than Effective Immediately's ungraded side panel).
 - **S05 monitor look:** "Not a huge fan of that look. Per the generation and compositing plan from the other projects (most recently Effective Immediately), generate a still of such a cabinet, segment away the background, and composite in the text".
 - **S05 cabinet:** "Let's go with 1103" (`assets/gen/stills/monitor_cabinet/monitor_cabinet_s1103.png`), recorded in `config/picks.json`.
+- **Keep going; the receipt:** "Good. Keep going with what you're able to make on your own. I also attached the Micro Center receipt for you to create the visuals that use it." (the email `Your_receipt_from_Micro_Center.eml`, stored in `private/`, gitignored).

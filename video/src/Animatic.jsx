@@ -1,6 +1,7 @@
 import {AbsoluteFill, Audio, Sequence, interpolate, staticFile, useCurrentFrame} from 'remotion';
 import cast from './data/cast_take.json';
 import cutouts from './data/monitor_cutouts.json';
+import {SCENES} from './scenes/Scenes.jsx';
 import {Img} from 'remotion';
 import {loadFont as loadOswald} from '@remotion/google-fonts/Oswald';
 import {loadFont as loadCourier} from '@remotion/google-fonts/CourierPrime';
@@ -174,6 +175,12 @@ const MonitorSplit = ({shot, fps, asset, children}) => {
   );
 };
 
+// A built scene's tag: its ID, and anything it still waits for (an insert to be filmed).
+const SceneTag = ({shot}) => (
+  <div style={{position: 'absolute', left: 18, top: 16, fontFamily: TYPE, fontSize: 20, color: '#fff', background: 'rgba(0,0,0,0.55)',
+    padding: '2px 10px'}}>{shot.id} · {shot.source}{(shot.inserts || []).length ? ` · insert to come: ${shot.inserts.map((x) => x.id).join(', ')}` : ''}</div>
+);
+
 const Stamp = () => (
   <div style={{position: 'absolute', top: 40, right: 44, transform: 'rotate(-7deg)', color: C.red,
     border: `5px solid ${C.red}`, fontFamily: HEAD, fontWeight: 700, fontSize: 44, padding: '2px 16px',
@@ -227,7 +234,9 @@ export const Animatic = ({timeline, monitorAsset}) => {
           <Sequence key={shot.id} from={shot.from_frame} durationInFrames={Math.max(1, shot.to_frame - shot.from_frame)} name={shot.id}>
             {shot.panel && shot.panel.style === 'monitor'
               ? <MonitorSplit shot={shot} fps={fps} asset={monitorAsset || shot.panel.cabinet}><Card shot={shot} fps={fps} />{shot.source.includes('V') && <Stamp />}</MonitorSplit>
-              : <><Card shot={shot} fps={fps} />{shot.source.includes('V') && <Stamp />}</>}
+              : SCENES[shot.id]
+                ? <>{(() => { const S = SCENES[shot.id]; return <S />; })()}<SceneTag shot={shot} /></>
+                : <><Card shot={shot} fps={fps} />{shot.source.includes('V') && <Stamp />}</>}
           </Sequence>
         ))}
         {timeline.captions.map((c, i) => (

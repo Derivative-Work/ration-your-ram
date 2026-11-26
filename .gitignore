@@ -41,3 +41,6 @@ runner.lock
 # Generated stills and their cutouts (MANIFEST.sha256)
 assets/gen/**/*.png
 video/public/gen/*.png
+
+# Personal documents the user supplied (the raw receipt): never in git
+private/

@@ -37,3 +37,23 @@ entry with where it came from. Entries marked **needs link** have no URL in the 
 - DDR4 chip spot price at a tracker high on Nov 16 (S18).
 - Receipt (Aug 20, 2025) against today's lowest prices, as of Nov 25: RTX 5090 $2,299.99 paid, about $6,200–6,550 now;
   64GB DDR5-6000 CL30 $223.26 paid, $1,154.99 now; 4TB 9100 Pro $389.99 paid, about $771 now (S31).
+
+## Shot graphics (video/src/data/facts.json, scripts/build_facts.py; production log 71)
+
+- **S29, S31 paid prices and date** ($2,299.99 RTX 5090, $223.26 64GB DDR5-6000 CL30, $389.99 4TB 9100 Pro; 08/20/2025):
+  the user's Micro Center receipt, read from the email by `scripts/receipt_render.mjs`. The email stays in `private/`
+  (gitignored); the shot uses the redacted image (name, staff names, reference number and barcode, serial numbers,
+  card digits and the game voucher blacked out before rendering; the store's remote images never loaded).
+- **S31 today's prices** (about $6,200–6,550; $1,154.99; about $771, as of Nov 25, 2026): `config/prices.json`, from the
+  brief's S31 row. **Needs links**, recaptured on the price-card date. The "×" column is today ÷ paid.
+- **S18a, YuE2's requirement** ("NVIDIA GPU with BF16 support and 24 GB VRAM"): YuE2's README, Quick start, at
+  `1116bea` — https://github.com/multimodal-art-projection/YuE
+- **S16, S18a, S36, the GTX 970** (4 GB, 3.5 + 0.5 GB, compute capability 5.2, no bf16): `docs/setup.md`'s machine table
+  (nvidia-smi on kepler) and production log 7. **The 3.5 + 0.5 GB split needs a link.**
+- **S27b, Act 2a keys** (15 batches, 59 takes, the key asked for and the key each take landed in): `runs/new/verse1/*/`
+  `key_*.json` and each run's `config.toml` (production log 30–41).
+
+## Generated stills
+
+- **FLUX.2 [dev]** (S05's cabinet, `assets/gen/stills/monitor_cabinet/`, the user's pick 1103): its license terms for
+  outputs **need checking** and a line here, as for YuE2.

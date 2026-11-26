@@ -1,0 +1,217 @@
+{
+ "receipt": {
+  "date": "08/20/2025",
+  "source": "the user's Micro Center receipt (private/, redacted image video/public/gen/receipt_redacted.png), read by scripts/receipt_render.mjs",
+  "lines": {
+   "rtx5090": {
+    "label": "RTX 5090",
+    "description": "MSI RTX5090 32G VENTUS 3X OC",
+    "paid": 2299.99
+   },
+   "ram": {
+    "label": "64GB DDR5-6000 CL30",
+    "description": "CORSAIR 64GB 2X32 6000 30 R B",
+    "paid": 223.26
+   },
+   "ssd": {
+    "label": "4TB 9100 Pro",
+    "description": "SAMSUNG E 4TB 9100PRO NVME GEN5 SSD",
+    "paid": 389.99
+   }
+  }
+ },
+ "prices_today": {
+  "_doc": "S31 'today' prices: what the user gave in the brief (S31 row, 'As of Nov 25'). Each needs a link in docs/sources.md before release (brief: recapture on the price-card date). The 'paid' side comes from the receipt itself (video/src/data/receipt.json). Production log 71.",
+  "as_of": "2026-11-25",
+  "today": {
+   "rtx5090": {
+    "low": 6200,
+    "high": 6550,
+    "approx": true,
+    "source": "brief S31 (user): 'about $6,200 to $6,550 now'; link needed"
+   },
+   "ram": {
+    "value": 1154.99,
+    "approx": false,
+    "source": "brief S31 (user): '$1,154.99 now'; link needed"
+   },
+   "ssd": {
+    "value": 771,
+    "approx": true,
+    "source": "brief S31 (user): 'about $771 now'; link needed"
+   }
+  }
+ },
+ "yue2_requirement": {
+  "vram_gb": 24,
+  "needs": "BF16",
+  "quote": "NVIDIA GPU with BF16 support and 24 GB VRAM",
+  "cite": "Source: YuE2 README (Quick start)",
+  "source": "YuE2 README, Quick start (~/Code/YuE, 1116bea76032bee5668e5f097294d082fa0b84f0); https://github.com/multimodal-art-projection/YuE"
+ },
+ "gtx970": {
+  "total_gb": 4,
+  "fast_gb": 3.5,
+  "slow_gb": 0.5,
+  "compute_capability": "5.2",
+  "bf16": false,
+  "cite": "Source: nvidia-smi on the GTX 970; production log",
+  "source": "docs/setup.md machine table (nvidia-smi on kepler); bf16: production log 7 ('Pre-Ampere cards get fp16 because they have no bf16'); the 3.5 + 0.5 GB split needs a link in docs/sources.md"
+ },
+ "act2a_keys": {
+  "batches": [
+   {
+    "run": "new/verse1/20261105-163448",
+    "asked": "Bb major",
+    "landed": [
+     "G minor",
+     "Gb major",
+     "G minor",
+     "C major"
+    ]
+   },
+   {
+    "run": "new/verse1/20261105-164139",
+    "asked": "Bb major",
+    "landed": [
+     "Bb minor",
+     "Gb major",
+     "A minor"
+    ]
+   },
+   {
+    "run": "new/verse1/20261105-164556",
+    "asked": "Bb major",
+    "landed": [
+     "G minor",
+     "Bb minor",
+     "Bb major",
+     "Bb major"
+    ]
+   },
+   {
+    "run": "new/verse1/20261105-191011",
+    "asked": "Bb major",
+    "landed": [
+     "Bb major",
+     "Bb major",
+     "Bb minor",
+     "Bb major"
+    ]
+   },
+   {
+    "run": "new/verse1/20261105-191608",
+    "asked": "Bb major",
+    "landed": [
+     "Db major",
+     "C major",
+     "Bb major",
+     "Bb major"
+    ]
+   },
+   {
+    "run": "new/verse1/20261105-192058",
+    "asked": "Gb major",
+    "landed": [
+     "D major",
+     "D major",
+     "D major",
+     "G minor"
+    ]
+   },
+   {
+    "run": "new/verse1/20261105-192426",
+    "asked": "Gb major",
+    "landed": [
+     "D major",
+     "D major",
+     "D major",
+     "D major"
+    ]
+   },
+   {
+    "run": "new/verse1/20261105-192733",
+    "asked": "F# major",
+    "landed": [
+     "Gb major",
+     "Gb major",
+     "Gb major",
+     "Gb major"
+    ]
+   },
+   {
+    "run": "new/verse1/20261105-200752",
+    "asked": "F# major",
+    "landed": [
+     "Gb major",
+     "Gb major",
+     "Gb major",
+     "Gb major"
+    ]
+   },
+   {
+    "run": "new/verse1/20261105-200845",
+    "asked": "F# major",
+    "landed": [
+     "Db major",
+     "Db major",
+     "Gb major",
+     "Gb major"
+    ]
+   },
+   {
+    "run": "new/verse1/20261105-203023",
+    "asked": "F# major",
+    "landed": [
+     "Gb major",
+     "Gb major",
+     "Db major",
+     "Gb major"
+    ]
+   },
+   {
+    "run": "new/verse1/20261105-203118",
+    "asked": "F# major",
+    "landed": [
+     "Db major",
+     "Gb major",
+     "Db major",
+     "Gb major"
+    ]
+   },
+   {
+    "run": "new/verse1/20261105-203213",
+    "asked": "F# major",
+    "landed": [
+     "Db major",
+     "Db major",
+     "Gb major",
+     "Gb major"
+    ]
+   },
+   {
+    "run": "new/verse1/20261105-203307",
+    "asked": "F# major",
+    "landed": [
+     "Gb major",
+     "Db major",
+     "Gb major",
+     "Gb major"
+    ]
+   },
+   {
+    "run": "new/verse1/20261105-203402",
+    "asked": "F# major",
+    "landed": [
+     "Gb major",
+     "Gb major",
+     "Gb major",
+     "Db major"
+    ]
+   }
+  ],
+  "note": "Gb major and F# major are the same key",
+  "cite": "Source: key estimates of every Act 2a Verse 1 take",
+  "source": "runs/new/verse1/*/key_*.json (scripts/key_estimate.py) and each run's config.toml; production log 30-41"
+ }
+}
