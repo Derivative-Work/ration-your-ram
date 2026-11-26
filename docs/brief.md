@@ -8,7 +8,7 @@ A cheerful 1940s home-front jingle telling ordinary people to ration their memor
 
 **Three acts**
 
-- **Act 1, the old box** (12-year-old Intel workstation, 32 GB DDR4, GTX 970). It can't meet the new model's requirements at all, and even the lighter model took six patches to sing one intro.
+- **Act 1, the old box** (12-year-old Intel workstation, 32 GB DDR4, GTX 970). It can't meet YuE2's requirements at all, and is turned away at the door (S18a–S18b). Its ACE-Step bring-up, six patches to sing one intro, is in the logs but not in the video: the interlude that showed it was cut on Nov 25.
 - **Act 2, the new box** (Ryzen 9 9950X3D, 64 GB DDR5, RTX 5090, built before the shortage peaked), in two parts. **2a, the first model:** ACE-Step made 73 takes and none were usable. **2b, the sheet music arrives:** YuE2 writes the score first, the user approves it, and the full band arrives with the UPS at overload.
 - **Act 3, the old box's turn,** in one of two forms decided at M2. **A, the mender:** if YuE2's output smears transients, the restoration model is retrained for YuE2's decoder and the 970 runs it over the master, a little slower than real time. **B, the reader:** if the output is clean, the 970 plays the approved score back on a plain synth. It can't make the song, but it can still read the music.
 
@@ -19,7 +19,7 @@ A cheerful 1940s home-front jingle telling ordinary people to ration their memor
 - A captions file matching the master as sung.
 - A sources file listing every on-screen number with its origin.
 
-**Division of labor.** Claude Code drives the generators (ACE-Step on the old box, YuE2 on the new box), logs every run, runs the 970's part in Act 3 and serves a review page. The user approves every score and chooses every take in that page, films the real footage and approves the sources. Claude Code then builds the Remotion graphics, the timing map and the assembly from the chosen takes and the logs.
+**Division of labor.** Claude Code drives the generators (YuE2 for the song and Qwen3-TTS for the announcer on the new box; ACE-Step on the old box), logs every run, runs the 970's part in Act 3 and serves a review page. The user approves every score and chooses every take in that page, mixes the master, films the real footage and approves the sources. Claude Code then builds the Remotion graphics, the timing map and the assembly from the user's mix, the chosen takes and the logs.
 
 ## Production rules, content guardrails and logging
 
@@ -27,10 +27,11 @@ The old box's struggle is the honesty of the piece, so nothing about it may be s
 
 **Generation rules**
 
-- **Same song config; each box runs the best model it can.** One shared config holds the style prompt, lyrics and settings, and is shown on screen once. The old box runs ACE-Step: 2B SFT with the 0.6B language model and six fp16 patches, which replaced 2B turbo at M0 after the stock setup failed (production log 5–19). The new box ran ACE-Step XL SFT with the 4B language model through Act 2a (production log 23–47), and now runs YuE2 (production log 49). YuE2 needs a 24 GB GPU with BF16, which the 970 can't meet; that requirement is shown on screen, not tested by forcing a run.
+- **Same song config; each box runs the best model it can.** One shared config holds the style prompt, lyrics and settings, and is shown on screen once. The old box runs ACE-Step: 2B SFT with the 0.6B language model and six fp16 patches, which replaced 2B turbo at M0 after the stock setup failed (production log 5–19). The new box ran ACE-Step XL SFT with the 4B language model through Act 2a (production log 23–47), and now runs YuE2 (production log 49). The song is take 4 of version A of the whole-song batch's score 1 (production log 52–56). YuE2 needs a 24 GB GPU with BF16, which the 970 can't meet; that requirement is shown on screen, not tested by forcing a run.
 - **Old box: one run per section, first output only,** failures included. Claude Code records what happens and does not retry, lower settings or work around an error there unless the user says so. Never trigger an error with settings nobody would use.
 - **New box, YuE2: score first, then audio.** Claude Code generates a batch of scores per section or song (start with 4 seeds) and stops. The user approves a score in the review page before any audio is rendered from it, then chooses among the rendered takes. Claude Code never approves a score or picks a take itself.
-- **Score edits are disclosed.** YuE2 has no key or length input, so the approved score may need editing, for example transposing to F# major to match the 970's intro. Claude Code makes a score edit only when the user asks in the review page, keeps the original and the edited score side by side, and the user approves the edit before it is rendered. The end card says so.
+- **Score edits are disclosed.** YuE2 has no key or length input, so the approved score may need editing. Version A of score 1 is one: at the user's request, the spoken parts were taken out, the voice was asked to be one solo voice, and the tag's instrumental bed was shortened, with every sung bar kept. Claude Code makes a score edit only when the user asks, keeps the original and the edited score side by side, and the user approves the edit before it is rendered. The end card says so.
+- **The announcer is a voice-over.** The intro and tag are spoken by a voice designed from a written description in Qwen3-TTS (no real person's voice), the tag cloned from the chosen intro so the two match. The user chooses the takes in the review page and mixes them over YuE2's fanfare and tag bed.
 - **The script follows the real results** (M0 for the old box, M2 for Act 3). If a result differs from the shot list's assumption, the affected shots change, not the footage.
 
 **Content guardrails**
@@ -64,7 +65,9 @@ The old box's struggle is the honesty of the piece, so nothing about it may be s
 | Input | From | Used for |
 | --- | --- | --- |
 | Chosen takes and `takes.json` | Claude Code, with the user's choices | The master |
-| Old-box output, exactly as generated | Claude Code | Act 1 (the bring-up and the one intro) |
+| The mix and its stems (Instrumental, Sung, Spoken) | The user, from the chosen take's stems and the chosen voice-overs | The master's audio; timing frozen Nov 25 (203.4 s) |
+| Voice-overs for the intro and tag (Qwen3-TTS) | Claude Code, chosen by the user | The announcer |
+| Old-box output, exactly as generated | Claude Code | Not in the video since the Act 1 interlude was cut (Nov 25); kept in the run folders |
 | Raw 5090 master and restored master | Claude Code | Picture timing; the before/after in Act 3 |
 | Run folders and `nvidia-smi` CSVs | Claude Code | Gauges, counters and end-card totals |
 | Generated newsreel clips (Wan 2.2 or LTX-2.3 on the new box) | Claude Code, chosen by the user | **V** shots |
@@ -76,16 +79,16 @@ The old box's struggle is the honesty of the piece, so nothing about it may be s
 
 **Pipeline**
 
-1. Keep ACE-Step on the old box as it stands after M0; set up YuE2 on the new box with the two-stage review page.
+1. Set up YuE2 on the new box with the two-stage review page, and Qwen3-TTS for the announcer. The old box keeps ACE-Step as it stood after M0; none of its output is in the video.
 2. Generate YuE2 scores on the new box; wait for the user's approvals; render takes from approved scores; wait for the user's choices in `takes.json`.
-3. Assemble the raw master from the chosen takes. Run the round-trip check on YuE2's decoder (M2) to choose Act 3's branch. For branch A, retrain the restoration model on YuE2-decoder pairs, then run it on the 970 to produce the restored master, logging its speed against real time. For branch B, have the 970 play the approved score on a plain synth.
+3. Package the chosen take's stems and voice-overs; the user mixes the master. Run the round-trip check on YuE2's decoder (M2) to choose Act 3's branch. For branch A, retrain the restoration model on YuE2-decoder pairs, then run it on the 970 to produce the restored master, logging its speed against real time. For branch B, have the 970 play the approved score on a plain synth.
 4. Transcribe the final master and diff it against the lyrics below. Captions follow the master as sung; log any differences.
 5. Build the timing map: each lyric cue in the shot list resolves to a frame range on the master.
 6. Build the **G** scenes in Remotion, reading every number from the CSVs, run folders and sources file, never hard-coded.
 7. Assemble **S**, **C** and **V** footage against the timing map, then apply the newsreel grade to the whole cut.
 8. Render the 16:9 master and the 9:16 cut.
 
-**Timing note.** Act 1 runs on the old box's real output, so its length is unknown until M0. Shots S05–S22 are cued by events (progress, error, restart) as well as lyrics; the timing map records whichever comes first.
+**Timing note.** The music starts on frame 0 and plays straight through: the user's mix, its timing frozen on Nov 25 (203.4 s). The opening shots play over the intro's 10.7 s fanfare. Every lyric cue resolves on the mix (`scripts/build_timeline.py` → `video/src/data/timeline.json`); with a 15 s end card the video runs about 3:38.
 
 ## Visual system: the newsreel look
 
@@ -99,10 +102,10 @@ The old box's struggle is the honesty of the piece, so nothing about it may be s
 
 ## Lyrics with section tags
 
-Updated Nov 25 for YuE2: the old box is DDR4, Verse 2 gains the requirements couplet, a sheet-music half-verse (Verse 3b) comes before the bridge, Verse 4 has a version for each Act 3 branch, and the tag carries the Act 2a numbers. Bracketed placeholders are filled from the logs. Lines are written with even syllable counts, since YuE2 sets melody to syllables in its score. Paste into YuE2 without the box notes, and use only the Verse 4 and tag lines for the chosen branch.
+Updated Nov 25 for YuE2: the old box is DDR4, Verse 2 gains the requirements couplet, a sheet-music half-verse (Verse 3b) comes before the bridge, and Verse 4 has a version for each Act 3 branch. The intro and tag are spoken voice-overs (Qwen3-TTS) laid over YuE2's instrumental fanfare and tag bed; the tag was cut to fit its bed on Nov 25 (its Act 2a line and "just a little slower than the song" came out). Bracketed placeholders are filled from the logs. Lines are written with even syllable counts, since YuE2 sets melody to syllables in its score. YuE2 sings only the verses and choruses, without the box notes; use only the Verse 4 and tag lines for the chosen branch.
 
 ```
-[Intro — announcer, spoken over a brass fanfare]   (old box, ACE-Step)
+[Intro — announcer, spoken over a brass fanfare]   (voice-over: Qwen3-TTS, over YuE2's fanfare)
 Attention, home builders! Your memory is needed at the front.
 
 [Verse 1]   (new box, YuE2)
@@ -169,35 +172,34 @@ The server needs it more than you,
 And my machine is helping too —
 So ration your RAM, darling, ration your RAM.
 
-[Tag — announcer, fast patter]   (new box)
-Seventy-three takes rejected. Fifty-six watt-hours spent. Then the sheet music came.
+[Tag — announcer, fast patter]   (voice-over: Qwen3-TTS, over YuE2's tag bed)
 This message was generated locally on one well-fed machine drawing [WATTS] watts,
-(branch A) and mended on another drawing [WATTS] watts, just a little slower than the song.
+(branch A) and mended on another drawing [WATTS] watts.
 (branch B) and read back on another drawing [WATTS] watts.
 Results not typical. Supplies limited. Prices as of [DATE].
 Please do not hoard. Unless you already have.
 ```
 
-**Open lines.** "Six times its low" is from a Nov 23 tracker: 32GB DDR5-6000 at $439 against a historical low of $72. Recheck it before release. "Twenty-thirty" still waits on the sources file. "Seventy times" in Verse 3b is sung loosely; the tag's 73 takes and 56 Wh come from the addendum (production log 23–47, `energy_generate`). DDR4 is in demand, not scrap: its chip spot price hit a tracker high on Nov 16, so S18 now has the gloved hand keep the sticks. In branch A, the restoration runs a little slower than real time on the 970 (earlier runs), so Verse 4A and the tag say so; if it isn't clearly audible, Verse 4A ends "…and not a soul could tell." The tag's "\[DATE\]" is the day the price cards were captured.
+**Open lines.** "Six times its low" is from a Nov 23 tracker: 32GB DDR5-6000 at $439 against a historical low of $72. Recheck it before release. "Twenty-thirty" still waits on the sources file. "Seventy times" in Verse 3b is sung loosely (Act 2a made 73 takes, production log 23–47). DDR4 is in demand, not scrap: its chip spot price hit a tracker high on Nov 16, so S18 now has the gloved hand keep the sticks. In branch A, the restoration runs a little slower than real time on the 970 (earlier runs), so Verse 4A says so; if it isn't clearly audible, Verse 4A ends "…and not a soul could tell." The tag's "\[WATTS\]" are 828 (the new box's highest complete UPS reading) and 174 (the 970's GPU peak running the restoration model), and "\[DATE\]" is the price cards' date, November 25 (`docs/sources.md`).
 
 ## Shot list: Act 1, the old box
 
 Cues are lyric lines or real events; the timing map resolves them to frames. Black-and-white throughout.
 
-### Cold open
+### Opening (over the intro fanfare; the music starts on frame 0)
 
 | ID | Cue | Picture | Source |
 | --- | --- | --- | --- |
-| S01 | Before the music | Both boxes side by side, powered off, in a room dressed with period posters | C |
-| S02 | Projector clatter | Slow pan across the corkboard: "Loose tabs sink ships" above a real browser with 40 tabs open; the real GTX 970 settlement check pinned up like a war bond | C |
-| S03 | Leader countdown | Newsreel leader counts 5 to 1, then the title card: RATION YOUR RAM, subtitle "A Public Service Message" | G |
+| S01 | Under S03 (0–4 s) | Both boxes side by side, powered off, in a room dressed with period posters; the leader countdown and title play over it | C |
+| S02 | Moved into S16 | Now an insert in S16: the real GTX 970 settlement check pinned to the corkboard like a war bond, under "Loose tabs sink ships" | C |
+| S03 | The fanfare's first beats (0–4.2 s) | Newsreel leader counts 5 to 1 on the beats, then the title card under "Attention, home builders!": RATION YOUR RAM, subtitle "A Public Service Message" | G |
 
 ### Intro and Verse 1
 
 | ID | Cue | Picture | Source |
 | --- | --- | --- | --- |
-| S04 | Fans only | The old box powers on; real POST screen | C |
-| S05 | Fans only | Claude Code's terminal on the old box launches the first run from the shared config, clock overlay visible. It is stock ACE-Step and fails before any audio (runs/old/intro/20261105-041819) | S |
+| S04 | Merged into S34 | The old box powering on with its real POST screen now plays in S34, which shows the same thing | C |
+| S05 | Beside S06 (4.2–10.7 s) | A panel beside the newsreel: the real terminal of the run that made the song's take, typeset from its `terminal.cast` and played fast. It slides out over 12 frames as Verse 1 starts. Panel style to decide: inside a period monitor frame and graded (Visual system), or an ungraded panel outside the film as in Effective Immediately | S |
 | S06 | "Your memory is needed at the front" | Newsreel: chips marching up a ramp into a freight car bound for a windowless hall | V |
 | S07 | "The foundries work the whole night through" | Newsreel: a generic fab at night, no logos | V |
 | S08 | "stacking memory to the sky for servers by the score" | Poster graphic: memory chips stacking into a skyscraper with a server-rack crown; a caption gives the server share of DRAM demand from the sources file | G |
@@ -218,7 +220,7 @@ Cues are lyric lines or real events; the timing map resolves them to frames. Bla
 | ID | Cue | Picture | Source |
 | --- | --- | --- | --- |
 | S15 | "My card was sold with four whole gigs" | Close on the GTX 970 retail box and its "4GB" label | C |
-| S16 | "half a gig ran slow as tar" | A memory bar: 3.5 GB in cream, the last 0.5 GB dripping black like tar | G |
+| S16 | "half a gig ran slow as tar" | A memory bar: 3.5 GB in cream, the last 0.5 GB dripping black like tar. Insert (from S02): the real GTX 970 settlement check pinned to the corkboard | G + C |
 | S17 | "My CPU's twelve winters old" | Close on the old box's dusty CPU cooler or a BIOS date screen | C |
 | S18 | "like it's 1944" | Scrap-drive bin marked "For the data centers": DDR4 sticks go in, and a gloved hand snatches them straight back out and pockets them: DDR4 isn't scrap this year (see Open lines) | C |
 
@@ -229,34 +231,9 @@ Cues are lyric lines or real events; the timing map resolves them to frames. Bla
 | S18a | "The new tune came with a ration card" | A ration-card graphic quoting YuE2's stated requirement (24 GB GPU with BF16) beside the 970's real spec: 4 GB, no BF16. The requirement is cited from the model card in the corner | G |
 | S18b | "they stopped him at the door" | Claude Code's terminal on the old box reads the card's real memory and compute capability, then prints that YuE2's requirement isn't met. No run is attempted | S |
 
-### The failure
+### The Act 1 interlude (cut Nov 25)
 
-| ID | Cue | Picture | Source |
-| --- | --- | --- | --- |
-| S19 | The first run's error | Hard cut to the real errors, full frame, each held at least 3 s: no C compiler (041819), then, with gcc installed, "Cannot set version\_counter for inference tensor" (044215). The VRAM dial reads from the CSV; it was not pinned | A + S + G |
-| S20 | Silence | Fans only. Slow push-in on the settlement check on the corkboard | C |
-| S21 | Silence continues | Card: "What this check buys today" over a sliver of a DDR5 stick, price from the sources file | G |
-
-### Make do and mend
-
-| ID | Cue | Picture | Source |
-| --- | --- | --- | --- |
-| S22 | The bring-up | Time-lapse with the real clock overlay as cold coffee cups pile up: the real bring-up runs in runs\_bringup/old/intro (58 runs, 51 with audio), patches 01–06 landing in the git log, and snatches of the garbled takes with what Whisper heard. Bring-up takes are footage here, never song audio | C + S |
-| S23 | The 970's intro, first output, with S06 over its second line | The terminal runs the intro once with the settings frozen at M0 (runs/old/intro, third run) and it plays as generated, captioned with what was actually sung. Then Claude Code's terminal switches its target to the new box, naming the same config file. The 5090's retail box sits on a pantry shelf between tins and sugar, half under a tea towel | C |
-
-**S22 in detail: one beat per fix, each followed by the real result it unlocked.** The order is the production log's (entries 5–18). Each beat shows the real diff or config change in the terminal, a short leaflet-style title card (G) that says what it does, then a few seconds of that stage's own takes, captioned with what Whisper heard. The audio runs from silence to noise to nearly the words.
-
-1. Patches 01–02 (quantized weights could not move to the GPU): 8 diffusion steps run, but the latents are all NaN, so silence.
-2. Patch 03 (honor `ACESTEP_DTYPE=float32`, as ACE-Step's own hint says): out of memory moving the fp32 model to the 4 GB card.
-3. Patch 04 (lyric encoder in fp32), with the overflow gauge: the first audio, a 120 s take that isn't music, though Whisper hears the line in it twice.
-4. Length and punctuation, 10–45 s (entries 9–12): Whisper never hears the whole line.
-5. The 0.6B language model (entries 13–14): the whole line heard in 1 of 13 takes.
-6. The SFT model: NaN again, until patch 05 (decoder in fp32), with the gauge a second time; then the whole line in 2 of 4 takes.
-7. Patch 06 (the other compression mode): it runs, and the whole line is heard in 1 of 4 takes.
-
-**The overflow gauge (G).** The 970 has no bf16, so it runs in fp16, whose largest number is 65,504. A period pressure gauge with that red line: the needle reaches 61,088 in the lyric encoder before its MLP overflows, and 65,693 in the SFT decoder (`runs_aux` diagnostics; production log 7 and 15). Past the line it shows NaN. After the patch, the dial is swapped for one with a larger scale (fp32). Every reading comes from the diagnostic logs.
-
-**M0 result (Nov 5).** Stock ACE-Step on the 970 failed twice before any audio. It ran only after six patches and a switch to 2B SFT with the 0.6B language model, and none of the 58 bring-up runs gave a take the user judged viable. The bring-up becomes the story, and the old box sings only the intro. Act 1 runs S01–S05, S19–S21 (the stock failures), S22 (the bring-up), then S23 (the 970's one first-output intro). The new box sings from Verse 1, and S07–S18 keep their pictures. The attempted chorus is cut.
+S19–S23 are cut: the first run's errors, the silence and the settlement-check card, the bring-up time-lapse with its overflow gauge, and the 970's first-output intro. The user cut them as a retention risk, and the final audio uses no ACE-Step. The song plays straight through, S18b into S24. The M0 bring-up stays in the production log (entries 5–19) and the run folders; none of it is in the video.
 
 ## Shot list: Acts 2 and 3, the new box and the old box's turn
 
@@ -295,7 +272,7 @@ Act 2 switches to faded Technicolor when the full band arrives (S28). Act 3 retu
 | ID | Cue | Picture | Source |
 | --- | --- | --- | --- |
 | S33 | "The fancy box's song came out a little dull and flat" | Back to black-and-white. The raw 5090 snare plays solo under a waveform graphic showing the smeared hit | A + G |
-| S34 | "So Grandpa's card came out the shed" | The old box wheeled back into frame and powered on | C |
+| S34 | "So Grandpa's card came out the shed" | The old box wheeled back into frame and powered on, with its real POST screen (merged from S04) | C |
 | S35 | "just slower than the song" | Two clocks side by side: the song's running time and the 970's processing time, the second falling just behind, with a GPU-utilization dial at 100%, all from the run log and CSV | S + G |
 | S36 | "Three and a half good gigs, my dears" | The memory bar from S16 returns, this time full and steady | G |
 | S37 | "He stitched the snap into the snare" | Before/after: the raw snare, then the restored snare, with both waveforms | A + G |
@@ -318,7 +295,7 @@ Used instead of S33–S37 if M2 finds YuE2's output clean.
 | --- | --- | --- | --- |
 | S38 | "Ration your RAM, darling" (restored mix) | Split frame: the old box still running at full utilization (branch A) or still playing the melody (branch B), the new box idle and done | C |
 | S39 | "And my machine is helping too" | Someone warms their hands over the new box's exhaust like a coal stove | C |
-| S40 | Tag patter | Two price cards: what each box costs to build today. The wattage and day counts in the patter appear as typed lines, from the logs | G |
+| S40 | Tag patter (voice-over on the tag bed) | Two price cards: what each box costs to build today. The wattage numbers in the patter appear as typed lines, from the logs | G |
 
 ## Transitions
 
@@ -326,12 +303,9 @@ Default is a straight cut on the beat. These are the exceptions.
 
 | From → To | Transition | Why |
 | --- | --- | --- |
-| S02 → S03 | Projector flicker into the leader countdown | Opens the newsreel frame |
-| S05 → S06 | Iris wipe | Period convention for moving from the real room into the newsreel world |
+| Start → S03 | The leader countdown starts on the music's first beat, over S01 | Opens the newsreel frame with the music already playing |
+| S03 → S06 | Iris wipe into the newsreel as the S05 terminal panel slides in beside it; the panel slides out over 12 frames as Verse 1 starts | Period convention for entering the newsreel world; the real terminal shows the song being made |
 | S10 → S11 | Spinning-newspaper headline: "RATIONING BEGINS" | Marks the first chorus |
-| S18 → S19 | Hard cut with the audio dropping to silence on the same frame | The failure has to feel abrupt and unedited |
-| S19 → S20 | Hold, then a slow cut in silence | Lets the error be read |
-| S22 → S23 | Time-lapse ends on daylight, straight cut | Morning after the vigil |
 | S27 → S28 | Black-and-white blooms into Technicolor over 12 frames as the band enters | The new box can afford color |
 | S32 → S33 | Color drains back to black-and-white as the UPS alarm stops | Act 3 belongs to the old box |
 | S37 → S38 | Whip pan between the two machines, landing in the split frame | Joins the two acts |
@@ -339,18 +313,18 @@ Default is a straight cut on the beat. These are the exceptions.
 
 ## Bookends, end card and vertical cut
 
-**Bookends.** The video opens on both machines switched off (S01) and closes on the old box still at work, restoring the master (branch A) or playing the melody (branch B), while the new box sits idle (S38). No talking head and no narration beyond the announcer.
+**Bookends.** The video opens on both machines switched off (S01), under the leader countdown with the music already playing, and closes on the old box still at work, restoring the master (branch A) or playing the melody (branch B), while the new box sits idle (S38). No talking head and no narration beyond the announcer.
 
 **End card (about 15 s), in order:**
 
 1. The full generation and training logs for both machines, scrolling as typewriter text.
-2. Totals from the logs: time and energy for each box's generation, and for the 970's Act 3 run; plus Act 2a's 73 rejected takes and 56.3 Wh.
-3. The disclosure: "Song and newsreel generated locally; everything else is real." Add "Generation driven by Claude Code; every take chosen by hand," a still of the review page, the new box's take and score counts, any score edits made at the user's request, and the YuE2 license with its carve-out for generated content (in the sources).
+2. Totals from the logs: time and energy for each box's generation, and for the 970's Act 3 run; plus Act 2a's 73 takes, none chosen, and 56.3 Wh.
+3. The disclosure: "Song and newsreel generated locally; everything else is real." Add "Generation driven by Claude Code; every take chosen by hand," a still of the review page, the new box's take and score counts, the score edit made at the user's request (version A of score 1), that the announcer's voice is generated (Qwen3-TTS, a designed voice, no real person's), and the YuE2 license with its carve-out for generated content (in the sources).
 4. Sources: every price, date and claim used on screen, with links, in small type.
 5. *Optional, pending your call:* Sam Altman's Oct 30 remark that home DRAM sitting mostly idle is bad for global allocation, quoted exactly and attributed with the date and source. It goes here only, never in the song or the newsreel.
 6. The series title.
 
-**Vertical cut (9:16, 45–60 s).** Built from S11, S19–S21, S32 and S37: a ration-book chorus, the real failure and the settlement check, the UPS overload, then the before/after snare (branch A) or the 970 playing the score (branch B). Crop to the center of the 4:3 frame; captions move above the bottom safe area. Start on the error frame from S19 as the hook, then rewind to S11.
+**Vertical cut (9:16, 45–60 s).** Built from S11, S32 and S37: a ration-book chorus, the UPS overload, then the before/after snare (branch A) or the 970 playing the score (branch B). S19–S21 (the real failure and the settlement check) and the hook on S19's error frame went with the Act 1 interlude on Nov 25, so the hook needs choosing again; the UPS overload (S32) and the ration-book chorus (S11) are the candidates. Crop to the center of the 4:3 frame; captions move above the bottom safe area.
 
 ## Milestones, review gates and acceptance criteria
 
@@ -358,14 +332,14 @@ The user reviews at each gate before work continues.
 
 | ID | Deliverable | Gate |
 | --- | --- | --- |
-| M0 | Old box: ACE-Step bring-up and its first-output intro | **Done** Nov 5 (production log 5–19) |
+| M0 | Old box: ACE-Step bring-up and its first-output intro | **Done** Nov 5 (production log 5–19); not in the video since Nov 25 |
 | M1a | New box, ACE-Step: 20 batches, 73 takes | **Closed** Nov 5 with no take chosen; becomes Act 2a footage |
-| M1b | New box, YuE2 test: Verse 1 and the Chorus, 4 score seeds, plus one score from a hand-written chord chart; transposed to F# major if needed | **Review:** approve a score and choose a take; go or no-go for the whole song |
-| M1c | The whole song on YuE2 | **Review:** every score approved and every take chosen |
+| M1b | New box, YuE2 test: Verse 1 and the Chorus, 4 score seeds, plus one score from a hand-written chord chart; transposed to F# major if needed | **Skipped** Nov 25: the user went straight to the whole song |
+| M1c | The whole song on YuE2 | **Done** Nov 25: score 1 of the whole-song batch approved, edited at the user's request into version A, take 4 of its render chosen; voice-overs chosen; the user's mix, timing frozen (production log 50–64) |
 | M2 | Raw master; round-trip check of YuE2's decoder (log-spectral distance and onset error against clean audio, plus a listen) | **Review:** choose Act 3 branch A or B. For A, retrain the restoration model on YuE2-decoder pairs, then check the improvement is audible |
-| M3 | All footage in; transcription diff; timing map | Captions match the master as sung |
+| M3 | All footage in; transcription diff; timing map | **In progress:** transcription and timing map on the rough mix, animatic (production log 64–66). Gate: captions match the master as sung |
 | M4 | Every **G** scene built in Remotion, reading from the logs and the sources file | No hard-coded numbers |
-| M5 | Rough cut of the full video in the newsreel grade | **Review:** pacing, the failure beat, the turn from 2a to 2b and the Technicolor switch |
+| M5 | Rough cut of the full video in the newsreel grade | **Review:** pacing, the turn from 2a to 2b and the Technicolor switch |
 | M6 | Facts checked; end card and sources file complete, including the YuE2 license | **Review:** every number traced; decide on the optional quote |
 | M7 | Final 16:9 master, 9:16 cut and captions | Acceptance criteria below |
 
@@ -375,11 +349,11 @@ The user reviews at each gate before work continues.
 - Every score rendered on YuE2 was approved by the user first; every score edit was requested by the user, and both versions are kept.
 - Every take in the master is one the user chose in `takes.json`; Claude Code chose none.
 - Every run folder and `takes.json` are kept, including rejected scores and takes.
-- The old box's failure footage is shown as recorded, without trims inside the error shot, and no YuE2 run is forced on the old box.
+- Anything shown of the old box is shown as recorded, and no YuE2 run is forced on the old box.
 - Every **V** shot carries the censor stamp; no **C** or **S** shot does.
 - No real logos, retailer pages or real people in the song or the newsreel.
 - Captions match the master as sung.
-- The disclosure line, the review-page still, the take and score counts and the YuE2 license appear in the end card or sources.
+- The disclosure line, the review-page still, the take and score counts, the generated announcer and the YuE2 license appear in the end card or sources.
 - Loudness around −14 LUFS integrated, with true peak below −1 dBTP.
 
 ## Addendum (Nov 5): what the new box has tried
@@ -412,4 +386,4 @@ All 20 batches together: 547.4 s of generation and 56.3 Wh on the 5090 during it
 
 **Logging note.** The UPS daemon on the host was answering in 1–2 s and the logger gave up at 0.9 s, so the UPS figures for five batches (production log 37 and 41) are incomplete and not for screen. The timeout is now 5 s, and every run counts its failed readings.
 
-**Nov 25: YuE2 as a second generator.** At the user's request, YuE2 (M-A-P, released Sep 10, 2026) is set up on the new box as a second generator, chosen per request on the review page (production log 49). It first writes a melody-and-chord score, then renders the song from it, and each take's score is kept and shown on the page. It has no length, key or reference-audio input: in a test, its scores followed the asked-for 132 BPM but not F# major. No song takes from it yet. ACE-Step is no longer installed on the new box.
+**Nov 25: YuE2 made the song.** At the user's request, YuE2 (M-A-P, released Sep 10, 2026) was set up on the new box (production log 49). It writes a melody-and-chord score first, then renders the song from it. Score 1 of the whole-song batch was approved, edited at the user's request into version A (no spoken parts, one solo voice, the tag's bed shortened), and take 4 of its render chosen (production log 52–56). The announcer's intro and tag are Qwen3-TTS voice-overs, and the user mixed the master. ACE-Step is no longer installed on the new box.

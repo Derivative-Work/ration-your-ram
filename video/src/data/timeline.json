@@ -25,8 +25,8 @@
  "shots": [
   {
    "id": "S03",
-   "cue": "Leader countdown",
-   "picture": "Newsreel leader counts 5 to 1, then the title card: RATION YOUR RAM, subtitle \"A Public Service Message\"",
+   "cue": "The fanfare's first beats (0\u20134.2 s)",
+   "picture": "Newsreel leader counts 5 to 1 on the beats, then the title card under \"Attention, home builders!\": RATION YOUR RAM, subtitle \"A Public Service Message\"",
    "source": "G",
    "start": 0.0,
    "end": 4.16,
@@ -42,8 +42,8 @@
    },
    "underlay": {
     "id": "S01",
-    "cue": "Before the music",
-    "picture": "Both boxes side by side, powered off, in a room dressed with period posters",
+    "cue": "Under S03 (0\u20134 s)",
+    "picture": "Both boxes side by side, powered off, in a room dressed with period posters; the leader countdown and title play over it",
     "source": "C"
    },
    "combined": "S03 over S01",
@@ -199,8 +199,8 @@
   {
    "id": "S16",
    "cue": "\"half a gig ran slow as tar\"",
-   "picture": "A memory bar: 3.5 GB in cream, the last 0.5 GB dripping black like tar",
-   "source": "G",
+   "picture": "A memory bar: 3.5 GB in cream, the last 0.5 GB dripping black like tar. Insert (from S02): the real GTX 970 settlement check pinned to the corkboard",
+   "source": "G + C",
    "start": 54.32,
    "end": 58.16,
    "segment": "song",
@@ -212,7 +212,7 @@
     {
      "id": "S02",
      "source": "C",
-     "picture": "Slow pan across the corkboard: \"Loose tabs sink ships\" above a real browser with 40 tabs open; the real GTX 970 settlement check pinned up like a war bond"
+     "picture": "Now an insert in S16: the real GTX 970 settlement check pinned to the corkboard like a war bond, under \"Loose tabs sink ships\""
     }
    ],
    "grade": "bw"
@@ -472,7 +472,7 @@
   {
    "id": "S34",
    "cue": "\"So Grandpa's card came out the shed\"",
-   "picture": "The old box wheeled back into frame and powered on",
+   "picture": "The old box wheeled back into frame and powered on, with its real POST screen (merged from S04)",
    "source": "C",
    "start": 135.04,
    "end": 142.5,
@@ -485,7 +485,7 @@
     {
      "id": "S04",
      "source": "C",
-     "picture": "The old box powers on; real POST screen"
+     "picture": "The old box powering on with its real POST screen now plays in S34, which shows the same thing"
     }
    ],
    "grade": "bw"
@@ -562,8 +562,8 @@
   },
   {
    "id": "S40",
-   "cue": "Tag patter",
-   "picture": "Two price cards: what each box costs to build today. The wattage and day counts in the patter appear as typed lines, from the logs",
+   "cue": "Tag patter (voice-over on the tag bed)",
+   "picture": "Two price cards: what each box costs to build today. The wattage numbers in the patter appear as typed lines, from the logs",
    "source": "G",
    "start": 184.3,
    "end": 203.405,
