@@ -1,0 +1,40 @@
+{
+  "label": "m8y-data",
+  "box": "new",
+  "command": "cd ~/Code/music-deslop && export POSTFILTER_DATA=/home/antiai-aiclub/Code/music-deslop-data && V=/home/antiai-aiclub/.cache/huggingface/hub/models--m-a-p--YuE2-Vae/snapshots/152733a19ad43aa67e367f9b5503ef8075bb5126 && .venv/bin/python -m postfilter.data.roundtrip --config postfilter/configs/data_yue2.yaml --repo $V --batch 16 && .venv/bin/python -m postfilter.data.latent_blur --config postfilter/configs/data_yue2.yaml --splits train validation --repo $V --batch 16",
+  "note": "",
+  "created_at": "2026-11-26T00:54:44.597-05:00",
+  "started_at": "2026-11-26T00:54:47.598-05:00",
+  "ended_at": "2026-11-26T01:09:53.193-05:00",
+  "exit_code": 0,
+  "wall_s": 905.6,
+  "energy": {
+    "window": [
+      "2026-11-26T00:54:47.598-05:00",
+      "2026-11-26T01:09:53.193-05:00"
+    ],
+    "gpu_old": {
+      "energy_wh": 3.684,
+      "samples": 902,
+      "peak_power_w": 14.89,
+      "peak_mem_mib": 155.0,
+      "peak_util_pct": 0.0
+    },
+    "gpu_new": {
+      "energy_wh": 127.236,
+      "samples": 906,
+      "peak_power_w": 567.06,
+      "peak_mem_mib": 16069.0,
+      "peak_util_pct": 100.0
+    },
+    "ups": {
+      "energy_wh": 172.605,
+      "samples": 901,
+      "failed_samples": 5,
+      "peak_power_w": 756.0,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  }
+}

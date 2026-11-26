@@ -98,3 +98,4 @@ Append-only. Every action the human takes, in their words where possible.
 - **Brief:** "Yes, update the brief" (S06's row: the cargo ship in place of the freight car).
 - **Kepler:** "Kepler is back, keep going" (the user brought the old box back online; Claude pulled kepler's repo from `a76a465` to current).
 - **Act 3 branch:** "Do A, and let's try the existing model" (branch A, the mender; first run the existing restoration model, music-deslop M6f, on YuE2's output before any retraining).
+- **Retrain:** "Yes, retrain" (branch A: retrain the restoration model on YuE2-decoder pairs, after the existing model made no measurable difference).

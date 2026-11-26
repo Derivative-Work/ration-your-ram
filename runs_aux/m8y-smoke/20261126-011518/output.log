@@ -1,0 +1,13 @@
+PairDataset(train): skipped 0 without VAE round-trips, 6 failing alignment
+initialised from /home/antiai-aiclub/Code/music-deslop-data/e2e_eval/ckpts/m6f_step0010000.pt (step 10000)
+generator params: 33.7M; train items 7740
+PairDataset(validation): skipped 0 without VAE round-trips, 1 failing alignment
+PairDataset(validation): skipped 0 without VAE round-trips, 1 failing alignment
+identity baseline: {"all": {"lsd": 6.806021221913397, "lsd_lo": 8.218435423448682, "lsd_hi": 5.598705830983818, "mrstft": 1.2431681379675865, "onset_err": 0.1839746240293607, "hi_energy_db": -1.0744928891363088}, "inst": {"lsd": 6.710422881541808, "lsd_lo": 8.347038701999407, "lsd_hi": 5.257768828444686, "mrstft": 1.275233042386412, "onset_err": 0.17965594427717244, "hi_energy_db": -0.9481616271145504}, "vocal": {"lsd": 6.973575302349624, "lsd_lo": 7.993033978246873, "lsd_hi": 6.196262082745952, "mrstft": 1.1869683592550215, "onset_err": 0.19154392294986275, "hi_energy_db": -1.295912197841111}}
+[W1126 01:16:17.870845202 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 1656750080 bytes (free: 986382336, total: 33670758400).
+[W1126 01:16:18.039144747 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 1690304512 bytes (free: 715849728, total: 33670758400).
+[W1126 01:16:27.132405775 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 1707081728 bytes (free: 1565196288, total: 33670758400).
+[W1126 01:16:29.531920486 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 1707081728 bytes (free: 743112704, total: 33670758400).
+[W1126 01:16:34.700705201 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 5005901824 bytes (free: 3123380224, total: 33670758400).
+val_smear step 60: score 1.1643 lsd 7.539 (7.294) lsd_lo 8.992 (8.755) lsd_hi 6.291 (6.020) mrstft 1.465 (1.426) onset_err 0.296 (0.297) hi_energy_db -1.384 (-3.081)
+val step 60: score 1.1362 (plain 1.1081) loss 1.7678 identity_mrstft 0.0260 lsd 7.088 (6.806) lsd_lo 8.434 (8.218) lsd_hi 5.947 (5.599) mrstft 1.282 (1.243) onset_err 0.191 (0.184) hi_energy_db 0.677 (-1.074)

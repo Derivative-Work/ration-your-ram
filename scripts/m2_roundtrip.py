@@ -116,6 +116,47 @@ def postfilter(out):
                                                      "args": "--source other (release chain defaults)", "runs": rows}, indent=1))
 
 
+def checkpoints(out, ckpts, take4=False):
+    """Retrained checkpoints (user: "Yes, retrain"; music-deslop branch ryr-yue2, M8y): each <tag>=<path.pt> runs the
+    release chain (--source other) on YuE2's ten round trips (<track>_yue2_<tag>.wav; with --take4, take 4 too), then
+    all are scored against the clean audio beside YuE2's round trip and M6f's output -> results_checkpoints.json."""
+    import subprocess
+    sys.path.insert(0, str(DESLOP))
+    from postfilter.eval.metrics import paired_metrics
+    runs = []
+    for spec in ckpts:
+        tag, path = spec.split("=", 1)
+        jobs = [(out / f"{t}_yue2.wav", out / f"{t}_yue2_{tag}.wav") for t in tracks()]
+        if take4:
+            jobs.append((TAKE4, out / f"take4_{tag}.wav"))
+        for src, dst in jobs:
+            if dst.exists():
+                continue
+            t0 = time.time()
+            subprocess.run([str(DESLOP / ".venv/bin/python"), "-m", "postfilter.infer", "--in", str(src), "--out", str(dst),
+                            "--ckpt", path, "--source", "other"], cwd=DESLOP, check=True)
+            runs.append({"tag": tag, "ckpt": path, "out": str(dst.relative_to(REPO)), "seconds": round(time.time() - t0, 2)})
+            print(f"{dst.name}: {runs[-1]['seconds']} s", flush=True)
+    tags = ["m6f"] + [s.split("=", 1)[0] for s in ckpts]
+    per = []
+    for t in tracks():
+        ref = sf.read(CLEAN / f"{t}_clean.wav", dtype="float32", always_2d=True)[0].T
+        row = {"track": t}
+        for c, f in [("yue2_vae", out / f"{t}_yue2.wav")] + [(f"yue2_vae_{g}", out / f"{t}_yue2_{g}.wav") for g in tags]:
+            r, e, lag = aligned(ref, sf.read(f, dtype="float32", always_2d=True)[0].T)
+            row[c] = {"lag_samples": lag, **{k: round(v, 4) for k, v in paired_metrics(r, e).items()}}
+        per.append(row)
+    keys = [k for k in per[0]["yue2_vae"] if k != "lag_samples"]
+    summary = {c: {k: round(float(np.mean([r[c][k] for r in per])), 4) for k in keys} for c in per[0] if c != "track"}
+    prev = json.loads((out / "results_checkpoints.json").read_text()) if (out / "results_checkpoints.json").exists() else {}
+    (out / "results_checkpoints.json").write_text(json.dumps({
+        "metric_code": "~/Code/music-deslop postfilter/eval/metrics.py paired_metrics (read only)",
+        "ckpts": {**prev.get("ckpts", {}), **{s.split("=", 1)[0]: s.split("=", 1)[1] for s in ckpts}},
+        "runs": prev.get("runs", []) + runs, "summary": summary, "tracks": per}, indent=1))
+    for c, s in summary.items():
+        print(f"{c:22} lsd {s['lsd']:.4f}  mrstft {s['mrstft']:.4f}  onset {s['onset_err']:.4f}  hi {s['hi_energy_db']:+.3f} dB")
+
+
 def metrics(out):
     sys.path.insert(0, str(Path.home() / "Code/music-deslop"))
     from postfilter.eval.metrics import paired_metrics
@@ -181,12 +222,17 @@ def metrics(out):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("step", choices=["roundtrip", "metrics", "postfilter"])
+    ap.add_argument("step", choices=["roundtrip", "metrics", "postfilter", "checkpoints"])
     ap.add_argument("--out", required=True)
+    ap.add_argument("--ckpt", action="append", default=[], help="checkpoints step: <tag>=<path.pt>, repeatable")
+    ap.add_argument("--take4", action="store_true", help="checkpoints step: also restore take 4 with each")
     a = ap.parse_args()
     out = REPO / a.out
     out.mkdir(parents=True, exist_ok=True)
-    {"roundtrip": roundtrip, "metrics": metrics, "postfilter": postfilter}[a.step](out)
+    if a.step == "checkpoints":
+        checkpoints(out, a.ckpt, a.take4)
+    else:
+        {"roundtrip": roundtrip, "metrics": metrics, "postfilter": postfilter}[a.step](out)
 
 
 if __name__ == "__main__":
