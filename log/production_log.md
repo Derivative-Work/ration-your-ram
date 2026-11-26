@@ -913,3 +913,25 @@ On the user's instruction to get it running at all (not an Act 1 decision). Brin
 - **With the fallback on,** the chain hands back the input for more of every track.
 - **The rough mix's 52 s of trailing silence** is left out of its column.
 - Unheard by me. In the audition tool (http://192.168.122.107:8765/) the new sweeps are labelled "m8y2 35k …" and "m8y2 40k …", beside M6f and M8y, for the user's blind comparison.
+
+## 93. 2026-11-26 — M8ym's data: YuE2 and ACE-Step round trips of the same segments, and the generalisation pool back
+
+- User: "Try option 2" (retrain differently, not longer: put the original training data back and keep the fine-tune short).
+- M6f's original training audio was deleted in music-deslop on 2026-10-19; only its manifests remain (51,301 segments). Two things set M6f's training apart from M8y's:
+  - its round trips went through ACE-Step's decoder;
+  - 30% of its items came from the generalisation pool (DAC codec, MP3, AAC and Opus damage, and VAE-then-codec chains). M8y and M8y2 had no pool at all (`p_pool 0.0`).
+- The YuE2 set has the same make-up as the original: 35% of segments with vocals.
+- **Built**, without changing music-deslop's dataset code (local branch `ryr-yue2` @ `62b7ef5`):
+  - `postfilter/configs/data_ace.yaml` → `prepared_ace`: ACE-Step-decoder round trips and latent-blur decodes of `prepared_yue2`'s 7,746 training segments. The clean audio is shared through a symlink.
+  - New `postfilter/data/mix_roots.py` builds `prepared_mix`: the YuE2 rows (symlinks), then a fresh generalisation pool for them (`postfilter.data.pool`, `data_mix.yaml`; its VAE chains decode through YuE2), then an `-ace` copy of every training segment with its ACE-Step decodes and its segment's pool file.
+  - Where a pool chain starts with a VAE (770), the copy is relabelled `vae-a`, so the trainer never pairs YuE2-decoded audio with an ACE-Step latent.
+  - Validation stays YuE2's alone, so validation scores compare directly with M8y's.
+- New `scripts/m8ym_data.sh` (resumable). `scripts/logged.py` → `runs_aux/m8ym-data/20261126-121155`: exit 0. Wall 1,705.8 s; GPU (new) 209.186 Wh, peak 569.5 W, 25,747 MiB; UPS 296.581 Wh, peak 747 W (43 of 1,703 readings failed).
+  - 3 ACE-Step round trips and 1 pool item failed the alignment check (lag beyond ±1); the trainer drops them.
+  - New disk: `prepared_ace` 23 GB, `prepared_mix` 8.6 GB (its pool). 49 GB left free.
+- **Checked by loading it with music-deslop's `PairDataset`:**
+  - 15,481 training rows: 7,739 YuE2 and 7,742 ACE-Step (11 dropped for alignment);
+  - 1,623 validation rows, all YuE2;
+  - source mix 0.6 VAE / 0.3 pool / 0.1 identity;
+  - items from every source load at the expected shapes.
+- `postfilter/configs/m8ym.yaml`: M6f's own recipe (p_vae 0.6, p_pool 0.3, p_identity 0.1, latent blur, codec, mastering), from M6f's 10k weights, 10,000 steps (M6f's own release point), validation and checkpoints every 2,500, all kept. Training started → `runs_aux/m8ym-train/` (next entry).

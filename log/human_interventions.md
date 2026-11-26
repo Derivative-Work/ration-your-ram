@@ -107,3 +107,4 @@ Append-only. Every action the human takes, in their words where possible.
 - **Censor stamp:** "The real censor stamps are round, and read "PASSED BY CENSOR" in circular lettering around a seal. Make the GENERATED stamp closer to this: "GENERATED LOCALLY" around a seal evoking a GPU or RAM".
 - **Brief, the stamp:** "Yes go ahead" (the brief's two stamp lines rewritten for the round "GENERATED LOCALLY" stamp, rev 67; mirror `docs/brief.md` patched to match).
 - **More props:** "Some more props: I have 4 sticks of dead DDR4 to put in the box live, but it looks a little empty. Make me models of DDR3, 4, 5, and NVMe and 2.5" SSDs for me to 3D print. I have gray, black, clear, white, and yellow filament, and can switch colors at layer boundaries."
+- **Act 3, retrain differently:** "Try option 2" (Claude's option 2: retrain differently, not longer: mix the original training data back in and keep the fine-tune short; Act 3's branch stays open until the user listens).

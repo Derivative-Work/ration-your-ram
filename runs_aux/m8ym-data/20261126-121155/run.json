@@ -1,0 +1,40 @@
+{
+  "label": "m8ym-data",
+  "box": "new",
+  "command": "bash ~/Projects/ration-your-ram/scripts/m8ym_data.sh",
+  "note": "M8ym data: ACE-Step round trips of the YuE2 set's train segments, a generalisation pool, the mixed root (user: 'Try option 2')",
+  "created_at": "2026-11-26T12:11:55.393-05:00",
+  "started_at": "2026-11-26T12:11:58.394-05:00",
+  "ended_at": "2026-11-26T12:40:24.227-05:00",
+  "exit_code": 0,
+  "wall_s": 1705.83,
+  "energy": {
+    "window": [
+      "2026-11-26T12:11:58.394-05:00",
+      "2026-11-26T12:40:24.227-05:00"
+    ],
+    "gpu_old": {
+      "energy_wh": 6.933,
+      "samples": 1700,
+      "peak_power_w": 14.89,
+      "peak_mem_mib": 150.0,
+      "peak_util_pct": 0.0
+    },
+    "gpu_new": {
+      "energy_wh": 209.186,
+      "samples": 1706,
+      "peak_power_w": 569.52,
+      "peak_mem_mib": 25747.0,
+      "peak_util_pct": 100.0
+    },
+    "ups": {
+      "energy_wh": 296.581,
+      "samples": 1660,
+      "failed_samples": 43,
+      "peak_power_w": 747.0,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  }
+}
