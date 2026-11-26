@@ -13,6 +13,9 @@ Master timeline, as the brief lays it out (Shot list, Transitions, M0 result):
   cold open S01-S03 and S04-S05 before the music  ->  song part 1 (S05 over the fanfare, S06-S18b)  ->
   hard cut to silence on the end of "door" (S18 -> S19)  ->  Act 1 interlude S19-S23 (S23 plays the 970's
   first-output intro as generated)  ->  song part 2 from a one-bar lead-in to Verse 3 (S24-S40)  ->  end card.
+Since 2026-11-25 (production log 65; user: "Let's cut that whole middle section, it's also a viewer retention risk.
+The final audio doesn't use ACE Step anyway") the Act 1 interlude S19-S23 is cut by default and the song plays straight
+through, S18b running into S24; --with-interlude restores the brief's original layout.
 Non-song shots have no footage yet: they get PLACEHOLDER lengths (marked "placeholder": true), to be replaced by the
 real footage's length. The song's timing is the user's frozen mix and is never changed here.
 """
@@ -94,6 +97,8 @@ def main():
     ap.add_argument("--transcript", required=True)
     ap.add_argument("--out", required=True)
     ap.add_argument("--fps", type=int, default=24)
+    ap.add_argument("--with-interlude", action="store_true",
+                    help="the brief's original layout: hard cut at \"door\", Act 1 interlude S19-S23, then Verse 3")
     args = ap.parse_args()
     fps = args.fps
     rows = {r["id"]: r for r in shot_rows((REPO / "docs/brief.md").read_text())}
@@ -159,33 +164,46 @@ def main():
     song1_at = now   # master time where mix 0 s plays
     add_shot("S05", s05, PLACEHOLDER["S05"] + t["S06"], "cold open + fanfare", placeholder=True)
     order1 = ["S06", "S07", "S08", "S09", "S10", "S11", "S12", "S13", "S14", "S15", "S16", "S17", "S18", "S18a", "S18b"]
-    for k, sid in enumerate(order1):
+    order2 = ["S24", "S25", "S26", "S27", "S27a", "S27b", "S27c", "S27d", "S28", "S29", "S30", "S31", "S32",
+              "S33", "S34", "S35", "S36", "S37", "S38", "S39", "S40"]
+    if not args.with_interlude:   # the song straight through: no cut at "door", no interlude
+        order = order1 + order2
+        for k, sid in enumerate(order):
+            end = t[order[k + 1]] if k + 1 < len(order) else mix_end
+            add_shot(sid, song1_at + t[sid], end - t[sid], "song", mix_from=t[sid])
+        audio.append({"src": "audio/rough_2026-11-25.wav", "at": round(song1_at, 3), "from": 0.0, "to": round(mix_end, 3),
+                      "what": "the song, mix 0 s to the end"})
+        segments.append({"name": "the song (straight through)", "start": song1_at, "end": song1_at + mix_end})
+        cut1 = resume = mix_end
+        song2_at = song1_at
+        now = song1_at + mix_end
+    for k, sid in enumerate(order1 if args.with_interlude else []):
         end = t[order1[k + 1]] if k + 1 < len(order1) else cut1
         add_shot(sid, song1_at + t[sid], end - t[sid], "song part 1", mix_from=t[sid])
-    audio.append({"src": "audio/rough_2026-11-25.wav", "at": round(song1_at, 3), "from": 0.0, "to": round(cut1, 3),
-                  "what": "song part 1: mix 0 s to the end of \"door\""})
-    segments.append({"name": "song part 1 (mix 0 s to the end of \"door\")", "start": song1_at, "end": song1_at + cut1})
-    now = song1_at + cut1
+    if args.with_interlude:
+        audio.append({"src": "audio/rough_2026-11-25.wav", "at": round(song1_at, 3), "from": 0.0, "to": round(cut1, 3),
+                      "what": "song part 1: mix 0 s to the end of \"door\""})
+        segments.append({"name": "song part 1 (mix 0 s to the end of \"door\")", "start": song1_at, "end": song1_at + cut1})
+        now = song1_at + cut1
     seg = now
-    for sid in ["S19", "S20", "S21", "S22", "S23"]:
+    for sid in (["S19", "S20", "S21", "S22", "S23"] if args.with_interlude else []):
         add_shot(sid, now, PLACEHOLDER[sid], "Act 1 interlude", placeholder=True)
         if sid == "S23":
             audio.append({"src": "audio/970_intro_first_output.flac", "at": round(now, 3), "from": 0.0, "to": 20.0,
                           "what": "the 970's first-output intro, as generated (" + FIRST_INTERLUDE_AUDIO + ")"})
         now += PLACEHOLDER[sid]
-    segments.append({"name": "Act 1 interlude (placeholder lengths)", "start": seg, "end": now})
-    song2_at = now - resume   # master time where mix 0 s would be, for part 2
-    order2 = ["S24", "S25", "S26", "S27", "S27a", "S27b", "S27c", "S27d", "S28", "S29", "S30", "S31", "S32",
-              "S33", "S34", "S35", "S36", "S37", "S38", "S39", "S40"]
-    lead = t["S24"] - resume
-    add_shot("S24", now, lead + (t["S25"] - t["S24"]), "song part 2", mix_from=resume)
-    for k, sid in enumerate(order2[1:], 1):
-        end = t[order2[k + 1]] if k + 1 < len(order2) else mix_end
-        add_shot(sid, song2_at + t[sid], end - t[sid], "song part 2", mix_from=t[sid])
-    audio.append({"src": "audio/rough_2026-11-25.wav", "at": round(now, 3), "from": round(resume, 3),
-                  "to": round(mix_end, 3), "what": "song part 2: one bar before Verse 3 to the end of the mix"})
-    segments.append({"name": "song part 2 (one bar before Verse 3 to the end)", "start": now, "end": song2_at + mix_end})
-    now = song2_at + mix_end
+    if args.with_interlude:
+        segments.append({"name": "Act 1 interlude (placeholder lengths)", "start": seg, "end": now})
+        song2_at = now - resume   # master time where mix 0 s would be, for part 2
+        lead = t["S24"] - resume
+        add_shot("S24", now, lead + (t["S25"] - t["S24"]), "song part 2", mix_from=resume)
+        for k, sid in enumerate(order2[1:], 1):
+            end = t[order2[k + 1]] if k + 1 < len(order2) else mix_end
+            add_shot(sid, song2_at + t[sid], end - t[sid], "song part 2", mix_from=t[sid])
+        audio.append({"src": "audio/rough_2026-11-25.wav", "at": round(now, 3), "from": round(resume, 3),
+                      "to": round(mix_end, 3), "what": "song part 2: one bar before Verse 3 to the end of the mix"})
+        segments.append({"name": "song part 2 (one bar before Verse 3 to the end)", "start": now, "end": song2_at + mix_end})
+        now = song2_at + mix_end
     add_shot("END", now, PLACEHOLDER["END"], "end card", placeholder=True)
     segments.append({"name": "end card (placeholder length)", "start": now, "end": now + PLACEHOLDER["END"]})
     total = now + PLACEHOLDER["END"]
@@ -209,7 +227,8 @@ def main():
         grade[n] = "technicolor" if n in ("S28", "S29", "S30", "S31", "S32") else "bw"
     out = {"fps": fps, "width": 1920, "height": 1080, "duration_s": round(total, 3),
            "duration_frames": round(total * fps), "mix": args.mix, "mix_end_s": round(mix_end, 3),
-           "cut_after_door_mix_s": round(cut1, 3), "resume_mix_s": round(resume, 3), "bar_s": round(BAR_S, 4),
+           "interlude": args.with_interlude, "cut_after_door_mix_s": round(cut1, 3) if args.with_interlude else None,
+           "resume_mix_s": round(resume, 3) if args.with_interlude else None, "bar_s": round(BAR_S, 4),
            "segments": [s | {"start": round(s["start"], 3), "end": round(s["end"], 3)} for s in segments],
            "shots": [s | {"grade": grade[s["id"]]} for s in shots], "audio": audio, "captions": captions,
            "placeholders_s": PLACEHOLDER,
@@ -217,8 +236,9 @@ def main():
                      "S38-S40 grade: the brief says Act 3 returns to black-and-white and doesn't say otherwise for the final chorus."]}
     Path(REPO / args.out).parent.mkdir(parents=True, exist_ok=True)
     (REPO / args.out).write_text(json.dumps(out, indent=1))
-    print(f"total {total:.1f} s ({total / 60:.2f} min); song {mix_end:.1f} s; cut after 'door' at mix {cut1:.2f} s; "
-          f"resume at mix {resume:.2f} s; {len(shots)} shots; {len(captions)} captions")
+    print(f"total {total:.1f} s ({total / 60:.2f} min); song {mix_end:.1f} s; "
+          + (f"cut after 'door' at mix {cut1:.2f} s; resume at mix {resume:.2f} s; " if args.with_interlude else "no interlude; ")
+          + f"{len(shots)} shots; {len(captions)} captions")
     for s in out["shots"]:
         print(f"  {s['id']:5} {s['start']:7.2f}-{s['end']:7.2f}  {s['end'] - s['start']:5.2f} s  {'PH ' if s['placeholder'] else '   '}"
               f"{s['source']:6} {s['segment']:20} {s['cue'][:44]}")
