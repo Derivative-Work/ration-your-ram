@@ -994,3 +994,19 @@ On the user's instruction to get it running at all (not an Act 1 decision). Brin
 - Verse 4A is bars 109–141: mix 126.712–165.060 s, 38.348 s. Both sides end on the same cadence (Dm, G, C), and the band hits on the C bar either way (Instrumental −16.1 dB in bar 108, −15.5 dB in bar 141). So a cut from bar 109's downbeat to bar 142's gives the Final Chorus the same lead-in it has now. Bar 108's pickup "The" (about 126.55–126.71 s on the Sung stem) would need muting. Song after the cut: 165.06 s; the animatic would be about 3:00 with the 15 s end card (now 3:38).
 - The tag's branch-A line, "and mended on another drawing a hundred seventy-four watts" (Whisper 190.2–193.74 s), sits between quiet runs in the Spoken stem at 190.26–190.32, 190.72–190.96 and 193.98–194.06 s. Line 1 ends "watts," on a continuing inflection, so whether the tag still reads well with line 2 out is for the user's ear.
 - Not changed: the mix, `timeline.json`, the brief. The take sings Verse 4A's words, not Verse 4B's, so branch B would need the song re-rendered.
+
+## 98. 2026-11-26 — Tag without Act 3: 4 voice-over takes with "Supplies have been limited since the fall of twenty twenty-five"
+
+- User (above), for a preview with Verse 4A cut. New section `tag_noact3` in `config/song.toml`; `vo_tag` now combines it (was `tag_a` through `runs/new/vo_tag/20261125-212907`). Text, 42 words: "This message was generated locally on one well-fed machine drawing [WATTS] watts. Results not typical. Prices as of [DATE]. Supplies limited. Supplies have been limited since [SINCE]. Please do not hoard. Unless you already have."
+  - The branch-A line ("and mended on another drawing [WATTS] watts") is out.
+  - The Nov 5 sentence is back, as the user quoted it.
+  - "Prices as of" moved before "Supplies limited", so the user's sequence runs straight into "Please do not hoard".
+- `[SINCE]` = "the fall of twenty twenty-five". The Register, 14 Nov 2025 (https://www.theregister.com/2025/11/14/samsung_price_jump/), describes a shortage under way, with Samsung's prices up 60 percent since September (Reuters). It doesn't date the start of the shortage, so the month is left out (`docs/sources.md`). **Needs the user's approval.**
+- `scripts/gen.py run new vo_tag --user-approved "<the user's words above>"` → `runs/new/vo_tag/20261126-155732`.
+  - Clone mode, in the voice of the chosen intro take (`new/vo_intro/20261125-200108/take-2_seed-1804750603.wav`, as the chosen tag was).
+  - Seeds 1557333630, 2070066190, 1948800634, 2086951200.
+  - Wall 46.54 s, generate 40.14 s.
+  - Over generate: GPU (new) 1.503 Wh, peak 150.63 W / 6,103 MiB; UPS 2.936 Wh, peak 288 W (40 samples, 0 failed); GTX 970 idle (14.7 W).
+- `scripts/intelligibility.py`: WER 0.20 on all four takes. That's digits only ("828", "25th", "2025"); every word was heard. Whisper puts a comma after "drawing" in takes 1 and 2.
+- Speech length, from its onset to its end: take 1 17.97 s, take 2 16.87 s, take 3 16.73 s, take 4 16.54 s. All end before the tag bed does: the old tag's speech onset to the bed's end is 18.23 s.
+- Unheard by Claude; on the review page (section vo_tag), now served at http://192.168.122.107:8770/.

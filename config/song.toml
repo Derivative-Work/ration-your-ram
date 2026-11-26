@@ -323,6 +323,20 @@ Results not typical. Supplies limited. Prices as of [DATE].
 Please do not hoard. Unless you already have."""
 
 [[sections]]
+# The tag without Act 3 (production log 98). User 2026-11-26, after the audition: "the released model is still the
+# winner. The differences are subtle enough that they would get lost in YouTube compression"; then, for a preview with
+# Verse 4A cut: "The end tag will need something to fill the silence: a previous version had "... Supplies limited.
+# Supplies have been limited since (whenever the shortages started). Please do not hoard..." -- generate this."
+# The branch-A line ("and mended on another...") is out; the Nov 5 sentence is back with its date sourced ([SINCE]);
+# "Prices as of" moved before "Supplies limited" so the user's sequence runs into "Please do not hoard".
+id = "tag_noact3"
+tag = "[Tag — announcer, fast patter]"
+boxes = ["new"]
+lyrics = """This message was generated locally on one well-fed machine drawing [WATTS] watts.
+Results not typical. Prices as of [DATE]. Supplies limited. Supplies have been limited since [SINCE].
+Please do not hoard. Unless you already have."""
+
+[[sections]]
 # The whole song on YuE2, intro included (production log 51). User 2026-11-25: "I think I want to regenerate the
 # whole song using this model - the ACE step version is a viewer retention risk"; then "YuE2 does the intro too",
 # "Verse 4A for now", and for the tag's numbers "Use the previous generations' numbers, which you already have".
@@ -348,7 +362,7 @@ bed_seconds = 10.7
 # of 203.4 s). Cloned from a vo_intro take, so intro and tag share one voice.
 id = "vo_tag"
 tag = "[Tag — announcer, fast patter] voice-over"
-combines = ["tag_a"]
+combines = ["tag_noact3"]   # was ["tag_a"] through runs/new/vo_tag/20261125-212907 (production log 98)
 boxes = ["new"]
 tts_mode = "clone"           # default (page requests): the chosen vo_intro take's voice
 tts_modes = ["clone", "design"]   # design: VoiceDesign with the voice's description plus `delivery`
@@ -367,3 +381,7 @@ WATTS = [
   { value = "a hundred seventy-four", source = "173.81 W: GTX 970 GPU peak during the restoration model's runs on the 970, runs_aux/postfilter-970/20261105-050529 (run.json energy.gpu_old.peak_power_w; nvidia-smi, kepler has no UPS)" },
 ]
 DATE = { value = "November twenty-fifth", source = "brief, Act 2 bridge price card (S31): 'As of Nov 25' (receipt lines against today's lowest prices; recapture on the price-card date)" }
+# Production log 98. The Register, 14 Nov 2025 ("Memory boom-bust cycle booms again as Samsung reportedly jacks memory
+# prices 60%"): "Amid a shortage broadly attributed to a surge in demand for AI infrastructure, Reuters reports that
+# memory giant Samsung has hiked prices 60 percent since September". Fall 2025 covers both; needs the user's approval.
+SINCE = { value = "the fall of twenty twenty-five", source = "https://www.theregister.com/2025/11/14/samsung_price_jump/ (14 Nov 2025): a shortage under way, Samsung's prices up 60 percent since September (Reuters); docs/sources.md" }

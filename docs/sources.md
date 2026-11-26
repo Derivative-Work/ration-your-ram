@@ -69,6 +69,14 @@ entry with where it came from. Entries marked **needs link** have no URL in the 
   `video/src/scenes/Sheet.jsx`; the cover's "price" is that file's size (3,530 bytes); the publisher is invented.
 - **S40, the tag** (828 W, 174 W): as in "Tag numbers" above, read from the same `run.json` files; each box's build
   price today: `config/prices.json` `builds`, **for the user to fill** (shown as "PRICE TO COME").
+- **The tag without Act 3, "Supplies have been limited since the fall of twenty twenty-five"** (`config/song.toml`
+  `SINCE`, voice-over run `runs/new/vo_tag/20261126-155732`, production log 98): The Register, 14 Nov 2025, "Memory
+  boom-bust cycle booms again as Samsung reportedly jacks memory prices 60%",
+  https://www.theregister.com/2025/11/14/samsung_price_jump/ : "Amid a shortage broadly attributed to a surge in demand
+  for AI infrastructure, Reuters reports that memory giant Samsung has hiked prices 60 percent since September". So a
+  shortage was under way by mid-November 2025, with prices climbing since September; "the fall of 2025" covers both.
+  It doesn't date the start of the shortage itself. **Needs the user's approval.** If Act 3 goes, the tag's 174 W
+  line goes with it.
 
 - **S10, the 970's terminal** ("no new output for 1:27"): the run's own `terminal.cast` (`runs/old/intro/20261105-105703`), typeset by `scripts/cast_json.py` → `video/src/data/cast_s10.json`; the silence is the longest gap between its timestamps (74.08 s → 161.07 s, during the DiT diffusion). The recording has no progress bar.
 - **S24, the batch terminal**: `runs/new/song/20261125-144622-render/terminal.cast` (the run S05 shows), `video/src/data/cast_take.json`.
