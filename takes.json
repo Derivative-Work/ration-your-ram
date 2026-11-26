@@ -143,6 +143,17 @@
       "notes": {},
       "more_takes": null,
       "repaints": []
+    },
+    "vo_tag": {
+      "chosen": null,
+      "rejected": [
+        "new/vo_tag/20261125-211950/take-2_seed-859399898.wav"
+      ],
+      "notes": {
+        "new/vo_tag/20261125-211950/take-2_seed-859399898.wav": "intonation off at the very end"
+      },
+      "more_takes": null,
+      "repaints": []
     }
   },
   "history": [
@@ -724,7 +735,58 @@
       "action": "choose",
       "section": "vo_intro",
       "take": "new/vo_intro/20261125-200108/take-2_seed-1804750603.wav"
+    },
+    {
+      "at": "2026-11-25T21:24:42-05:00",
+      "action": "choose",
+      "section": "vo_tag",
+      "take": "new/vo_tag/20261125-211851/take-2_seed-1741744207.wav"
+    },
+    {
+      "at": "2026-11-25T21:25:31-05:00",
+      "action": "unchoose",
+      "section": "vo_tag",
+      "take": "new/vo_tag/20261125-211851/take-2_seed-1741744207.wav"
+    },
+    {
+      "at": "2026-11-25T21:27:11-05:00",
+      "action": "note",
+      "section": "vo_tag",
+      "take": "new/vo_tag/20261125-211950/take-2_seed-859399898.wav",
+      "note": "the intonation is weird at the very end"
+    },
+    {
+      "at": "2026-11-25T21:27:12-05:00",
+      "action": "reject",
+      "section": "vo_tag",
+      "take": "new/vo_tag/20261125-211950/take-2_seed-859399898.wav"
+    },
+    {
+      "at": "2026-11-25T21:27:29-05:00",
+      "action": "unreject",
+      "section": "vo_tag",
+      "take": "new/vo_tag/20261125-211950/take-2_seed-859399898.wav"
+    },
+    {
+      "at": "2026-11-25T21:27:35-05:00",
+      "action": "note",
+      "section": "vo_tag",
+      "take": "new/vo_tag/20261125-211950/take-2_seed-859399898.wav",
+      "note": ""
+    },
+    {
+      "at": "2026-11-25T21:28:05-05:00",
+      "action": "note",
+      "section": "vo_tag",
+      "take": "new/vo_tag/20261125-211950/take-2_seed-859399898.wav",
+      "note": "intonation off at the very end"
+    },
+    {
+      "at": "2026-11-25T21:28:07-05:00",
+      "action": "reject",
+      "section": "vo_tag",
+      "take": "new/vo_tag/20261125-211950/take-2_seed-859399898.wav"
     }
   ],
-  "updated_at": "2026-11-25T21:13:00-05:00"
+  "updated_at": "2026-11-25T21:28:07-05:00"
 }

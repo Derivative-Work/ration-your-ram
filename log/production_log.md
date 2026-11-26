@@ -521,3 +521,12 @@ On the user's instruction to get it running at all (not an Act 1 decision). Brin
   - take 3 (voice of intro take 3): speech 14.43 s against the 20.5 s bed (fits), 2.84 words/s, 2 pauses of 0.25 s or more; Whisper WER 0.22 (digits for the numbers; every word heard).
   - take 4 (voice of intro take 4): speech 15.4 s against the 20.5 s bed (fits), 2.66 words/s, 5 pauses of 0.25 s or more; Whisper WER 0.22 (digits for the numbers; every word heard).
 - Design mode reads at 1.95–2.28 words/s with 6–8 pauses; clone mode, from the 3 s intro clips, at 2.63–2.84 words/s with 1–5. Whisper wrote design take 1's "Results not typical" as "Results? Not typical." The user had chosen vo_intro take 2 (radio-baritone) on the page at 21:13; design take 2 uses the same description but is not cloned from it, so the voices may differ. Unheard by Claude; on the review page (section vo_tag).
+
+## 62. 2026-11-25 — Four more tag takes like the rejected near-miss (clone of intro take 2)
+
+- User rejected `new/vo_tag/20261125-211950/take-2_seed-859399898.wav` ("intonation off at the very end") and asked: "Make more takes like this one". `scripts/gen.py run new vo_tag --user-approved Make more takes like this one` → `runs/new/vo_tag/20261125-212907`: clone mode, reference the chosen intro take (`new/vo_intro/20261125-200108/take-2_seed-1804750603.wav`, radio-baritone), the cut 41-word text. Seeds 1745148001, 1786826669, 497950289, 1805541714. Wall 46.55 s, generate 41.09 s; GPU (new) peak 149.12 W / 6,251.0 MiB, 1.515 Wh; UPS peak 279.0 W, 3.0 Wh (41 samples, 0 failed).
+  - take 1: 17.36 s (bed 20.5 s); Whisper WER 0.22 (digits only); last phrase "Unless you already have" falls 4.5 semitones (pYIN, start third to end, range 9.0 st).
+  - take 2: 16.24 s (bed 20.5 s); Whisper WER 0.22 (digits only); last phrase "Unless you already have" falls 9.9 semitones (pYIN, start third to end, range 11.8 st).
+  - take 3: 17.52 s (bed 20.5 s); Whisper WER 0.22 (digits only); last phrase "Unless you already have" falls 9.6 semitones (pYIN, start third to end, range 10.8 st).
+  - take 4: 17.52 s (bed 20.5 s); Whisper WER 0.22 (digits only); last phrase "Unless you already have" falls 14.1 semitones (pYIN, start third to end, range 14.6 st).
+- The rejected take is 15.76 s with a 5.0-semitone fall over the same phrase; every ending falls, so the measure doesn't show what the user heard. Take 4's 14.1 may be vocal fry or a pitch-tracking octave error. Unheard by Claude; on the review page (section vo_tag).
