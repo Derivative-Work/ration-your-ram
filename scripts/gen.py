@@ -49,7 +49,8 @@ REMOTE_RUNS = "~/ration-your-ram-runs"  # old-box outputs land here (outside its
 ACESTEP = "~/Code/ACE-Step-1.5"
 # Generators on the new box: where each is installed and which worker drives it. The old box is ACE-Step only.
 GENERATORS = {"acestep": {"label": "ACE-Step 1.5", "code": ACESTEP, "worker": "scripts/worker.py"},
-              "yue2": {"label": "YuE2-3B", "code": "~/Code/YuE", "worker": "scripts/worker_yue2.py"}}
+              "yue2": {"label": "YuE2-3B", "code": "~/Code/YuE", "worker": "scripts/worker_yue2.py"},
+              "qwen3tts": {"label": "Qwen3-TTS 1.7B", "code": "~/Code/Qwen3-TTS", "worker": "scripts/worker_tts.py"}}
 NVSMI = ["nvidia-smi", "--query-gpu=timestamp,utilization.gpu,memory.used,power.draw", "--format=csv", "-l", "1"]
 LEAD_S = 3.0  # logging before the worker starts and after it ends
 
@@ -332,8 +333,13 @@ def do_run(args, box, section_id, seeds, kind, guard, extra_worker=(), fulfills=
     Cast.out("$ " + shlex.join(["scripts/gen.py", *sys.argv[1:]]) + "\r\n")
 
     cfg = load_config(cfg_path)
-    model = (cfg["models"][box] if generator == "acestep" else
-             f"{cfg['generators'][generator]['model']} @ {cfg['generators'][generator]['model_revision'][:7]}")
+    gcfg = cfg.get("generators", {}).get(generator, {})
+    if generator == "acestep":
+        model = cfg["models"][box]
+    elif "model" in gcfg:
+        model = f"{gcfg['model']} @ {gcfg['model_revision'][:7]}"
+    else:   # Qwen3-TTS: a design model and a clone model
+        model = f"{gcfg['design_model']} @ {gcfg['design_revision'][:7]} / {gcfg['clone_model']} @ {gcfg['clone_revision'][:7]}"
     say("=" * 78)
     say(f"RATION YOUR RAM   {box.upper()} BOX ({'GTX 970, ' + OLD_HOST if box == 'old' else 'RTX 5090, this machine'})")
     say(f"section   {section_id}    {kind}    {'scores' if kind == 'scores' else 'takes'} {len(seeds)}    seeds {seeds}")
@@ -480,7 +486,10 @@ def cmd_run(args):
             guard = "first batch" if not prior else f"user approved: {args.user_approved}"
     if off_box:
         guard = f"off-box check, user approved: {args.user_approved}"
-    generator = args.generator or "acestep"
+    sec_cfg = next(s for s in cfg["sections"] if s["id"] == args.section)
+    generator = args.generator or ("qwen3tts" if sec_cfg.get("tts_mode") else "acestep")
+    if bool(sec_cfg.get("tts_mode")) != (generator == "qwen3tts"):
+        raise SystemExit(f"{args.section!r}: voice-over sections are for Qwen3-TTS only, and Qwen3-TTS is for them only")
     if args.box == "old" and generator != "acestep":
         raise SystemExit("the old box runs ACE-Step only")
     if args.box == "new" and not args.dry_run and not generator_installed(generator):
@@ -510,6 +519,27 @@ def cmd_run(args):
         extra += ["--reference-audio", str((Path(args.runs_dir) / reference).resolve())]
     seeds = ([int(x) for x in args.seeds.split(",")] if args.seeds
              else [secrets.randbelow(2**31 - 1) + 1 for _ in range(n)])
+    if generator == "qwen3tts" and sec_cfg["tts_mode"] == "clone":
+        # The tag speaks in the voice of a vo_intro take: each take of --from-run in turn (take n -> take n), or the
+        # take chosen in takes.json for the section named by voice_of.
+        if args.from_run:
+            src = Path(args.runs_dir) / args.from_run
+            refs = [f"{args.from_run}/{x['file']}" for x in json.loads((src / "run.json").read_text()).get("takes", [])]
+            if not refs:
+                raise SystemExit(f"{args.from_run} has no takes")
+            n = len(refs)
+            reference = args.from_run
+        else:
+            chosen = load_takes(args.runs_dir).get("sections", {}).get(sec_cfg["voice_of"], {}).get("chosen")
+            if not chosen:
+                raise SystemExit(f"{args.section!r} clones the chosen {sec_cfg['voice_of']!r} take; none chosen yet "
+                                 "(or pass --from-run <run id> to pair each take with one of that run's)")
+            refs = [chosen] * n
+            reference = chosen
+        for ref in refs:
+            rres = json.loads((Path(args.runs_dir) / ref).parent.joinpath("result.json").read_text())
+            extra += ["--ref-audio", str((Path(args.runs_dir) / ref).resolve()), "--ref-text", rres["text"],
+                      "--ref-take", ref]
     if args.seeds:
         guard += "; fixed seeds"
     kind = "batch"
@@ -635,6 +665,7 @@ def main():
     r.add_argument("--param", action="append", default=[], metavar="KEY=VALUE",
                    help="set one ACE-Step generation setting for this run, e.g. lm_temperature=0.6 (needs --user-approved)")
     r.add_argument("--seeds", help="comma-separated seeds instead of random ones, for comparisons (needs --user-approved)")
+    r.add_argument("--from-run", help="Qwen3-TTS clone sections: pair each take with one take of this run (run id)")
     r.add_argument("--generator", choices=sorted(GENERATORS),
                    help="new box: acestep or yue2 (default acestep; with --more, the request's own choice)")
     r.add_argument("--dry-run", action="store_true")

@@ -74,3 +74,9 @@ new-box ACE-Step runs are refused until it is reinstalled; kepler's copy is unto
 
 - `python-audio-separator` 0.48.0 (MIT) in `~/Code/audio-separator/.venv` (Python 3.12, torch 2.10.0+cu128, `audio-separator[gpu]`, plus `audioread`, which 0.48.0 needs but doesn't install). Models in `~/Code/audio-separator/models` (`--model_file_dir`), downloaded by the tool on first use.
 - Used: `vocals_mel_band_roformer.ckpt` (MelBand RoFormer, vocals, by Kimberley Jensen, via UVR's model repository; sha256 `87201f4d…`; license not stated in what was downloaded). Run through `scripts/logged.py`; stems into `audio/stems/…` (MANIFEST), never into run folders.
+
+## New box: Qwen3-TTS for the voice-overs (from 2026-11-25)
+
+- https://github.com/QwenLM/Qwen3-TTS at `022e286` (qwen-tts 0.1.1, Apache 2.0) in `~/Code/Qwen3-TTS`, Python 3.12 venv, torch 2.10.0+cu128 and torchaudio 2.10.0+cu128, then `uv pip install .`. No FlashAttention (PyTorch SDPA instead).
+- Models (Apache 2.0, Hugging Face cache, loaded offline at pinned revisions; each bundles its speech tokenizer): `Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign` @ `5ecdb673` (4.5 GB) and `Qwen/Qwen3-TTS-12Hz-1.7B-Base` @ `fd4b2543` (4.5 GB). `[generators.qwen3tts]` in `config/song.toml`.
+- Worker `scripts/worker_tts.py`, via `gen.py run new vo_intro|vo_tag` (sections `vo_intro`, `vo_tag`).

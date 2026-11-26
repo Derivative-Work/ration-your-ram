@@ -100,6 +100,36 @@ vae_revision = "152733a19ad43aa67e367f9b5503ef8075bb5126"
 cot = "full"
 style = "English, {caption}, {bpm} BPM, {keyscale}, {timesignature}/4 time"
 
+# Qwen3-TTS (Alibaba, Apache 2.0) for the announcer's voice-overs, new box only (production log 58). User 2026-11-25:
+# "remove the spoken parts so I can try voice-only models (or record my own voice as a fallback)", then "Yes, try it"
+# to Claude's suggestion of Qwen3-TTS VoiceDesign. Installed in ~/Code/Qwen3-TTS (docs/setup.md).
+# voices: written descriptions for VoiceDesign, proposed by Claude (no real person's voice, brief: no real people).
+# A design batch (vo_intro) gives take n the n-th description; vo_tag clones the voice of a vo_intro take.
+[generators.qwen3tts]
+label = "Qwen3-TTS 1.7B"
+code = "~/Code/Qwen3-TTS"
+language = "English"
+design_model = "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign"
+design_revision = "5ecdb67327fd37bb2e042aab12ff7391903235d3"
+clone_model = "Qwen/Qwen3-TTS-12Hz-1.7B-Base"
+clone_revision = "fd4b254389122332181a7c3db7f27e918eec64e3"
+
+[[generators.qwen3tts.voices]]
+id = "newsreel"
+instruct = "Adult American man, about 40, the voice of a 1940s newsreel announcer: brisk, authoritative and upbeat, crisp Mid-Atlantic diction, bright forward tone, fast confident pace, punchy emphasis on key words."
+
+[[generators.qwen3tts.voices]]
+id = "radio-baritone"
+instruct = "Adult American man, about 50, the deep warm baritone of a 1940s radio announcer: rich and resonant, polished Mid-Atlantic accent, energetic but smooth, reassuring and grand."
+
+[[generators.qwen3tts.voices]]
+id = "pitchman"
+instruct = "Adult American man, about 35, a fast-talking 1940s radio pitchman: rapid-fire, cheerful and slightly nasal, clipped consonants, theatrical enthusiasm, every word distinct even at speed."
+
+[[generators.qwen3tts.voices]]
+id = "narrator-woman"
+instruct = "Adult American woman, about 35, a 1940s newsreel narrator: clear, bright and authoritative, crisp Mid-Atlantic diction, brisk confident pace, cheerful public-service tone."
+
 [takes]
 old = 1   # first output only
 new = 4   # seeds per batch
@@ -295,6 +325,27 @@ id = "song"
 tag = "[Intro] … [Tag] (Verse 4A, branch-A tag)"
 combines = ["intro", "verse1", "chorus", "verse2", "verse3", "verse3b", "bridge", "verse4a", "final_chorus", "tag_a"]
 boxes = ["new"]
+
+[[sections]]
+# The intro's words as a voice-over on YuE2's fanfare (production log 58). Bed: take 4 of the version A render
+# (runs/new/song/20261125-144622-render) sings from 10.7 s (Whisper; vocal stem above -40 dBFS at 11.3 s).
+id = "vo_intro"
+tag = "[Intro — announcer] voice-over"
+combines = ["intro"]
+boxes = ["new"]
+tts_mode = "design"
+bed_seconds = 10.7
+
+[[sections]]
+# The branch-A tag as a voice-over on YuE2's tag bed: 20.5 s in that take (vocal stem last above -40 dBFS at 182.8 s
+# of 203.4 s). Cloned from a vo_intro take, so intro and tag share one voice.
+id = "vo_tag"
+tag = "[Tag — announcer, fast patter] voice-over"
+combines = ["tag_a"]
+boxes = ["new"]
+tts_mode = "clone"
+voice_of = "vo_intro"
+bed_seconds = 20.5
 
 # Values for the placeholders, each copied from a log or the sources file (with where it came from).
 # Two [WATTS] in the tag are different numbers, so they are filled in order of appearance.

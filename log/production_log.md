@@ -482,3 +482,9 @@ On the user's instruction to get it running at all (not an Act 1 decision). Brin
 - Checks (RMS, dBFS): take −16.7, vocals −21.4, other −19.9; take − (vocals + other) = −37.4, so the two stems sum back to within about 21 dB of the take, not exactly. Vocal stem over the intro fanfare (0–10 s) −77.1 (loudest second −72.6); over the tag bed (183–199 s) −67 to −94 per second; digital silence from 200 s; −21.1 over the sung span. Drops between sections at 48, 78 and 145 s.
 - Correction to entry 56: take 4's singing ends at about 182 s, not 200.2 s; the last "word" was Whisper's filler ("Thanks for watching!" from 191.9 s). Its tag bed is about 20 s.
 - Whether the vocal stem is one voice (no harmony) is not measured here; for the user's ear. Model weights' license still to check (`docs/sources.md`).
+
+## 58. 2026-11-25 — Qwen3-TTS set up for the announcer's voice-overs
+
+- User: "Yes, try it". Installed Qwen3-TTS (`docs/setup.md`): VoiceDesign 1.7B @ `5ecdb673` and Base 1.7B @ `fd4b2543`, Apache 2.0.
+- `config/song.toml`: `[generators.qwen3tts]` with four voice descriptions written by Claude (newsreel, radio-baritone, pitchman, narrator-woman; no real person); sections `vo_intro` (the intro's words, VoiceDesign, bed 10.7 s) and `vo_tag` (the branch-A tag's 59 words, cloned from a vo_intro take, bed 20.5 s). Beds measured on take 4 of the version A render (`runs/new/song/20261125-144622-render`): Whisper's first word at 10.7 s (the vocal stem passes −40 dBFS at 11.3 s); the vocal stem last above −40 dBFS at 182.8 s of 203.4 s.
+- `scripts/worker_tts.py` (design or clone mode; seed set with torch.manual_seed per take; WAV 24-bit). `scripts/gen.py`: generator `qwen3tts`, for voice-over sections only (and they for it only); a clone batch pairs each take with one take of `--from-run`, or uses the chosen `vo_intro` take.
