@@ -1,10 +1,15 @@
 import {Composition} from 'remotion';
 import {Animatic} from './Animatic.jsx';
 import timeline from './data/timeline.json';
+import {PROPS} from './props/Props.jsx';
 
 // The animatic: every shot of the brief as a card at its timing-map position, with the real audio and captions.
 // Real footage and the G scenes replace the cards as they arrive (production log 64).
+// The printable props (src/props/Props.jsx) are one-frame stills at 300 dpi.
 export const Root = () => (
-  <Composition id="Animatic" component={Animatic} durationInFrames={timeline.duration_frames}
-    fps={timeline.fps} width={timeline.width} height={timeline.height} defaultProps={{timeline}} />
+  <>
+    <Composition id="Animatic" component={Animatic} durationInFrames={timeline.duration_frames}
+      fps={timeline.fps} width={timeline.width} height={timeline.height} defaultProps={{timeline}} />
+    {PROPS.map((p) => <Composition key={p.id} id={p.id} component={p.component} durationInFrames={1} fps={24} width={p.width} height={p.height} />)}
+  </>
 );

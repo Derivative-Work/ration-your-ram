@@ -791,3 +791,18 @@ On the user's instruction to get it running at all (not an Act 1 decision). Brin
 - Also: `CabinetMonitor` moved to `video/src/Monitor.jsx` (it can now show a captured page), with `castAt`, which honours carriage returns.
 - `docs/sources.md`: S10, S24, S27a, END and the ration-book stamps.
 - Rendered `video/out/animatic_v11_540p.mp4` (218.43 s, 45 MB; v10 was 5.6 MB, so the grain costs bitrate). CPU only (Remotion's Chrome); the GPU was training M8y2 throughout.
+
+## 86. 2026-11-26 — Props for the camera shots
+
+- User: "also make the props" (the printables Claude offered for S01/S02, S11/S14 and S18).
+- New `video/src/props/Props.jsx`, registered in `video/src/Root.jsx` as one-frame compositions (`PropPosterTabs`, `PropPosterFront`, `PropPosterRation`, `PropBookOutside`, `PropBookInside`, `PropScrapLabel`), rendered with `remotion still` at 300 dpi to `deliverables/props_2026-11-26/` (PNGs and `props_print_letter_300dpi.pdf`, six pages; out of git, in `MANIFEST.sha256`; README with what each is for and how to print and fold).
+- **Posters** (US Letter portrait):
+  - "LOOSE TABS SINK SHIPS", the brief's S02 caption: a browser tab going down like a ship.
+  - "YOUR MEMORY IS NEEDED AT THE FRONT", Verse 1: a memory stick before red rays.
+  - "RATION YOUR RAM / A Public Service Message", S03's title: a perforated stamp.
+- **Ration book** (US Letter landscape, folded):
+  - The outside: the back with the chorus line, and the front cover "MEMORY RATION BOOK · HOME BUILDERS' ISSUE".
+  - The inside: rules from the song, and the stamps.
+  - The stamps add up to the GTX 970's memory from `facts.json` (`docs/setup.md`): seven 512 MB stamps for the 3.5 GB at full speed, and one black 512 MB stamp, "slow as tar", for the last half-gig.
+- **Scrap-bin label** (US Letter landscape): "SCRAP DRIVE · FOR THE DATA CENTERS", S18.
+- The issuer, "Home Builders' Memory Board", is invented. No real agency, seal or masthead appears, and no slogan is credited to anyone. Previewed at quarter size and fixed twice: "SINK SHIPS" was cream on cream, and the title poster's stamp overlapped its headline.
