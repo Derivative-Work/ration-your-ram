@@ -105,6 +105,7 @@ style = "English, {caption}, {bpm} BPM, {keyscale}, {timesignature}/4 time"
 # to Claude's suggestion of Qwen3-TTS VoiceDesign. Installed in ~/Code/Qwen3-TTS (docs/setup.md).
 # voices: written descriptions for VoiceDesign, proposed by Claude (no real person's voice, brief: no real people).
 # A design batch (vo_intro) gives take n the n-th description; vo_tag clones the voice of a vo_intro take.
+# timbre: the description without its pace words, used with a section's `delivery` (vo_tag design mode, log 60).
 [generators.qwen3tts]
 label = "Qwen3-TTS 1.7B"
 code = "~/Code/Qwen3-TTS"
@@ -117,18 +118,22 @@ clone_revision = "fd4b254389122332181a7c3db7f27e918eec64e3"
 [[generators.qwen3tts.voices]]
 id = "newsreel"
 instruct = "Adult American man, about 40, the voice of a 1940s newsreel announcer: brisk, authoritative and upbeat, crisp Mid-Atlantic diction, bright forward tone, fast confident pace, punchy emphasis on key words."
+timbre = "Adult American man, about 40, the voice of a 1940s newsreel announcer: authoritative and upbeat, crisp Mid-Atlantic diction, bright forward tone, emphasis on key words."
 
 [[generators.qwen3tts.voices]]
 id = "radio-baritone"
 instruct = "Adult American man, about 50, the deep warm baritone of a 1940s radio announcer: rich and resonant, polished Mid-Atlantic accent, energetic but smooth, reassuring and grand."
+timbre = "Adult American man, about 50, the deep warm baritone of a 1940s radio announcer: rich and resonant, polished Mid-Atlantic accent, smooth, reassuring and grand."
 
 [[generators.qwen3tts.voices]]
 id = "pitchman"
 instruct = "Adult American man, about 35, a fast-talking 1940s radio pitchman: rapid-fire, cheerful and slightly nasal, clipped consonants, theatrical enthusiasm, every word distinct even at speed."
+timbre = "Adult American man, about 35, a 1940s radio pitchman: cheerful and slightly nasal, clipped consonants, theatrical enthusiasm, every word distinct."
 
 [[generators.qwen3tts.voices]]
 id = "narrator-woman"
 instruct = "Adult American woman, about 35, a 1940s newsreel narrator: clear, bright and authoritative, crisp Mid-Atlantic diction, brisk confident pace, cheerful public-service tone."
+timbre = "Adult American woman, about 35, a 1940s newsreel narrator: clear, bright and authoritative, crisp Mid-Atlantic diction, cheerful public-service tone."
 
 [takes]
 old = 1   # first output only
@@ -296,12 +301,15 @@ So ration your RAM, darling, ration your RAM."""
 
 [[sections]]
 # Brief, Nov 25: the tag carries the Act 2a numbers; one version per Act 3 branch (was id "tag", no runs).
+# Cut 2026-11-25 (production log 60), user: "The tag isn't working as-is. It's too fast and the intonation is
+# unnatural. Let's cut the takes and the \"just a little slower...\" to get it to fit", then "The whole first line":
+# removed "Seventy-three takes rejected. Fifty-six watt-hours spent. Then the sheet music came." and ", just a little
+# slower than the song". The first line is shared by both branches, so tag_b loses it too.
 id = "tag_a"
 tag = "[Tag — announcer, fast patter]"
 boxes = ["new"]
-lyrics = """Seventy-three takes rejected. Fifty-six watt-hours spent. Then the sheet music came.
-This message was generated locally on one well-fed machine drawing [WATTS] watts,
-and mended on another drawing [WATTS] watts, just a little slower than the song.
+lyrics = """This message was generated locally on one well-fed machine drawing [WATTS] watts,
+and mended on another drawing [WATTS] watts.
 Results not typical. Supplies limited. Prices as of [DATE].
 Please do not hoard. Unless you already have."""
 
@@ -309,8 +317,7 @@ Please do not hoard. Unless you already have."""
 id = "tag_b"
 tag = "[Tag — announcer, fast patter]"
 boxes = ["new"]
-lyrics = """Seventy-three takes rejected. Fifty-six watt-hours spent. Then the sheet music came.
-This message was generated locally on one well-fed machine drawing [WATTS] watts,
+lyrics = """This message was generated locally on one well-fed machine drawing [WATTS] watts,
 and read back on another drawing [WATTS] watts.
 Results not typical. Supplies limited. Prices as of [DATE].
 Please do not hoard. Unless you already have."""
@@ -343,9 +350,12 @@ id = "vo_tag"
 tag = "[Tag — announcer, fast patter] voice-over"
 combines = ["tag_a"]
 boxes = ["new"]
-tts_mode = "clone"
+tts_mode = "clone"           # default (page requests): the chosen vo_intro take's voice
+tts_modes = ["clone", "design"]   # design: VoiceDesign with the voice's description plus `delivery`
 voice_of = "vo_intro"
 bed_seconds = 20.5
+# Added to each voice description in design mode (production log 60; user: "too fast and the intonation is unnatural").
+delivery = "Unhurried, natural delivery with relaxed pauses between sentences; warm, conversational intonation, never sing-song or rushed."
 
 # Values for the placeholders, each copied from a log or the sources file (with where it came from).
 # Two [WATTS] in the tag are different numbers, so they are filled in order of appearance.

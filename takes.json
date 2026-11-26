@@ -136,6 +136,13 @@
       },
       "edits": [],
       "renders": []
+    },
+    "vo_intro": {
+      "chosen": "new/vo_intro/20261125-200108/take-2_seed-1804750603.wav",
+      "rejected": [],
+      "notes": {},
+      "more_takes": null,
+      "repaints": []
     }
   },
   "history": [
@@ -711,7 +718,13 @@
       "action": "choose",
       "section": "song",
       "take": "new/song/20261125-144622-render/take-4_seed-1073551200.flac"
+    },
+    {
+      "at": "2026-11-25T21:13:00-05:00",
+      "action": "choose",
+      "section": "vo_intro",
+      "take": "new/vo_intro/20261125-200108/take-2_seed-1804750603.wav"
     }
   ],
-  "updated_at": "2026-11-25T19:48:06-05:00"
+  "updated_at": "2026-11-25T21:13:00-05:00"
 }

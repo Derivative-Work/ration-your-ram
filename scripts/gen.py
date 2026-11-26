@@ -519,7 +519,15 @@ def cmd_run(args):
         extra += ["--reference-audio", str((Path(args.runs_dir) / reference).resolve())]
     seeds = ([int(x) for x in args.seeds.split(",")] if args.seeds
              else [secrets.randbelow(2**31 - 1) + 1 for _ in range(n)])
-    if generator == "qwen3tts" and sec_cfg["tts_mode"] == "clone":
+    tts_mode = getattr(args, "tts_mode", None) or sec_cfg.get("tts_mode")
+    if generator == "qwen3tts" and args.tts_mode:
+        if args.tts_mode not in sec_cfg.get("tts_modes", [sec_cfg["tts_mode"]]):
+            raise SystemExit(f"{args.section!r} allows tts modes {sec_cfg.get('tts_modes', [sec_cfg['tts_mode']])}")
+        if not args.user_approved and args.tts_mode != sec_cfg["tts_mode"]:
+            raise SystemExit("--tts-mode other than the section's default needs --user-approved")
+        extra += ["--mode", args.tts_mode]
+        guard += f"; tts mode {args.tts_mode}"
+    if generator == "qwen3tts" and tts_mode == "clone":
         # The tag speaks in the voice of a vo_intro take: each take of --from-run in turn (take n -> take n), or the
         # take chosen in takes.json for the section named by voice_of.
         if args.from_run:
@@ -666,6 +674,7 @@ def main():
                    help="set one ACE-Step generation setting for this run, e.g. lm_temperature=0.6 (needs --user-approved)")
     r.add_argument("--seeds", help="comma-separated seeds instead of random ones, for comparisons (needs --user-approved)")
     r.add_argument("--from-run", help="Qwen3-TTS clone sections: pair each take with one take of this run (run id)")
+    r.add_argument("--tts-mode", choices=["design", "clone"], help="Qwen3-TTS: override the section's tts_mode (needs --user-approved)")
     r.add_argument("--generator", choices=sorted(GENERATORS),
                    help="new box: acestep or yue2 (default acestep; with --more, the request's own choice)")
     r.add_argument("--dry-run", action="store_true")

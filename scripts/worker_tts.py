@@ -48,6 +48,7 @@ def main():
     ap.add_argument("--ref-audio", action="append", default=[], help="clone mode: one reference clip per take")
     ap.add_argument("--ref-text", action="append", default=[], help="clone mode: the words of each reference clip")
     ap.add_argument("--ref-take", action="append", default=[], help="clone mode: each reference's take id (recorded)")
+    ap.add_argument("--mode", choices=["design", "clone"], help="override the section's tts_mode (one of its tts_modes)")
     args = ap.parse_args()
 
     os.makedirs(args.out, exist_ok=True)
@@ -65,7 +66,9 @@ def main():
             cfg = tomllib.load(f)
         gen = cfg["generators"]["qwen3tts"]
         section = next(s for s in cfg["sections"] if s["id"] == args.section)
-        mode = section["tts_mode"]
+        mode = args.mode or section["tts_mode"]
+        if mode not in section.get("tts_modes", [section["tts_mode"]]):
+            raise ValueError(f"{args.section!r} does not allow tts mode {mode!r}")
         seeds = [int(s) for s in args.seeds.split(",")]
         text = spoken_text(cfg, section)
         voices = gen["voices"]
@@ -74,7 +77,8 @@ def main():
             item = {"n": n, "seed": seed, "text": text}
             if mode == "design":
                 v = voices[(n - 1) % len(voices)]
-                item.update(voice=v["id"], instruct=v["instruct"])
+                instruct = (v.get("timbre", v["instruct"]) + " " + section["delivery"]) if section.get("delivery") else v["instruct"]
+                item.update(voice=v["id"], instruct=instruct)
             else:
                 if len(args.ref_audio) < n:
                     raise ValueError("clone mode needs one --ref-audio per take")
