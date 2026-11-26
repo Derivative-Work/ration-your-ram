@@ -52,7 +52,7 @@
   {
    "id": "S06",
    "cue": "\"Your memory is needed at the front\"",
-   "picture": "Newsreel: chips marching up a ramp into a freight car bound for a windowless hall",
+   "picture": "Newsreel: a dockside crane swings a cargo net of crates full of memory sticks aboard a cargo freighter as dockworkers guide it with ropes (changed Nov 26 from chips marching into a freight car, which read Holocaust-adjacent)",
    "source": "V",
    "start": 4.16,
    "end": 10.72,
@@ -70,7 +70,7 @@
     "cabinet": "monitor_cabinet_s1103",
     "picture": "The real terminal of the run that made the song's take, replayed from its terminal.cast (runs/new/song/20261125-144622-render/terminal.cast)"
    },
-   "clip": null,
+   "clip": "S06_s1201",
    "grade": "bw"
   },
   {
@@ -85,7 +85,7 @@
    "mix_start": 10.72,
    "from_frame": 257,
    "to_frame": 381,
-   "clip": null,
+   "clip": "S07_s1206",
    "grade": "bw"
   },
   {

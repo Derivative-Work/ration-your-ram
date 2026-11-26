@@ -200,7 +200,7 @@ Cues are lyric lines or real events; the timing map resolves them to frames. Bla
 | --- | --- | --- | --- |
 | S04 | Merged into S34 | The old box powering on with its real POST screen now plays in S34, which shows the same thing | C |
 | S05 | Beside S06 (4.2–10.7 s) | A period monitor beside the newsreel, inside the film: the real terminal of the run that made the song's take, typeset from its `terminal.cast` and played fast. It slides out over 12 frames as Verse 1 starts. The monitor is a generated still of a late-1940s cabinet set (FLUX.2 [dev], the user's pick), cut out, with the real text composited onto its blank screen in Remotion and graded with the film | S |
-| S06 | "Your memory is needed at the front" | Newsreel: chips marching up a ramp into a freight car bound for a windowless hall | V |
+| S06 | "Your memory is needed at the front" | Newsreel: a dockside crane swings a cargo net of crates full of memory sticks aboard a cargo freighter as dockworkers guide it with ropes (changed Nov 26 from chips marching into a freight car, which read Holocaust-adjacent) | V |
 | S07 | "The foundries work the whole night through" | Newsreel: a generic fab at night, no logos | V |
 | S08 | "stacking memory to the sky for servers by the score" | Poster graphic: memory chips stacking into a skyscraper with a server-rack crown; a caption gives the server share of DRAM demand from the sources file | G |
 | S09 | "Mother's patching up the case and Father's dusting fans" | Hands dust the old box with compressed air; a strip of tape patches a case panel | C |

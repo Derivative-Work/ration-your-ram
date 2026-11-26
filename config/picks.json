@@ -1,5 +1,5 @@
 {
- "_doc": "The user's picks of generated stills and clips (Claude never picks). Production log 70, 73, 74.",
+ "_doc": "The user's picks of generated stills and clips (Claude never picks). Production log 70, 73, 74, 75.",
  "stills": {
   "monitor_cabinet": "monitor_cabinet_s1103",
   "kf_S07_fab": "kf_S07_fab_s1101",
@@ -7,6 +7,8 @@
   "kf_S06_ship": "kf_S06_ship_s1104"
  },
  "clips": {
-  "S25": "S25_s1201"
+  "S25": "S25_s1201",
+  "S06": "S06_s1201",
+  "S07": "S07_s1206"
  }
 }
