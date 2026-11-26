@@ -1,4 +1,5 @@
 import {AbsoluteFill, interpolate, random, spring, useCurrentFrame, useVideoConfig} from 'remotion';
+import {ShotDuration, useShotDuration} from '../shot.js';
 import {C, HEAD, Halftone, TYPE, money} from '../theme.js';
 import facts from '../data/facts.json';
 import timeline from '../data/timeline.json';
@@ -30,7 +31,7 @@ const SECTION = {verse1: 'verse 1', verse1_chorus: 'verse 1 + chorus', song_take
 // ---- S27b: every Act 2a batch, the key it was asked for and the key each take landed in, filling in like a board.
 export const KeyBoard = () => {
   const f = useCurrentFrame();
-  const {durationInFrames} = useVideoConfig();
+  const durationInFrames = useShotDuration();
   const k = facts.act2a_keys, bs = k.batches;
   const fill = durationInFrames * 0.55, per = fill / bs.length;
   const stamp = ease(f, durationInFrames * 0.58, durationInFrames * 0.7);
@@ -65,7 +66,7 @@ export const KeyBoard = () => {
 // ---- S10: a period thermometer of the GTX 970's memory over its one finished run, climbing past the 3.5 GB line.
 export const Thermometer = () => {
   const f = useCurrentFrame();
-  const {durationInFrames} = useVideoConfig();
+  const durationInFrames = useShotDuration();
   const m = facts.old_intro_memory;
   // Play the run up to its last reading at its peak plateau, then hold (the unload at the end isn't the point).
   const lastHigh = m.mib.reduce((a, v, i) => (v >= m.peak_mib * 0.95 ? i : a), 0);
@@ -105,7 +106,8 @@ export const Thermometer = () => {
 // ---- S08: memory chips stacking into a skyscraper with a server-rack crown; the caption waits on its source.
 export const Skyscraper = () => {
   const f = useCurrentFrame();
-  const {fps, durationInFrames} = useVideoConfig();
+  const {fps} = useVideoConfig();
+  const durationInFrames = useShotDuration();
   const c = facts.claims.server_dram_share;
   const floors = 14, per = (durationInFrames * 0.7) / floors;
   const built = Math.min(floors, Math.floor(f / per) + 1);
@@ -185,7 +187,7 @@ export const Question = () => {
 // ---- S24: each box's time for the song it made, from the run folders, side by side.
 export const TimeCard = () => {
   const f = useCurrentFrame();
-  const {durationInFrames} = useVideoConfig();
+  const durationInFrames = useShotDuration();
   const t = facts.box_times;
   const p = ease(f, 0, durationInFrames * 0.6);
   const Col = ({title, sub, made, time, per, at}) => (
@@ -214,7 +216,8 @@ export const TimeCard = () => {
 // ---- S26: a 32GB DDR5 kit, its historical low against today's price, as a poster chart (one series, no legend).
 export const PriceChart = () => {
   const f = useCurrentFrame();
-  const {fps, durationInFrames} = useVideoConfig();
+  const {fps} = useVideoConfig();
+  const durationInFrames = useShotDuration();
   const k = facts.prices_today.ddr5_32gb_kit;
   const known = k.low != null && k.now != null;
   const base = 790, top = 250, H = base - top;   // labels end above the caption bar
@@ -249,7 +252,7 @@ export const PriceChart = () => {
 // ---- S27: a desk calendar flipping year by year to the lyric's year, the source tagged in the corner.
 export const Calendar = () => {
   const f = useCurrentFrame();
-  const {durationInFrames} = useVideoConfig();
+  const durationInFrames = useShotDuration();
   const c = facts.claims.shortage_until;
   const years = [];
   for (let y = c.from_year; y <= c.year; y++) years.push(y);

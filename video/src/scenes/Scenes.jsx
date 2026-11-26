@@ -1,8 +1,10 @@
 import {AbsoluteFill, Img, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
+import {ShotDuration, useShotDuration} from '../shot.js';
 import {C, HEAD, Halftone, T, TYPE, money} from '../theme.js';
 import facts from '../data/facts.json';
 import receipt from '../data/receipt.json';
-import {Calendar, KeyBoard, PriceChart, Question, SheetMusic, Skyscraper, TagCards, Thermometer, TimeCard} from './Scenes2.jsx';
+import {Calendar, KeyBoard, PriceChart, Question, SheetMusic, Skyscraper, TagCards} from './Scenes2.jsx';
+import {BatchThenTime, EndCard, ReviewScroll, TerminalThermo} from './Scenes3.jsx';
 
 // G scenes, each filling the 4:3 picture (1440 x 1080). Every number comes from facts.json (scripts/build_facts.py) or
 // receipt.json (scripts/receipt_render.mjs); nothing is typed in here. Production log 71.
@@ -83,7 +85,8 @@ export const RationCard = () => {
 // ---- S29: the real receipt, redacted, with the date and the 5090, RAM and SSD lines marked in turn.
 export const Receipt = () => {
   const f = useCurrentFrame();
-  const {fps, durationInFrames} = useVideoConfig();
+  const {fps} = useVideoConfig();
+  const durationInFrames = useShotDuration();
   const k = 820 / receipt.clip.height;   // CSS px of the receipt -> px here: 820 px tall, clear of the caption bar
   const h = receipt.clip.height * k;
   const push = interpolate(f, [0, durationInFrames], [1, 1.08]);
@@ -145,9 +148,11 @@ export const SCENES = {
   S16: () => <MemoryBar mode="tar" />,
   S18a: RationCard,
   S08: Skyscraper,
-  S10: Thermometer,
+  S10: TerminalThermo,
   S13: Question,
-  S24: TimeCard,
+  S24: BatchThenTime,
+  S27a: ReviewScroll,
+  END: EndCard,
   S26: PriceChart,
   S27: Calendar,
   S27b: KeyBoard,

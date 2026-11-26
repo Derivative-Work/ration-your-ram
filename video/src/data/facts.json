@@ -455,5 +455,219 @@
   "bytes": 3530,
   "path": "runs/new/song/20261125-135443-edit/score-1_seed-435847401/score.abc",
   "cite": "The real score: YuE2's score 1, version A"
+ },
+ "endcard": {
+  "log_titles": [
+   "1. 2026-11-04 \u2014 Brief, UPS logger, machine setup",
+   "2. 2026-11-04 \u2014 Planning chat captured",
+   "3. 2026-11-04 \u2014 Run harness and review page (M0 build)",
+   "4. 2026-11-05 \u2014 Decisions applied; new box on XL SFT + LM 4B; terminal recording",
+   "5. 2026-11-05 \u2014 M0: old box first attempt, intro \u2014 FAILED (setup gap, not the card)",
+   "6. 2026-11-05 \u2014 M0: old box intro, second run (user-approved) \u2014 FAILED",
+   "7. 2026-11-05 \u2014 Old-box bring-up: ACE-Step now generates on the GTX 970 (4 patches)",
+   "8. 2026-11-05 \u2014 Postfilter (music-deslop M6f) runs on the GTX 970",
+   "9. 2026-11-05 \u2014 Four 10 s intro bring-up takes on the GTX 970",
+   "10. 2026-11-05 \u2014 Whisper-guided intro length on the GTX 970",
+   "11. 2026-11-05 \u2014 Twelve more 20 s intro takes on the GTX 970, none passes",
+   "12. 2026-11-05 \u2014 Punctuated intro at 20, 30, 45 s on the GTX 970, none passes",
+   "13. 2026-11-05 \u2014 Intro with the 0.6B language model on the GTX 970",
+   "14. 2026-11-05 \u2014 Eight more 20 s intro takes with the LM on the GTX 970",
+   "15. 2026-11-05 \u2014 acestep-v15-sft on the GTX 970: NaN, then patch 05",
+   "16. 2026-11-05 \u2014 Four 20 s intro takes with acestep-v15-sft on the GTX 970",
+   "17. 2026-11-05 \u2014 New-box intro check; int8_weight_only on the GTX 970 needs patch 06",
+   "18. 2026-11-05 \u2014 Four 20 s intro takes with int8_weight_only on the GTX 970",
+   "19. 2026-11-05 \u2014 M0 decision; the 970's Act 1 intro, first output",
+   "20. 2026-11-05 \u2014 Brief: S22 broken into one beat per fix; overflow gauge",
+   "21. 2026-11-05 \u2014 One more 970 intro bring-up take (request withdrawn after run 1 of 4)",
+   "22. 2026-11-05 \u2014 Harness: each new-box section uses the previous chosen take as reference audio",
+   "23. 2026-11-05 \u2014 M1: first new-box batch, Verse 1 (anchor of the reference chain)",
+   "24. 2026-11-05 \u2014 Verse 1, more-takes batch: 3 takes, not 4 (ACE-Step's VRAM guard)",
+   "25. 2026-11-05 \u2014 Verse 1, third batch at a set 35 s",
+   "26. 2026-11-05 \u2014 Chorus duration set from its bars (16 bars, 29.09 s)",
+   "27. 2026-11-05 \u2014 Verse 1, fourth batch (35 s, settings unchanged)",
+   "28. 2026-11-05 \u2014 Style prompt without the announcer for the sung sections",
+   "29. 2026-11-05 \u2014 Verse 1 trial batch with the sung caption",
+   "30. 2026-11-05 \u2014 Key estimates: the 970 intro and every Verse 1 take",
+   "31. 2026-11-05 \u2014 New box set to Gb major, to match the 970 intro",
+   "32. 2026-11-05 \u2014 Verse 1 batch asked for Gb major: estimates D major",
+   "33. 2026-11-05 \u2014 Verse 1 takes the 970 intro as reference audio",
+   "34. 2026-11-05 \u2014 Verse 1 batch with the intro as reference: still D major",
+   "35. 2026-11-05 \u2014 New box keyscale spelled \"F# major\"",
+   "36. 2026-11-05 \u2014 Verse 1 batch asked for \"F# major\": all four in Gb/F# major",
+   "37. 2026-11-05 \u2014 Two more Verse 1 batches at the current settings; UPS gap in the second",
+   "38. 2026-11-05 \u2014 Harness: Verse 1 and the Chorus as one combined take",
+   "39. 2026-11-05 \u2014 First Verse 1 + Chorus batch (64 s)",
+   "40. 2026-11-05 \u2014 Harness: fixed seeds and per-run generation settings, for the comparison",
+   "41. 2026-11-05 \u2014 Settings comparison on Verse 1 (A\u2013E, same seeds); UPS logger timeout fixed",
+   "42. 2026-11-05 \u2014 Harness: the whole sung song as one take (trial)",
+   "43. 2026-11-05 \u2014 First whole-song batch: 3 takes (VRAM guard), one sung through",
+   "44. 2026-11-05 \u2014 Second whole-song batch (87 s): 3 takes again, one sung through",
+   "45. 2026-11-05 \u2014 Whole song: 80 bars (145.45 s), batches of 2",
+   "46. 2026-11-05 \u2014 Whole song at 145 s, 2 takes",
+   "47. 2026-11-05 \u2014 Whole song at 145 s, second 2-take batch",
+   "48. 2026-11-05 \u2014 Brief addendum: everything tried on the new box",
+   "49. 2026-11-25 \u2014 YuE2 set up on the new box; review-page requests now run on their own",
+   "50. 2026-11-25 \u2014 song_take: review-page batch with YuE2-3B, 2 take(s)",
+   "51. 2026-11-25 \u2014 Brief re-read; YuE2 in two stages (scores, then takes); the whole song set up",
+   "52. 2026-11-25 \u2014 First YuE2 whole-song score batch (4 scores, no audio)",
+   "53. 2026-11-25 \u2014 Entry numbers fixed; render of an approved score on the user's words",
+   "54. 2026-11-25 \u2014 Whole song: 4 takes rendered from approved score 1",
+   "55. 2026-11-25 \u2014 Score 1 edited at the user's request: no spoken parts, one voice, shorter ending (two versions, not rendered)",
+   "56. 2026-11-25 \u2014 Version A (edited score 1) rendered: 4 takes",
+   "57. 2026-11-25 \u2014 Stems of version A take 4: MelBand RoFormer vocal split",
+   "58. 2026-11-25 \u2014 Qwen3-TTS set up for the announcer's voice-overs",
+   "59. 2026-11-25 \u2014 Voice-overs: 4 designed intro voices, 4 tags in the same voices",
+   "60. 2026-11-25 \u2014 Tag cut to 41 words; a design mode for the tag voice-over",
+   "61. 2026-11-25 \u2014 Tag voice-over, cut text: 4 designed (unhurried) and 4 cloned readings",
+   "62. 2026-11-25 \u2014 Four more tag takes like the rejected near-miss (clone of intro take 2)",
+   "63. 2026-11-25 \u2014 Mix package for the user's other machine",
+   "64. 2026-11-25 \u2014 Rough mix in; transcription, timing map and a first animatic",
+   "65. 2026-11-25 \u2014 Act 1 interlude cut: the song straight through (animatic v2, 4:01)",
+   "66. 2026-11-25 \u2014 Music from frame 0: the cold open folds into the fanfare (animatic v3, 3:38)",
+   "67. 2026-11-25 \u2014 Brief updated to the decisions since rev 57 (Claude Doc rev 60)",
+   "68. 2026-11-25 \u2014 S05 as a period monitor inside the film (animatic v4)",
+   "69. 2026-11-25 \u2014 S05's monitor as a generated still, cut out, with the real text composited (4 options)",
+   "70. 2026-11-25 \u2014 S05's cabinet: the user's pick, 1103 (animatic v5)",
+   "71. 2026-11-25 \u2014 G scenes from the data in hand: the receipt (S29), the price card (S31), the memory bar (S16, S36), the ration card (S18a), the key readout (S27b)",
+   "72. 2026-11-25 \u2014 The rest of the G scenes that can be built now (S08, S10, S13, S24, S26, S27, S27b for every section, S27c, S40), and keyframe stills for the V shots (S06, S07, S25)",
+   "73. 2026-11-25 \u2014 V shots: S07 and S25 clips from the user's keyframes; S06 rethought as a cargo ship (new keyframes)",
+   "74. 2026-11-26 \u2014 V shots: S25's clip picked; S06 clips from the cargo ship; S07 regenerated with the camera held still (animatic v8)",
+   "75. 2026-11-26 \u2014 V clips picked for S06 and S07; the brief's S06 row is the cargo ship (rev 65); animatic v9",
+   "76. 2026-11-26 \u2014 S18b: the old box's real requirement check, recorded on kepler (no YuE2 run attempted)",
+   "77. 2026-11-26 \u2014 M2: the round-trip check on YuE2's decoder (for the user's choice of Act 3's branch)",
+   "78. 2026-11-26 \u2014 Act 3 is branch A (user); the existing restoration model on YuE2's output makes no measurable difference",
+   "79. 2026-11-26 \u2014 M8y data: YuE2-decoder training pairs for the restoration model",
+   "80. 2026-11-26 \u2014 M8y smoke test (60 steps)",
+   "81. 2026-11-26 \u2014 M8y trained: M6f fine-tuned on YuE2's decoder, 20k steps",
+   "82. 2026-11-26 \u2014 M8y judged on M2's unseen excerpts and on take 4: a small gain on round trips, none on the song",
+   "83. 2026-11-26 \u2014 M8y and the song in music-deslop's audition tool, for the user's own A/B"
+  ],
+  "old_box": {
+   "runs": 3,
+   "failed": 2,
+   "wall_s": 211.86,
+   "gpu_wh": 4.408,
+   "run_dirs": [
+    "runs/old/intro/20261105-041819",
+    "runs/old/intro/20261105-044215",
+    "runs/old/intro/20261105-105703"
+   ],
+   "what": "GTX 970 \u00b7 ACE-Step: the intro (its only song output, not in the final mix)"
+  },
+  "act3_run": null,
+  "yue2": {
+   "runs": 4,
+   "failed": 0,
+   "wall_s": 579.15,
+   "gpu_wh": 56.477,
+   "run_dirs": [
+    "runs/new/song/20261125-101103",
+    "runs/new/song/20261125-132337-render",
+    "runs/new/song/20261125-135443-edit",
+    "runs/new/song/20261125-135445-edit",
+    "runs/new/song/20261125-144622-render",
+    "runs/new/song_take/20261125-055122"
+   ],
+   "what": "RTX 5090 \u00b7 YuE2: the song"
+  },
+  "announcer": {
+   "runs": 5,
+   "failed": 0,
+   "wall_s": 210.92,
+   "gpu_wh": 7.294,
+   "run_dirs": [
+    "runs/new/vo_intro/20261125-200108",
+    "runs/new/vo_tag/20261125-200135",
+    "runs/new/vo_tag/20261125-211851",
+    "runs/new/vo_tag/20261125-211950",
+    "runs/new/vo_tag/20261125-212907"
+   ],
+   "what": "RTX 5090 \u00b7 Qwen3-TTS: the announcer"
+  },
+  "act2a": {
+   "batches": 20,
+   "takes": 73,
+   "chosen": 0,
+   "gpu_wh_generate": 56.3
+  },
+  "counts": {
+   "music_takes": 83,
+   "voice_takes": 20,
+   "scores": 6,
+   "score_edits": 2,
+   "scores_approved": 2,
+   "chosen": 3
+  },
+  "claims": [
+   {
+    "what": "S29, S31 paid prices and date",
+    "status": "sourced"
+   },
+   {
+    "what": "S31 today's prices",
+    "status": "link to come"
+   },
+   {
+    "what": "S18a, YuE2's requirement",
+    "status": "sourced"
+   },
+   {
+    "what": "S16, S18a, S36, the GTX 970",
+    "status": "link to come"
+   },
+   {
+    "what": "S27b, Act 2a keys",
+    "status": "sourced"
+   },
+   {
+    "what": "S10, the 970's memory",
+    "status": "sourced"
+   },
+   {
+    "what": "S24, each box's time",
+    "status": "sourced"
+   },
+   {
+    "what": "S26, a 32GB DDR5-6000 kit",
+    "status": "link to come"
+   },
+   {
+    "what": "S27, the calendar's 2030",
+    "status": "link to come"
+   },
+   {
+    "what": "S08, the server share of DRAM demand",
+    "status": "link to come"
+   },
+   {
+    "what": "S27c, the sheet music",
+    "status": "sourced"
+   },
+   {
+    "what": "S40, the tag",
+    "status": "sourced"
+   },
+   {
+    "what": "S10, the 970's terminal",
+    "status": "sourced"
+   },
+   {
+    "what": "S24, the batch terminal",
+    "status": "sourced"
+   },
+   {
+    "what": "S27a, the review page",
+    "status": "sourced"
+   },
+   {
+    "what": "END, the totals and counts",
+    "status": "sourced"
+   },
+   {
+    "what": "S11, S14, the ration book's stamps",
+    "status": "sourced"
+   }
+  ],
+  "source": "production_log.md (titles); run folders' run.json (totals); takes.json and the run folders (counts); docs/sources.md (each claim's status)"
  }
 }

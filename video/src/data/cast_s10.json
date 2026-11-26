@@ -1,0 +1,396 @@
+{
+ "source": "runs/old/intro/20261105-105703/terminal.cast",
+ "width": 120,
+ "height": 40,
+ "duration_s": 174.412,
+ "events": [
+  {
+   "t": 0.0,
+   "text": "$ scripts/gen.py run old intro --user-approved 'Let'\"'\"'s go with option 1 / Freeze, first output / After the intro (M0 decision; settings as frozen in song.toml, patches 01-06 on kepler)'\r\n"
+  },
+  {
+   "t": 0.001,
+   "text": "==============================================================================\r\n"
+  },
+  {
+   "t": 0.001,
+   "text": "RATION YOUR RAM   OLD BOX (GTX 970, kepler)\r\n"
+  },
+  {
+   "t": 0.001,
+   "text": "section   intro    batch    takes 1    seeds [1228559104]\r\n"
+  },
+  {
+   "t": 0.001,
+   "text": "config    config/song.toml  sha256 d63428c148c73eaa\r\n"
+  },
+  {
+   "t": 0.001,
+   "text": "model     acestep-v15-sft\r\n"
+  },
+  {
+   "t": 0.001,
+   "text": "run dir   runs/old/intro/20261105-105703\r\n"
+  },
+  {
+   "t": 0.001,
+   "text": "guard     user approved: Let's go with option 1 / Freeze, first output / After the intro (M0 decision; settings as frozen in song.toml, patches 01-06 on kepler)\r\n"
+  },
+  {
+   "t": 0.001,
+   "text": "==============================================================================\r\n"
+  },
+  {
+   "t": 4.916,
+   "text": "Loaded configuration from /home/derivative-work/Code/ACE-Step-1.5/.env.example (fallback)\r\n"
+  },
+  {
+   "t": 6.238,
+   "text": "2026-11-05 10:57:09.998 | DEBUG    | acestep.core.generation.handler.init_service_memory_basic:_apply_malloc_mmap_threshold:50 - [memory] Set M_MMAP_THRESHOLD=131072 for immediate OS reclaim of large frees\r\n"
+  },
+  {
+   "t": 8.981,
+   "text": "Skipping import of cpp extensions due to incompatible torch version 2.14.1+cu126 for torchao version 0.16.0+cu126             Please see https://github.com/pytorch/ao/issues/2919 for more info\r\n"
+  },
+  {
+   "t": 10.632,
+   "text": "2026-11-05 10:57:14.393 | WARNING  | acestep.training.trainer:<module>:40 - bitsandbytes not installed. Using standard AdamW.\r\n"
+  },
+  {
+   "t": 12.067,
+   "text": "2026-11-05 10:57:15.829 | INFO     | acestep.gpu_config:get_gpu_memory_gb:578 - CUDA GPU detected: NVIDIA GeForce GTX 970 (3.9 GB)\r\n2026-11-05 10:57:15.829 | INFO     | acestep.gpu_config:_apply_lm_backend_compatibility_overrides:276 - Legacy CUDA GPU detected (pre-Volta compute capability): forcing 5Hz LM backend recommendation to PyTorch.\r\n"
+  },
+  {
+   "t": 12.079,
+   "text": "\r\n=== 2026-11-05T10:57:15.842-05:00  OLD BOX  NVIDIA GeForce GTX 970  section=intro  seeds=[1228559104]\r\nconfig   /home/derivative-work/Projects/ration-your-ram/config/song.toml\r\ngpu_tier           tier1\r\ngpu_memory_gb      3.93\r\ndit_model          acestep-v15-sft\r\ninit_llm           True\r\nlm_model           acestep-5Hz-lm-0.6B\r\nlm_backend         pt\r\noffload_to_cpu     True\r\noffload_dit_to_cpu True\r\nquantization       w8a8_dynamic\r\ncompile_model      False\r\nmax_batch          1\r\nmax_duration_s     360\r\ncaption  1940s home-front jingle, bright swing tempo, small swing band, brass fanfares, clarinet, walking upright bass, crisp snappy snare, stride piano, one female lead vocal in 1940s radio style, spoken newsreel announcer, cheerful wartime public service message\r\nlyrics\r\n  [Intro \u2014 announcer, spoken over a brass fanfare]\r\n  Attention, home builders! Your memory is needed at the front.\r\n"
+  },
+  {
+   "t": 12.081,
+   "text": "\r\n=== 2026-11-05T10:57:15.843-05:00  loading DiT acestep-v15-sft\r\n2026-11-05 10:57:15.843 | INFO     | acestep.core.generation.handler.init_service_catalog:is_flash_attention_available:61 - [is_flash_attention_available] GPU compute capability 5.x < 8.0 (pre-Ampere) \u2014 FlashAttention not supported, will use SDPA instead.\r\n2026-11-05 10:57:15.843 | INFO     | acestep.core.generation.handler.init_service_orchestrator:initialize_service:101 - [initialize_service] Pre-Ampere CUDA detected: using float16 instead of bfloat16.\r\n"
+  },
+  {
+   "t": 12.155,
+   "text": "2026-11-05 10:57:15.917 | INFO     | acestep.core.generation.handler.init_service_loader:_load_main_model_from_checkpoint:161 - [initialize_service] Pre-Ampere CUDA detected: using eager attention for float16 numerical stability.\r\n2026-11-05 10:57:15.918 | INFO     | acestep.core.generation.handler.init_service_loader:_load_main_model_from_checkpoint:184 - [initialize_service] Attempting to load model with attention implementation: eager\r\n"
+  },
+  {
+   "t": 15.734,
+   "text": "2026-11-05 10:57:19.485 | INFO     | acestep.core.generation.handler.init_service_loader:_apply_dit_quantization:113 - [initialize_service] DiT quantized with: w8a8_dynamic\r\n2026-11-05 10:57:19.486 | INFO     | acestep.kepler_fp32_lyric_encoder:maybe_apply:48 - [kepler] lyric encoder: 8 layers + norm run in float32 per layer (model dtype torch.float16)\r\n"
+  },
+  {
+   "t": 15.735,
+   "text": "2026-11-05 10:57:19.489 | INFO     | acestep.kepler_fp32_decoder_residual:maybe_apply:50 - [kepler] decoder: residual stream in float32 across 24 layers, 264 Linears take torch.float16 in and give float32 out, proj_out takes torch.float16\r\n"
+  },
+  {
+   "t": 16.887,
+   "text": "There are modules in AutoencoderOobleck that should be kept in float32: []. Casting directly with `to()` can lead to inconsistent results; set `torch_dtype` in `from_pretrained()` instead to keep these modules in float32.\r\n"
+  },
+  {
+   "t": 17.539,
+   "text": "[OK] Model initialized successfully on cuda\r\nMain model: /home/derivative-work/Code/ACE-Step-1.5/checkpoints/acestep-v15-sft\r\nVAE: /home/derivative-work/Code/ACE-Step-1.5/checkpoints/vae\r\nText encoder: /home/derivative-work/Code/ACE-Step-1.5/checkpoints/Qwen3-Embedding-0.6B\r\nDtype: torch.float16\r\nAttention: eager\r\nCompiled: False\r\nQuantization: w8a8_dynamic\r\nOffload to CPU: True\r\nOffload DiT to CPU: True\r\nMLX DiT: Disabled\r\nMLX VAE: Disabled\r\n\r\n=== 2026-11-05T10:57:21.300-05:00  loading LM acestep-5Hz-lm-0.6B (pt)\r\n"
+  },
+  {
+   "t": 17.764,
+   "text": "2026-11-05 10:57:21.525 | INFO     | acestep.llm_inference:initialize:609 - loading 5Hz LM tokenizer... it may take 80~90s\r\n"
+  },
+  {
+   "t": 43.816,
+   "text": "2026-11-05 10:57:47.576 | INFO     | acestep.llm_inference:initialize:613 - 5Hz LM tokenizer loaded successfully in 26.05 seconds\r\n2026-11-05 10:57:47.576 | INFO     | acestep.llm_inference:initialize:618 - Initializing constrained decoding processor...\r\n2026-11-05 10:57:47.576 | INFO     | acestep.llm_inference:initialize:624 - Setting constrained decoding max_duration to 240s based on GPU config (tier: tier1)\r\n"
+  },
+  {
+   "t": 45.24,
+   "text": "2026-11-05 10:57:48.991 | DEBUG    | acestep.constrained_logits_processor:_precompute_audio_code_tokens:577 - Found 1535 audio code tokens with values outside valid range [0, 63999]\r\n"
+  },
+  {
+   "t": 48.326,
+   "text": "2026-11-05 10:57:52.089 | INFO     | acestep.llm_inference:initialize:632 - Constrained processor initialized in 4.51 seconds\r\n"
+  },
+  {
+   "t": 48.326,
+   "text": "2026-11-05 10:57:52.089 | INFO     | acestep.llm_inference:initialize:659 - flash_attn not installed: disabling CUDA graph capture for nano-vllm (SDPA fallback uses .item() calls in paged-cache decode that are incompatible with CUDA graph capture)\r\n"
+  },
+  {
+   "t": 48.992,
+   "text": "2026-11-05 10:57:52.745 | INFO     | acestep.llm_inference:_load_pytorch_model:412 - 5Hz LM initialized successfully using PyTorch backend on cuda\r\n\u2705 5Hz LM initialized successfully\r\nModel: /home/derivative-work/Code/ACE-Step-1.5/checkpoints/acestep-5Hz-lm-0.6B\r\nBackend: PyTorch\r\nDevice: cuda\r\n"
+  },
+  {
+   "t": 48.993,
+   "text": "\r\n=== 2026-11-05T10:57:52.746-05:00  generating 1 take(s)\r\n2026-11-05 10:57:52.746 | INFO     | acestep.inference:generate_music:662 - [generate_music] LLM usage decision: thinking=True, use_cot_caption=True, use_cot_language=True, use_cot_metas=True, need_lm_for_cot=True, llm_initialized=True, use_lm=True\r\n"
+  },
+  {
+   "t": 48.994,
+   "text": "2026-11-05 10:57:52.746 | INFO     | acestep.inference:generate_music:720 - LM chunk 1/1 (infer_type=llm_dit) (size: 1, seeds: [1228559104])\r\n2026-11-05 10:57:52.746 | INFO     | acestep.llm_inference:generate_with_stop_condition:1428 - Phase 1: Using user-provided metadata (skipping generation)\r\n2026-11-05 10:57:52.746 | INFO     | acestep.llm_inference:generate_with_stop_condition:1482 - Phase 2: Generating audio codes...\r\n"
+  },
+  {
+   "t": 49.005,
+   "text": "2026-11-05 10:57:52.768 | INFO     | acestep.llm_inference:generate_with_stop_condition:1490 - generate_with_stop_condition: formatted_prompt_with_cot=<|im_start|>system\r\n# Instruction\r\nGenerate audio semantic tokens based on the given conditions:\r\n\r\n<|im_end|>\r\n<|im_start|>user\r\n# Caption\r\n1940s home-front jingle, bright swing tempo, small swing band, brass fanfares, clarinet, walking upright bass, crisp snappy snare, stride piano, one female lead vocal in 1940s radio style, spoken newsreel announcer, cheerful wartime public service message\r\n\r\n# Lyric\r\n[Intro \u2014 announcer, spoken over a brass fanfare]\r\nAttention, home builders! Your memory is needed at the front.\r\n<|im_end|>\r\n<|im_start|>assistant\r\n<think>\r\nbpm: 132\r\nduration: 20\r\nkeyscale: Bb major\r\ntimesignature: 4\r\n</think>\r\n\r\n\r\n"
+  },
+  {
+   "t": 49.006,
+   "text": "2026-11-05 10:57:52.769 | INFO     | acestep.llm_inference:_load_model_context:4131 - Loading LLM to cuda\r\n"
+  },
+  {
+   "t": 49.256,
+   "text": "2026-11-05 10:57:53.017 | INFO     | acestep.llm_inference:_load_model_context:4136 - Loaded LLM to cuda in 0.2485s\r\n"
+  },
+  {
+   "t": 49.258,
+   "text": "2026-11-05 10:57:53.020 | INFO     | acestep.llm_inference:_build_unconditional_prompt:395 - CFG unconditional prompt (phase=codes, is_batch=False, negative_prompt='NO USER INPUT'):\r\n<|im_start|>system\r\n# Instruction\r\nGenerate audio semantic tokens based on the given conditions:\r\n\r\n<|im_end|>\r\n<|im_start|>user\r\nNO USER INPUT<|im_end|>\r\n<|im_start|>assistant\r\n<think>\r\n\r\n</think>\r\n\r\n\r\n"
+  },
+  {
+   "t": 59.63,
+   "text": "\r\n2026-11-05 10:58:03.381 | INFO     | acestep.llm_inference:_load_model_context:4142 - Offloading LLM to CPU\r\n"
+  },
+  {
+   "t": 60.728,
+   "text": "2026-11-05 10:58:04.491 | INFO     | acestep.llm_inference:_load_model_context:4155 - Offloaded LLM to CPU in 1.1104s\r\n"
+  },
+  {
+   "t": 60.729,
+   "text": "2026-11-05 10:58:04.492 | DEBUG    | acestep.llm_inference:parse_lm_output:2813 - Debug output text: <|audio_code_17853|><|audio_code_61951|><|audio_code_50430|><|audio_code_4703|><|audio_code_52279|><|audio_code_32285|><|audio_code_34312|><|audio_code_56364|><|audio_code_24018|><|audio_code_27035|><|audio_code_4830|><|audio_code_60477|><|audio_code_25601|><|audio_code_1752|><|audio_code_12435|><|audio_code_30399|><|audio_code_12121|><|audio_code_36919|><|audio_code_21114|><|audio_code_26172|><|audio_code_40060|><|audio_code_55864|><|audio_code_2619|><|audio_code_11691|><|audio_code_37370|><|audio_code_62459|><|audio_code_33200|><|audio_code_53641|><|audio_code_5448|><|audio_code_52177|><|audio_code_61364|><|audio_code_6023|><|audio_code_6108|><|audio_code_63979|><|audio_code_1532|><|audio_code_53624|><|audio_code_2402|><|audio_code_1378|><|audio_code_57809|><|audio_code_27107|><|audio_code_25014|><|audio_code_26571|><|audio_code_26514|><|audio_code_25027|><|audio_code_15729|><|audio_code_31211|><|audio_code_23473|><|audio_code_20978|><|audio_code_20477|><|audio_code_35847|><|audio_code_35847|><|audio_code_35847|><|audio_code_35847|><|audio_code_35847|><|audio_code_35847|><|audio_code_35847|><|audio_code_35847|><|audio_code_35847|><|audio_code_35847|><|audio_code_35847|><|audio_code_35847|><|audio_code_35847|><|audio_code_35847|><|audio_code_35847|><|audio_code_35847|><|audio_code_35847|><|audio_code_35847|><|audio_code_35847|><|audio_code_35847|><|audio_code_35847|><|audio_code_35847|><|audio_code_35847|><|audio_code_35847|><|audio_code_35847|><|audio_code_35847|><|audio_code_35847|><|audio_code_35847|><|audio_code_35847|><|audio_code_35847|><|audio_code_35847|><|audio_code_35847|><|audio_code_35847|><|audio_code_35847|><|audio_code_35847|><|audio_code_35847|><|audio_code_35847|><|audio_code_35847|><|audio_code_35847|><|audio_code_35847|><|audio_code_35847|><|audio_code_35847|><|audio_code_35847|><|audio_code_35847|><|audio_code_35847|><|audio_code_35847|><|audio_code_35847|><|audio_code_62151|><|audio_code_33807|><|audio_code_35847|><|audio_code_35847|><|im_end|>\r\n"
+  },
+  {
+   "t": 60.731,
+   "text": "2026-11-05 10:58:04.492 | INFO     | acestep.llm_inference:generate_with_stop_condition:1650 - Phase 2 completed in 11.75s. Generated 100 audio codes\r\n2026-11-05 10:58:04.492 | INFO     | acestep.core.generation.handler.generate_music:generate_music:329 - [generate_music] Starting generation...\r\n2026-11-05 10:58:04.492 | INFO     | acestep.core.generation.handler.generate_music:generate_music:332 - [generate_music] Preparing inputs...\r\n"
+  },
+  {
+   "t": 60.734,
+   "text": "2026-11-05 10:58:04.494 | INFO     | acestep.core.generation.handler.generate_music_request:_prepare_reference_and_source_audio:204 - [generate_music] cover task: no src_audio but audio codes provided, proceeding with codes\r\n"
+  },
+  {
+   "t": 61.09,
+   "text": "2026-11-05 10:58:04.851 | DEBUG    | acestep.core.generation.handler.generate_music:_vram_preflight_check:133 - [generate_music] VRAM pre-flight: skipping check (offload_to_cpu=True, models loaded one-at-a-time)\r\n"
+  },
+  {
+   "t": 61.096,
+   "text": "2026-11-05 10:58:04.858 | INFO     | acestep.core.generation.handler.init_service_offload_context:_load_model_context:41 - [_load_model_context] Loading vae to cuda (RSS: 9380 MB)\r\nThere are modules in AutoencoderOobleck that should be kept in float32: []. Casting directly with `to()` can lead to inconsistent results; set `torch_dtype` in `from_pretrained()` instead to keep these modules in float32.\r\n"
+  },
+  {
+   "t": 61.637,
+   "text": "2026-11-05 10:58:05.390 | INFO     | acestep.core.generation.handler.init_service_offload_context:_load_model_context:58 - [_load_model_context] Loaded vae to cuda in 0.1594s (RSS: 9380 -> 8737 MB, delta: -643 MB)\r\n2026-11-05 10:58:05.391 | INFO     | acestep.core.generation.handler.conditioning_target:_prepare_target_latents_and_wavs:78 - [generate_music] Decoding audio codes for item 0...\r\n2026-11-05 10:58:05.391 | INFO     | acestep.core.generation.handler.init_service_offload_context:_load_model_context:41 - [_load_model_context] Loading model to cuda (RSS: 8737 MB)\r\n2026-11-05 10:58:05.392 | INFO     | acestep.core.generation.handler.init_service_memory_transfer:_recursive_to_device:94 - [_recursive_to_device] model.to() raised NotImplementedError (AffineQuantizedTensor on older torch). Moving parameters individually.\r\n"
+  },
+  {
+   "t": 62.636,
+   "text": "2026-11-05 10:58:06.386 | INFO     | acestep.core.generation.handler.init_service_offload_context:_load_model_context:58 - [_load_model_context] Loaded model to cuda in 0.6408s (RSS: 8737 -> 5672 MB, delta: -3064 MB)\r\n"
+  },
+  {
+   "t": 63.216,
+   "text": "2026-11-05 10:58:06.967 | INFO     | acestep.core.generation.handler.init_service_offload_context:_load_model_context:67 - [_load_model_context] Offloading model to CPU (RSS: 5704 MB)\r\n2026-11-05 10:58:06.970 | INFO     | acestep.core.generation.handler.init_service_memory_transfer:_recursive_to_device:94 - [_recursive_to_device] model.to() raised NotImplementedError (AffineQuantizedTensor on older torch). Moving parameters individually.\r\n"
+  },
+  {
+   "t": 65.427,
+   "text": "2026-11-05 10:58:09.188 | INFO     | acestep.core.generation.handler.init_service_offload_context:_load_model_context:83 - [_load_model_context] Offloaded model to CPU in 1.6736s (RSS: 5704 -> 8773 MB, delta: +3069 MB)\r\n"
+  },
+  {
+   "t": 65.43,
+   "text": "2026-11-05 10:58:09.190 | INFO     | acestep.core.generation.handler.init_service_offload_context:_load_model_context:67 - [_load_model_context] Offloading vae to CPU (RSS: 8773 MB)\r\nThere are modules in AutoencoderOobleck that should be kept in float32: []. Casting directly with `to()` can lead to inconsistent results; set `torch_dtype` in `from_pretrained()` instead to keep these modules in float32.\r\n"
+  },
+  {
+   "t": 66.121,
+   "text": "2026-11-05 10:58:09.884 | INFO     | acestep.core.generation.handler.init_service_offload_context:_load_model_context:83 - [_load_model_context] Offloaded vae to CPU in 0.3077s (RSS: 8773 -> 9416 MB, delta: +643 MB)\r\n"
+  },
+  {
+   "t": 66.123,
+   "text": "2026-11-05 10:58:09.886 | INFO     | acestep.core.generation.handler.conditioning_text:_prepare_precomputed_lm_hints:31 - [generate_music] Decoding audio codes for LM hints for item 0...\r\n"
+  },
+  {
+   "t": 66.124,
+   "text": "2026-11-05 10:58:09.886 | INFO     | acestep.core.generation.handler.init_service_offload_context:_load_model_context:41 - [_load_model_context] Loading model to cuda (RSS: 9416 MB)\r\n"
+  },
+  {
+   "t": 66.125,
+   "text": "2026-11-05 10:58:09.887 | INFO     | acestep.core.generation.handler.init_service_memory_transfer:_recursive_to_device:94 - [_recursive_to_device] model.to() raised NotImplementedError (AffineQuantizedTensor on older torch). Moving parameters individually.\r\n"
+  },
+  {
+   "t": 67.124,
+   "text": "2026-11-05 10:58:10.885 | INFO     | acestep.core.generation.handler.init_service_offload_context:_load_model_context:58 - [_load_model_context] Loaded model to cuda in 0.6392s (RSS: 9416 -> 6349 MB, delta: -3068 MB)\r\n"
+  },
+  {
+   "t": 67.128,
+   "text": "2026-11-05 10:58:10.891 | INFO     | acestep.core.generation.handler.init_service_offload_context:_load_model_context:67 - [_load_model_context] Offloading model to CPU (RSS: 6349 MB)\r\n"
+  },
+  {
+   "t": 67.165,
+   "text": "2026-11-05 10:58:10.927 | INFO     | acestep.core.generation.handler.init_service_memory_transfer:_recursive_to_device:94 - [_recursive_to_device] model.to() raised NotImplementedError (AffineQuantizedTensor on older torch). Moving parameters individually.\r\n"
+  },
+  {
+   "t": 69.39,
+   "text": "2026-11-05 10:58:13.140 | INFO     | acestep.core.generation.handler.init_service_offload_context:_load_model_context:83 - [_load_model_context] Offloaded model to CPU in 1.7032s (RSS: 6349 -> 9417 MB, delta: +3068 MB)\r\n"
+  },
+  {
+   "t": 69.391,
+   "text": "2026-11-05 10:58:13.141 | INFO     | acestep.core.generation.handler.conditioning_text:_prepare_text_conditioning_inputs:119 - \r\n======================================================================\r\n2026-11-05 10:58:13.141 | INFO     | acestep.core.generation.handler.conditioning_text:_prepare_text_conditioning_inputs:120 - \ud83d\udd0d [DEBUG] DiT TEXT ENCODER INPUT (Inference)\r\n2026-11-05 10:58:13.141 | INFO     | acestep.core.generation.handler.conditioning_text:_prepare_text_conditioning_inputs:121 - ======================================================================\r\n2026-11-05 10:58:13.141 | INFO     | acestep.core.generation.handler.conditioning_text:_prepare_text_conditioning_inputs:122 - text_prompt:\r\n# Instruction\r\nGenerate audio semantic tokens based on the given conditions:\r\n\r\n# Caption\r\n1940s home-front jingle, bright swing tempo, small swing band, brass fanfares, clarinet, walking upright bass, crisp snappy snare, stride piano, one female lead vocal in 1940s radio style, spoken newsreel announcer, cheerful wartime public service message\r\n\r\n# Metas\r\n- bpm: 132\r\n- timesignature: 4\r\n- keyscale: Bb major\r\n- duration: 20 seconds\r\n<|endoftext|>\r\n\r\n2026-11-05 10:58:13.141 | INFO     | acestep.core.generation.handler.conditioning_text:_prepare_text_conditioning_inputs:123 - ======================================================================\r\n2026-11-05 10:58:13.141 | INFO     | acestep.core.generation.handler.conditioning_text:_prepare_text_conditioning_inputs:124 - lyrics_text:\r\n# Languages\r\nen\r\n\r\n# Lyric\r\n[Intro \u2014 announcer, spoken over a brass fanfare]\r\nAttention, home builders! Your memory is needed at the front.<|endoftext|>\r\n2026-11-05 10:58:13.141 | INFO     | acestep.core.generation.handler.conditioning_text:_prepare_text_conditioning_inputs:125 - ======================================================================\r\n\r\n"
+  },
+  {
+   "t": 69.392,
+   "text": "2026-11-05 10:58:13.145 | INFO     | acestep.core.generation.handler.init_service_offload_context:_load_model_context:41 - [_load_model_context] Loading vae to cuda (RSS: 9398 MB)\r\nThere are modules in AutoencoderOobleck that should be kept in float32: []. Casting directly with `to()` can lead to inconsistent results; set `torch_dtype` in `from_pretrained()` instead to keep these modules in float32.\r\n"
+  },
+  {
+   "t": 69.915,
+   "text": "2026-11-05 10:58:13.676 | INFO     | acestep.core.generation.handler.init_service_offload_context:_load_model_context:58 - [_load_model_context] Loaded vae to cuda in 0.1717s (RSS: 9398 -> 8755 MB, delta: -643 MB)\r\n"
+  },
+  {
+   "t": 69.916,
+   "text": "2026-11-05 10:58:13.677 | INFO     | acestep.core.generation.handler.init_service_offload_context:_load_model_context:67 - [_load_model_context] Offloading vae to CPU (RSS: 8755 MB)\r\nThere are modules in AutoencoderOobleck that should be kept in float32: []. Casting directly with `to()` can lead to inconsistent results; set `torch_dtype` in `from_pretrained()` instead to keep these modules in float32.\r\n"
+  },
+  {
+   "t": 70.635,
+   "text": "2026-11-05 10:58:14.383 | INFO     | acestep.core.generation.handler.init_service_offload_context:_load_model_context:83 - [_load_model_context] Offloaded vae to CPU in 0.3209s (RSS: 8755 -> 9399 MB, delta: +643 MB)\r\n2026-11-05 10:58:14.383 | INFO     | acestep.core.generation.handler.conditioning_embed:preprocess_batch:110 - [preprocess_batch] Inferring prompt embeddings...\r\n2026-11-05 10:58:14.383 | INFO     | acestep.core.generation.handler.init_service_offload_context:_load_model_context:41 - [_load_model_context] Loading text_encoder to cuda (RSS: 9399 MB)\r\n"
+  },
+  {
+   "t": 71.52,
+   "text": "2026-11-05 10:58:15.251 | INFO     | acestep.core.generation.handler.init_service_offload_context:_load_model_context:58 - [_load_model_context] Loaded text_encoder to cuda in 0.5065s (RSS: 9399 -> 7125 MB, delta: -2273 MB)\r\n"
+  },
+  {
+   "t": 71.539,
+   "text": "2026-11-05 10:58:15.302 | INFO     | acestep.core.generation.handler.conditioning_embed:preprocess_batch:113 - [preprocess_batch] Inferring lyric embeddings...\r\n"
+  },
+  {
+   "t": 71.54,
+   "text": "2026-11-05 10:58:15.302 | INFO     | acestep.core.generation.handler.init_service_offload_context:_load_model_context:67 - [_load_model_context] Offloading text_encoder to CPU (RSS: 7127 MB)\r\n"
+  },
+  {
+   "t": 72.639,
+   "text": "2026-11-05 10:58:16.389 | INFO     | acestep.core.generation.handler.init_service_offload_context:_load_model_context:83 - [_load_model_context] Offloaded text_encoder to CPU in 0.6631s (RSS: 7127 -> 8264 MB, delta: +1137 MB)\r\n"
+  },
+  {
+   "t": 72.64,
+   "text": "2026-11-05 10:58:16.390 | INFO     | acestep.core.generation.handler.service_generate_execute:_execute_service_generate_diffusion:173 - [service_generate] Generating audio... (DiT backend: PyTorch (cuda))\r\n2026-11-05 10:58:16.390 | INFO     | acestep.core.generation.handler.init_service_offload_context:_load_model_context:41 - [_load_model_context] Loading model to cuda (RSS: 8264 MB)\r\n"
+  },
+  {
+   "t": 72.64,
+   "text": "2026-11-05 10:58:16.393 | INFO     | acestep.core.generation.handler.init_service_memory_transfer:_recursive_to_device:94 - [_recursive_to_device] model.to() raised NotImplementedError (AffineQuantizedTensor on older torch). Moving parameters individually.\r\n"
+  },
+  {
+   "t": 73.636,
+   "text": "2026-11-05 10:58:17.396 | INFO     | acestep.core.generation.handler.init_service_offload_context:_load_model_context:58 - [_load_model_context] Loaded model to cuda in 0.6472s (RSS: 8264 -> 5196 MB, delta: -3068 MB)\r\n"
+  },
+  {
+   "t": 73.872,
+   "text": "Using precomputed LM hints\r\n2026-11-05 10:58:17.623 | INFO     | acestep.core.generation.handler.service_generate_execute:_execute_service_generate_diffusion:276 - [service_generate] DiT diffusion via PyTorch (cuda)...\r\n"
+  },
+  {
+   "t": 74.08,
+   "text": "Using precomputed LM hints\r\n"
+  },
+  {
+   "t": 161.07,
+   "text": "\r\n"
+  },
+  {
+   "t": 161.07,
+   "text": "2026-11-05 10:59:44.823 | INFO     | acestep.core.generation.handler.init_service_offload_context:_load_model_context:67 - [_load_model_context] Offloading model to CPU (RSS: 5408 MB)\r\n"
+  },
+  {
+   "t": 161.071,
+   "text": "2026-11-05 10:59:44.826 | INFO     | acestep.core.generation.handler.init_service_memory_transfer:_recursive_to_device:94 - [_recursive_to_device] model.to() raised NotImplementedError (AffineQuantizedTensor on older torch). Moving parameters individually.\r\n"
+  },
+  {
+   "t": 163.291,
+   "text": "2026-11-05 10:59:47.054 | INFO     | acestep.core.generation.handler.init_service_offload_context:_load_model_context:83 - [_load_model_context] Offloaded model to CPU in 1.6712s (RSS: 5408 -> 8477 MB, delta: +3068 MB)\r\n"
+  },
+  {
+   "t": 163.292,
+   "text": "2026-11-05 10:59:47.054 | INFO     | acestep.core.generation.handler.generate_music_decode:_prepare_generate_music_decode_state:42 - [generate_music] Model generation completed. Decoding latents...\r\n"
+  },
+  {
+   "t": 163.293,
+   "text": "2026-11-05 10:59:47.055 | DEBUG    | acestep.core.generation.handler.generate_music_decode:_prepare_generate_music_decode_state:64 - [generate_music] pred_latents: torch.Size([1, 500, 64]), dtype=torch.float16\r\n2026-11-05 10:59:47.055 | DEBUG    | acestep.core.generation.handler.generate_music_decode:_prepare_generate_music_decode_state:65 - [generate_music] time_costs: {'encoder_time_cost': 0.21959280967712402, 'diffusion_time_cost': 86.97998023033142, 'diffusion_per_step_time_cost': 1.7395996046066284, 'total_time_cost': 87.19957304000854, 'offload_time_cost': 9.104484796524048}\r\n"
+  },
+  {
+   "t": 163.294,
+   "text": "2026-11-05 10:59:47.056 | INFO     | acestep.core.generation.handler.generate_music_decode:_decode_generate_music_pred_latents:127 - [generate_music] Decoding latents with VAE...\r\n2026-11-05 10:59:47.056 | INFO     | acestep.core.generation.handler.init_service_offload_context:_load_model_context:41 - [_load_model_context] Loading vae to cuda (RSS: 8477 MB)\r\n"
+  },
+  {
+   "t": 163.295,
+   "text": "There are modules in AutoencoderOobleck that should be kept in float32: []. Casting directly with `to()` can lead to inconsistent results; set `torch_dtype` in `from_pretrained()` instead to keep these modules in float32.\r\n"
+  },
+  {
+   "t": 163.808,
+   "text": "2026-11-05 10:59:47.571 | INFO     | acestep.core.generation.handler.init_service_offload_context:_load_model_context:58 - [_load_model_context] Loaded vae to cuda in 0.1547s (RSS: 8477 -> 7833 MB, delta: -644 MB)\r\n"
+  },
+  {
+   "t": 163.809,
+   "text": "2026-11-05 10:59:47.572 | DEBUG    | acestep.core.generation.handler.generate_music_decode:_decode_generate_music_pred_latents:136 - [generate_music] Before VAE decode: allocated=0.34GB, max=3.37GB\r\n"
+  },
+  {
+   "t": 163.811,
+   "text": "2026-11-05 10:59:47.573 | INFO     | acestep.core.generation.handler.generate_music_decode:_decode_generate_music_pred_latents:154 - [generate_music] Effective free VRAM before VAE decode: 3.35 GB\r\n2026-11-05 10:59:47.573 | INFO     | acestep.core.generation.handler.generate_music_decode:_decode_generate_music_pred_latents:172 - [generate_music] Using tiled VAE decode to reduce VRAM usage...\r\n"
+  },
+  {
+   "t": 163.811,
+   "text": "2026-11-05 10:59:47.573 | DEBUG    | acestep.core.generation.handler.memory_utils:_get_auto_decode_chunk_size:108 - [_get_auto_decode_chunk_size] Effective free VRAM: 3.35 GB\r\n2026-11-05 10:59:47.574 | DEBUG    | acestep.core.generation.handler.memory_utils:_should_offload_wav_to_cpu:131 - [_should_offload_wav_to_cpu] Effective free VRAM: 3.35 GB\r\n"
+  },
+  {
+   "t": 163.812,
+   "text": "2026-11-05 10:59:47.574 | INFO     | acestep.core.generation.handler.vae_decode:tiled_decode:56 - [tiled_decode] chunk_size=128, offload_wav_to_cpu=True, latents_shape=torch.Size([1, 64, 500])\r\n2026-11-05 10:59:47.574 | WARNING  | acestep.core.generation.handler.vae_decode_chunks:_tiled_decode_inner:39 - [tiled_decode] Reduced overlap from 64 to 32 for chunk_size=128\r\n"
+  },
+  {
+   "t": 166.777,
+   "text": "\r\n"
+  },
+  {
+   "t": 166.795,
+   "text": "2026-11-05 10:59:50.558 | DEBUG    | acestep.core.generation.handler.generate_music_decode:_decode_generate_music_pred_latents:193 - [generate_music] After VAE decode: allocated=0.50GB, max=3.37GB\r\n"
+  },
+  {
+   "t": 166.804,
+   "text": "2026-11-05 10:59:50.567 | INFO     | acestep.core.generation.handler.init_service_offload_context:_load_model_context:67 - [_load_model_context] Offloading vae to CPU (RSS: 7860 MB)\r\n"
+  },
+  {
+   "t": 166.804,
+   "text": "There are modules in AutoencoderOobleck that should be kept in float32: []. Casting directly with `to()` can lead to inconsistent results; set `torch_dtype` in `from_pretrained()` instead to keep these modules in float32.\r\n"
+  },
+  {
+   "t": 167.513,
+   "text": "2026-11-05 10:59:51.265 | INFO     | acestep.core.generation.handler.init_service_offload_context:_load_model_context:83 - [_load_model_context] Offloaded vae to CPU in 0.3264s (RSS: 7860 -> 8499 MB, delta: +640 MB)\r\n"
+  },
+  {
+   "t": 167.873,
+   "text": "2026-11-05 10:59:51.625 | INFO     | acestep.core.generation.handler.generate_music_payload:_build_generate_music_success_payload:38 - [generate_music] VAE decode completed. Preparing audio tensors...\r\n"
+  },
+  {
+   "t": 167.877,
+   "text": "2026-11-05 10:59:51.625 | INFO     | acestep.core.generation.handler.generate_music_payload:_build_generate_music_success_payload:50 - [generate_music] Done! Generated 1 audio tensors.\r\n"
+  },
+  {
+   "t": 168.227,
+   "text": "2026-11-05 10:59:51.991 | INFO     | acestep.inference:generate_music:1002 - [Normalization] Audio 0 BEFORE: Peak=1.0000, Target=-1.0dB\r\n"
+  },
+  {
+   "t": 168.235,
+   "text": "2026-11-05 10:59:51.997 | INFO     | acestep.inference:generate_music:1007 - [Normalization] Audio 0 AFTER: Peak=0.8913\r\n"
+  },
+  {
+   "t": 168.413,
+   "text": "2026-11-05 10:59:52.175 | DEBUG    | acestep.audio_utils:save_audio:319 - [AudioSaver] Saved audio to /home/derivative-work/ration-your-ram-runs/runs/old/intro/20261105-105703/raw/9cd51e71-0632-87f0-63d2-e7085f22cccb.flac (flac, 48000Hz)\r\n"
+  },
+  {
+   "t": 168.414,
+   "text": "\r\n=== 2026-11-05T10:59:52.177-05:00  done: 1 take(s) in 119.43 s\r\n"
+  },
+  {
+   "t": 170.137,
+   "text": "Connection to 192.168.0.103 closed.\r\n"
+  },
+  {
+   "t": 174.412,
+   "text": "==============================================================================\r\n"
+  },
+  {
+   "t": 174.412,
+   "text": "OK   old/intro/20261105-105703   wall 165.57 s   generate 119.43 s\r\n"
+  },
+  {
+   "t": 174.412,
+   "text": "GPU (old)  3.985 Wh   peak 177.67 W   peak mem 3707.0 MiB\r\n"
+  },
+  {
+   "t": 174.412,
+   "text": "UPS       6.54 Wh   peak 207.0 W   ONLINE   (new box only; kepler is not on the UPS)\r\n"
+  },
+  {
+   "t": 174.412,
+   "text": "==============================================================================\r\n"
+  }
+ ]
+}

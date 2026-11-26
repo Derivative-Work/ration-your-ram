@@ -70,6 +70,12 @@ entry with where it came from. Entries marked **needs link** have no URL in the 
 - **S40, the tag** (828 W, 174 W): as in "Tag numbers" above, read from the same `run.json` files; each box's build
   price today: `config/prices.json` `builds`, **for the user to fill** (shown as "PRICE TO COME").
 
+- **S10, the 970's terminal** ("no new output for 1:27"): the run's own `terminal.cast` (`runs/old/intro/20261105-105703`), typeset by `scripts/cast_json.py` → `video/src/data/cast_s10.json`; the silence is the longest gap between its timestamps (74.08 s → 161.07 s, during the DiT diffusion). The recording has no progress bar.
+- **S24, the batch terminal**: `runs/new/song/20261125-144622-render/terminal.cast` (the run S05 shows), `video/src/data/cast_take.json`.
+- **S27a, the review page**: a read-only capture of the real page (`scripts/review_capture.mjs`, `assets/gen/review/20261126-085701/`, takes.json unchanged) → `scripts/build_review_strip.py` → `video/public/gen/review_act2a.png`, `video/src/data/review_act2a.json` (73 ACE-Step takes, 38 rejected with the user's notes). The snatches under the line are the takes centred on screen, from their middles.
+- **END, the totals and counts**: `facts.json` `endcard` from the run folders' `run.json` (wall time; GPU energy over each worker run; Act 2a's 56.3 Wh during generation, as the brief's addendum), `takes.json` and the run folders (103 takes, 6 scores), and the production log's entry titles.
+- **S11, S14, the ration book's stamps** (8 × 512 MB = 4 GB: 7 fast, 1 slow): `facts.json` `gtx970` (from `docs/setup.md`); the props are in `deliverables/props_2026-11-26/`.
+
 ## Generated stills
 
 - **FLUX.2 [dev]** (S05's cabinet, `assets/gen/stills/monitor_cabinet/`, the user's pick 1103; the V shots' keyframes,

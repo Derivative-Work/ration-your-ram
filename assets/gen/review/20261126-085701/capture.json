@@ -1,0 +1,787 @@
+{
+ "url": "http://127.0.0.1:8779/",
+ "captured_at": "2026-11-26T13:57:11.387Z",
+ "viewport_width": 1280,
+ "sections": {
+  "verse1": {
+   "x": 24,
+   "y": 1184.71875,
+   "w": 1232,
+   "h": 8351.5625,
+   "takes": [
+    {
+     "id": "new/verse1/20261105-163448/take-1_seed-862043063.flac",
+     "x": 325,
+     "y": 180.1875,
+     "w": 439.5,
+     "h": 217.75,
+     "note": "a cappella intro",
+     "rejected": true,
+     "chosen": false
+    },
+    {
+     "id": "new/verse1/20261105-163448/take-2_seed-1144292849.flac",
+     "x": 776.5,
+     "y": 180.1875,
+     "w": 439.5,
+     "h": 217.75,
+     "note": "inconsistent melody and harmony",
+     "rejected": true,
+     "chosen": false
+    },
+    {
+     "id": "new/verse1/20261105-163448/take-3_seed-1619871426.flac",
+     "x": 325,
+     "y": 409.9375,
+     "w": 439.5,
+     "h": 217.75,
+     "note": "no singing whatsoever",
+     "rejected": true,
+     "chosen": false
+    },
+    {
+     "id": "new/verse1/20261105-163448/take-4_seed-640925524.flac",
+     "x": 776.5,
+     "y": 409.9375,
+     "w": 439.5,
+     "h": 217.75,
+     "note": "inconsistent melody and harmony",
+     "rejected": true,
+     "chosen": false
+    },
+    {
+     "id": "new/verse1/20261105-164139/take-1_seed-1188797154.flac",
+     "x": 325,
+     "y": 713.21875,
+     "w": 439.5,
+     "h": 217.75,
+     "note": "poor harmony choices, a cappella midle",
+     "rejected": true,
+     "chosen": false
+    },
+    {
+     "id": "new/verse1/20261105-164139/take-2_seed-1110616826.flac",
+     "x": 776.5,
+     "y": 713.21875,
+     "w": 439.5,
+     "h": 217.75,
+     "note": "long drone",
+     "rejected": true,
+     "chosen": false
+    },
+    {
+     "id": "new/verse1/20261105-164139/take-3_seed-1622278453.flac",
+     "x": 325,
+     "y": 942.96875,
+     "w": 439.5,
+     "h": 217.75,
+     "note": "near-silent middle",
+     "rejected": true,
+     "chosen": false
+    },
+    {
+     "id": "new/verse1/20261105-164556/take-1_seed-1752780176.flac",
+     "x": 325,
+     "y": 1246.25,
+     "w": 439.5,
+     "h": 217.75,
+     "note": "a cappella intro",
+     "rejected": true,
+     "chosen": false
+    },
+    {
+     "id": "new/verse1/20261105-164556/take-2_seed-1906571292.flac",
+     "x": 776.5,
+     "y": 1246.25,
+     "w": 439.5,
+     "h": 217.75,
+     "note": "melody and song not in same key",
+     "rejected": true,
+     "chosen": false
+    },
+    {
+     "id": "new/verse1/20261105-164556/take-3_seed-1194882603.flac",
+     "x": 325,
+     "y": 1476,
+     "w": 439.5,
+     "h": 217.75,
+     "note": "melody and song not in same key",
+     "rejected": true,
+     "chosen": false
+    },
+    {
+     "id": "new/verse1/20261105-164556/take-4_seed-1492923876.flac",
+     "x": 776.5,
+     "y": 1476,
+     "w": 439.5,
+     "h": 217.75,
+     "note": "poor harmony choices",
+     "rejected": true,
+     "chosen": false
+    },
+    {
+     "id": "new/verse1/20261105-191011/take-1_seed-253101541.flac",
+     "x": 325,
+     "y": 1779.28125,
+     "w": 439.5,
+     "h": 217.75,
+     "note": "key drifting",
+     "rejected": true,
+     "chosen": false
+    },
+    {
+     "id": "new/verse1/20261105-191011/take-2_seed-2110136591.flac",
+     "x": 776.5,
+     "y": 1779.28125,
+     "w": 439.5,
+     "h": 217.75,
+     "note": "good on its own, but key not the same as the intro",
+     "rejected": true,
+     "chosen": false
+    },
+    {
+     "id": "new/verse1/20261105-191011/take-3_seed-908519948.flac",
+     "x": 325,
+     "y": 2009.03125,
+     "w": 439.5,
+     "h": 217.75,
+     "note": "key drifting",
+     "rejected": true,
+     "chosen": false
+    },
+    {
+     "id": "new/verse1/20261105-191011/take-4_seed-587747005.flac",
+     "x": 776.5,
+     "y": 2009.03125,
+     "w": 439.5,
+     "h": 217.75,
+     "note": "distorted beyond the postfilter's ability to restore",
+     "rejected": true,
+     "chosen": false
+    },
+    {
+     "id": "new/verse1/20261105-191608/take-1_seed-1213975839.flac",
+     "x": 325,
+     "y": 2312.3125,
+     "w": 439.5,
+     "h": 217.75,
+     "note": "key drifting",
+     "rejected": true,
+     "chosen": false
+    },
+    {
+     "id": "new/verse1/20261105-191608/take-2_seed-153172928.flac",
+     "x": 776.5,
+     "y": 2312.3125,
+     "w": 439.5,
+     "h": 217.75,
+     "note": "dissonant",
+     "rejected": true,
+     "chosen": false
+    },
+    {
+     "id": "new/verse1/20261105-191608/take-3_seed-1320726936.flac",
+     "x": 325,
+     "y": 2542.0625,
+     "w": 439.5,
+     "h": 217.75,
+     "note": "accompaniment very quiet",
+     "rejected": true,
+     "chosen": false
+    },
+    {
+     "id": "new/verse1/20261105-191608/take-4_seed-1896793724.flac",
+     "x": 776.5,
+     "y": 2542.0625,
+     "w": 439.5,
+     "h": 217.75,
+     "note": "a cappella singing",
+     "rejected": true,
+     "chosen": false
+    },
+    {
+     "id": "new/verse1/20261105-192058/take-1_seed-1012903629.flac",
+     "x": 325,
+     "y": 2845.34375,
+     "w": 439.5,
+     "h": 217.75,
+     "note": "does not lead into the chorus",
+     "rejected": true,
+     "chosen": false
+    },
+    {
+     "id": "new/verse1/20261105-192058/take-2_seed-1474376103.flac",
+     "x": 776.5,
+     "y": 2845.34375,
+     "w": 439.5,
+     "h": 217.75,
+     "note": "wrong gender",
+     "rejected": true,
+     "chosen": false
+    },
+    {
+     "id": "new/verse1/20261105-192058/take-3_seed-914869272.flac",
+     "x": 325,
+     "y": 3075.09375,
+     "w": 439.5,
+     "h": 217.75,
+     "note": "mostly okay, but different key than the intro",
+     "rejected": true,
+     "chosen": false
+    },
+    {
+     "id": "new/verse1/20261105-192058/take-4_seed-721267751.flac",
+     "x": 776.5,
+     "y": 3075.09375,
+     "w": 439.5,
+     "h": 217.75,
+     "note": "non-functional harmony",
+     "rejected": true,
+     "chosen": false
+    },
+    {
+     "id": "new/verse1/20261105-192426/take-1_seed-808333127.flac",
+     "x": 325,
+     "y": 3397.21875,
+     "w": 439.5,
+     "h": 217.75,
+     "note": "not enough backing",
+     "rejected": true,
+     "chosen": false
+    },
+    {
+     "id": "new/verse1/20261105-192426/take-2_seed-1178491736.flac",
+     "x": 776.5,
+     "y": 3397.21875,
+     "w": 439.5,
+     "h": 217.75,
+     "note": "questionable harmony",
+     "rejected": true,
+     "chosen": false
+    },
+    {
+     "id": "new/verse1/20261105-192426/take-3_seed-1506786825.flac",
+     "x": 325,
+     "y": 3626.96875,
+     "w": 439.5,
+     "h": 217.75,
+     "note": "obvious artifacts beyond what the postfilter can fix",
+     "rejected": true,
+     "chosen": false
+    },
+    {
+     "id": "new/verse1/20261105-192426/take-4_seed-810751442.flac",
+     "x": 776.5,
+     "y": 3626.96875,
+     "w": 439.5,
+     "h": 217.75,
+     "note": "singing and backing are not in the same key",
+     "rejected": true,
+     "chosen": false
+    },
+    {
+     "id": "new/verse1/20261105-192733/take-1_seed-977992468.flac",
+     "x": 325,
+     "y": 3949.09375,
+     "w": 439.5,
+     "h": 217.75,
+     "note": "questionable harmony",
+     "rejected": true,
+     "chosen": false
+    },
+    {
+     "id": "new/verse1/20261105-192733/take-2_seed-843295875.flac",
+     "x": 776.5,
+     "y": 3949.09375,
+     "w": 439.5,
+     "h": 217.75,
+     "note": "does not lead into the chorus",
+     "rejected": true,
+     "chosen": false
+    },
+    {
+     "id": "new/verse1/20261105-192733/take-3_seed-1448965466.flac",
+     "x": 325,
+     "y": 4178.84375,
+     "w": 439.5,
+     "h": 217.75,
+     "note": "lyrically slow",
+     "rejected": true,
+     "chosen": false
+    },
+    {
+     "id": "new/verse1/20261105-192733/take-4_seed-1385779418.flac",
+     "x": 776.5,
+     "y": 4178.84375,
+     "w": 439.5,
+     "h": 217.75,
+     "note": "does not lead into the chorus",
+     "rejected": true,
+     "chosen": false
+    },
+    {
+     "id": "new/verse1/20261105-200752/take-1_seed-796431413.flac",
+     "x": 325,
+     "y": 4500.96875,
+     "w": 439.5,
+     "h": 217.75,
+     "note": "",
+     "rejected": false,
+     "chosen": false
+    },
+    {
+     "id": "new/verse1/20261105-200752/take-2_seed-372082974.flac",
+     "x": 776.5,
+     "y": 4500.96875,
+     "w": 439.5,
+     "h": 217.75,
+     "note": "",
+     "rejected": false,
+     "chosen": false
+    },
+    {
+     "id": "new/verse1/20261105-200752/take-3_seed-1351414866.flac",
+     "x": 325,
+     "y": 4730.71875,
+     "w": 439.5,
+     "h": 217.75,
+     "note": "",
+     "rejected": false,
+     "chosen": false
+    },
+    {
+     "id": "new/verse1/20261105-200752/take-4_seed-151305474.flac",
+     "x": 776.5,
+     "y": 4730.71875,
+     "w": 439.5,
+     "h": 217.75,
+     "note": "",
+     "rejected": false,
+     "chosen": false
+    },
+    {
+     "id": "new/verse1/20261105-200845/take-1_seed-1049001833.flac",
+     "x": 325,
+     "y": 5052.84375,
+     "w": 439.5,
+     "h": 217.75,
+     "note": "",
+     "rejected": false,
+     "chosen": false
+    },
+    {
+     "id": "new/verse1/20261105-200845/take-2_seed-952380781.flac",
+     "x": 776.5,
+     "y": 5052.84375,
+     "w": 439.5,
+     "h": 217.75,
+     "note": "",
+     "rejected": false,
+     "chosen": false
+    },
+    {
+     "id": "new/verse1/20261105-200845/take-3_seed-1445579133.flac",
+     "x": 325,
+     "y": 5282.59375,
+     "w": 439.5,
+     "h": 217.75,
+     "note": "",
+     "rejected": false,
+     "chosen": false
+    },
+    {
+     "id": "new/verse1/20261105-200845/take-4_seed-454035445.flac",
+     "x": 776.5,
+     "y": 5282.59375,
+     "w": 439.5,
+     "h": 217.75,
+     "note": "",
+     "rejected": false,
+     "chosen": false
+    },
+    {
+     "id": "new/verse1/20261105-203023/take-1_seed-728332732.flac",
+     "x": 325,
+     "y": 5604.71875,
+     "w": 439.5,
+     "h": 217.75,
+     "note": "",
+     "rejected": false,
+     "chosen": false
+    },
+    {
+     "id": "new/verse1/20261105-203023/take-2_seed-1182951463.flac",
+     "x": 776.5,
+     "y": 5604.71875,
+     "w": 439.5,
+     "h": 217.75,
+     "note": "",
+     "rejected": false,
+     "chosen": false
+    },
+    {
+     "id": "new/verse1/20261105-203023/take-3_seed-1199818681.flac",
+     "x": 325,
+     "y": 5834.46875,
+     "w": 439.5,
+     "h": 217.75,
+     "note": "",
+     "rejected": false,
+     "chosen": false
+    },
+    {
+     "id": "new/verse1/20261105-203023/take-4_seed-162760509.flac",
+     "x": 776.5,
+     "y": 5834.46875,
+     "w": 439.5,
+     "h": 217.75,
+     "note": "",
+     "rejected": false,
+     "chosen": false
+    },
+    {
+     "id": "new/verse1/20261105-203118/take-1_seed-728332732.flac",
+     "x": 325,
+     "y": 6156.59375,
+     "w": 439.5,
+     "h": 217.75,
+     "note": "",
+     "rejected": false,
+     "chosen": false
+    },
+    {
+     "id": "new/verse1/20261105-203118/take-2_seed-1182951463.flac",
+     "x": 776.5,
+     "y": 6156.59375,
+     "w": 439.5,
+     "h": 217.75,
+     "note": "",
+     "rejected": false,
+     "chosen": false
+    },
+    {
+     "id": "new/verse1/20261105-203118/take-3_seed-1199818681.flac",
+     "x": 325,
+     "y": 6386.34375,
+     "w": 439.5,
+     "h": 217.75,
+     "note": "",
+     "rejected": false,
+     "chosen": false
+    },
+    {
+     "id": "new/verse1/20261105-203118/take-4_seed-162760509.flac",
+     "x": 776.5,
+     "y": 6386.34375,
+     "w": 439.5,
+     "h": 217.75,
+     "note": "",
+     "rejected": false,
+     "chosen": false
+    },
+    {
+     "id": "new/verse1/20261105-203213/take-1_seed-728332732.flac",
+     "x": 325,
+     "y": 6708.46875,
+     "w": 439.5,
+     "h": 217.75,
+     "note": "",
+     "rejected": false,
+     "chosen": false
+    },
+    {
+     "id": "new/verse1/20261105-203213/take-2_seed-1182951463.flac",
+     "x": 776.5,
+     "y": 6708.46875,
+     "w": 439.5,
+     "h": 217.75,
+     "note": "",
+     "rejected": false,
+     "chosen": false
+    },
+    {
+     "id": "new/verse1/20261105-203213/take-3_seed-1199818681.flac",
+     "x": 325,
+     "y": 6938.21875,
+     "w": 439.5,
+     "h": 217.75,
+     "note": "",
+     "rejected": false,
+     "chosen": false
+    },
+    {
+     "id": "new/verse1/20261105-203213/take-4_seed-162760509.flac",
+     "x": 776.5,
+     "y": 6938.21875,
+     "w": 439.5,
+     "h": 217.75,
+     "note": "",
+     "rejected": false,
+     "chosen": false
+    },
+    {
+     "id": "new/verse1/20261105-203307/take-1_seed-728332732.flac",
+     "x": 325,
+     "y": 7260.34375,
+     "w": 439.5,
+     "h": 217.75,
+     "note": "",
+     "rejected": false,
+     "chosen": false
+    },
+    {
+     "id": "new/verse1/20261105-203307/take-2_seed-1182951463.flac",
+     "x": 776.5,
+     "y": 7260.34375,
+     "w": 439.5,
+     "h": 217.75,
+     "note": "",
+     "rejected": false,
+     "chosen": false
+    },
+    {
+     "id": "new/verse1/20261105-203307/take-3_seed-1199818681.flac",
+     "x": 325,
+     "y": 7490.09375,
+     "w": 439.5,
+     "h": 217.75,
+     "note": "",
+     "rejected": false,
+     "chosen": false
+    },
+    {
+     "id": "new/verse1/20261105-203307/take-4_seed-162760509.flac",
+     "x": 776.5,
+     "y": 7490.09375,
+     "w": 439.5,
+     "h": 217.75,
+     "note": "",
+     "rejected": false,
+     "chosen": false
+    },
+    {
+     "id": "new/verse1/20261105-203402/take-1_seed-728332732.flac",
+     "x": 325,
+     "y": 7812.21875,
+     "w": 439.5,
+     "h": 217.75,
+     "note": "",
+     "rejected": false,
+     "chosen": false
+    },
+    {
+     "id": "new/verse1/20261105-203402/take-2_seed-1182951463.flac",
+     "x": 776.5,
+     "y": 7812.21875,
+     "w": 439.5,
+     "h": 217.75,
+     "note": "",
+     "rejected": false,
+     "chosen": false
+    },
+    {
+     "id": "new/verse1/20261105-203402/take-3_seed-1199818681.flac",
+     "x": 325,
+     "y": 8041.96875,
+     "w": 439.5,
+     "h": 217.75,
+     "note": "",
+     "rejected": false,
+     "chosen": false
+    },
+    {
+     "id": "new/verse1/20261105-203402/take-4_seed-162760509.flac",
+     "x": 776.5,
+     "y": 8041.96875,
+     "w": 439.5,
+     "h": 217.75,
+     "note": "",
+     "rejected": false,
+     "chosen": false
+    }
+   ],
+   "png": "verse1.png"
+  },
+  "verse1_chorus": {
+   "x": 24,
+   "y": 9786.53125,
+   "w": 1232,
+   "h": 696.53125,
+   "takes": [
+    {
+     "id": "new/verse1_chorus/20261105-201548/take-1_seed-1010256946.flac",
+     "x": 325,
+     "y": 199.03125,
+     "w": 439.5,
+     "h": 217.75,
+     "note": "best one yet but there are still moments where the melody is clashing with the backing",
+     "rejected": true,
+     "chosen": false
+    },
+    {
+     "id": "new/verse1_chorus/20261105-201548/take-2_seed-261683710.flac",
+     "x": 776.5,
+     "y": 199.03125,
+     "w": 439.5,
+     "h": 217.75,
+     "note": "melody does not fit the backing",
+     "rejected": true,
+     "chosen": false
+    },
+    {
+     "id": "new/verse1_chorus/20261105-201548/take-3_seed-2008219516.flac",
+     "x": 325,
+     "y": 428.78125,
+     "w": 439.5,
+     "h": 217.75,
+     "note": "garbled lyrics",
+     "rejected": true,
+     "chosen": false
+    },
+    {
+     "id": "new/verse1_chorus/20261105-201548/take-4_seed-2111884452.flac",
+     "x": 776.5,
+     "y": 428.78125,
+     "w": 439.5,
+     "h": 217.75,
+     "note": "garbled lyrics",
+     "rejected": true,
+     "chosen": false
+    }
+   ],
+   "png": "verse1_chorus.png"
+  },
+  "song_take": {
+   "x": 24,
+   "y": 10505.0625,
+   "w": 1232,
+   "h": 2286.796875,
+   "takes": [
+    {
+     "id": "new/song_take/20261105-211444/take-1_seed-796500044.flac",
+     "x": 325,
+     "y": 242.71875,
+     "w": 439.5,
+     "h": 217.75,
+     "note": "",
+     "rejected": false,
+     "chosen": false
+    },
+    {
+     "id": "new/song_take/20261105-211444/take-2_seed-1933610196.flac",
+     "x": 776.5,
+     "y": 242.71875,
+     "w": 439.5,
+     "h": 217.75,
+     "note": "",
+     "rejected": false,
+     "chosen": false
+    },
+    {
+     "id": "new/song_take/20261105-211444/take-3_seed-1060429525.flac",
+     "x": 325,
+     "y": 472.46875,
+     "w": 439.5,
+     "h": 217.75,
+     "note": "",
+     "rejected": false,
+     "chosen": false
+    },
+    {
+     "id": "new/song_take/20261105-211953/take-1_seed-664183997.flac",
+     "x": 325,
+     "y": 775.75,
+     "w": 439.5,
+     "h": 217.75,
+     "note": "",
+     "rejected": false,
+     "chosen": false
+    },
+    {
+     "id": "new/song_take/20261105-211953/take-2_seed-355738681.flac",
+     "x": 776.5,
+     "y": 775.75,
+     "w": 439.5,
+     "h": 217.75,
+     "note": "",
+     "rejected": false,
+     "chosen": false
+    },
+    {
+     "id": "new/song_take/20261105-211953/take-3_seed-1249292300.flac",
+     "x": 325,
+     "y": 1005.5,
+     "w": 439.5,
+     "h": 217.75,
+     "note": "",
+     "rejected": false,
+     "chosen": false
+    },
+    {
+     "id": "new/song_take/20261105-212402/take-1_seed-2036363566.flac",
+     "x": 325,
+     "y": 1327.625,
+     "w": 439.5,
+     "h": 217.75,
+     "note": "",
+     "rejected": false,
+     "chosen": false
+    },
+    {
+     "id": "new/song_take/20261105-212402/take-2_seed-757803138.flac",
+     "x": 776.5,
+     "y": 1327.625,
+     "w": 439.5,
+     "h": 217.75,
+     "note": "track itself stutters",
+     "rejected": true,
+     "chosen": false
+    },
+    {
+     "id": "new/song_take/20261105-213007/take-1_seed-742330209.flac",
+     "x": 325,
+     "y": 1649.75,
+     "w": 439.5,
+     "h": 217.75,
+     "note": "questionable chord structure",
+     "rejected": true,
+     "chosen": false
+    },
+    {
+     "id": "new/song_take/20261105-213007/take-2_seed-1230095366.flac",
+     "x": 776.5,
+     "y": 1649.75,
+     "w": 439.5,
+     "h": 217.75,
+     "note": "track itself stutters",
+     "rejected": true,
+     "chosen": false
+    },
+    {
+     "id": "new/song_take/20261125-055122/take-1_seed-1584177183.flac",
+     "x": 325,
+     "y": 1953.03125,
+     "w": 439.5,
+     "h": 241.921875,
+     "note": "",
+     "rejected": false,
+     "chosen": false
+    },
+    {
+     "id": "new/song_take/20261125-055122/take-2_seed-790698045.flac",
+     "x": 776.5,
+     "y": 1953.03125,
+     "w": 439.5,
+     "h": 241.921875,
+     "note": "",
+     "rejected": false,
+     "chosen": false
+    }
+   ],
+   "png": "song_take.png"
+  }
+ },
+ "blocked_requests": [
+  "GET https://cdn.jsdelivr.net/npm/abcjs@6.4.4/dist/abcjs-basic-min.js"
+ ]
+}

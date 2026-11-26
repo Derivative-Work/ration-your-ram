@@ -752,3 +752,42 @@ On the user's instruction to get it running at all (not an Act 1 decision). Brin
 - User, mid-run: "you may also want an `nvidia-smi` capture from right now, while the training is running", with their own capture pasted (08:57:40), saved verbatim to `assets/captures/20261126-085740_nvidia-smi_user.txt`: RTX 5090 at 573 W of 575 W, 82 °C, fan 80%, 100% utilization, 31,583 of 32,607 MiB, the training's `.venv/bin/python` holding 31,258 MiB.
 - `scripts/logged.py` → `runs_aux/nvidia-smi-training/20261126-085954` (`nvidia-smi; sleep 5; nvidia-smi`, so there's a `terminal.cast` to typeset): 574 W of 575 W, 98%, 75–80 °C. The UPS read 95–100% of its 900 W rating over those 5 s (peak 900 W, status ONLINE). The figures cover the whole GPU, so they're the training's: wall 5.07 s, GPU (new) 0.795 Wh, UPS 0.967 Wh.
 - Candidates (the user's call): S28 (the new box under load, "wattmeter on the wall") and S32 (the UPS near its rating). The last training run (entry 81) held the UPS at or above 100% for 56 readings (peak 103%) without an overload status.
+
+## 85. 2026-11-26 — Animatic v11: S10, S24 and S27a from real recordings, the grade and transitions, a first end card
+
+- User: "Yes go ahead" (the parts that need neither the user nor the GPU, while M8y2 trains).
+- **S10** (`video/src/scenes/Scenes3.jsx` `TerminalThermo`): the 970's real terminal from its one finished run (`runs/old/intro/20261105-105703/terminal.cast` → `video/src/data/cast_s10.json`, `scripts/cast_json.py`) on the user's cabinet monitor, beside the thermometer (same run's nvidia-smi log). **The brief's "real progress bar" doesn't exist**: through the DiT diffusion the run printed nothing for 87.0 s (74.08 s → 161.07 s in the recording). So the recording plays up to that line and holds, while "no new output for m:ss" counts that recorded silence. Per the brief ("The script follows the real results"), S10 shows the stall.
+- **S24** (`BatchThenTime`): the render run that made take 4 (`cast_take.json`, the run S05 shows) fast-forwarded to its last line for the first 40% of the shot, then the time card. The review-page beat (the user picking a take) waits on the user's call: their own screen recording, or a headless capture without clicks.
+- **S27a** (`ReviewScroll`):
+  - New `scripts/review_capture.mjs`, a read-only capture of the real review page. A local review server ran on 127.0.0.1:8779. Every request other than a GET to that server or to the page's Google Fonts was aborted (only abcjs was blocked), and nothing was clicked. `takes.json`'s sha256 was the same before and after.
+  - The first capture (`archive/review_capture/20261126-085552`) took its clip in viewport coordinates, which gave the top of the page, and ran without the page's fonts. It was superseded by `assets/gen/review/20261126-085701`.
+  - New `scripts/build_review_strip.py` builds `video/public/gen/review_act2a.png` (1232 × 10,930) and `video/src/data/review_act2a.json`: Verse 1, Verse 1 + Chorus and "song take" in page order, cut above the YuE2 batch at the bottom of "song take" (Act 2b). That leaves exactly the 73 ACE-Step takes, 38 of them rejected with the user's notes.
+  - The page's new-box column scrolls through the cabinet monitor.
+  - Under the line, six snatches (11 frames each, volume 0.3, faded) play, each the take centred on screen at that moment, from its middle; that rule decides which takes sound. Each take is hard-linked into `video/public/gen/act2a/`. Measured in the render: the snatches sit 12.8 dB under the mix there (elsewhere v10 and v11 differ by −29.9 dB, encoding only).
+- **Grade** (`video/src/Animatic.jsx`):
+  - Black-and-white for Acts 1 and 3. Faded two-strip Technicolor for Act 2 (S28–S32): an SVG colour matrix with no true blue and slightly lifted blacks.
+  - Over the whole picture: grain (a new noise field each frame), gate weave (about ±1.5 px), flicker (±3%), a soft vignette, and dust specks on about 22% of frames with a hair on about 3%. All of it is seeded per frame, so renders repeat.
+  - Captions stay steady above it.
+- **Transitions** (brief, Transitions):
+  - iris into S06 as the S05 monitor slides in;
+  - the spinning newspaper from S10 to S11: an invented paper, "The Daily Allocation", headline "RATIONING BEGINS", Verse 1's line as the subhead, greeked body, no numbers. It spins in over S10's last 14 frames and lands on S11's first frame;
+  - S28 blooms into colour over 12 frames;
+  - S33 drains back over 12 frames;
+  - whip pan from S37 to S38 (6 + 6 frames, horizontal blur);
+  - iris close from S40 into the end card.
+- **End card** (`EndCard`, 15 s), in the brief's order:
+  - **Logs:** the production log's entry titles scroll as typewriter text.
+  - **Totals** (new `facts.json` `endcard`, from the run folders):
+    - GTX 970, ACE-Step: 3 runs, 2 failed, 3:31, 4.4 Wh.
+    - Its Act 3 run: to come.
+    - YuE2: 4 runs, 9:39, 56.5 Wh.
+    - Qwen3-TTS: 5 runs, 3:30, 7.3 Wh.
+    - Act 2a: 20 batches, 73 takes, none chosen, 56.3 Wh generating.
+  - **Disclosure** with a still of the review page: 103 new-box takes (83 music, 20 voice), 6 scores (2 edits, 2 approved), 3 takes chosen.
+  - **Sources:** each on-screen claim and whether its link is in yet.
+  - **"SERIES TITLE TO COME":** the brief names no series title.
+  - **The optional quote (item 5):** waits on the user, not shown.
+- **Fixed, a bug since entry 71:** inside the animatic's shot Sequences, Remotion's `useVideoConfig()` returns the whole composition's length (5242 frames, checked at S10), not the shot's. So every G scene that timed its animation from it barely moved in v10: S08, S10, S24, S26, S27, S27b and S29 (the receipt's marks never appeared). New `video/src/shot.js` (`ShotDuration`, `useShotDuration`): each shot provides its own length, and the scenes read it. Checked: the receipt's marks and the thermometer now run within their shots.
+- Also: `CabinetMonitor` moved to `video/src/Monitor.jsx` (it can now show a captured page), with `castAt`, which honours carriage returns.
+- `docs/sources.md`: S10, S24, S27a, END and the ration-book stamps.
+- Rendered `video/out/animatic_v11_540p.mp4` (218.43 s, 45 MB; v10 was 5.6 MB, so the grain costs bitrate). CPU only (Remotion's Chrome); the GPU was training M8y2 throughout.

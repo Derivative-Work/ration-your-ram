@@ -120,6 +120,50 @@ def main():
     score = REPO / "runs/new/song/20261125-135443-edit/score-1_seed-435847401/score.abc"
     facts["score"] = {"abc": score.read_text(), "bytes": score.stat().st_size, "path": str(score.relative_to(REPO)),
                       "cite": "The real score: YuE2's score 1, version A"}
+    # END card (brief, "End card"): the logs' entry titles, each box's totals, the disclosure's counts, and where every
+    # on-screen claim's source stands. Times are wall clock; energy is each run's GPU over the whole worker run
+    # (run.json energy_worker), except Act 2a's, which is the brief's figure (GPU during generation, energy_generate).
+    def total(dirs, box):
+        done = [json.loads((d / "run.json").read_text()) for d in dirs]
+        done = [j for j in done if j.get("wall_s") is not None]   # score edits run no worker and no GPU
+        return {"runs": len(done), "failed": sum(j.get("status") != "ok" for j in done),
+                "wall_s": round(sum(j["wall_s"] for j in done), 2),
+                "gpu_wh": round(sum(j["energy_worker"][f"gpu_{box}"]["energy_wh"] for j in done), 3),
+                "run_dirs": sorted(str(d.relative_to(REPO)) for d in dirs)}
+    new_runs = [p.parent for p in sorted(REPO.glob("runs/new/*/2026*/run.json"))]
+    gen_of = {d: json.loads((d / "run.json").read_text()).get("generator", "acestep") for d in new_runs}
+    takes_json = json.loads((REPO / "takes.json").read_text())
+    scores = sorted(REPO.glob("runs/new/song/*/score-*/score.abc"))
+    plog = (REPO / "log/production_log.md").read_text()
+    sources_md = (REPO / "docs/sources.md").read_text()
+    claims = []
+    for sec in ("## Prices and claims", "## Shot graphics"):
+        body = sources_md.split(sec, 1)[1].split("\n## ", 1)[0]
+        for item in re.split(r"\n(?=- \*\*)", body):
+            mm = re.match(r"- \*\*(.+?)\*\*", item.strip())
+            if mm:
+                pending = re.search(r"needs (a )?link|needs a source|waits on a source", item, re.I)
+                claims.append({"what": mm.group(1).rstrip(":"), "status": "link to come" if pending else "sourced"})
+    facts["endcard"] = {
+        "log_titles": re.findall(r"^## (\d+\. .+)$", plog, re.M),
+        "old_box": total([p.parent for p in sorted(REPO.glob("runs/old/*/2026*/run.json"))], "old")
+                   | {"what": "GTX 970 · ACE-Step: the intro (its only song output, not in the final mix)"},
+        "act3_run": None,   # the 970's Act 3 run: to come
+        "yue2": total([d for d in new_runs if gen_of[d] == "yue2"], "new") | {"what": "RTX 5090 · YuE2: the song"},
+        "announcer": total([d for d in new_runs if gen_of[d] == "qwen3tts"], "new")
+                     | {"what": "RTX 5090 · Qwen3-TTS: the announcer"},
+        "act2a": {"batches": len(facts["act2a_keys"]["batches"]), "takes": facts["act2a_keys"]["takes"],
+                  "chosen": facts["act2a_keys"]["chosen"],
+                  "gpu_wh_generate": round(sum(json.loads((d / "run.json").read_text())["energy_generate"]["gpu_new"]
+                                               ["energy_wh"] for d in new_runs if gen_of[d] == "acestep"), 1)},
+        "counts": {"music_takes": sum(1 for _ in REPO.glob("runs/new/*/2026*/take-*.flac")),
+                   "voice_takes": sum(1 for _ in REPO.glob("runs/new/vo_*/2026*/take-*.wav")),
+                   "scores": len(scores), "score_edits": sum("-edit/" in str(s) for s in scores),
+                   "scores_approved": len(takes_json["sections"]["song"].get("scores", {}).get("approved", [])),
+                   "chosen": sum(1 for v in takes_json["sections"].values() if isinstance(v.get("chosen"), str))},
+        "claims": claims,
+        "source": "production_log.md (titles); run folders' run.json (totals); takes.json and the run folders (counts); "
+                  "docs/sources.md (each claim's status)"}
     out = REPO / "video/src/data/facts.json"
     out.write_text(json.dumps(facts, indent=1))
     print(f"{out.relative_to(REPO)}: {', '.join(facts)}; {len(batches)} key batches")

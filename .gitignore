@@ -37,6 +37,9 @@ runner.lock
 
 # Packages for the user (deliverables/*.zip): large, listed in MANIFEST.sha256
 *.zip
+# Printables for the user (deliverables/props_*): large images and PDFs, listed in MANIFEST.sha256
+deliverables/**/*.png
+deliverables/**/*.pdf
 
 # Generated stills and their cutouts (MANIFEST.sha256)
 assets/gen/**/*.png

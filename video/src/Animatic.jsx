@@ -1,8 +1,10 @@
-import {AbsoluteFill, Audio, OffthreadVideo, Sequence, interpolate, staticFile, useCurrentFrame} from 'remotion';
+import {AbsoluteFill, Audio, OffthreadVideo, Sequence, interpolate, random, staticFile, useCurrentFrame} from 'remotion';
 import cast from './data/cast_take.json';
 import castS18b from './data/cast_s18b.json';
-import cutouts from './data/monitor_cutouts.json';
 import {SCENES} from './scenes/Scenes.jsx';
+import {Newspaper} from './scenes/Scenes3.jsx';
+import {CabinetMonitor} from './Monitor.jsx';
+import {ShotDuration} from './shot.js';
 import {Img} from 'remotion';
 import {loadFont as loadOswald} from '@remotion/google-fonts/Oswald';
 import {loadFont as loadCourier} from '@remotion/google-fonts/CourierPrime';
@@ -130,45 +132,20 @@ const Monitor = ({text}) => (
   </div>
 );
 
-// S05's monitor as a generated still (FLUX.2 [dev], cut out by scripts/cutouts.py), with the real terminal text
-// composited onto its blank screen through the screen's own mask (production log 69). Every word on it is Remotion's.
-const CabinetMonitor = ({asset, text, height = 790, cols = 0}) => {
-  const c = cutouts[asset];
-  const k = height / c.height, w = c.width * k, b = c.screen;
-  const mask = `url(${staticFile(`gen/${asset}_screen_alpha.png`)})`;
-  return (
-    <div style={{position: 'relative', width: w, height}}>
-      <Img src={staticFile(`gen/${asset}_cabinet.png`)} style={{position: 'absolute', inset: 0, width: w, height}} />
-      <div style={{position: 'absolute', inset: 0, WebkitMaskImage: mask, maskImage: mask, WebkitMaskSize: '100% 100%',
-        maskSize: '100% 100%'}}>
-        <div style={{position: 'absolute', inset: 0, background: '#0b0e0b'}} />
-        <pre style={{position: 'absolute', left: (b.x + b.w * 0.07) * k, top: (b.y + b.h * 0.08) * k, width: b.w * 0.86 * k,
-          height: b.h * 0.84 * k, overflow: 'hidden', margin: 0, fontFamily: TYPE,
-          // cols: fit that many monospace columns across the screen (Courier's advance is 0.6 em); else S05's size
-          fontSize: cols ? (b.w * 0.86 * k) / (cols * 0.6) : Math.round(b.w * k / 34),
-          lineHeight: 1.3, color: '#dcf3d6', whiteSpace: 'pre-wrap', wordBreak: 'break-all',
-          textShadow: '0 0 6px rgba(200,255,200,0.5)', display: 'flex', flexDirection: 'column', justifyContent: 'flex-end'}}>{text}</pre>
-        <div style={{position: 'absolute', inset: 0,
-          background: 'repeating-linear-gradient(0deg, rgba(0,0,0,0.22) 0px, rgba(0,0,0,0.22) 2px, transparent 2px, transparent 4px)'}} />
-        <div style={{position: 'absolute', left: b.x * k, top: b.y * k, width: b.w * k, height: b.h * k,
-          background: 'radial-gradient(ellipse at center, transparent 50%, rgba(0,0,0,0.65) 100%)'}} />
-        <div style={{position: 'absolute', left: b.x * k, top: b.y * k, width: b.w * k, height: b.h * k,
-          background: 'linear-gradient(125deg, rgba(255,255,255,0.14) 0%, transparent 36%)'}} />
-      </div>
-    </div>
-  );
-};
+// CabinetMonitor (S05's generated cabinet with a real screen composited in) lives in Monitor.jsx.
 
 // The monitor beside the newsreel, inside the gate; it slides out over the shot's last frames as Verse 1 starts.
 const MonitorSplit = ({shot, fps, asset, children}) => {
   const frame = useCurrentFrame();
   const dur = shot.to_frame - shot.from_frame, n = shot.panel.slide_out_frames;
   const p = Math.min(1, frame / Math.max(1, dur - n));
-  const m = interpolate(frame, [dur - n, dur], [1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});   // 1: shown
+  const m = Math.min(interpolate(frame, [0, n], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}),   // slides in
+    interpolate(frame, [dur - n, dur], [1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}));    // 1: shown
   const text = castText(p * cast.duration_s).split('\n').slice(-24).join('\n');
   return (
     <AbsoluteFill>
-      <div style={{position: 'absolute', inset: 0, transformOrigin: '100% 50%', transform: `scale(${1 - 0.42 * m})`}}>{children}</div>
+      <div style={{position: 'absolute', inset: 0, transformOrigin: '100% 50%', transform: `scale(${1 - 0.42 * m})`}}>
+        <Iris shot={shot} which="in">{children}</Iris></div>
       <div style={{position: 'absolute', left: 48 - 760 * (1 - m), top: 145, filter: 'grayscale(1) contrast(1.08)'}}>
         {asset ? <CabinetMonitor asset={asset} text={text} /> : <Monitor text={text} />}
         <div style={{fontFamily: TYPE, fontSize: 20, color: C.cream, marginTop: 10, textShadow: '0 1px 2px #000'}}>
@@ -248,6 +225,84 @@ const gateDock = (timeline, frame) => {
   return interpolate(frame, [end, s.to_frame], [1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
 };
 
+// ---- The grade (brief, Visual system): black-and-white for Acts 1 and 3, faded two-strip Technicolor for Act 2, and
+// film grain, a slight gate weave, flicker and occasional dust over all of it, so real and generated footage sit
+// together. Transitions (brief, Transitions) are straight cuts except these; Start -> S03 is the countdown itself.
+const IRIS_FRAMES = 12, BLOOM_FRAMES = 12, WHIP_FRAMES = 6, PAPER_SPIN = 14, PAPER_HOLD = 10;
+const TRANSITIONS = {S06: {in: 'iris'}, S11: {in: 'newspaper'}, S28: {in: 'bloom'}, S33: {in: 'drain'},
+  S37: {out: 'whip'}, S38: {in: 'whip'}, S40: {out: 'iris'}};
+const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'};
+
+const FilmDefs = () => (
+  <svg width={0} height={0} style={{position: 'absolute'}}>
+    <filter id="twostrip" colorInterpolationFilters="sRGB">
+      {/* two-strip: no true blue (greens go cyan, reds orange), blacks lifted a little for the fade */}
+      <feColorMatrix type="matrix" values="0.80 0.18 0.02 0 0.04  0.10 0.62 0.28 0 0.03  0.05 0.45 0.45 0 0.03  0 0 0 1 0" />
+    </filter>
+    <filter id="whip" x="-20%" y="0" width="140%" height="100%"><feGaussianBlur stdDeviation="46 0" /></filter>
+  </svg>
+);
+
+// A shot's grade, with the grade transitions (S28 blooms into colour, S33 drains back) and the whip pan's motion.
+const Graded = ({shot, children}) => {
+  const f = useCurrentFrame();
+  const dur = shot.to_frame - shot.from_frame, tr = TRANSITIONS[shot.id] || {};
+  let colour = shot.grade === 'technicolor' ? 1 : 0;   // 1: two-strip colour, 0: black-and-white
+  if (tr.in === 'bloom') colour = interpolate(f, [0, BLOOM_FRAMES], [0, 1], clamp);
+  if (tr.in === 'drain') colour = interpolate(f, [0, BLOOM_FRAMES], [1, 0], clamp);
+  let x = 0;
+  if (tr.out === 'whip' && f >= dur - WHIP_FRAMES) x = -interpolate(f, [dur - WHIP_FRAMES, dur], [0, 1440], clamp);
+  if (tr.in === 'whip' && f < WHIP_FRAMES) x = interpolate(f, [0, WHIP_FRAMES], [1440, 0], clamp);
+  const filter = (colour > 0 ? `url(#twostrip) saturate(0.9) grayscale(${(1 - colour).toFixed(3)})` : 'grayscale(1)')
+    + ' contrast(1.06)' + (x ? ' url(#whip)' : '');
+  return <AbsoluteFill style={{filter, transform: x ? `translateX(${x}px)` : undefined}}>{children}</AbsoluteFill>;
+};
+
+// Iris in (S06, the picture opening beside the S05 monitor) and iris out (S40 closing into the end card).
+const Iris = ({shot, children, which = 'both'}) => {
+  const f = useCurrentFrame();
+  const dur = shot.to_frame - shot.from_frame, tr = TRANSITIONS[shot.id] || {};
+  let r = null;
+  if (which !== 'out' && tr.in === 'iris' && f < IRIS_FRAMES) r = interpolate(f, [0, IRIS_FRAMES], [0, 76], clamp);
+  if (which !== 'in' && tr.out === 'iris' && f >= dur - IRIS_FRAMES) r = interpolate(f, [dur - IRIS_FRAMES, dur - 1], [76, 0], clamp);
+  return r == null ? children : <AbsoluteFill style={{clipPath: `circle(${r.toFixed(2)}% at 50% 50%)`}}>{children}</AbsoluteFill>;
+};
+
+// Grain (a new noise field each frame), flicker, a soft vignette, and now and then a speck of dust or a hair.
+const FilmTexture = () => {
+  const f = useCurrentFrame();
+  const specks = [];
+  if (random(`dust-${f}`) < 0.22) {
+    const n = 1 + Math.floor(random(`dn-${f}`) * 3);
+    for (let i = 0; i < n; i++) specks.push({x: random(`dx-${f}-${i}`) * 1440, y: random(`dy-${f}-${i}`) * 1080,
+      r: 1.5 + random(`dr-${f}-${i}`) * 4, light: random(`dl-${f}-${i}`) < 0.35});
+  }
+  const hair = random(`hair-${f}`) < 0.03;
+  const fl = (random(`fl-${f}`) - 0.5) * 0.06;
+  const hx = random(`hx-${f}`) * 1300, hy = random(`hy-${f}`) * 900;
+  return (
+    <AbsoluteFill style={{pointerEvents: 'none'}}>
+      <svg width={1440} height={1080} style={{position: 'absolute', inset: 0, mixBlendMode: 'overlay', opacity: 0.42}}>
+        <filter id={`grain${f}`}><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" seed={f % 997} />
+          <feColorMatrix type="saturate" values="0" /></filter>
+        <rect width={1440} height={1080} filter={`url(#grain${f})`} />
+      </svg>
+      <AbsoluteFill style={{background: fl > 0 ? `rgba(255,250,235,${fl})` : `rgba(0,0,0,${-fl})`}} />
+      <AbsoluteFill style={{background: 'radial-gradient(ellipse at center, transparent 58%, rgba(0,0,0,0.32) 100%)'}} />
+      {specks.map((d, i) => (
+        <div key={i} style={{position: 'absolute', left: d.x, top: d.y, width: d.r * 2, height: d.r * 1.6, borderRadius: '50%',
+          background: d.light ? 'rgba(255,252,240,0.85)' : 'rgba(10,8,6,0.8)'}} />))}
+      {hair && (
+        <svg width={1440} height={1080} style={{position: 'absolute', inset: 0}}>
+          <path d={`M ${hx} ${hy} q 40 ${30 + random(`hq-${f}`) * 60} 10 ${90 + random(`hl-${f}`) * 80} t 30 60`}
+            stroke="rgba(10,8,6,0.75)" strokeWidth={1.6} fill="none" />
+        </svg>)}
+    </AbsoluteFill>
+  );
+};
+const weave = (f) => `translate(${(1.1 * Math.sin(f * 0.9) + 0.6 * Math.sin(f * 2.3 + 1)).toFixed(2)}px, ` +
+  `${(0.8 * Math.sin(f * 0.7 + 2) + 0.5 * Math.sin(f * 1.7)).toFixed(2)}px) scale(1.006)`;
+
 export const Animatic = ({timeline, monitorAsset}) => {
   const {fps} = timeline;
   const frame = useCurrentFrame();
@@ -263,17 +318,29 @@ export const Animatic = ({timeline, monitorAsset}) => {
       <div style={{position: 'absolute', left: 0, top: 0, width: 1440, height: 1080, overflow: 'hidden', borderRadius: 26,
         boxShadow: `inset 0 0 0 3px ${C.cream}`, transformOrigin: '0 0',
         transform: `translate(${240 + 570 * d}px, ${135 * d}px) scale(${1 - 0.25 * d})`}}>
-        {timeline.shots.map((shot) => (
-          <Sequence key={shot.id} from={shot.from_frame} durationInFrames={Math.max(1, shot.to_frame - shot.from_frame)} name={shot.id}>
-            {shot.panel && shot.panel.style === 'monitor'
-              ? <MonitorSplit shot={shot} fps={fps} asset={monitorAsset || shot.panel.cabinet}><Picture shot={shot} fps={fps} />{shot.source.includes('V') && <Stamp />}</MonitorSplit>
-              : TERMINAL_SHOTS[shot.id] && (monitorAsset || cabinetOf(timeline))
-                ? <TerminalShot shot={shot} rec={TERMINAL_SHOTS[shot.id]} asset={monitorAsset || cabinetOf(timeline)} />
-              : SCENES[shot.id]
-                ? <>{(() => { const S = SCENES[shot.id]; return <S shot={shot} />; })()}<SceneTag shot={shot} /></>
-                : <><Picture shot={shot} fps={fps} />{shot.source.includes('V') && <Stamp />}</>}
-          </Sequence>
-        ))}
+        <FilmDefs />
+        <AbsoluteFill style={{transform: weave(frame)}}>
+          {timeline.shots.map((shot) => (
+            <Sequence key={shot.id} from={shot.from_frame} durationInFrames={Math.max(1, shot.to_frame - shot.from_frame)} name={shot.id}>
+              <ShotDuration.Provider value={Math.max(1, shot.to_frame - shot.from_frame)}>
+              <Graded shot={shot}><Iris shot={shot} which="out">
+                {shot.panel && shot.panel.style === 'monitor'
+                  ? <MonitorSplit shot={shot} fps={fps} asset={monitorAsset || shot.panel.cabinet}><Picture shot={shot} fps={fps} />{shot.source.includes('V') && <Stamp />}</MonitorSplit>
+                  : TERMINAL_SHOTS[shot.id] && (monitorAsset || cabinetOf(timeline))
+                    ? <TerminalShot shot={shot} rec={TERMINAL_SHOTS[shot.id]} asset={monitorAsset || cabinetOf(timeline)} />
+                  : SCENES[shot.id]
+                    ? <>{(() => { const S = SCENES[shot.id]; return <S shot={shot} />; })()}<SceneTag shot={shot} /></>
+                    : <><Picture shot={shot} fps={fps} />{shot.source.includes('V') && <Stamp />}</>}
+              </Iris></Graded>
+              </ShotDuration.Provider>
+            </Sequence>
+          ))}
+          {timeline.shots.filter((x) => (TRANSITIONS[x.id] || {}).in === 'newspaper').map((x) => (
+            <Sequence key={`paper${x.id}`} from={x.from_frame - PAPER_SPIN} durationInFrames={PAPER_SPIN + PAPER_HOLD} name={`newspaper into ${x.id}`}>
+              <Newspaper spin={PAPER_SPIN} />
+            </Sequence>))}
+        </AbsoluteFill>
+        <FilmTexture />
         {timeline.captions.map((c, i) => (
           <Sequence key={`c${i}`} from={Math.round(c.start * fps)} durationInFrames={Math.max(1, Math.round((c.end - c.start) * fps))} name={`caption ${c.section}`}>
             <Caption text={c.text} />
