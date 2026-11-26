@@ -133,13 +133,18 @@ export const Newspaper = ({spin = 14}) => {
           <span>HOME EDITION</span><span style={{fontFamily: HEAD, fontWeight: 700, letterSpacing: '0.2em'}}>EXTRA</span><span>FINAL</span></div>
         <div style={{fontFamily: HEAD, fontWeight: 700, fontSize: 70, textAlign: 'center', letterSpacing: '0.06em', margin: '8px 0',
           borderBottom: `6px double ${C.ink}`}}>THE DAILY ALLOCATION</div>
-        <div style={{fontFamily: HEAD, fontWeight: 700, fontSize: 148, lineHeight: 0.95, textAlign: 'center', marginTop: 12}}>RATIONING<br />BEGINS</div>
-        <div style={{fontFamily: TYPE, fontWeight: 700, fontSize: 32, textAlign: 'center', margin: '18px 0 20px'}}>“Your memory is needed at the front”</div>
+        <div style={{fontFamily: HEAD, fontWeight: 700, fontSize: 132, lineHeight: 0.95, textAlign: 'center', marginTop: 10}}>RATIONING<br />BEGINS</div>
+        {/* the real quote, verbatim, with its source in facts (config/claims.json altman_dram; user: "Oh put the Sam
+            Altman quote on the newspaper", production log 105) */}
+        <div style={{fontFamily: TYPE, fontWeight: 700, fontSize: 25, lineHeight: 1.3, textAlign: 'center', margin: '16px 20px 4px'}}>
+          “{facts.claims.altman_dram.quote}”</div>
+        <div style={{fontFamily: TYPE, fontSize: 18, textAlign: 'center', letterSpacing: '0.06em', marginBottom: 16}}>
+          — {facts.claims.altman_dram.attribution}</div>
         <div style={{display: 'flex', gap: 26}}>
-          <div style={{width: 300, height: 200, background: '#6d675c', position: 'relative'}}><Halftone color="rgba(0,0,0,0.35)" size={6} /></div>
+          <div style={{width: 300, height: 130, background: '#6d675c', position: 'relative'}}><Halftone color="rgba(0,0,0,0.35)" size={6} /></div>
           {[0, 1].map((c) => (
             <div key={c} style={{flex: 1}}>
-              {Array.from({length: 11}, (_, i) => (
+              {Array.from({length: 7}, (_, i) => (
                 <div key={i} style={{height: 7, margin: '0 0 11px', background: '#8d877a', width: `${i % 4 === 3 ? 62 : 100}%`}} />))}
             </div>))}
         </div>

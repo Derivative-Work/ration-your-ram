@@ -11,5 +11,12 @@
   "year": 2030,
   "source": null,
   "note": "brief S27: the calendar flips to 2030 (the lyric's 'twenty-thirty'), with the source tagged in the corner; sources.md: waits on a source. from_year: the year of the price cards"
+ },
+ "altman_dram": {
+  "quote": "…from a global allocation perspective, actually, it’s quite terrible to have everybody have a bunch of the world’s limited supply of DRAM sitting in their own computer.",
+  "full_sentence": "But from a global allocation perspective, actually, it’s quite terrible to have everybody have a bunch of the world’s limited supply of DRAM sitting in their own computer.",
+  "attribution": "SAM ALTMAN ON THE CHEEKY PINT PODCAST, OCT. 29, 2026",
+  "source": "Cheeky Pint (John Collison with Sam Altman), \"Why Sam Altman is against a single superintelligence\", Oct 29, 2026: transcript https://cheekypint.substack.com/p/why-sam-altman-is-against-a-single ; video https://www.youtube.com/watch?v=iMsUcCYNKqY&t=1747s ; reported by Moneywise via Yahoo Finance, Oct 31, 2026, https://finance.yahoo.com/technology/ai/articles/quite-terrible-sam-altman-says-184500058.html",
+  "note": "S10 -> S11 newspaper (user 2026-11-26: \"Oh put the Sam Altman quote on the newspaper\"). Verbatim from the transcript, curly apostrophes as printed; the sentence's first word, \"But\", is left out and marked by the ellipsis. Production log 105."
  }
 }

@@ -1132,3 +1132,16 @@ On the user's instruction to get it running at all (not an Act 1 decision). Brin
   - Checked: S38's card, the insert, S40 and the end card at half size.
   - It's much smaller than v12 (47 MB at 1.41 Mb/s against 0.28 Mb/s here) with the same mean brightness, so v12 was likely encoded at a lower CRF; the render settings v11 and v12 used aren't in the log.
 - `takes.json` is committed with the review page's tag notes (the user's: take 1 "cut off at the end", take 2 "needs gap between "do not hoard" and "unless..."", take 3 chosen).
+
+## 105. 2026-11-26 — The Altman quote on the S10 → S11 newspaper; animatic v14
+
+- User: "Oh put the Sam Altman quote on the newspaper". The repo had only a paraphrase (the planning chat, Oct 30; brief, End card item 5). The exact words came from the primary source:
+  - Tom's Hardware's article, the one in the planning chat, returned only site navigation to the fetch tool, and TechSpot returned 403.
+  - Moneywise's article via Yahoo Finance (Rudro Chakrabarti, Oct 31, 2026) quotes "quite terrible to have everybody have a bunch of the world's limited supply" and links the episode and its transcript.
+  - The transcript: Cheeky Pint, "Why Sam Altman is against a single superintelligence", John Collison with Sam Altman, Oct 29, 2026. The sentence is continuous there, checked twice: "But from a global allocation perspective, actually, it’s quite terrible to have everybody have a bunch of the world’s limited supply of DRAM sitting in their own computer."
+  - So the remark is from Oct 29, not Oct 30 as the brief has it.
+- `config/claims.json` `altman_dram` holds the quote, the full sentence, the attribution and the sources. The newspaper shows the sentence from "…from a global allocation perspective" on: "But" is left out, marked by the ellipsis. `facts.json` is rebuilt; `docs/sources.md` gets the entry, awaiting the user's approval.
+- `video/src/scenes/Scenes3.jsx` `Newspaper`: the quote replaces the old pull line ("Your memory is needed at the front"), with "— SAM ALTMAN ON THE CHEEKY PINT PODCAST, OCT. 29, 2026" under it. The headline is 132 px (was 148), and the photo block and columns are shorter. Checked at full size, frame 702.
+- **Timing unchanged:** a 14-frame spin, then a 10-frame hold (0.42 s), so in the animatic only the headline reads.
+- Rendered `video/out/animatic_v14_540p.mp4` (180.10 s, 13.7 MB); otherwise the same as v13.
+- **The brief disagrees until the user says how to change it.** End card item 5 says the quote "goes here only, never in the song or the newsreel". The guardrails put "the real quote, if used" in the end card only. The acceptance criteria rule out real people in the newsreel.

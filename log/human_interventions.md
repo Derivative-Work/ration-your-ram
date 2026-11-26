@@ -115,3 +115,4 @@ Append-only. Every action the human takes, in their words where possible.
 - **S38:** "Suggest option for S38", then of Claude's three (the hoarder's drawer, a mirror of S01, the 5090's memory bar): "Let's go with 1+3. Make the books and update the brief" (the drawer, with the memory bar as an insert on "I've got plenty").
 - **Tag take, the page's notes** (in `takes.json`, committed with production log 104): take 1 of `runs/new/vo_tag/20261126-155732` rejected, "cut off at the end"; take 2 rejected, "needs gap between "do not hoard" and "unless...""; take 3 chosen (16:08:47).
 - **The new mix:** "I updated the audio in ~/Downloads in place. Pull it in to get the timing, then make the animatic".
+- **The newspaper:** "Oh put the Sam Altman quote on the newspaper" (sent while animatic v13 was being made; the brief has kept the quote to the end card and out of the newsreel, so the brief now disagrees until the user says how to update it).

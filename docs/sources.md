@@ -69,6 +69,15 @@ entry with where it came from. Entries marked **needs link** have no URL in the 
   `video/src/scenes/Sheet.jsx`; the cover's "price" is that file's size (3,530 bytes); the publisher is invented.
 - **S40, the tag** (828 W, 174 W): as in "Tag numbers" above, read from the same `run.json` files; each box's build
   price today: `config/prices.json` `builds`, **for the user to fill** (shown as "PRICE TO COME").
+- **S10 → S11, the newspaper's quote** (user: "Oh put the Sam Altman quote on the newspaper"; production log 105):
+  `config/claims.json` `altman_dram`, verbatim from the transcript of Cheeky Pint (John Collison with Sam Altman), "Why
+  Sam Altman is against a single superintelligence", Oct 29, 2026, https://cheekypint.substack.com/p/why-sam-altman-is-against-a-single
+  (video: https://www.youtube.com/watch?v=iMsUcCYNKqY&t=1747s). The full sentence: "But from a global allocation
+  perspective, actually, it’s quite terrible to have everybody have a bunch of the world’s limited supply of DRAM sitting
+  in their own computer." The newspaper leaves out "But", marked with an ellipsis. Also reported by Moneywise via Yahoo
+  Finance, Oct 31, 2026, https://finance.yahoo.com/technology/ai/articles/quite-terrible-sam-altman-says-184500058.html
+  (Tom's Hardware's article, linked in the planning chat, didn't return its text to the fetch tool). **Needs the user's
+  approval**, like every source.
 - **S38, the hoarder's ration books** ("BOOK n OF 24", "4 GB", 512 MB stamps): `facts.json` `newbox_memory`, by
   `scripts/build_facts.py`. RAM 64 GB is the receipt's line ("64GB DDR5-6000 CL30"); the graphics card's 32 GB is from
   `docs/setup.md` ("RTX 5090, 32 GB"). One book holds the GTX 970's 4 GB (`gtx970`), so 96 GB makes 24 books; the
