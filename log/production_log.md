@@ -935,3 +935,18 @@ On the user's instruction to get it running at all (not an Act 1 decision). Brin
   - source mix 0.6 VAE / 0.3 pool / 0.1 identity;
   - items from every source load at the expected shapes.
 - `postfilter/configs/m8ym.yaml`: M6f's own recipe (p_vae 0.6, p_pool 0.3, p_identity 0.1, latent blur, codec, mastering), from M6f's 10k weights, 10,000 steps (M6f's own release point), validation and checkpoints every 2,500, all kept. Training started → `runs_aux/m8ym-train/` (next entry).
+
+## 94. 2026-11-26 — M8ym trained: M6f's recipe, 10k steps, on the mixed data
+
+- `scripts/logged.py` → `runs_aux/m8ym-train/20261126-124056`: `postfilter.train_flow --config postfilter/configs/m8ym.yaml --init music-deslop-data/e2e_eval/ckpts/m6f_step0010000.pt` (music-deslop `ryr-yue2` @ `62b7ef5`). Exit 0. Wall 2,759.6 s (46 min); GPU (new) 360.845 Wh, peak 578.9 W, 30,719 MiB; UPS 538.73 Wh, peak 918 W, past its 900 W rating again (34 of 2,617 readings failed). Throughput was about 70 items/s against M8y's 98, because of the on-the-fly codec and mastering.
+- Validation on the YuE2 validation crops (the same sets as M8y's, so directly comparable; model only, temperature 1; identity: LSD 6.806, MR-STFT 1.243, onset error 0.184, above 8 kHz −1.07 dB):
+
+| step | composite | LSD | MR-STFT | onset error | above 8 kHz | wobble |
+| --- | --- | --- | --- | --- | --- | --- |
+| M8y 10k, for comparison | 1.1096 | 6.845 | 1.046 | 0.1995 | −0.82 dB | 0.874 |
+| 2.5k | 1.1224 | 6.944 | 1.205 | 0.1982 | −0.17 dB | 0.839 |
+| 5k | 1.1338 | 6.890 | 1.122 | 0.2008 | −0.56 dB | 0.904 |
+| 7.5k | 1.1220 | 6.877 | 1.079 | 0.2012 | −0.64 dB | 0.913 |
+| 10k | 1.1123 | 6.869 | 1.075 | 0.2013 | −0.65 dB | 0.907 |
+
+- On YuE2's own crops it scores a little below M8y (half its training is now ACE-Step and pool damage). It brings back more top end than M8y did, most at 2.5k. The validator picks 10,000. The deciding tests are next: M2's unseen excerpts and take 4, then the audition sweeps.

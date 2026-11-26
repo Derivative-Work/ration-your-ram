@@ -1,0 +1,119 @@
+PairDataset(train): skipped 0 without VAE round-trips, 11 failing alignment
+initialised from /home/antiai-aiclub/Code/music-deslop-data/e2e_eval/ckpts/m6f_step0010000.pt (step 10000)
+generator params: 33.7M; train items 15481
+PairDataset(validation): skipped 0 without VAE round-trips, 1 failing alignment
+PairDataset(validation): skipped 0 without VAE round-trips, 1 failing alignment
+identity baseline: {"all": {"lsd": 6.806021221913397, "lsd_lo": 8.218435423448682, "lsd_hi": 5.598705830983818, "mrstft": 1.2431681379675865, "onset_err": 0.1839746240293607, "hi_energy_db": -1.0744928891363088}, "inst": {"lsd": 6.710422881541808, "lsd_lo": 8.347038701999407, "lsd_hi": 5.257768828444686, "mrstft": 1.275233042386412, "onset_err": 0.17965594427717244, "hi_energy_db": -0.9481616271145504}, "vocal": {"lsd": 6.973575302349624, "lsd_lo": 7.993033978246873, "lsd_hi": 6.196262082745952, "mrstft": 1.1869683592550215, "onset_err": 0.19154392294986275, "hi_energy_db": -1.295912197841111}}
+[W1126 12:41:52.846771506 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 1639972864 bytes (free: 1282080768, total: 33670758400).
+[W1126 12:42:01.215235226 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 1663041536 bytes (free: 1460338688, total: 33670758400).
+[W1126 12:42:16.621790149 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 1707081728 bytes (free: 329973760, total: 33670758400).
+step 100 loss 0.0202 gnorm 0.023 lr 1.01e-05 46.5 items/s
+[W1126 12:42:19.351856984 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 1707081728 bytes (free: 1007353856, total: 33670758400).
+step 200 loss 0.0197 gnorm 0.022 lr 2.01e-05 69.1 items/s
+step 300 loss 0.0184 gnorm 0.021 lr 3.00e-05 84.4 items/s
+step 400 loss 0.0197 gnorm 0.026 lr 4.00e-05 94.5 items/s
+step 500 loss 0.0197 gnorm 0.027 lr 4.98e-05 76.1 items/s
+step 600 loss 0.0196 gnorm 0.036 lr 5.96e-05 92.5 items/s
+step 700 loss 0.0193 gnorm 0.032 lr 6.93e-05 76.4 items/s
+step 800 loss 0.0192 gnorm 0.031 lr 7.90e-05 70.3 items/s
+step 900 loss 0.0204 gnorm 0.037 lr 8.85e-05 80.1 items/s
+step 1000 loss 0.0202 gnorm 0.051 lr 9.78e-05 74.9 items/s
+step 1100 loss 0.0195 gnorm 0.035 lr 9.73e-05 77.1 items/s
+step 1200 loss 0.0194 gnorm 0.044 lr 9.68e-05 80.9 items/s
+step 1300 loss 0.0189 gnorm 0.032 lr 9.63e-05 84.5 items/s
+step 1400 loss 0.0205 gnorm 0.039 lr 9.57e-05 75.7 items/s
+step 1500 loss 0.0200 gnorm 0.039 lr 9.51e-05 78.3 items/s
+step 1600 loss 0.0192 gnorm 0.033 lr 9.44e-05 78.8 items/s
+step 1700 loss 0.0184 gnorm 0.040 lr 9.37e-05 76.9 items/s
+step 1800 loss 0.0194 gnorm 0.049 lr 9.30e-05 88.5 items/s
+step 1900 loss 0.0202 gnorm 0.046 lr 9.22e-05 88.1 items/s
+step 2000 loss 0.0201 gnorm 0.033 lr 9.14e-05 76.7 items/s
+step 2100 loss 0.0191 gnorm 0.032 lr 9.06e-05 85.1 items/s
+step 2200 loss 0.0202 gnorm 0.044 lr 8.97e-05 89.3 items/s
+step 2300 loss 0.0190 gnorm 0.031 lr 8.88e-05 78.5 items/s
+step 2400 loss 0.0201 gnorm 0.034 lr 8.78e-05 76.3 items/s
+step 2500 loss 0.0189 gnorm 0.035 lr 8.68e-05 83.6 items/s
+[W1126 12:50:17.161083528 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 5005901824 bytes (free: 4272619520, total: 33670758400).
+val_smear step 2500: score 1.2052 lsd 7.345 (7.294) lsd_lo 8.832 (8.755) lsd_hi 6.063 (6.020) mrstft 1.371 (1.426) onset_err 0.285 (0.297) hi_energy_db -2.162 (-3.081)
+val step 2500: score 1.1224 (plain 1.0396) loss 1.6413 identity_mrstft 0.0293 lsd 6.944 (6.806) lsd_lo 8.352 (8.218) lsd_hi 5.752 (5.599) mrstft 1.205 (1.243) onset_err 0.198 (0.184) hi_energy_db -0.174 (-1.074)
+step 2600 loss 0.0189 gnorm 0.037 lr 8.58e-05 97.3 items/s
+step 2700 loss 0.0197 gnorm 0.037 lr 8.48e-05 97.1 items/s
+step 2800 loss 0.0198 gnorm 0.038 lr 8.37e-05 90.3 items/s
+step 2900 loss 0.0195 gnorm 0.047 lr 8.26e-05 98.4 items/s
+step 3000 loss 0.0196 gnorm 0.043 lr 8.15e-05 91.5 items/s
+step 3100 loss 0.0200 gnorm 0.026 lr 8.03e-05 95.3 items/s
+step 3200 loss 0.0200 gnorm 0.036 lr 7.91e-05 96.0 items/s
+step 3300 loss 0.0194 gnorm 0.041 lr 7.79e-05 82.7 items/s
+step 3400 loss 0.0193 gnorm 0.030 lr 7.67e-05 77.3 items/s
+step 3500 loss 0.0196 gnorm 0.034 lr 7.54e-05 85.1 items/s
+step 3600 loss 0.0195 gnorm 0.043 lr 7.42e-05 80.2 items/s
+step 3700 loss 0.0199 gnorm 0.034 lr 7.29e-05 81.5 items/s
+step 3800 loss 0.0198 gnorm 0.035 lr 7.16e-05 75.5 items/s
+step 3900 loss 0.0196 gnorm 0.029 lr 7.02e-05 78.4 items/s
+step 4000 loss 0.0197 gnorm 0.036 lr 6.89e-05 83.3 items/s
+step 4100 loss 0.0194 gnorm 0.034 lr 6.76e-05 84.9 items/s
+step 4200 loss 0.0200 gnorm 0.039 lr 6.62e-05 74.5 items/s
+step 4300 loss 0.0195 gnorm 0.025 lr 6.48e-05 75.4 items/s
+step 4400 loss 0.0195 gnorm 0.035 lr 6.34e-05 97.1 items/s
+step 4500 loss 0.0197 gnorm 0.039 lr 6.20e-05 87.1 items/s
+step 4600 loss 0.0190 gnorm 0.037 lr 6.06e-05 91.0 items/s
+step 4700 loss 0.0196 gnorm 0.034 lr 5.92e-05 77.6 items/s
+step 4800 loss 0.0204 gnorm 0.039 lr 5.78e-05 85.2 items/s
+step 4900 loss 0.0194 gnorm 0.038 lr 5.64e-05 82.9 items/s
+step 5000 loss 0.0185 gnorm 0.026 lr 5.50e-05 92.6 items/s
+val_smear step 5000: score 1.2051 lsd 7.225 (7.294) lsd_lo 8.748 (8.755) lsd_hi 5.910 (6.020) mrstft 1.269 (1.426) onset_err 0.272 (0.297) hi_energy_db -2.497 (-3.081)
+val step 5000: score 1.1338 (plain 1.0625) loss 1.5070 identity_mrstft 0.0281 lsd 6.890 (6.806) lsd_lo 8.322 (8.218) lsd_hi 5.677 (5.599) mrstft 1.122 (1.243) onset_err 0.201 (0.184) hi_energy_db -0.560 (-1.074)
+step 5100 loss 0.0196 gnorm 0.040 lr 5.36e-05 97.8 items/s
+step 5200 loss 0.0191 gnorm 0.032 lr 5.22e-05 94.0 items/s
+step 5300 loss 0.0205 gnorm 0.039 lr 5.08e-05 100.2 items/s
+step 5400 loss 0.0192 gnorm 0.027 lr 4.94e-05 90.5 items/s
+step 5500 loss 0.0187 gnorm 0.036 lr 4.80e-05 89.8 items/s
+step 5600 loss 0.0191 gnorm 0.029 lr 4.66e-05 90.3 items/s
+step 5700 loss 0.0190 gnorm 0.025 lr 4.52e-05 74.6 items/s
+step 5800 loss 0.0188 gnorm 0.028 lr 4.38e-05 97.1 items/s
+step 5900 loss 0.0192 gnorm 0.025 lr 4.24e-05 68.3 items/s
+step 6000 loss 0.0190 gnorm 0.033 lr 4.11e-05 81.6 items/s
+step 6100 loss 0.0196 gnorm 0.029 lr 3.98e-05 95.1 items/s
+step 6200 loss 0.0195 gnorm 0.033 lr 3.84e-05 94.8 items/s
+step 6300 loss 0.0191 gnorm 0.027 lr 3.71e-05 91.7 items/s
+step 6400 loss 0.0191 gnorm 0.030 lr 3.58e-05 91.0 items/s
+step 6500 loss 0.0195 gnorm 0.028 lr 3.46e-05 95.8 items/s
+step 6600 loss 0.0194 gnorm 0.026 lr 3.33e-05 84.2 items/s
+step 6700 loss 0.0191 gnorm 0.026 lr 3.21e-05 88.0 items/s
+step 6800 loss 0.0196 gnorm 0.024 lr 3.09e-05 82.1 items/s
+step 6900 loss 0.0188 gnorm 0.026 lr 2.97e-05 93.1 items/s
+step 7000 loss 0.0198 gnorm 0.027 lr 2.85e-05 88.2 items/s
+step 7100 loss 0.0195 gnorm 0.022 lr 2.74e-05 92.7 items/s
+step 7200 loss 0.0184 gnorm 0.021 lr 2.63e-05 82.9 items/s
+step 7300 loss 0.0191 gnorm 0.024 lr 2.52e-05 101.2 items/s
+step 7400 loss 0.0204 gnorm 0.030 lr 2.42e-05 93.6 items/s
+step 7500 loss 0.0193 gnorm 0.023 lr 2.32e-05 100.4 items/s
+val_smear step 7500: score 1.1816 lsd 7.196 (7.294) lsd_lo 8.726 (8.755) lsd_hi 5.877 (6.020) mrstft 1.229 (1.426) onset_err 0.267 (0.297) hi_energy_db -2.373 (-3.081)
+val step 7500: score 1.1220 (plain 1.0625) loss 1.4418 identity_mrstft 0.0322 lsd 6.877 (6.806) lsd_lo 8.313 (8.218) lsd_hi 5.662 (5.599) mrstft 1.079 (1.243) onset_err 0.201 (0.184) hi_energy_db -0.635 (-1.074)
+step 7600 loss 0.0192 gnorm 0.026 lr 2.22e-05 92.5 items/s
+step 7700 loss 0.0191 gnorm 0.024 lr 2.12e-05 95.4 items/s
+step 7800 loss 0.0188 gnorm 0.021 lr 2.03e-05 80.7 items/s
+step 7900 loss 0.0189 gnorm 0.024 lr 1.94e-05 84.2 items/s
+step 8000 loss 0.0188 gnorm 0.021 lr 1.86e-05 93.6 items/s
+step 8100 loss 0.0196 gnorm 0.029 lr 1.78e-05 92.7 items/s
+step 8200 loss 0.0186 gnorm 0.023 lr 1.70e-05 100.2 items/s
+step 8300 loss 0.0195 gnorm 0.026 lr 1.63e-05 98.9 items/s
+step 8400 loss 0.0186 gnorm 0.022 lr 1.56e-05 94.4 items/s
+step 8500 loss 0.0189 gnorm 0.025 lr 1.49e-05 95.3 items/s
+step 8600 loss 0.0194 gnorm 0.022 lr 1.43e-05 80.4 items/s
+step 8700 loss 0.0191 gnorm 0.020 lr 1.37e-05 86.0 items/s
+step 8800 loss 0.0189 gnorm 0.019 lr 1.32e-05 69.5 items/s
+step 8900 loss 0.0187 gnorm 0.019 lr 1.27e-05 67.0 items/s
+step 9000 loss 0.0191 gnorm 0.019 lr 1.22e-05 84.6 items/s
+step 9100 loss 0.0194 gnorm 0.020 lr 1.18e-05 70.3 items/s
+step 9200 loss 0.0193 gnorm 0.020 lr 1.14e-05 93.8 items/s
+step 9300 loss 0.0186 gnorm 0.018 lr 1.11e-05 99.0 items/s
+step 9400 loss 0.0189 gnorm 0.021 lr 1.08e-05 94.8 items/s
+step 9500 loss 0.0196 gnorm 0.020 lr 1.06e-05 97.0 items/s
+step 9600 loss 0.0192 gnorm 0.021 lr 1.04e-05 87.6 items/s
+step 9700 loss 0.0189 gnorm 0.021 lr 1.02e-05 86.3 items/s
+step 9800 loss 0.0192 gnorm 0.020 lr 1.01e-05 83.5 items/s
+step 9900 loss 0.0193 gnorm 0.019 lr 1.00e-05 82.9 items/s
+step 10000 loss 0.0186 gnorm 0.021 lr 1.00e-05 73.7 items/s
+val_smear step 10000: score 1.1615 lsd 7.175 (7.294) lsd_lo 8.712 (8.755) lsd_hi 5.853 (6.020) mrstft 1.221 (1.426) onset_err 0.265 (0.297) hi_energy_db -2.216 (-3.081)
+val step 10000: score 1.1123 (plain 1.0630) loss 1.4330 identity_mrstft 0.0292 lsd 6.869 (6.806) lsd_lo 8.305 (8.218) lsd_hi 5.653 (5.599) mrstft 1.075 (1.243) onset_err 0.201 (0.184) hi_energy_db -0.652 (-1.074)
