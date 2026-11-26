@@ -1,0 +1,228 @@
+#!/usr/bin/env python3
+"""Pipeline step 5 (brief): the timing map. Every shot in the brief's shot list gets a frame range on the master.
+
+    .venv/bin/python -I scripts/build_timeline.py --mix audio/mix/<mix>/ration-your-ram.wav \
+        --transcript timing/<mix> --out video/src/data/timeline.json [--fps 24]
+
+Inputs: the shot tables in docs/brief.md (ID, cue, picture, source; branch A's Verse 4 only), Whisper's word timings
+of the user's Sung and Spoken stems (scripts/transcribe_master.py), and the Sung stem itself (to find where a sung
+word actually stops). Lyric cues resolve to the time the cue's words start; event cues ("Fans only", "Full band
+arrives", "Chorus end", "Tag patter", "The bring-up") use the rules below. A shot runs until the next shot starts.
+
+Master timeline, as the brief lays it out (Shot list, Transitions, M0 result):
+  cold open S01-S03 and S04-S05 before the music  ->  song part 1 (S05 over the fanfare, S06-S18b)  ->
+  hard cut to silence on the end of "door" (S18 -> S19)  ->  Act 1 interlude S19-S23 (S23 plays the 970's
+  first-output intro as generated)  ->  song part 2 from a one-bar lead-in to Verse 3 (S24-S40)  ->  end card.
+Non-song shots have no footage yet: they get PLACEHOLDER lengths (marked "placeholder": true), to be replaced by the
+real footage's length. The song's timing is the user's frozen mix and is never changed here.
+"""
+import argparse
+import difflib
+import json
+import re
+from pathlib import Path
+
+import numpy as np
+import soundfile as sf
+
+REPO = Path(__file__).resolve().parent.parent
+import sys
+sys.path.insert(0, str(REPO / "scripts"))
+PLACEHOLDER = {"S01": 4.0, "S02": 4.0, "S03": 7.0, "S04": 4.0, "S05": 4.0,
+               "S19": 8.0, "S20": 4.0, "S21": 5.0, "S22": 35.0, "S23": 24.0, "END": 15.0}
+BAR_S = 60 / 102 * 2 * (203.36 / 205.88)   # a 2/4 bar at the take's measured average tempo (production log 63)
+FIRST_INTERLUDE_AUDIO = "runs/old/intro/20261105-105703/take-1_seed-1228559104.flac"   # S23, the 970's first output
+
+
+def norm(s):
+    from transcribe_master import norm_words
+    return norm_words(s)
+
+
+def shot_rows(brief):
+    rows, on = [], False
+    for line in brief.splitlines():
+        if line.startswith("## Shot list"):
+            on = True
+        elif line.startswith("## ") and on and not line.startswith("## Shot list"):
+            break
+        m = re.match(r"^\| (S\d+[a-dA-D]?) \| (.+?) \| (.+) \| ([A-Z+ ]+) \|$", line)
+        if on and m and not m.group(1).endswith("B"):
+            rows.append({"id": m.group(1), "cue": m.group(2).replace("\\_", "_"), "picture": m.group(3).replace("\\_", "_"),
+                         "source": m.group(4).strip()})
+    return rows
+
+
+def words_of(path):
+    w = []
+    for s in json.loads(Path(path).read_text())["segments"]:
+        for x in s["words"]:
+            for t in norm(x["w"]):
+                w.append({"t": t, "start": x["start"], "end": x["end"]})
+    return w
+
+
+def find(words, phrase, after):
+    """Start time of the best match of phrase in words at or after `after` (seconds)."""
+    target = norm(re.sub(r"\(.*?\)", "", phrase).strip('"“” '))
+    cand = [i for i, x in enumerate(words) if x["start"] >= after - 0.05][:80]   # cues come in order: look ahead 80 words
+    best = None
+    for i in cand:
+        seg = [x["t"] for x in words[i:i + len(target)]]
+        r = difflib.SequenceMatcher(a=target, b=seg).ratio()
+        if r >= 0.6 and (best is None or r > best[0] + 1e-9):   # the best match; the earliest of equals
+            best = (r, i)
+    if best is None:
+        raise SystemExit(f"cue not found after {after:.2f} s: {phrase!r}")
+    return words[best[1]]["start"], best[1], best[0]
+
+
+def sung_stop(sung, sr, t_start, t_word_end):
+    """Where the sung word starting at t_start actually decays (first 20 ms frame under -40 dBFS after its end)."""
+    hop = int(0.02 * sr)
+    i = int(t_word_end * sr)
+    while i + hop < len(sung):
+        if 20 * np.log10(np.sqrt(np.mean(sung[i:i + hop] ** 2)) + 1e-12) < -40:
+            return i / sr
+        i += hop
+    return len(sung) / sr
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--mix", required=True)
+    ap.add_argument("--transcript", required=True)
+    ap.add_argument("--out", required=True)
+    ap.add_argument("--fps", type=int, default=24)
+    args = ap.parse_args()
+    fps = args.fps
+    rows = {r["id"]: r for r in shot_rows((REPO / "docs/brief.md").read_text())}
+    tr = REPO / args.transcript
+    sung_w, spoken_w = words_of(tr / "whisper_Sung.json"), words_of(tr / "whisper_Spoken.json")
+    mix_path = REPO / args.mix
+    info = sf.info(mix_path)
+    sung, sr = sf.read(REPO / Path(args.mix).parent / "stems/Sung.aif", always_2d=True)
+    sung = sung.mean(1)
+    mix = sf.read(mix_path, always_2d=True)[0].mean(1)
+    mix_end = (np.where(np.abs(mix) > 1e-6)[0][-1] + 1) / info.samplerate
+
+    # Song cues, in master (mix) time.
+    t = {}
+    sp_first, sp_i, _ = find(spoken_w, "Your memory is needed at the front", 0)
+    t["S06"] = sp_first
+    pos = 0.0
+    lyric = ["S07", "S08", "S09", "S10", "S11", "S12", "S13"]
+    for sid in lyric:
+        t[sid], _, _ = find(sung_w, rows[sid]["cue"], pos)
+        pos = t[sid]
+    t["S14"], _, _ = find(sung_w, "So ration your RAM, darling, ration your RAM", t["S13"])   # Chorus end: its last line
+    pos = t["S14"]
+    for sid in ["S15", "S16", "S17", "S18", "S18a", "S18b"]:
+        t[sid], _, _ = find(sung_w, rows[sid]["cue"], pos)
+        pos = t[sid]
+    _, i_door, _ = find(sung_w, "door", t["S18b"])
+    cut1 = sung_stop(sung, sr, sung_w[i_door]["start"], sung_w[i_door]["end"])
+    v3, _, _ = find(sung_w, "I went down to the corner shop", cut1)
+    resume = max(cut1, v3 - BAR_S)
+    t["S24"] = v3
+    pos = v3
+    for sid in ["S25", "S26", "S27", "S27a", "S27b", "S27c", "S27d"]:
+        t[sid], _, _ = find(sung_w, rows[sid]["cue"], pos)
+        pos = t[sid]
+    _, i_me, _ = find(sung_w, "sang it back to me", t["S27d"])
+    t["S28"] = sung_w[i_me + 4]["end"] if i_me + 4 < len(sung_w) else t["S27d"] + 3   # Full band: after "…back to me"
+    pos = t["S28"]
+    for sid in ["S29", "S30", "S31", "S32", "S33", "S34", "S35", "S36", "S37"]:
+        t[sid], _, _ = find(sung_w, rows[sid]["cue"], pos)
+        pos = t[sid]
+    t["S38"], _, _ = find(sung_w, "Ration your RAM, darling", t["S37"])
+    t["S39"], _, _ = find(sung_w, rows["S39"]["cue"], t["S38"])
+    t["S40"], _, _ = find(spoken_w, "This message was generated locally", t["S39"])
+
+    # Master timeline.
+    shots, segments, audio = [], [], []
+    now = 0.0
+
+    def add_shot(sid, start, dur, segment, placeholder=False, mix_from=None):
+        r = rows.get(sid, {"id": sid, "cue": "", "picture": "", "source": ""})
+        shots.append(r | {"start": round(start, 3), "end": round(start + dur, 3), "segment": segment,
+                          "placeholder": placeholder, "mix_start": None if mix_from is None else round(mix_from, 3),
+                          "from_frame": round(start * fps), "to_frame": round((start + dur) * fps)})
+
+    seg0 = now
+    for sid in ["S01", "S02", "S03", "S04"]:
+        add_shot(sid, now, PLACEHOLDER[sid], "cold open", placeholder=True)
+        now += PLACEHOLDER[sid]
+    s05 = now
+    now += PLACEHOLDER["S05"]
+    segments.append({"name": "cold open (before the music)", "start": seg0, "end": now})
+    song1_at = now   # master time where mix 0 s plays
+    add_shot("S05", s05, PLACEHOLDER["S05"] + t["S06"], "cold open + fanfare", placeholder=True)
+    order1 = ["S06", "S07", "S08", "S09", "S10", "S11", "S12", "S13", "S14", "S15", "S16", "S17", "S18", "S18a", "S18b"]
+    for k, sid in enumerate(order1):
+        end = t[order1[k + 1]] if k + 1 < len(order1) else cut1
+        add_shot(sid, song1_at + t[sid], end - t[sid], "song part 1", mix_from=t[sid])
+    audio.append({"src": "audio/rough_2026-11-25.wav", "at": round(song1_at, 3), "from": 0.0, "to": round(cut1, 3),
+                  "what": "song part 1: mix 0 s to the end of \"door\""})
+    segments.append({"name": "song part 1 (mix 0 s to the end of \"door\")", "start": song1_at, "end": song1_at + cut1})
+    now = song1_at + cut1
+    seg = now
+    for sid in ["S19", "S20", "S21", "S22", "S23"]:
+        add_shot(sid, now, PLACEHOLDER[sid], "Act 1 interlude", placeholder=True)
+        if sid == "S23":
+            audio.append({"src": "audio/970_intro_first_output.flac", "at": round(now, 3), "from": 0.0, "to": 20.0,
+                          "what": "the 970's first-output intro, as generated (" + FIRST_INTERLUDE_AUDIO + ")"})
+        now += PLACEHOLDER[sid]
+    segments.append({"name": "Act 1 interlude (placeholder lengths)", "start": seg, "end": now})
+    song2_at = now - resume   # master time where mix 0 s would be, for part 2
+    order2 = ["S24", "S25", "S26", "S27", "S27a", "S27b", "S27c", "S27d", "S28", "S29", "S30", "S31", "S32",
+              "S33", "S34", "S35", "S36", "S37", "S38", "S39", "S40"]
+    lead = t["S24"] - resume
+    add_shot("S24", now, lead + (t["S25"] - t["S24"]), "song part 2", mix_from=resume)
+    for k, sid in enumerate(order2[1:], 1):
+        end = t[order2[k + 1]] if k + 1 < len(order2) else mix_end
+        add_shot(sid, song2_at + t[sid], end - t[sid], "song part 2", mix_from=t[sid])
+    audio.append({"src": "audio/rough_2026-11-25.wav", "at": round(now, 3), "from": round(resume, 3),
+                  "to": round(mix_end, 3), "what": "song part 2: one bar before Verse 3 to the end of the mix"})
+    segments.append({"name": "song part 2 (one bar before Verse 3 to the end)", "start": now, "end": song2_at + mix_end})
+    now = song2_at + mix_end
+    add_shot("END", now, PLACEHOLDER["END"], "end card", placeholder=True)
+    segments.append({"name": "end card (placeholder length)", "start": now, "end": now + PLACEHOLDER["END"]})
+    total = now + PLACEHOLDER["END"]
+
+    # Captions: the lyric lines as written, at their heard times (scripts/transcribe_master.py lines.json).
+    lines = json.loads((tr / "lines.json").read_text())
+    captions = []
+    for ln in lines:
+        if "start" not in ln:
+            continue
+        m = ln["start"]
+        at = (song1_at + m) if m < cut1 else (song2_at + m if m >= resume else None)
+        if at is None:
+            continue
+        captions.append({"text": ln["text"], "start": round(at, 3), "end": round(at + (ln["end"] - ln["start"]), 3),
+                         "stem": ln["stem"], "section": ln["section"], "differences": ln.get("differences")})
+
+    grade = {}
+    for s in shots:
+        n = s["id"]
+        grade[n] = "technicolor" if n in ("S28", "S29", "S30", "S31", "S32") else "bw"
+    out = {"fps": fps, "width": 1920, "height": 1080, "duration_s": round(total, 3),
+           "duration_frames": round(total * fps), "mix": args.mix, "mix_end_s": round(mix_end, 3),
+           "cut_after_door_mix_s": round(cut1, 3), "resume_mix_s": round(resume, 3), "bar_s": round(BAR_S, 4),
+           "segments": [s | {"start": round(s["start"], 3), "end": round(s["end"], 3)} for s in segments],
+           "shots": [s | {"grade": grade[s["id"]]} for s in shots], "audio": audio, "captions": captions,
+           "placeholders_s": PLACEHOLDER,
+           "notes": ["Shots marked placeholder have no footage yet; their lengths are guesses to be replaced.",
+                     "S38-S40 grade: the brief says Act 3 returns to black-and-white and doesn't say otherwise for the final chorus."]}
+    Path(REPO / args.out).parent.mkdir(parents=True, exist_ok=True)
+    (REPO / args.out).write_text(json.dumps(out, indent=1))
+    print(f"total {total:.1f} s ({total / 60:.2f} min); song {mix_end:.1f} s; cut after 'door' at mix {cut1:.2f} s; "
+          f"resume at mix {resume:.2f} s; {len(shots)} shots; {len(captions)} captions")
+    for s in out["shots"]:
+        print(f"  {s['id']:5} {s['start']:7.2f}-{s['end']:7.2f}  {s['end'] - s['start']:5.2f} s  {'PH ' if s['placeholder'] else '   '}"
+              f"{s['source']:6} {s['segment']:20} {s['cue'][:44]}")
+
+
+if __name__ == "__main__":
+    main()

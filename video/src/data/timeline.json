@@ -1,0 +1,1129 @@
+{
+ "fps": 24,
+ "width": 1920,
+ "height": 1080,
+ "duration_s": 317.347,
+ "duration_frames": 7616,
+ "mix": "audio/mix/rough_2026-11-25/ration-your-ram.wav",
+ "mix_end_s": 203.405,
+ "cut_after_door_mix_s": 77.18,
+ "resume_mix_s": 77.238,
+ "bar_s": 1.1621,
+ "segments": [
+  {
+   "name": "cold open (before the music)",
+   "start": 0.0,
+   "end": 23.0
+  },
+  {
+   "name": "song part 1 (mix 0 s to the end of \"door\")",
+   "start": 23.0,
+   "end": 100.18
+  },
+  {
+   "name": "Act 1 interlude (placeholder lengths)",
+   "start": 100.18,
+   "end": 176.18
+  },
+  {
+   "name": "song part 2 (one bar before Verse 3 to the end)",
+   "start": 176.18,
+   "end": 302.347
+  },
+  {
+   "name": "end card (placeholder length)",
+   "start": 302.347,
+   "end": 317.347
+  }
+ ],
+ "shots": [
+  {
+   "id": "S01",
+   "cue": "Before the music",
+   "picture": "Both boxes side by side, powered off, in a room dressed with period posters",
+   "source": "C",
+   "start": 0.0,
+   "end": 4.0,
+   "segment": "cold open",
+   "placeholder": true,
+   "mix_start": null,
+   "from_frame": 0,
+   "to_frame": 96,
+   "grade": "bw"
+  },
+  {
+   "id": "S02",
+   "cue": "Projector clatter",
+   "picture": "Slow pan across the corkboard: \"Loose tabs sink ships\" above a real browser with 40 tabs open; the real GTX 970 settlement check pinned up like a war bond",
+   "source": "C",
+   "start": 4.0,
+   "end": 8.0,
+   "segment": "cold open",
+   "placeholder": true,
+   "mix_start": null,
+   "from_frame": 96,
+   "to_frame": 192,
+   "grade": "bw"
+  },
+  {
+   "id": "S03",
+   "cue": "Leader countdown",
+   "picture": "Newsreel leader counts 5 to 1, then the title card: RATION YOUR RAM, subtitle \"A Public Service Message\"",
+   "source": "G",
+   "start": 8.0,
+   "end": 15.0,
+   "segment": "cold open",
+   "placeholder": true,
+   "mix_start": null,
+   "from_frame": 192,
+   "to_frame": 360,
+   "grade": "bw"
+  },
+  {
+   "id": "S04",
+   "cue": "Fans only",
+   "picture": "The old box powers on; real POST screen",
+   "source": "C",
+   "start": 15.0,
+   "end": 19.0,
+   "segment": "cold open",
+   "placeholder": true,
+   "mix_start": null,
+   "from_frame": 360,
+   "to_frame": 456,
+   "grade": "bw"
+  },
+  {
+   "id": "S05",
+   "cue": "Fans only",
+   "picture": "Claude Code's terminal on the old box launches the first run from the shared config, clock overlay visible. It is stock ACE-Step and fails before any audio (runs/old/intro/20261105-041819)",
+   "source": "S",
+   "start": 19.0,
+   "end": 27.16,
+   "segment": "cold open + fanfare",
+   "placeholder": true,
+   "mix_start": null,
+   "from_frame": 456,
+   "to_frame": 652,
+   "grade": "bw"
+  },
+  {
+   "id": "S06",
+   "cue": "\"Your memory is needed at the front\"",
+   "picture": "Newsreel: chips marching up a ramp into a freight car bound for a windowless hall",
+   "source": "V",
+   "start": 27.16,
+   "end": 33.72,
+   "segment": "song part 1",
+   "placeholder": false,
+   "mix_start": 4.16,
+   "from_frame": 652,
+   "to_frame": 809,
+   "grade": "bw"
+  },
+  {
+   "id": "S07",
+   "cue": "\"The foundries work the whole night through\"",
+   "picture": "Newsreel: a generic fab at night, no logos",
+   "source": "V",
+   "start": 33.72,
+   "end": 38.88,
+   "segment": "song part 1",
+   "placeholder": false,
+   "mix_start": 10.72,
+   "from_frame": 809,
+   "to_frame": 933,
+   "grade": "bw"
+  },
+  {
+   "id": "S08",
+   "cue": "\"stacking memory to the sky for servers by the score\"",
+   "picture": "Poster graphic: memory chips stacking into a skyscraper with a server-rack crown; a caption gives the server share of DRAM demand from the sources file",
+   "source": "G",
+   "start": 38.88,
+   "end": 43.48,
+   "segment": "song part 1",
+   "placeholder": false,
+   "mix_start": 15.88,
+   "from_frame": 933,
+   "to_frame": 1044,
+   "grade": "bw"
+  },
+  {
+   "id": "S09",
+   "cue": "\"Mother's patching up the case and Father's dusting fans\"",
+   "picture": "Hands dust the old box with compressed air; a strip of tape patches a case panel",
+   "source": "C",
+   "start": 43.48,
+   "end": 49.96,
+   "segment": "song part 1",
+   "placeholder": false,
+   "mix_start": 20.48,
+   "from_frame": 1044,
+   "to_frame": 1199,
+   "grade": "bw"
+  },
+  {
+   "id": "S10",
+   "cue": "\"it's part of someone's plans\"",
+   "picture": "The real progress bar crawling; a period thermometer graphic of memory use, needle pinned at the top, fed from the CSV",
+   "source": "S + G",
+   "start": 49.96,
+   "end": 52.82,
+   "segment": "song part 1",
+   "placeholder": false,
+   "mix_start": 26.96,
+   "from_frame": 1199,
+   "to_frame": 1268,
+   "grade": "bw"
+  },
+  {
+   "id": "S11",
+   "cue": "\"Ration your RAM, darling\"",
+   "picture": "A printed ration book with stamps in gigabytes; one stamp torn out",
+   "source": "C",
+   "start": 52.82,
+   "end": 56.88,
+   "segment": "song part 1",
+   "placeholder": false,
+   "mix_start": 29.82,
+   "from_frame": 1268,
+   "to_frame": 1365,
+   "grade": "bw"
+  },
+  {
+   "id": "S12",
+   "cue": "\"Close all your tabs like a good citizen can\"",
+   "picture": "The real browser's tabs closing one by one on the beat",
+   "source": "S",
+   "start": 56.88,
+   "end": 63.94,
+   "segment": "song part 1",
+   "placeholder": false,
+   "mix_start": 33.88,
+   "from_frame": 1365,
+   "to_frame": 1535,
+   "grade": "bw"
+  },
+  {
+   "id": "S13",
+   "cue": "\"Who's it serving? No one knew\"",
+   "picture": "Poster graphic: a giant question mark over a windowless building",
+   "source": "G",
+   "start": 63.94,
+   "end": 66.34,
+   "segment": "song part 1",
+   "placeholder": false,
+   "mix_start": 40.94,
+   "from_frame": 1535,
+   "to_frame": 1592,
+   "grade": "bw"
+  },
+  {
+   "id": "S14",
+   "cue": "Chorus end",
+   "picture": "The last stamp is torn out; the book is empty",
+   "source": "C",
+   "start": 66.34,
+   "end": 72.14,
+   "segment": "song part 1",
+   "placeholder": false,
+   "mix_start": 43.34,
+   "from_frame": 1592,
+   "to_frame": 1731,
+   "grade": "bw"
+  },
+  {
+   "id": "S15",
+   "cue": "\"My card was sold with four whole gigs\"",
+   "picture": "Close on the GTX 970 retail box and its \"4GB\" label",
+   "source": "C",
+   "start": 72.14,
+   "end": 77.32,
+   "segment": "song part 1",
+   "placeholder": false,
+   "mix_start": 49.14,
+   "from_frame": 1731,
+   "to_frame": 1856,
+   "grade": "bw"
+  },
+  {
+   "id": "S16",
+   "cue": "\"half a gig ran slow as tar\"",
+   "picture": "A memory bar: 3.5 GB in cream, the last 0.5 GB dripping black like tar",
+   "source": "G",
+   "start": 77.32,
+   "end": 81.16,
+   "segment": "song part 1",
+   "placeholder": false,
+   "mix_start": 54.32,
+   "from_frame": 1856,
+   "to_frame": 1948,
+   "grade": "bw"
+  },
+  {
+   "id": "S17",
+   "cue": "\"My CPU's twelve winters old\"",
+   "picture": "Close on the old box's dusty CPU cooler or a BIOS date screen",
+   "source": "C",
+   "start": 81.16,
+   "end": 88.88,
+   "segment": "song part 1",
+   "placeholder": false,
+   "mix_start": 58.16,
+   "from_frame": 1948,
+   "to_frame": 2133,
+   "grade": "bw"
+  },
+  {
+   "id": "S18",
+   "cue": "\"like it's 1944\"",
+   "picture": "Scrap-drive bin marked \"For the data centers\": DDR4 sticks go in, and a gloved hand snatches them straight back out and pockets them: DDR4 isn't scrap this year (see Open lines)",
+   "source": "C",
+   "start": 88.88,
+   "end": 90.66,
+   "segment": "song part 1",
+   "placeholder": false,
+   "mix_start": 65.88,
+   "from_frame": 2133,
+   "to_frame": 2176,
+   "grade": "bw"
+  },
+  {
+   "id": "S18a",
+   "cue": "\"The new tune came with a ration card\"",
+   "picture": "A ration-card graphic quoting YuE2's stated requirement (24 GB GPU with BF16) beside the 970's real spec: 4 GB, no BF16. The requirement is cited from the model card in the corner",
+   "source": "G",
+   "start": 90.66,
+   "end": 98.16,
+   "segment": "song part 1",
+   "placeholder": false,
+   "mix_start": 67.66,
+   "from_frame": 2176,
+   "to_frame": 2356,
+   "grade": "bw"
+  },
+  {
+   "id": "S18b",
+   "cue": "\"they stopped him at the door\"",
+   "picture": "Claude Code's terminal on the old box reads the card's real memory and compute capability, then prints that YuE2's requirement isn't met. No run is attempted",
+   "source": "S",
+   "start": 98.16,
+   "end": 100.18,
+   "segment": "song part 1",
+   "placeholder": false,
+   "mix_start": 75.16,
+   "from_frame": 2356,
+   "to_frame": 2404,
+   "grade": "bw"
+  },
+  {
+   "id": "S19",
+   "cue": "The first run's error",
+   "picture": "Hard cut to the real errors, full frame, each held at least 3 s: no C compiler (041819), then, with gcc installed, \"Cannot set version_counter for inference tensor\" (044215). The VRAM dial reads from the CSV; it was not pinned",
+   "source": "A + S + G",
+   "start": 100.18,
+   "end": 108.18,
+   "segment": "Act 1 interlude",
+   "placeholder": true,
+   "mix_start": null,
+   "from_frame": 2404,
+   "to_frame": 2596,
+   "grade": "bw"
+  },
+  {
+   "id": "S20",
+   "cue": "Silence",
+   "picture": "Fans only. Slow push-in on the settlement check on the corkboard",
+   "source": "C",
+   "start": 108.18,
+   "end": 112.18,
+   "segment": "Act 1 interlude",
+   "placeholder": true,
+   "mix_start": null,
+   "from_frame": 2596,
+   "to_frame": 2692,
+   "grade": "bw"
+  },
+  {
+   "id": "S21",
+   "cue": "Silence continues",
+   "picture": "Card: \"What this check buys today\" over a sliver of a DDR5 stick, price from the sources file",
+   "source": "G",
+   "start": 112.18,
+   "end": 117.18,
+   "segment": "Act 1 interlude",
+   "placeholder": true,
+   "mix_start": null,
+   "from_frame": 2692,
+   "to_frame": 2812,
+   "grade": "bw"
+  },
+  {
+   "id": "S22",
+   "cue": "The bring-up",
+   "picture": "Time-lapse with the real clock overlay as cold coffee cups pile up: the real bring-up runs in runs_bringup/old/intro (58 runs, 51 with audio), patches 01\u201306 landing in the git log, and snatches of the garbled takes with what Whisper heard. Bring-up takes are footage here, never song audio",
+   "source": "C + S",
+   "start": 117.18,
+   "end": 152.18,
+   "segment": "Act 1 interlude",
+   "placeholder": true,
+   "mix_start": null,
+   "from_frame": 2812,
+   "to_frame": 3652,
+   "grade": "bw"
+  },
+  {
+   "id": "S23",
+   "cue": "The 970's intro, first output, with S06 over its second line",
+   "picture": "The terminal runs the intro once with the settings frozen at M0 (runs/old/intro, third run) and it plays as generated, captioned with what was actually sung. Then Claude Code's terminal switches its target to the new box, naming the same config file. The 5090's retail box sits on a pantry shelf between tins and sugar, half under a tea towel",
+   "source": "C",
+   "start": 152.18,
+   "end": 176.18,
+   "segment": "Act 1 interlude",
+   "placeholder": true,
+   "mix_start": null,
+   "from_frame": 3652,
+   "to_frame": 4228,
+   "grade": "bw"
+  },
+  {
+   "id": "S24",
+   "cue": "\"I went down to the corner shop\"",
+   "picture": "The new box's batch finishes almost at once; cut to the review page as the user picks a take. A side-by-side card: old box's total time against the new box's, from the logs",
+   "source": "S + G",
+   "start": 176.18,
+   "end": 179.642,
+   "segment": "song part 2",
+   "placeholder": false,
+   "mix_start": 77.238,
+   "from_frame": 4228,
+   "to_frame": 4311,
+   "grade": "bw"
+  },
+  {
+   "id": "S25",
+   "cue": "\"to buy a single stick\"",
+   "picture": "Newsreel: a queue outside a generic shop with a hand-lettered SOLD OUT sign",
+   "source": "V",
+   "start": 179.642,
+   "end": 181.022,
+   "segment": "song part 2",
+   "placeholder": false,
+   "mix_start": 80.7,
+   "from_frame": 4311,
+   "to_frame": 4345,
+   "grade": "bw"
+  },
+  {
+   "id": "S26",
+   "cue": "\"The price had climbed six times its low\"",
+   "picture": "Poster chart: a 32GB DDR5 kit's historical low against today's lowest price, drawn from the sources file",
+   "source": "G",
+   "start": 181.022,
+   "end": 190.822,
+   "segment": "song part 2",
+   "placeholder": false,
+   "mix_start": 82.08,
+   "from_frame": 4345,
+   "to_frame": 4580,
+   "grade": "bw"
+  },
+  {
+   "id": "S27",
+   "cue": "\"Come back in twenty-thirty, son\"",
+   "picture": "A desk calendar flips year by year to 2030, with the source tagged in the corner",
+   "source": "G",
+   "start": 190.822,
+   "end": 195.522,
+   "segment": "song part 2",
+   "placeholder": false,
+   "mix_start": 91.88,
+   "from_frame": 4580,
+   "to_frame": 4693,
+   "grade": "bw"
+  },
+  {
+   "id": "S27a",
+   "cue": "\"The first band played it seventy times\"",
+   "picture": "Flashback to Act 2a: the review page scrolls through the 73 ACE-Step takes with the user's real rejection notes, while snatches of rejected takes play under the line",
+   "source": "S + A",
+   "start": 195.522,
+   "end": 198.502,
+   "segment": "song part 2",
+   "placeholder": false,
+   "mix_start": 96.58,
+   "from_frame": 4693,
+   "to_frame": 4764,
+   "grade": "bw"
+  },
+  {
+   "id": "S27b",
+   "cue": "\"and never found the key\"",
+   "picture": "Key-estimate readouts from `scripts/key_estimate.py`: the key asked for against the key each batch landed in, from the addendum",
+   "source": "G",
+   "start": 198.502,
+   "end": 200.062,
+   "segment": "song part 2",
+   "placeholder": false,
+   "mix_start": 99.56,
+   "from_frame": 4764,
+   "to_frame": 4801,
+   "grade": "bw"
+  },
+  {
+   "id": "S27c",
+   "cue": "\"Then the new one wrote the music down\"",
+   "picture": "YuE2's real approved score, drawn as a period sheet-music cover (song title, an invented publisher, a printed price) that opens to the first page with its chord symbols. The notes are the real score's",
+   "source": "G",
+   "start": 200.062,
+   "end": 203.082,
+   "segment": "song part 2",
+   "placeholder": false,
+   "mix_start": 101.12,
+   "from_frame": 4801,
+   "to_frame": 4874,
+   "grade": "bw"
+  },
+  {
+   "id": "S27d",
+   "cue": "\"and sang it back to me\"",
+   "picture": "The review page's score stage: the user approves the score, then the take stage renders it. Leads straight into the full band at S28",
+   "source": "S",
+   "start": 203.082,
+   "end": 204.662,
+   "segment": "song part 2",
+   "placeholder": false,
+   "mix_start": 104.14,
+   "from_frame": 4874,
+   "to_frame": 4912,
+   "grade": "bw"
+  },
+  {
+   "id": "S28",
+   "cue": "Full band arrives",
+   "picture": "The grade blooms into faded Technicolor. The new box's fans spin up; wattmeter on the wall",
+   "source": "C",
+   "start": 204.662,
+   "end": 208.742,
+   "segment": "song part 2",
+   "placeholder": false,
+   "mix_start": 105.72,
+   "from_frame": 4912,
+   "to_frame": 5010,
+   "grade": "technicolor"
+  },
+  {
+   "id": "S29",
+   "cue": "\"I stocked it 'fore the rush\"",
+   "picture": "The real Micro Center receipt, redacted, with the date (Aug 20, 2025) and the 5090, RAM and SSD lines left legible. Redact the name, serial numbers, card digits, reference number, barcode, staff names and the game voucher code",
+   "source": "G",
+   "start": 208.742,
+   "end": 213.582,
+   "segment": "song part 2",
+   "placeholder": false,
+   "mix_start": 109.8,
+   "from_frame": 5010,
+   "to_frame": 5126,
+   "grade": "technicolor"
+  },
+  {
+   "id": "S30",
+   "cue": "\"I keep it hush-hush\"",
+   "picture": "Exterior at night: the RGB glows through a blackout curtain as an air-raid warden's flashlight sweeps past",
+   "source": "C",
+   "start": 213.582,
+   "end": 215.422,
+   "segment": "song part 2",
+   "placeholder": false,
+   "mix_start": 114.64,
+   "from_frame": 5126,
+   "to_frame": 5170,
+   "grade": "technicolor"
+  },
+  {
+   "id": "S31",
+   "cue": "\"It's worth more now than what I paid\"",
+   "picture": "Card: each receipt line against today's lowest price, from the sources file. As of Nov 25: RTX 5090 $2,299.99 paid, about $6,200 to $6,550 now; 64GB DDR5-6000 CL30 $223.26 paid, $1,154.99 now; 4TB 9100 Pro $389.99 paid, about $771 now. Recapture on the price-card date",
+   "source": "G",
+   "start": 215.422,
+   "end": 222.762,
+   "segment": "song part 2",
+   "placeholder": false,
+   "mix_start": 116.48,
+   "from_frame": 5170,
+   "to_frame": 5346,
+   "grade": "technicolor"
+  },
+  {
+   "id": "S32",
+   "cue": "\"from a well-stocked place\"",
+   "picture": "The real UPS display climbs to overload; its alarm beep lands on the beat",
+   "source": "C + A",
+   "start": 222.762,
+   "end": 224.622,
+   "segment": "song part 2",
+   "placeholder": false,
+   "mix_start": 123.82,
+   "from_frame": 5346,
+   "to_frame": 5391,
+   "grade": "technicolor"
+  },
+  {
+   "id": "S33",
+   "cue": "\"The fancy box's song came out a little dull and flat\"",
+   "picture": "Back to black-and-white. The raw 5090 snare plays solo under a waveform graphic showing the smeared hit",
+   "source": "A + G",
+   "start": 224.622,
+   "end": 233.982,
+   "segment": "song part 2",
+   "placeholder": false,
+   "mix_start": 125.68,
+   "from_frame": 5391,
+   "to_frame": 5616,
+   "grade": "bw"
+  },
+  {
+   "id": "S34",
+   "cue": "\"So Grandpa's card came out the shed\"",
+   "picture": "The old box wheeled back into frame and powered on",
+   "source": "C",
+   "start": 233.982,
+   "end": 241.442,
+   "segment": "song part 2",
+   "placeholder": false,
+   "mix_start": 135.04,
+   "from_frame": 5616,
+   "to_frame": 5795,
+   "grade": "bw"
+  },
+  {
+   "id": "S35",
+   "cue": "\"just slower than the song\"",
+   "picture": "Two clocks side by side: the song's running time and the 970's processing time, the second falling just behind, with a GPU-utilization dial at 100%, all from the run log and CSV",
+   "source": "S + G",
+   "start": 241.442,
+   "end": 243.182,
+   "segment": "song part 2",
+   "placeholder": false,
+   "mix_start": 142.5,
+   "from_frame": 5795,
+   "to_frame": 5836,
+   "grade": "bw"
+  },
+  {
+   "id": "S36",
+   "cue": "\"Three and a half good gigs, my dears\"",
+   "picture": "The memory bar from S16 returns, this time full and steady",
+   "source": "G",
+   "start": 243.182,
+   "end": 249.022,
+   "segment": "song part 2",
+   "placeholder": false,
+   "mix_start": 144.24,
+   "from_frame": 5836,
+   "to_frame": 5977,
+   "grade": "bw"
+  },
+  {
+   "id": "S37",
+   "cue": "\"He stitched the snap into the snare\"",
+   "picture": "Before/after: the raw snare, then the restored snare, with both waveforms",
+   "source": "A + G",
+   "start": 249.022,
+   "end": 263.702,
+   "segment": "song part 2",
+   "placeholder": false,
+   "mix_start": 150.08,
+   "from_frame": 5977,
+   "to_frame": 6329,
+   "grade": "bw"
+  },
+  {
+   "id": "S38",
+   "cue": "\"Ration your RAM, darling\" (restored mix)",
+   "picture": "Split frame: the old box still running at full utilization (branch A) or still playing the melody (branch B), the new box idle and done",
+   "source": "C",
+   "start": 263.702,
+   "end": 275.162,
+   "segment": "song part 2",
+   "placeholder": false,
+   "mix_start": 164.76,
+   "from_frame": 6329,
+   "to_frame": 6604,
+   "grade": "bw"
+  },
+  {
+   "id": "S39",
+   "cue": "\"And my machine is helping too\"",
+   "picture": "Someone warms their hands over the new box's exhaust like a coal stove",
+   "source": "C",
+   "start": 275.162,
+   "end": 283.242,
+   "segment": "song part 2",
+   "placeholder": false,
+   "mix_start": 176.22,
+   "from_frame": 6604,
+   "to_frame": 6798,
+   "grade": "bw"
+  },
+  {
+   "id": "S40",
+   "cue": "Tag patter",
+   "picture": "Two price cards: what each box costs to build today. The wattage and day counts in the patter appear as typed lines, from the logs",
+   "source": "G",
+   "start": 283.242,
+   "end": 302.347,
+   "segment": "song part 2",
+   "placeholder": false,
+   "mix_start": 184.3,
+   "from_frame": 6798,
+   "to_frame": 7256,
+   "grade": "bw"
+  },
+  {
+   "id": "END",
+   "cue": "",
+   "picture": "",
+   "source": "",
+   "start": 302.347,
+   "end": 317.347,
+   "segment": "end card",
+   "placeholder": true,
+   "mix_start": null,
+   "from_frame": 7256,
+   "to_frame": 7616,
+   "grade": "bw"
+  }
+ ],
+ "audio": [
+  {
+   "src": "audio/rough_2026-11-25.wav",
+   "at": 23.0,
+   "from": 0.0,
+   "to": 77.18,
+   "what": "song part 1: mix 0 s to the end of \"door\""
+  },
+  {
+   "src": "audio/970_intro_first_output.flac",
+   "at": 152.18,
+   "from": 0.0,
+   "to": 20.0,
+   "what": "the 970's first-output intro, as generated (runs/old/intro/20261105-105703/take-1_seed-1228559104.flac)"
+  },
+  {
+   "src": "audio/rough_2026-11-25.wav",
+   "at": 176.18,
+   "from": 77.238,
+   "to": 203.405,
+   "what": "song part 2: one bar before Verse 3 to the end of the mix"
+  }
+ ],
+ "captions": [
+  {
+   "text": "The foundries work the whole night through, the fabs have gone to war,",
+   "start": 33.72,
+   "end": 38.02,
+   "stem": "Sung",
+   "section": "verse1",
+   "differences": [
+    "replace: 'fabs' -> 'faps'"
+   ]
+  },
+  {
+   "text": "They're stacking memory to the sky for servers by the score.",
+   "start": 38.02,
+   "end": 42.64,
+   "stem": "Sung",
+   "section": "verse1",
+   "differences": []
+  },
+  {
+   "text": "So Mother's patching up the case and Father's dusting fans,",
+   "start": 42.64,
+   "end": 47.4,
+   "stem": "Sung",
+   "section": "verse1",
+   "differences": [
+    "replace: \"mother's\" -> 'mothers'",
+    "replace: \"father's\" -> 'fathers'"
+   ]
+  },
+  {
+   "text": "We'll all make do with what we've got \u2014 it's part of someone's plans.",
+   "start": 47.9,
+   "end": 51.76,
+   "stem": "Sung",
+   "section": "verse1",
+   "differences": [
+    "delete: 'plans' -> ''"
+   ]
+  },
+  {
+   "text": "Ration your RAM, darling, ration your RAM,",
+   "start": 52.82,
+   "end": 56.32,
+   "stem": "Sung",
+   "section": "chorus",
+   "differences": [
+    "replace: 'ram' -> 'am'",
+    "delete: 'ram' -> ''"
+   ]
+  },
+  {
+   "text": "Close all your tabs like a good citizen can.",
+   "start": 56.88,
+   "end": 61.66,
+   "stem": "Sung",
+   "section": "chorus",
+   "differences": []
+  },
+  {
+   "text": "The server needs it more than you \u2014",
+   "start": 61.66,
+   "end": 64.18,
+   "stem": "Sung",
+   "section": "chorus",
+   "differences": []
+  },
+  {
+   "text": "Who's it serving? No one knew \u2014",
+   "start": 64.18,
+   "end": 66.34,
+   "stem": "Sung",
+   "section": "chorus",
+   "differences": [
+    "delete: 'knew' -> ''"
+   ]
+  },
+  {
+   "text": "So ration your RAM, darling, ration your RAM.",
+   "start": 66.62,
+   "end": 70.4,
+   "stem": "Sung",
+   "section": "chorus",
+   "differences": [
+    "replace: 'ram' -> 'am'",
+    "delete: 'ram' -> ''"
+   ]
+  },
+  {
+   "text": "My card was sold with four whole gigs, a promise on the box,",
+   "start": 72.14,
+   "end": 76.48,
+   "stem": "Sung",
+   "section": "verse2",
+   "differences": []
+  },
+  {
+   "text": "But half a gig ran slow as tar \u2014 I learned to count my blocks.",
+   "start": 76.48,
+   "end": 81.16,
+   "stem": "Sung",
+   "section": "verse2",
+   "differences": []
+  },
+  {
+   "text": "My CPU's twelve winters old, it's never asked for more,",
+   "start": 81.16,
+   "end": 85.74,
+   "stem": "Sung",
+   "section": "verse2",
+   "differences": []
+  },
+  {
+   "text": "It hums along on DDR4 like it's 1944.",
+   "start": 85.74,
+   "end": 90.04,
+   "stem": "Sung",
+   "section": "verse2",
+   "differences": []
+  },
+  {
+   "text": "The new tune came with a ration card \u2014 \"Twenty-four gigs or more\" \u2014",
+   "start": 90.66,
+   "end": 95.1,
+   "stem": "Sung",
+   "section": "verse2",
+   "differences": []
+  },
+  {
+   "text": "And Grandpa's got three and a half; they stopped him at the door.",
+   "start": 95.1,
+   "end": 99.76,
+   "stem": "Sung",
+   "section": "verse2",
+   "differences": []
+  },
+  {
+   "text": "I went down to the corner shop to buy a single stick,",
+   "start": 177.342,
+   "end": 181.502,
+   "stem": "Sung",
+   "section": "verse3",
+   "differences": []
+  },
+  {
+   "text": "The price had climbed six times its low, the shelves were bare and slick.",
+   "start": 181.502,
+   "end": 186.182,
+   "stem": "Sung",
+   "section": "verse3",
+   "differences": [
+    "replace: 'low' -> 'load'"
+   ]
+  },
+  {
+   "text": "The clerk just tipped his hat at me and said, \"Now don't you fret,",
+   "start": 186.182,
+   "end": 190.502,
+   "stem": "Sung",
+   "section": "verse3",
+   "differences": [
+    "delete: 'fret' -> ''"
+   ]
+  },
+  {
+   "text": "Come back in twenty-thirty, son, they haven't sold out yet.\"",
+   "start": 190.822,
+   "end": 195.522,
+   "stem": "Sung",
+   "section": "verse3",
+   "differences": []
+  },
+  {
+   "text": "The first band played it seventy times and never found the key,",
+   "start": 195.522,
+   "end": 200.062,
+   "stem": "Sung",
+   "section": "verse3b",
+   "differences": [
+    "replace: 'the' -> 'a'"
+   ]
+  },
+  {
+   "text": "Then the new one wrote the music down and sang it back to me.",
+   "start": 200.062,
+   "end": 204.662,
+   "stem": "Sung",
+   "section": "verse3b",
+   "differences": []
+  },
+  {
+   "text": "Now I've a cellar full of chips, I stocked it 'fore the rush,",
+   "start": 204.662,
+   "end": 210.562,
+   "stem": "Sung",
+   "section": "bridge",
+   "differences": [
+    "replace: \"i've\" -> 'i have'",
+    "replace: 'stocked' -> 'stopped'",
+    "replace: \"'fore\" -> 'for'"
+   ]
+  },
+  {
+   "text": "Thirty-two gigs on the card alone \u2014 I keep it hush-hush.",
+   "start": 210.562,
+   "end": 215.422,
+   "stem": "Sung",
+   "section": "bridge",
+   "differences": []
+  },
+  {
+   "text": "It's worth more now than what I paid, just sitting in the case,",
+   "start": 215.422,
+   "end": 219.542,
+   "stem": "Sung",
+   "section": "bridge",
+   "differences": [
+    "delete: 'case' -> ''"
+   ]
+  },
+  {
+   "text": "So I'm singing you this rationing song from a well-stocked place.",
+   "start": 219.862,
+   "end": 224.622,
+   "stem": "Sung",
+   "section": "bridge",
+   "differences": []
+  },
+  {
+   "text": "The fancy box's song came out a little dull and flat,",
+   "start": 224.622,
+   "end": 229.222,
+   "stem": "Sung",
+   "section": "verse4a",
+   "differences": [
+    "replace: \"box's\" -> 'boxes'"
+   ]
+  },
+  {
+   "text": "The snare went thud, the cymbals hissed \u2014 now who'd have reckoned that?",
+   "start": 229.222,
+   "end": 233.802,
+   "stem": "Sung",
+   "section": "verse4a",
+   "differences": [
+    "replace: 'hissed' -> 'hiss'"
+   ]
+  },
+  {
+   "text": "So Grandpa's card came out the shed, too old to sing along,",
+   "start": 233.982,
+   "end": 238.302,
+   "stem": "Sung",
+   "section": "verse4a",
+   "differences": []
+  },
+  {
+   "text": "And darned the edges back by hand \u2014 just slower than the song.",
+   "start": 238.502,
+   "end": 243.182,
+   "stem": "Sung",
+   "section": "verse4a",
+   "differences": [
+    "replace: 'darned' -> 'arm'"
+   ]
+  },
+  {
+   "text": "Three and a half good gigs, my dears, and half a gig of slack,",
+   "start": 243.182,
+   "end": 249.022,
+   "stem": "Sung",
+   "section": "verse4a",
+   "differences": []
+  },
+  {
+   "text": "He stitched the snap into the snare and sewed the sparkle back.",
+   "start": 250.102,
+   "end": 253.562,
+   "stem": "Sung",
+   "section": "verse4a",
+   "differences": [
+    "delete: 'he stitched' -> ''",
+    "replace: 'sewed' -> 'sew'"
+   ]
+  },
+  {
+   "text": "So when the band plays sharp and bright upon the final chorus,",
+   "start": 253.562,
+   "end": 258.522,
+   "stem": "Sung",
+   "section": "verse4a",
+   "differences": []
+  },
+  {
+   "text": "That's the old man's needlework \u2014 he did it all for us.",
+   "start": 258.522,
+   "end": 263.122,
+   "stem": "Sung",
+   "section": "verse4a",
+   "differences": []
+  },
+  {
+   "text": "Ration your RAM, darling, ration your RAM,",
+   "start": 263.702,
+   "end": 267.222,
+   "stem": "Sung",
+   "section": "final_chorus",
+   "differences": [
+    "replace: 'ram' -> 'am'",
+    "delete: 'ram' -> ''"
+   ]
+  },
+  {
+   "text": "I've got plenty, but I'm doing the best that I can.",
+   "start": 268.402,
+   "end": 272.242,
+   "stem": "Sung",
+   "section": "final_chorus",
+   "differences": []
+  },
+  {
+   "text": "The server needs it more than you,",
+   "start": 272.682,
+   "end": 275.102,
+   "stem": "Sung",
+   "section": "final_chorus",
+   "differences": []
+  },
+  {
+   "text": "And my machine is helping too \u2014",
+   "start": 275.162,
+   "end": 277.382,
+   "stem": "Sung",
+   "section": "final_chorus",
+   "differences": []
+  },
+  {
+   "text": "So ration your RAM, darling, ration your RAM.",
+   "start": 277.522,
+   "end": 281.202,
+   "stem": "Sung",
+   "section": "final_chorus",
+   "differences": [
+    "replace: 'ram' -> 'am'",
+    "delete: 'ram' -> ''"
+   ]
+  },
+  {
+   "text": "Attention, home builders! Your memory is needed at the front.",
+   "start": 25.64,
+   "end": 29.46,
+   "stem": "Spoken",
+   "section": "vo_intro",
+   "differences": [
+    "replace: 'home builders' -> 'homebuilders'"
+   ]
+  },
+  {
+   "text": "This message was generated locally on one well-fed machine drawing eight hundred twenty-eight watts,",
+   "start": 283.242,
+   "end": 289.142,
+   "stem": "Spoken",
+   "section": "vo_tag",
+   "differences": []
+  },
+  {
+   "text": "and mended on another drawing a hundred seventy-four watts.",
+   "start": 289.142,
+   "end": 292.682,
+   "stem": "Spoken",
+   "section": "vo_tag",
+   "differences": []
+  },
+  {
+   "text": "Results not typical. Supplies limited. Prices as of November twenty-fifth.",
+   "start": 292.862,
+   "end": 298.022,
+   "stem": "Spoken",
+   "section": "vo_tag",
+   "differences": []
+  },
+  {
+   "text": "Please do not hoard. Unless you already have.",
+   "start": 298.362,
+   "end": 302.102,
+   "stem": "Spoken",
+   "section": "vo_tag",
+   "differences": []
+  }
+ ],
+ "placeholders_s": {
+  "S01": 4.0,
+  "S02": 4.0,
+  "S03": 7.0,
+  "S04": 4.0,
+  "S05": 4.0,
+  "S19": 8.0,
+  "S20": 4.0,
+  "S21": 5.0,
+  "S22": 35.0,
+  "S23": 24.0,
+  "END": 15.0
+ },
+ "notes": [
+  "Shots marked placeholder have no footage yet; their lengths are guesses to be replaced.",
+  "S38-S40 grade: the brief says Act 3 returns to black-and-white and doesn't say otherwise for the final chorus."
+ ]
+}

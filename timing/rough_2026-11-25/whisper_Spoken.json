@@ -1,0 +1,397 @@
+{
+ "stem": "audio/mix/rough_2026-11-25/stems/Spoken.aif",
+ "model": "large-v3",
+ "faster_whisper": "1.2.1",
+ "prompt": null,
+ "segments": [
+  {
+   "start": 2.64,
+   "end": 3.92,
+   "text": "Attention, homebuilders!",
+   "words": [
+    {
+     "w": "Attention,",
+     "start": 2.64,
+     "end": 3.28,
+     "p": 0.877
+    },
+    {
+     "w": "homebuilders!",
+     "start": 3.28,
+     "end": 3.92,
+     "p": 0.769
+    }
+   ]
+  },
+  {
+   "start": 4.16,
+   "end": 6.46,
+   "text": "Your memory is needed at the front.",
+   "words": [
+    {
+     "w": "Your",
+     "start": 4.16,
+     "end": 4.8,
+     "p": 0.991
+    },
+    {
+     "w": "memory",
+     "start": 4.8,
+     "end": 5.22,
+     "p": 0.991
+    },
+    {
+     "w": "is",
+     "start": 5.22,
+     "end": 5.48,
+     "p": 0.999
+    },
+    {
+     "w": "needed",
+     "start": 5.48,
+     "end": 5.82,
+     "p": 1.0
+    },
+    {
+     "w": "at",
+     "start": 5.82,
+     "end": 6.02,
+     "p": 0.998
+    },
+    {
+     "w": "the",
+     "start": 6.02,
+     "end": 6.12,
+     "p": 0.999
+    },
+    {
+     "w": "front.",
+     "start": 6.12,
+     "end": 6.46,
+     "p": 0.993
+    }
+   ]
+  },
+  {
+   "start": 30.0,
+   "end": 30.14,
+   "text": "you",
+   "words": [
+    {
+     "w": "you",
+     "start": 30.0,
+     "end": 30.14,
+     "p": 0.354
+    }
+   ]
+  },
+  {
+   "start": 60.0,
+   "end": 60.14,
+   "text": "you",
+   "words": [
+    {
+     "w": "you",
+     "start": 60.0,
+     "end": 60.14,
+     "p": 0.354
+    }
+   ]
+  },
+  {
+   "start": 90.0,
+   "end": 90.14,
+   "text": "you",
+   "words": [
+    {
+     "w": "you",
+     "start": 90.0,
+     "end": 90.14,
+     "p": 0.354
+    }
+   ]
+  },
+  {
+   "start": 120.0,
+   "end": 120.14,
+   "text": "you",
+   "words": [
+    {
+     "w": "you",
+     "start": 120.0,
+     "end": 120.14,
+     "p": 0.354
+    }
+   ]
+  },
+  {
+   "start": 150.0,
+   "end": 150.14,
+   "text": "you",
+   "words": [
+    {
+     "w": "you",
+     "start": 150.0,
+     "end": 150.14,
+     "p": 0.354
+    }
+   ]
+  },
+  {
+   "start": 184.3,
+   "end": 191.36,
+   "text": "This message was generated locally on one well-fed machine drawing 828 watts and mended",
+   "words": [
+    {
+     "w": "This",
+     "start": 184.3,
+     "end": 185.12,
+     "p": 0.728
+    },
+    {
+     "w": "message",
+     "start": 185.12,
+     "end": 185.54,
+     "p": 0.994
+    },
+    {
+     "w": "was",
+     "start": 185.54,
+     "end": 185.76,
+     "p": 0.996
+    },
+    {
+     "w": "generated",
+     "start": 185.76,
+     "end": 186.08,
+     "p": 0.988
+    },
+    {
+     "w": "locally",
+     "start": 186.08,
+     "end": 186.66,
+     "p": 0.985
+    },
+    {
+     "w": "on",
+     "start": 186.66,
+     "end": 187.04,
+     "p": 0.971
+    },
+    {
+     "w": "one",
+     "start": 187.04,
+     "end": 187.32,
+     "p": 0.951
+    },
+    {
+     "w": "well",
+     "start": 187.32,
+     "end": 187.64,
+     "p": 0.971
+    },
+    {
+     "w": "-fed",
+     "start": 187.64,
+     "end": 187.94,
+     "p": 0.817
+    },
+    {
+     "w": "machine",
+     "start": 187.94,
+     "end": 188.22,
+     "p": 0.98
+    },
+    {
+     "w": "drawing",
+     "start": 188.22,
+     "end": 188.68,
+     "p": 0.992
+    },
+    {
+     "w": "828",
+     "start": 188.68,
+     "end": 189.58,
+     "p": 0.934
+    },
+    {
+     "w": "watts",
+     "start": 189.58,
+     "end": 190.2,
+     "p": 0.872
+    },
+    {
+     "w": "and",
+     "start": 190.2,
+     "end": 190.78,
+     "p": 0.637
+    },
+    {
+     "w": "mended",
+     "start": 190.78,
+     "end": 191.36,
+     "p": 0.989
+    }
+   ]
+  },
+  {
+   "start": 191.36,
+   "end": 193.74,
+   "text": "on another drawing 174 watts.",
+   "words": [
+    {
+     "w": "on",
+     "start": 191.36,
+     "end": 191.52,
+     "p": 0.996
+    },
+    {
+     "w": "another",
+     "start": 191.52,
+     "end": 191.78,
+     "p": 0.998
+    },
+    {
+     "w": "drawing",
+     "start": 191.78,
+     "end": 192.24,
+     "p": 0.996
+    },
+    {
+     "w": "174",
+     "start": 192.24,
+     "end": 193.26,
+     "p": 0.907
+    },
+    {
+     "w": "watts.",
+     "start": 193.26,
+     "end": 193.74,
+     "p": 0.97
+    }
+   ]
+  },
+  {
+   "start": 193.92,
+   "end": 199.08,
+   "text": "Results not typical, supplies limited, prices as of November 25th.",
+   "words": [
+    {
+     "w": "Results",
+     "start": 193.92,
+     "end": 194.48,
+     "p": 0.968
+    },
+    {
+     "w": "not",
+     "start": 194.48,
+     "end": 194.64,
+     "p": 0.907
+    },
+    {
+     "w": "typical,",
+     "start": 194.64,
+     "end": 195.06,
+     "p": 0.997
+    },
+    {
+     "w": "supplies",
+     "start": 195.24,
+     "end": 195.74,
+     "p": 0.981
+    },
+    {
+     "w": "limited,",
+     "start": 195.74,
+     "end": 196.28,
+     "p": 0.993
+    },
+    {
+     "w": "prices",
+     "start": 196.54,
+     "end": 197.22,
+     "p": 0.992
+    },
+    {
+     "w": "as",
+     "start": 197.22,
+     "end": 197.62,
+     "p": 0.988
+    },
+    {
+     "w": "of",
+     "start": 197.62,
+     "end": 197.78,
+     "p": 0.999
+    },
+    {
+     "w": "November",
+     "start": 197.78,
+     "end": 198.12,
+     "p": 0.962
+    },
+    {
+     "w": "25th.",
+     "start": 198.12,
+     "end": 199.08,
+     "p": 0.962
+    }
+   ]
+  },
+  {
+   "start": 199.42,
+   "end": 203.16,
+   "text": "Please do not hoard unless you already have.",
+   "words": [
+    {
+     "w": "Please",
+     "start": 199.42,
+     "end": 200.24,
+     "p": 0.988
+    },
+    {
+     "w": "do",
+     "start": 200.24,
+     "end": 200.5,
+     "p": 0.992
+    },
+    {
+     "w": "not",
+     "start": 200.5,
+     "end": 200.74,
+     "p": 0.999
+    },
+    {
+     "w": "hoard",
+     "start": 200.74,
+     "end": 201.02,
+     "p": 0.975
+    },
+    {
+     "w": "unless",
+     "start": 201.02,
+     "end": 201.6,
+     "p": 0.781
+    },
+    {
+     "w": "you",
+     "start": 201.6,
+     "end": 202.4,
+     "p": 0.999
+    },
+    {
+     "w": "already",
+     "start": 202.4,
+     "end": 202.74,
+     "p": 0.998
+    },
+    {
+     "w": "have.",
+     "start": 202.74,
+     "end": 203.16,
+     "p": 0.999
+    }
+   ]
+  }
+ ]
+}

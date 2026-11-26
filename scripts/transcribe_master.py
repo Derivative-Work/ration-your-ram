@@ -1,0 +1,124 @@
+#!/usr/bin/env python3
+"""Pipeline step 4-5 (brief): transcribe the master's vocal stems and line each lyric line up with the audio.
+
+    .venv/bin/python -I scripts/transcribe_master.py --mix-dir audio/mix/<mix> --out timing/<mix>
+
+faster-whisper large-v3 on the CPU (int8), no prompt (the lyrics are never shown to it), word timestamps, run on the
+user's clean stems: Sung (the YuE2 vocal) and Spoken (the voice-overs). Each lyric line, from config/song.toml (the
+lyrics the song and the voice-overs were made from), is aligned to the heard words with difflib on normalized words,
+giving the line's start and end in master time and the words heard differently. Writes, never overwriting:
+  whisper_<stem>.json  the raw transcription
+  lines.json           one entry per lyric line: section, text, heard, start, end, differences
+Captions follow the master as sung: a difference here is either the singer's (log it in log/ai_changes.md) or
+Whisper's mishearing; the user decides which by ear.
+"""
+import argparse
+import difflib
+import json
+import re
+import sys
+import tomllib
+from pathlib import Path
+
+REPO = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(REPO / "scripts"))
+from worker import build_lyrics  # noqa: E402
+
+NUM = {"828": "eight hundred twenty eight", "174": "a hundred seventy four", "25th": "twenty fifth",
+       "1944": "nineteen forty four", "2030": "twenty thirty", "32": "thirty two", "12": "twelve", "70": "seventy",
+       "24": "twenty four", "ddr4": "ddr four", "ddr": "ddr"}
+
+
+def norm_words(s):
+    s = s.lower().replace("’", "'").replace("-", " ")
+    out = []
+    for w in re.sub(r"[^a-z0-9' ]+", " ", s).split():
+        out += NUM.get(w, w).split()
+    return out
+
+
+def transcribe(model, path):
+    import librosa
+    audio, _ = librosa.load(path, sr=16000, mono=True)
+    segs, info = model.transcribe(audio, language="en", beam_size=5, word_timestamps=True, vad_filter=False,
+                                  condition_on_previous_text=False, temperature=0.0)
+    words = []
+    out = []
+    for s in segs:
+        ws = [{"w": w.word.strip(), "start": round(w.start, 2), "end": round(w.end, 2), "p": round(w.probability, 3)}
+              for w in s.words]
+        out.append({"start": round(s.start, 2), "end": round(s.end, 2), "text": s.text.strip(), "words": ws})
+        words += ws
+    return out, words
+
+
+def align(lines, words):
+    """lines: [(section, text)]; words: Whisper words. Returns per-line timing from difflib matches."""
+    heard = []
+    for i, w in enumerate(words):
+        for t in norm_words(w["w"]):
+            heard.append((t, i))
+    ref = []
+    for li, (_, text) in enumerate(lines):
+        for t in norm_words(text):
+            ref.append((t, li))
+    sm = difflib.SequenceMatcher(a=[t for t, _ in ref], b=[t for t, _ in heard], autojunk=False)
+    match_of = {}
+    for a, b, n in sm.get_matching_blocks():
+        for k in range(n):
+            match_of[a + k] = b + k
+    result = []
+    for li, (sec, text) in enumerate(lines):
+        idx = [k for k, (_, l) in enumerate(ref) if l == li]
+        hits = [match_of[k] for k in idx if k in match_of]
+        entry = {"section": sec, "text": text, "words": len(idx), "matched": len(hits)}
+        if hits:
+            w0, w1 = heard[min(hits)][1], heard[max(hits)][1]
+            entry.update(start=words[w0]["start"], end=words[w1]["end"],
+                         heard=" ".join(w["w"] for w in words[w0:w1 + 1]))
+            got = norm_words(entry["heard"])
+            want = norm_words(text)
+            entry["differences"] = [f"{op}: {' '.join(want[i1:i2])!r} -> {' '.join(got[j1:j2])!r}"
+                                    for op, i1, i2, j1, j2 in difflib.SequenceMatcher(a=want, b=got).get_opcodes()
+                                    if op != "equal"]
+        result.append(entry)
+    return result
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--mix-dir", required=True)
+    ap.add_argument("--out", required=True)
+    ap.add_argument("--sung", default=["verse1", "chorus", "verse2", "verse3", "verse3b", "bridge", "verse4a", "final_chorus"])
+    ap.add_argument("--spoken", default=["vo_intro", "vo_tag"])
+    args = ap.parse_args()
+    out = REPO / args.out
+    out.mkdir(parents=True, exist_ok=False)
+    cfg = tomllib.loads((REPO / "config/song.toml").read_text())
+    secs = {s["id"]: s for s in cfg["sections"]}
+
+    def section_lines(sid):
+        return [(sid, l.strip()) for l in build_lyrics(cfg, secs[sid]).splitlines() if l.strip() and not l.strip().startswith("[")]
+
+    from faster_whisper import WhisperModel, __version__
+    model = WhisperModel("large-v3", device="cpu", compute_type="int8", cpu_threads=16)
+    allres = []
+    for stem, sids in (("Sung", args.sung), ("Spoken", args.spoken)):
+        path = REPO / args.mix_dir / "stems" / f"{stem}.aif"
+        segs, words = transcribe(model, path)
+        (out / f"whisper_{stem}.json").write_text(json.dumps({"stem": str(path.relative_to(REPO)), "model": "large-v3",
+                                                             "faster_whisper": __version__, "prompt": None,
+                                                             "segments": segs}, indent=1))
+        lines = [l for sid in sids for l in section_lines(sid)]
+        for e in align(lines, words):
+            e["stem"] = stem
+            allres.append(e)
+        print(stem, len(words), "words heard", flush=True)
+    (out / "lines.json").write_text(json.dumps(allres, indent=1))
+    for e in allres:
+        d = "; ".join(e.get("differences") or []) or "-"
+        print(f"{e['stem']:6} {e['section']:12} {e.get('start', '?'):>7} {e.get('end', '?'):>7}  {e['matched']}/{e['words']}  {e['text'][:48]:48}  {d[:90]}")
+
+
+if __name__ == "__main__":
+    main()

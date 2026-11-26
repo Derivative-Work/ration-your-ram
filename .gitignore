@@ -1,6 +1,8 @@
 # Large files: excluded from git, listed in MANIFEST.sha256 (scripts/manifest.sh).
 *.flac
 *.wav
+*.aif
+*.aiff
 *.mp3
 *.mp4
 *.mov
