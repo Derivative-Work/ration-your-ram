@@ -1039,3 +1039,19 @@ On the user's instruction to get it running at all (not an Act 1 decision). Brin
   - Training data: `prepared_yue2` 38.9, `prepared_ace` 24.2, `prepared_mix` 8.8 (its pool, plus links into the other two), `raw/slakh2100_flac_redux` 18.0 (the mixes extracted from the archive, which stays).
   - Rebuilding the data from the archive took about 44 min and 336 Wh on the 5090 (entries 79 and 93: 905.6 s and 127.2 Wh, 1,705.8 s and 209.2 Wh).
 - The user decides what goes. Older items in `music-deslop-data` predate this project and aren't assessed here: `raw/slakh_full`, `extracted`, runs m2–m7, the m3 and m6 sweep checkpoints, and M6f's own sweep.
+
+## 101. 2026-11-26 — Disk: the M8 audition audio and training data deleted (user: "yes go ahead")
+
+- **Group 1:** 1,140 FLACs out of the twelve M8y 15k, M8y2 35k/40k and M8ym 10k sweeps in `music-deslop-data/e2e_eval/sweeps/`, then their emptied track folders. Each sweep's PNGs, JSON and Markdown stay, as music-deslop trimmed its own sweeps on Oct 19. The M6f song sweeps (`_ryr`) are untouched.
+  - The tool still lists these sweeps, but they no longer play.
+  - The numbers in entries 83, 92 and 96 stay in `analysis/audition/*/summary.json`. `scripts/audition_summary.py` now finds no audio for those rows.
+  - To re-sweep a checkpoint, its trimmed folder would have to go first, since `scripts/audition_sweeps_ckpt.sh` refuses to touch an existing sweep.
+- **Group 3:** deleted `prepared_yue2`, `prepared_ace`, `prepared_mix` and `raw/slakh2100_flac_redux`. Their manifests (`manifest`, `roundtrip`, `latent_blur` and `pool.jsonl`, 27 MB) were copied first to `music-deslop-data/logs/ryr-yue2_manifests_2026-11-26/`, outside the roots, so a rebuild starts clean. (`scripts/m8ym_data.sh` and `mix_roots.py` skip steps whose manifest exists.)
+- **Rebuilding needs no downloads:**
+  - the archive `raw/slakh_full`;
+  - `extracted/vocalset` and `vctk`;
+  - the cached YuE2 VAE (`152733a1`), ACE-Step VAE and DAC 44 kHz weights in `~/.cache`;
+  - `~/Code/YuE/src`.
+  - Order: entry 79 (extract 3.4 min, prepare 5.9 min, the YuE2 round trips 905.6 s), then entry 93 (1,705.8 s).
+- **Group 2 kept:** the M8 checkpoints, the sweep copies and `runs/m8y_smoke`, 13.7 GB.
+- **Disk:** 133 GiB freed (49 + 84); 166 GB free, 83% used (was 33 GB, 97%).
