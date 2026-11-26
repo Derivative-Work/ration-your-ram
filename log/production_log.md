@@ -488,3 +488,17 @@ On the user's instruction to get it running at all (not an Act 1 decision). Brin
 - User: "Yes, try it". Installed Qwen3-TTS (`docs/setup.md`): VoiceDesign 1.7B @ `5ecdb673` and Base 1.7B @ `fd4b2543`, Apache 2.0.
 - `config/song.toml`: `[generators.qwen3tts]` with four voice descriptions written by Claude (newsreel, radio-baritone, pitchman, narrator-woman; no real person); sections `vo_intro` (the intro's words, VoiceDesign, bed 10.7 s) and `vo_tag` (the branch-A tag's 59 words, cloned from a vo_intro take, bed 20.5 s). Beds measured on take 4 of the version A render (`runs/new/song/20261125-144622-render`): Whisper's first word at 10.7 s (the vocal stem passes −40 dBFS at 11.3 s); the vocal stem last above −40 dBFS at 182.8 s of 203.4 s.
 - `scripts/worker_tts.py` (design or clone mode; seed set with torch.manual_seed per take; WAV 24-bit). `scripts/gen.py`: generator `qwen3tts`, for voice-over sections only (and they for it only); a clone batch pairs each take with one take of `--from-run`, or uses the chosen `vo_intro` take.
+
+## 59. 2026-11-25 — Voice-overs: 4 designed intro voices, 4 tags in the same voices
+
+- `scripts/gen.py run new vo_intro` → `runs/new/vo_intro/20261125-200108` (design; Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign @ 5ecdb673). Seeds 1507844213, 1804750603, 1395267775, 807244723. Wall 13.81 s, generate 8.6 s; GPU (new) peak 140.86 W / 5,143.0 MiB, 0.293 Wh; UPS peak 297.0 W, 0.582 Wh (9 samples, 0 failed).
+  - take 1 (newsreel): file 3.52 s, speech 3.33 s against the 10.7 s bed (fits); Whisper WER 0.00.
+  - take 2 (radio-baritone): file 4.32 s, speech 4.11 s against the 10.7 s bed (fits); Whisper WER 0.00.
+  - take 3 (pitchman): file 2.96 s, speech 2.84 s against the 10.7 s bed (fits); Whisper WER 0.00.
+  - take 4 (narrator-woman): file 3.52 s, speech 3.32 s against the 10.7 s bed (fits); Whisper WER 0.00.
+- `scripts/gen.py run new vo_tag --from-run new/vo_intro/20261125-200108` → `runs/new/vo_tag/20261125-200135` (clone; Qwen/Qwen3-TTS-12Hz-1.7B-Base @ fd4b2543). Seeds 516190987, 1489381076, 536332495, 1671898288. Wall 57.28 s, generate 52.42 s; GPU (new) peak 155.89 W / 6,189.0 MiB, 2.002 Wh; UPS peak 306.0 W, 4.068 Wh (53 samples, 0 failed).
+  - take 1 (voice of take-1): file 20.8 s, speech 20.61 s against the 20.5 s bed (over by 0.1 s); Whisper WER 0.21.
+  - take 2 (voice of take-2): file 26.16 s, speech 25.54 s against the 20.5 s bed (over by 5.0 s); Whisper WER 0.21.
+  - take 3 (voice of take-3): file 21.2 s, speech 21.05 s against the 20.5 s bed (over by 0.6 s); Whisper WER 0.21.
+  - take 4 (voice of take-4): file 23.76 s, speech 23.11 s against the 20.5 s bed (over by 2.6 s); Whisper WER 0.21.
+- Whisper hears every word of all eight. The tags' 0.21 is Whisper writing the numbers as digits (73, 56, 828, 174, 25th), not missing words. 24 kHz mono WAV, peaks −2.6 to −5.4 dBFS. Tag take n speaks in the voice of intro take n. Unheard by Claude; on the review page (sections vo_intro, vo_tag).

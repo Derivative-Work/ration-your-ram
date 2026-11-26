@@ -1,0 +1,106 @@
+{
+  "status": "ok",
+  "generator": "qwen3tts",
+  "box": "new",
+  "section": "vo_intro",
+  "started_at": "2026-11-25T20:01:11.886-05:00",
+  "pid": 173066,
+  "mode": "design",
+  "seeds": [
+    1507844213,
+    1804750603,
+    1395267775,
+    807244723
+  ],
+  "text": "Attention, home builders! Your memory is needed at the front.",
+  "language": "English",
+  "plan": [
+    {
+      "n": 1,
+      "seed": 1507844213,
+      "text": "Attention, home builders! Your memory is needed at the front.",
+      "voice": "newsreel",
+      "instruct": "Adult American man, about 40, the voice of a 1940s newsreel announcer: brisk, authoritative and upbeat, crisp Mid-Atlantic diction, bright forward tone, fast confident pace, punchy emphasis on key words."
+    },
+    {
+      "n": 2,
+      "seed": 1804750603,
+      "text": "Attention, home builders! Your memory is needed at the front.",
+      "voice": "radio-baritone",
+      "instruct": "Adult American man, about 50, the deep warm baritone of a 1940s radio announcer: rich and resonant, polished Mid-Atlantic accent, energetic but smooth, reassuring and grand."
+    },
+    {
+      "n": 3,
+      "seed": 1395267775,
+      "text": "Attention, home builders! Your memory is needed at the front.",
+      "voice": "pitchman",
+      "instruct": "Adult American man, about 35, a fast-talking 1940s radio pitchman: rapid-fire, cheerful and slightly nasal, clipped consonants, theatrical enthusiasm, every word distinct even at speed."
+    },
+    {
+      "n": 4,
+      "seed": 807244723,
+      "text": "Attention, home builders! Your memory is needed at the front.",
+      "voice": "narrator-woman",
+      "instruct": "Adult American woman, about 35, a 1940s newsreel narrator: clear, bright and authoritative, crisp Mid-Atlantic diction, brisk confident pace, cheerful public-service tone."
+    }
+  ],
+  "model": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+  "model_revision": "5ecdb67327fd37bb2e042aab12ff7391903235d3",
+  "runtime": {
+    "dit_model": "Qwen3-TTS-12Hz-1.7B-VoiceDesign @ 5ecdb67"
+  },
+  "beds": 10.7,
+  "versions": {
+    "python": "3.12.15",
+    "hostname": "antiai-aiclub",
+    "qwen_tts_code": "/home/antiai-aiclub/Code/Qwen3-TTS",
+    "qwen_tts_commit": "022e286b98fbec7e1e916cb940cdf532cd9f488e",
+    "torch": "2.10.0+cu128",
+    "cuda": "12.8",
+    "gpu": "NVIDIA GeForce RTX 5090"
+  },
+  "load_s": 1.38,
+  "generate_started_at": "2026-11-25T20:01:16.293-05:00",
+  "takes": [
+    {
+      "n": 1,
+      "seed": 1507844213,
+      "file": "take-1_seed-1507844213.wav",
+      "sample_rate": 24000,
+      "audio_seconds": 3.52,
+      "e2e_s": 2.54,
+      "voice": "newsreel"
+    },
+    {
+      "n": 2,
+      "seed": 1804750603,
+      "file": "take-2_seed-1804750603.wav",
+      "sample_rate": 24000,
+      "audio_seconds": 4.32,
+      "e2e_s": 2.41,
+      "voice": "radio-baritone"
+    },
+    {
+      "n": 3,
+      "seed": 1395267775,
+      "file": "take-3_seed-1395267775.wav",
+      "sample_rate": 24000,
+      "audio_seconds": 2.96,
+      "e2e_s": 1.67,
+      "voice": "pitchman"
+    },
+    {
+      "n": 4,
+      "seed": 807244723,
+      "file": "take-4_seed-807244723.wav",
+      "sample_rate": 24000,
+      "audio_seconds": 3.52,
+      "e2e_s": 1.99,
+      "voice": "narrator-woman"
+    }
+  ],
+  "generate_ended_at": "2026-11-25T20:01:24.893-05:00",
+  "generate_s": 8.6,
+  "max_memory_allocated_mib": 4121.5,
+  "ended_at": "2026-11-25T20:01:24.893-05:00"
+}

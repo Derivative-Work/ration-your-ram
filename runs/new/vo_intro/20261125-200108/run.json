@@ -1,0 +1,134 @@
+{
+  "run_id": "new/vo_intro/20261125-200108",
+  "box": "new",
+  "section": "vo_intro",
+  "kind": "batch",
+  "seeds": [
+    1507844213,
+    1804750603,
+    1395267775,
+    807244723
+  ],
+  "config": "config/song.toml",
+  "config_sha256": "56e31b9e385fad2871d3305811c70dc224395fa764e367093c26e6038cc698e3",
+  "dry_run": false,
+  "env": [],
+  "guard": "first batch",
+  "fulfills": null,
+  "src_take": null,
+  "reference_take": null,
+  "generator": "qwen3tts",
+  "src_score": null,
+  "model_label": "Qwen3-TTS 1.7B",
+  "command": [
+    "scripts/gen.py",
+    "run",
+    "new",
+    "vo_intro"
+  ],
+  "created_at": "2026-11-25T20:01:08.854-05:00",
+  "worker_started_at": "2026-11-25T20:01:11.856-05:00",
+  "worker_ended_at": "2026-11-25T20:01:25.663-05:00",
+  "worker_exit_code": 0,
+  "status": "ok",
+  "error": null,
+  "wall_s": 13.81,
+  "generate_s": 8.6,
+  "energy_worker": {
+    "window": [
+      "2026-11-25T20:01:11.856-05:00",
+      "2026-11-25T20:01:25.663-05:00"
+    ],
+    "gpu_old": {
+      "energy_wh": 0.0,
+      "samples": 0,
+      "peak_power_w": null,
+      "peak_mem_mib": null,
+      "peak_util_pct": null
+    },
+    "gpu_new": {
+      "energy_wh": 0.329,
+      "samples": 14,
+      "peak_power_w": 140.86,
+      "peak_mem_mib": 5143.0,
+      "peak_util_pct": 42.0
+    },
+    "ups": {
+      "energy_wh": 0.833,
+      "samples": 14,
+      "failed_samples": 0,
+      "peak_power_w": 297.0,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  },
+  "energy_generate": {
+    "window": [
+      "2026-11-25T20:01:16.293-05:00",
+      "2026-11-25T20:01:24.893-05:00"
+    ],
+    "gpu_old": {
+      "energy_wh": 0.0,
+      "samples": 0,
+      "peak_power_w": null,
+      "peak_mem_mib": null,
+      "peak_util_pct": null
+    },
+    "gpu_new": {
+      "energy_wh": 0.293,
+      "samples": 9,
+      "peak_power_w": 140.86,
+      "peak_mem_mib": 5143.0,
+      "peak_util_pct": 42.0
+    },
+    "ups": {
+      "energy_wh": 0.582,
+      "samples": 9,
+      "failed_samples": 0,
+      "peak_power_w": 297.0,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  },
+  "takes": [
+    {
+      "n": 1,
+      "seed": 1507844213,
+      "file": "take-1_seed-1507844213.wav",
+      "sample_rate": 24000,
+      "audio_seconds": 3.52,
+      "e2e_s": 2.54,
+      "voice": "newsreel"
+    },
+    {
+      "n": 2,
+      "seed": 1804750603,
+      "file": "take-2_seed-1804750603.wav",
+      "sample_rate": 24000,
+      "audio_seconds": 4.32,
+      "e2e_s": 2.41,
+      "voice": "radio-baritone"
+    },
+    {
+      "n": 3,
+      "seed": 1395267775,
+      "file": "take-3_seed-1395267775.wav",
+      "sample_rate": 24000,
+      "audio_seconds": 2.96,
+      "e2e_s": 1.67,
+      "voice": "pitchman"
+    },
+    {
+      "n": 4,
+      "seed": 807244723,
+      "file": "take-4_seed-807244723.wav",
+      "sample_rate": 24000,
+      "audio_seconds": 3.52,
+      "e2e_s": 1.99,
+      "voice": "narrator-woman"
+    }
+  ],
+  "finished_at": "2026-11-25T20:01:28.931-05:00"
+}

@@ -1,0 +1,364 @@
+{
+ "model": "large-v3",
+ "faster_whisper": "1.2.1",
+ "device": "cpu int8",
+ "prompt": null,
+ "take": "take-4_seed-1671898288.wav",
+ "reference": "Seventy-three takes rejected. Fifty-six watt-hours spent. Then the sheet music came. This message was generated locally on one well-fed machine drawing eight hundred twenty-eight watts, and mended on another drawing a hundred seventy-four watts, just a little slower than the song. Results not typical. Supplies limited. Prices as of November twenty-fifth. Please do not hoard. Unless you already have.",
+ "hypothesis": "73 takes rejected. 56 watt hours spent. Then the sheet music came. This message was generated locally on one well-fed machine drawing 828 watts and mended on another drawing 174 watts. Just a little slower than the song. Results not typical. Supplies limited. Prices as of November 25th. Please do not hoard, unless you already have.",
+ "wer": 0.212,
+ "segments": [
+  {
+   "start": 0.0,
+   "end": 23.4,
+   "text": "73 takes rejected. 56 watt hours spent. Then the sheet music came. This message was generated locally on one well-fed machine drawing 828 watts and mended on another drawing 174 watts. Just a little slower than the song. Results not typical. Supplies limited. Prices as of November 25th. Please do not hoard, unless you already have.",
+   "no_speech_prob": 0.154,
+   "avg_logprob": -0.129,
+   "words": [
+    {
+     "w": "73",
+     "start": 0.0,
+     "end": 0.88,
+     "p": 0.813
+    },
+    {
+     "w": "takes",
+     "start": 0.88,
+     "end": 1.28,
+     "p": 0.787
+    },
+    {
+     "w": "rejected.",
+     "start": 1.28,
+     "end": 1.8,
+     "p": 0.985
+    },
+    {
+     "w": "56",
+     "start": 2.12,
+     "end": 2.72,
+     "p": 0.991
+    },
+    {
+     "w": "watt",
+     "start": 2.72,
+     "end": 3.18,
+     "p": 0.819
+    },
+    {
+     "w": "hours",
+     "start": 3.18,
+     "end": 3.44,
+     "p": 0.581
+    },
+    {
+     "w": "spent.",
+     "start": 3.44,
+     "end": 3.74,
+     "p": 0.995
+    },
+    {
+     "w": "Then",
+     "start": 4.08,
+     "end": 4.68,
+     "p": 0.987
+    },
+    {
+     "w": "the",
+     "start": 4.68,
+     "end": 4.88,
+     "p": 0.912
+    },
+    {
+     "w": "sheet",
+     "start": 4.88,
+     "end": 5.1,
+     "p": 0.967
+    },
+    {
+     "w": "music",
+     "start": 5.1,
+     "end": 5.28,
+     "p": 0.994
+    },
+    {
+     "w": "came.",
+     "start": 5.28,
+     "end": 5.72,
+     "p": 0.998
+    },
+    {
+     "w": "This",
+     "start": 6.0,
+     "end": 6.6,
+     "p": 0.992
+    },
+    {
+     "w": "message",
+     "start": 6.6,
+     "end": 6.94,
+     "p": 0.999
+    },
+    {
+     "w": "was",
+     "start": 6.94,
+     "end": 7.12,
+     "p": 0.999
+    },
+    {
+     "w": "generated",
+     "start": 7.12,
+     "end": 7.44,
+     "p": 0.995
+    },
+    {
+     "w": "locally",
+     "start": 7.44,
+     "end": 7.92,
+     "p": 0.997
+    },
+    {
+     "w": "on",
+     "start": 7.92,
+     "end": 8.22,
+     "p": 0.994
+    },
+    {
+     "w": "one",
+     "start": 8.22,
+     "end": 8.4,
+     "p": 0.954
+    },
+    {
+     "w": "well",
+     "start": 8.4,
+     "end": 8.62,
+     "p": 0.977
+    },
+    {
+     "w": "-fed",
+     "start": 8.62,
+     "end": 8.82,
+     "p": 0.86
+    },
+    {
+     "w": "machine",
+     "start": 8.82,
+     "end": 9.1,
+     "p": 0.996
+    },
+    {
+     "w": "drawing",
+     "start": 9.1,
+     "end": 9.52,
+     "p": 0.994
+    },
+    {
+     "w": "828",
+     "start": 9.52,
+     "end": 10.2,
+     "p": 0.997
+    },
+    {
+     "w": "watts",
+     "start": 10.2,
+     "end": 10.72,
+     "p": 0.957
+    },
+    {
+     "w": "and",
+     "start": 10.72,
+     "end": 11.3,
+     "p": 0.75
+    },
+    {
+     "w": "mended",
+     "start": 11.3,
+     "end": 11.64,
+     "p": 0.994
+    },
+    {
+     "w": "on",
+     "start": 11.64,
+     "end": 11.78,
+     "p": 0.998
+    },
+    {
+     "w": "another",
+     "start": 11.78,
+     "end": 12.04,
+     "p": 0.999
+    },
+    {
+     "w": "drawing",
+     "start": 12.04,
+     "end": 12.52,
+     "p": 0.997
+    },
+    {
+     "w": "174",
+     "start": 12.52,
+     "end": 13.58,
+     "p": 0.89
+    },
+    {
+     "w": "watts.",
+     "start": 13.58,
+     "end": 14.0,
+     "p": 0.996
+    },
+    {
+     "w": "Just",
+     "start": 14.3,
+     "end": 14.9,
+     "p": 0.994
+    },
+    {
+     "w": "a",
+     "start": 14.9,
+     "end": 15.0,
+     "p": 0.999
+    },
+    {
+     "w": "little",
+     "start": 15.0,
+     "end": 15.18,
+     "p": 0.999
+    },
+    {
+     "w": "slower",
+     "start": 15.18,
+     "end": 15.54,
+     "p": 0.999
+    },
+    {
+     "w": "than",
+     "start": 15.54,
+     "end": 15.72,
+     "p": 0.999
+    },
+    {
+     "w": "the",
+     "start": 15.72,
+     "end": 15.84,
+     "p": 0.999
+    },
+    {
+     "w": "song.",
+     "start": 15.84,
+     "end": 16.04,
+     "p": 0.999
+    },
+    {
+     "w": "Results",
+     "start": 16.28,
+     "end": 16.88,
+     "p": 0.997
+    },
+    {
+     "w": "not",
+     "start": 16.88,
+     "end": 17.06,
+     "p": 0.992
+    },
+    {
+     "w": "typical.",
+     "start": 17.06,
+     "end": 17.4,
+     "p": 0.999
+    },
+    {
+     "w": "Supplies",
+     "start": 17.62,
+     "end": 18.22,
+     "p": 0.998
+    },
+    {
+     "w": "limited.",
+     "start": 18.22,
+     "end": 18.46,
+     "p": 0.993
+    },
+    {
+     "w": "Prices",
+     "start": 18.7,
+     "end": 19.08,
+     "p": 0.999
+    },
+    {
+     "w": "as",
+     "start": 19.08,
+     "end": 19.4,
+     "p": 0.998
+    },
+    {
+     "w": "of",
+     "start": 19.4,
+     "end": 19.54,
+     "p": 1.0
+    },
+    {
+     "w": "November",
+     "start": 19.54,
+     "end": 19.82,
+     "p": 0.987
+    },
+    {
+     "w": "25th.",
+     "start": 19.82,
+     "end": 20.62,
+     "p": 0.977
+    },
+    {
+     "w": "Please",
+     "start": 20.68,
+     "end": 21.28,
+     "p": 0.999
+    },
+    {
+     "w": "do",
+     "start": 21.28,
+     "end": 21.42,
+     "p": 0.999
+    },
+    {
+     "w": "not",
+     "start": 21.42,
+     "end": 21.62,
+     "p": 1.0
+    },
+    {
+     "w": "hoard,",
+     "start": 21.62,
+     "end": 21.9,
+     "p": 0.996
+    },
+    {
+     "w": "unless",
+     "start": 22.02,
+     "end": 22.44,
+     "p": 1.0
+    },
+    {
+     "w": "you",
+     "start": 22.44,
+     "end": 22.74,
+     "p": 1.0
+    },
+    {
+     "w": "already",
+     "start": 22.74,
+     "end": 23.06,
+     "p": 1.0
+    },
+    {
+     "w": "have.",
+     "start": 23.06,
+     "end": 23.4,
+     "p": 1.0
+    }
+   ]
+  }
+ ],
+ "span_wer": 0.212
+}

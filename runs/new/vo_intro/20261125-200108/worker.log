@@ -1,0 +1,40 @@
+
+=== 2026-11-25T20:01:11.889-05:00  Qwen3-TTS  design  section=vo_intro  seeds=[1507844213, 1804750603, 1395267775, 807244723]
+model    Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign @ 5ecdb67327fd37bb2e042aab12ff7391903235d3
+text     Attention, home builders! Your memory is needed at the front.
+take 1: voice newsreel: Adult American man, about 40, the voice of a 1940s newsreel announcer: brisk, authoritative and upbeat, crisp Mid-Atlantic diction, bright forward tone, fast confident pace, punchy emphasis on key words.
+take 2: voice radio-baritone: Adult American man, about 50, the deep warm baritone of a 1940s radio announcer: rich and resonant, polished Mid-Atlantic accent, energetic but smooth, reassuring and grand.
+take 3: voice pitchman: Adult American man, about 35, a fast-talking 1940s radio pitchman: rapid-fire, cheerful and slightly nasal, clipped consonants, theatrical enthusiasm, every word distinct even at speed.
+take 4: voice narrator-woman: Adult American woman, about 35, a 1940s newsreel narrator: clear, bright and authoritative, crisp Mid-Atlantic diction, brisk confident pace, cheerful public-service tone.
+
+********
+Warning: flash-attn is not installed. Will only run the manual PyTorch version. Please install flash-attn for faster inference.
+********
+ 
+/bin/sh: 1: sox: not found
+SoX could not be found!
+
+    If you do not have SoX, proceed here:
+     - - - http://sox.sourceforge.net/ - - -
+
+    If you do (or think that you should) have SoX, double-check your
+    path variables.
+    
+
+=== 2026-11-25T20:01:16.293-05:00  take 1/4  seed 1507844213
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+take 1: 3.52 s of speech in 2.54 s
+
+=== 2026-11-25T20:01:18.835-05:00  take 2/4  seed 1804750603
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+take 2: 4.32 s of speech in 2.41 s
+
+=== 2026-11-25T20:01:21.241-05:00  take 3/4  seed 1395267775
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+take 3: 2.96 s of speech in 1.67 s
+
+=== 2026-11-25T20:01:22.907-05:00  take 4/4  seed 807244723
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+take 4: 3.52 s of speech in 1.99 s
+
+=== 2026-11-25T20:01:24.893-05:00  done: 4 take(s) in 8.6 s

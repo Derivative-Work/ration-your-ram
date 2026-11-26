@@ -1,0 +1,391 @@
+{
+ "model": "large-v3",
+ "faster_whisper": "1.2.1",
+ "device": "cpu int8",
+ "prompt": null,
+ "take": "take-3_seed-536332495.wav",
+ "reference": "Seventy-three takes rejected. Fifty-six watt-hours spent. Then the sheet music came. This message was generated locally on one well-fed machine drawing eight hundred twenty-eight watts, and mended on another drawing a hundred seventy-four watts, just a little slower than the song. Results not typical. Supplies limited. Prices as of November twenty-fifth. Please do not hoard. Unless you already have.",
+ "hypothesis": "73 takes rejected 56 watt hours spent then the sheet music came this message was generated locally on one well-fed machine drawing 828 watts and mended on another drawing 174 watts just a little slower than the song results not typical supplies limited Prices as of November 25th. Please do not hoard unless you already have",
+ "wer": 0.212,
+ "segments": [
+  {
+   "start": 0.0,
+   "end": 5.86,
+   "text": "73 takes rejected 56 watt hours spent then the sheet music came this message was generated",
+   "no_speech_prob": 0.237,
+   "avg_logprob": -0.111,
+   "words": [
+    {
+     "w": "73",
+     "start": 0.0,
+     "end": 0.44,
+     "p": 0.821
+    },
+    {
+     "w": "takes",
+     "start": 0.44,
+     "end": 0.76,
+     "p": 0.867
+    },
+    {
+     "w": "rejected",
+     "start": 0.76,
+     "end": 1.2,
+     "p": 0.986
+    },
+    {
+     "w": "56",
+     "start": 1.2,
+     "end": 1.86,
+     "p": 0.327
+    },
+    {
+     "w": "watt",
+     "start": 1.86,
+     "end": 2.48,
+     "p": 0.934
+    },
+    {
+     "w": "hours",
+     "start": 2.48,
+     "end": 2.72,
+     "p": 0.822
+    },
+    {
+     "w": "spent",
+     "start": 2.72,
+     "end": 3.06,
+     "p": 0.994
+    },
+    {
+     "w": "then",
+     "start": 3.06,
+     "end": 3.6,
+     "p": 0.6
+    },
+    {
+     "w": "the",
+     "start": 3.6,
+     "end": 3.76,
+     "p": 0.989
+    },
+    {
+     "w": "sheet",
+     "start": 3.76,
+     "end": 3.96,
+     "p": 0.977
+    },
+    {
+     "w": "music",
+     "start": 3.96,
+     "end": 4.14,
+     "p": 0.995
+    },
+    {
+     "w": "came",
+     "start": 4.14,
+     "end": 4.58,
+     "p": 0.995
+    },
+    {
+     "w": "this",
+     "start": 4.58,
+     "end": 5.02,
+     "p": 0.703
+    },
+    {
+     "w": "message",
+     "start": 5.02,
+     "end": 5.4,
+     "p": 0.998
+    },
+    {
+     "w": "was",
+     "start": 5.4,
+     "end": 5.56,
+     "p": 0.997
+    },
+    {
+     "w": "generated",
+     "start": 5.56,
+     "end": 5.86,
+     "p": 0.998
+    }
+   ]
+  },
+  {
+   "start": 5.86,
+   "end": 12.16,
+   "text": "locally on one well-fed machine drawing 828 watts and mended on another drawing 174 watts",
+   "no_speech_prob": 0.237,
+   "avg_logprob": -0.111,
+   "words": [
+    {
+     "w": "locally",
+     "start": 5.86,
+     "end": 6.34,
+     "p": 0.995
+    },
+    {
+     "w": "on",
+     "start": 6.34,
+     "end": 6.66,
+     "p": 0.997
+    },
+    {
+     "w": "one",
+     "start": 6.66,
+     "end": 6.84,
+     "p": 0.987
+    },
+    {
+     "w": "well",
+     "start": 6.84,
+     "end": 7.02,
+     "p": 0.995
+    },
+    {
+     "w": "-fed",
+     "start": 7.02,
+     "end": 7.26,
+     "p": 0.949
+    },
+    {
+     "w": "machine",
+     "start": 7.26,
+     "end": 7.52,
+     "p": 0.995
+    },
+    {
+     "w": "drawing",
+     "start": 7.52,
+     "end": 7.9,
+     "p": 0.997
+    },
+    {
+     "w": "828",
+     "start": 7.9,
+     "end": 8.66,
+     "p": 0.995
+    },
+    {
+     "w": "watts",
+     "start": 8.66,
+     "end": 9.18,
+     "p": 0.99
+    },
+    {
+     "w": "and",
+     "start": 9.18,
+     "end": 9.66,
+     "p": 0.99
+    },
+    {
+     "w": "mended",
+     "start": 9.66,
+     "end": 9.94,
+     "p": 0.991
+    },
+    {
+     "w": "on",
+     "start": 9.94,
+     "end": 10.08,
+     "p": 0.998
+    },
+    {
+     "w": "another",
+     "start": 10.08,
+     "end": 10.32,
+     "p": 1.0
+    },
+    {
+     "w": "drawing",
+     "start": 10.32,
+     "end": 10.78,
+     "p": 0.998
+    },
+    {
+     "w": "174",
+     "start": 10.78,
+     "end": 11.74,
+     "p": 0.978
+    },
+    {
+     "w": "watts",
+     "start": 11.74,
+     "end": 12.16,
+     "p": 0.996
+    }
+   ]
+  },
+  {
+   "start": 12.16,
+   "end": 16.32,
+   "text": "just a little slower than the song results not typical supplies limited",
+   "no_speech_prob": 0.237,
+   "avg_logprob": -0.111,
+   "words": [
+    {
+     "w": "just",
+     "start": 12.16,
+     "end": 12.72,
+     "p": 0.97
+    },
+    {
+     "w": "a",
+     "start": 12.72,
+     "end": 12.86,
+     "p": 1.0
+    },
+    {
+     "w": "little",
+     "start": 12.86,
+     "end": 13.0,
+     "p": 1.0
+    },
+    {
+     "w": "slower",
+     "start": 13.0,
+     "end": 13.36,
+     "p": 1.0
+    },
+    {
+     "w": "than",
+     "start": 13.36,
+     "end": 13.54,
+     "p": 1.0
+    },
+    {
+     "w": "the",
+     "start": 13.54,
+     "end": 13.66,
+     "p": 1.0
+    },
+    {
+     "w": "song",
+     "start": 13.66,
+     "end": 13.88,
+     "p": 0.999
+    },
+    {
+     "w": "results",
+     "start": 13.88,
+     "end": 14.58,
+     "p": 0.972
+    },
+    {
+     "w": "not",
+     "start": 14.58,
+     "end": 14.92,
+     "p": 0.99
+    },
+    {
+     "w": "typical",
+     "start": 14.92,
+     "end": 15.3,
+     "p": 0.999
+    },
+    {
+     "w": "supplies",
+     "start": 15.3,
+     "end": 15.88,
+     "p": 0.954
+    },
+    {
+     "w": "limited",
+     "start": 15.88,
+     "end": 16.32,
+     "p": 0.993
+    }
+   ]
+  },
+  {
+   "start": 16.32,
+   "end": 21.02,
+   "text": "Prices as of November 25th. Please do not hoard unless you already have",
+   "no_speech_prob": 0.74,
+   "avg_logprob": -0.258,
+   "words": [
+    {
+     "w": "Prices",
+     "start": 16.32,
+     "end": 17.0,
+     "p": 0.751
+    },
+    {
+     "w": "as",
+     "start": 17.0,
+     "end": 17.24,
+     "p": 0.931
+    },
+    {
+     "w": "of",
+     "start": 17.24,
+     "end": 17.38,
+     "p": 0.996
+    },
+    {
+     "w": "November",
+     "start": 17.38,
+     "end": 17.66,
+     "p": 0.971
+    },
+    {
+     "w": "25th.",
+     "start": 17.66,
+     "end": 18.52,
+     "p": 0.976
+    },
+    {
+     "w": "Please",
+     "start": 18.54,
+     "end": 18.92,
+     "p": 0.987
+    },
+    {
+     "w": "do",
+     "start": 18.92,
+     "end": 19.12,
+     "p": 0.99
+    },
+    {
+     "w": "not",
+     "start": 19.12,
+     "end": 19.36,
+     "p": 0.999
+    },
+    {
+     "w": "hoard",
+     "start": 19.36,
+     "end": 19.6,
+     "p": 0.981
+    },
+    {
+     "w": "unless",
+     "start": 19.6,
+     "end": 20.18,
+     "p": 0.629
+    },
+    {
+     "w": "you",
+     "start": 20.18,
+     "end": 20.42,
+     "p": 0.999
+    },
+    {
+     "w": "already",
+     "start": 20.42,
+     "end": 20.66,
+     "p": 0.997
+    },
+    {
+     "w": "have",
+     "start": 20.66,
+     "end": 21.02,
+     "p": 0.998
+    }
+   ]
+  }
+ ],
+ "span_wer": 0.212
+}

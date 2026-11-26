@@ -1,0 +1,82 @@
+{
+ "model": "large-v3",
+ "faster_whisper": "1.2.1",
+ "device": "cpu int8",
+ "prompt": null,
+ "take": "take-3_seed-1395267775.wav",
+ "reference": "Attention, home builders! Your memory is needed at the front.",
+ "hypothesis": "Attention home builders, your memory is needed at the front.",
+ "wer": 0.0,
+ "segments": [
+  {
+   "start": 0.0,
+   "end": 2.6,
+   "text": "Attention home builders, your memory is needed at the front.",
+   "no_speech_prob": 0.057,
+   "avg_logprob": -0.254,
+   "words": [
+    {
+     "w": "Attention",
+     "start": 0.0,
+     "end": 0.28,
+     "p": 0.846
+    },
+    {
+     "w": "home",
+     "start": 0.28,
+     "end": 0.52,
+     "p": 0.474
+    },
+    {
+     "w": "builders,",
+     "start": 0.52,
+     "end": 0.78,
+     "p": 0.804
+    },
+    {
+     "w": "your",
+     "start": 1.02,
+     "end": 1.32,
+     "p": 0.986
+    },
+    {
+     "w": "memory",
+     "start": 1.32,
+     "end": 1.62,
+     "p": 0.999
+    },
+    {
+     "w": "is",
+     "start": 1.62,
+     "end": 1.84,
+     "p": 0.998
+    },
+    {
+     "w": "needed",
+     "start": 1.84,
+     "end": 2.06,
+     "p": 0.999
+    },
+    {
+     "w": "at",
+     "start": 2.06,
+     "end": 2.26,
+     "p": 0.997
+    },
+    {
+     "w": "the",
+     "start": 2.26,
+     "end": 2.34,
+     "p": 0.999
+    },
+    {
+     "w": "front.",
+     "start": 2.34,
+     "end": 2.6,
+     "p": 0.999
+    }
+   ]
+  }
+ ],
+ "span_wer": 0.0
+}
