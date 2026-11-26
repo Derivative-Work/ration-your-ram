@@ -1,0 +1,40 @@
+
+=== 2026-11-25T21:18:54.372-05:00  Qwen3-TTS  design  section=vo_tag  seeds=[606291146, 1741744207, 2113308816, 1528110733]
+model    Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign @ 5ecdb67327fd37bb2e042aab12ff7391903235d3
+text     This message was generated locally on one well-fed machine drawing eight hundred twenty-eight watts, and mended on another drawing a hundred seventy-four watts. Results not typical. Supplies limited. Prices as of November twenty-fifth. Please do not hoard. Unless you already have.
+take 1: voice newsreel: Adult American man, about 40, the voice of a 1940s newsreel announcer: authoritative and upbeat, crisp Mid-Atlantic diction, bright forward tone, emphasis on key words. Unhurried, natural delivery with relaxed pauses between sentences; warm, conversational intonation, never sing-song or rushed.
+take 2: voice radio-baritone: Adult American man, about 50, the deep warm baritone of a 1940s radio announcer: rich and resonant, polished Mid-Atlantic accent, smooth, reassuring and grand. Unhurried, natural delivery with relaxed pauses between sentences; warm, conversational intonation, never sing-song or rushed.
+take 3: voice pitchman: Adult American man, about 35, a 1940s radio pitchman: cheerful and slightly nasal, clipped consonants, theatrical enthusiasm, every word distinct. Unhurried, natural delivery with relaxed pauses between sentences; warm, conversational intonation, never sing-song or rushed.
+take 4: voice narrator-woman: Adult American woman, about 35, a 1940s newsreel narrator: clear, bright and authoritative, crisp Mid-Atlantic diction, cheerful public-service tone. Unhurried, natural delivery with relaxed pauses between sentences; warm, conversational intonation, never sing-song or rushed.
+
+********
+Warning: flash-attn is not installed. Will only run the manual PyTorch version. Please install flash-attn for faster inference.
+********
+ 
+/bin/sh: 1: sox: not found
+SoX could not be found!
+
+    If you do not have SoX, proceed here:
+     - - - http://sox.sourceforge.net/ - - -
+
+    If you do (or think that you should) have SoX, double-check your
+    path variables.
+    
+
+=== 2026-11-25T21:18:58.619-05:00  take 1/4  seed 606291146
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+take 1: 20.56 s of speech in 12.73 s
+
+=== 2026-11-25T21:19:11.348-05:00  take 2/4  seed 1741744207
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+take 2: 18.08 s of speech in 10.61 s
+
+=== 2026-11-25T21:19:21.960-05:00  take 3/4  seed 2113308816
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+take 3: 21.44 s of speech in 12.79 s
+
+=== 2026-11-25T21:19:34.750-05:00  take 4/4  seed 1528110733
+Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+take 4: 18.56 s of speech in 10.8 s
+
+=== 2026-11-25T21:19:45.548-05:00  done: 4 take(s) in 46.93 s

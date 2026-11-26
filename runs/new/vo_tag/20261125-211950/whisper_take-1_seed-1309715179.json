@@ -1,0 +1,268 @@
+{
+ "model": "large-v3",
+ "faster_whisper": "1.2.1",
+ "device": "cpu int8",
+ "prompt": null,
+ "take": "take-1_seed-1309715179.wav",
+ "reference": "This message was generated locally on one well-fed machine drawing eight hundred twenty-eight watts, and mended on another drawing a hundred seventy-four watts. Results not typical. Supplies limited. Prices as of November twenty-fifth. Please do not hoard. Unless you already have.",
+ "hypothesis": "this message was generated locally on one well-fed machine drawing 828 watts and mended on another drawing 174 watts results not typical supplies limited prices as of november 25th please do not hoard unless you already have",
+ "wer": 0.222,
+ "segments": [
+  {
+   "start": 0.0,
+   "end": 5.04,
+   "text": "this message was generated locally on one well-fed machine drawing 828 watts",
+   "no_speech_prob": 0.299,
+   "avg_logprob": -0.179,
+   "words": [
+    {
+     "w": "this",
+     "start": 0.0,
+     "end": 0.24,
+     "p": 0.094
+    },
+    {
+     "w": "message",
+     "start": 0.24,
+     "end": 0.62,
+     "p": 0.995
+    },
+    {
+     "w": "was",
+     "start": 0.62,
+     "end": 0.84,
+     "p": 0.995
+    },
+    {
+     "w": "generated",
+     "start": 0.84,
+     "end": 1.18,
+     "p": 0.992
+    },
+    {
+     "w": "locally",
+     "start": 1.18,
+     "end": 1.68,
+     "p": 0.991
+    },
+    {
+     "w": "on",
+     "start": 1.68,
+     "end": 2.02,
+     "p": 0.992
+    },
+    {
+     "w": "one",
+     "start": 2.02,
+     "end": 2.26,
+     "p": 0.962
+    },
+    {
+     "w": "well",
+     "start": 2.26,
+     "end": 2.56,
+     "p": 0.988
+    },
+    {
+     "w": "-fed",
+     "start": 2.56,
+     "end": 2.82,
+     "p": 0.926
+    },
+    {
+     "w": "machine",
+     "start": 2.82,
+     "end": 3.1,
+     "p": 0.994
+    },
+    {
+     "w": "drawing",
+     "start": 3.1,
+     "end": 3.46,
+     "p": 0.996
+    },
+    {
+     "w": "828",
+     "start": 3.46,
+     "end": 4.42,
+     "p": 0.985
+    },
+    {
+     "w": "watts",
+     "start": 4.42,
+     "end": 5.04,
+     "p": 0.966
+    }
+   ]
+  },
+  {
+   "start": 5.04,
+   "end": 10.52,
+   "text": "and mended on another drawing 174 watts results not typical supplies limited",
+   "no_speech_prob": 0.299,
+   "avg_logprob": -0.179,
+   "words": [
+    {
+     "w": "and",
+     "start": 5.04,
+     "end": 5.56,
+     "p": 0.935
+    },
+    {
+     "w": "mended",
+     "start": 5.56,
+     "end": 5.92,
+     "p": 0.998
+    },
+    {
+     "w": "on",
+     "start": 5.92,
+     "end": 6.08,
+     "p": 0.999
+    },
+    {
+     "w": "another",
+     "start": 6.08,
+     "end": 6.3,
+     "p": 1.0
+    },
+    {
+     "w": "drawing",
+     "start": 6.3,
+     "end": 6.72,
+     "p": 0.999
+    },
+    {
+     "w": "174",
+     "start": 6.72,
+     "end": 7.68,
+     "p": 0.984
+    },
+    {
+     "w": "watts",
+     "start": 7.68,
+     "end": 8.08,
+     "p": 0.995
+    },
+    {
+     "w": "results",
+     "start": 8.08,
+     "end": 8.78,
+     "p": 0.858
+    },
+    {
+     "w": "not",
+     "start": 8.78,
+     "end": 9.08,
+     "p": 0.969
+    },
+    {
+     "w": "typical",
+     "start": 9.08,
+     "end": 9.42,
+     "p": 0.999
+    },
+    {
+     "w": "supplies",
+     "start": 9.42,
+     "end": 10.04,
+     "p": 0.905
+    },
+    {
+     "w": "limited",
+     "start": 10.04,
+     "end": 10.52,
+     "p": 0.992
+    }
+   ]
+  },
+  {
+   "start": 10.52,
+   "end": 15.04,
+   "text": "prices as of november 25th please do not hoard unless you already have",
+   "no_speech_prob": 0.299,
+   "avg_logprob": -0.179,
+   "words": [
+    {
+     "w": "prices",
+     "start": 10.52,
+     "end": 11.18,
+     "p": 0.99
+    },
+    {
+     "w": "as",
+     "start": 11.18,
+     "end": 11.54,
+     "p": 0.998
+    },
+    {
+     "w": "of",
+     "start": 11.54,
+     "end": 11.66,
+     "p": 1.0
+    },
+    {
+     "w": "november",
+     "start": 11.66,
+     "end": 12.1,
+     "p": 0.905
+    },
+    {
+     "w": "25th",
+     "start": 12.1,
+     "end": 12.74,
+     "p": 0.994
+    },
+    {
+     "w": "please",
+     "start": 12.74,
+     "end": 13.18,
+     "p": 0.971
+    },
+    {
+     "w": "do",
+     "start": 13.18,
+     "end": 13.4,
+     "p": 0.999
+    },
+    {
+     "w": "not",
+     "start": 13.4,
+     "end": 13.62,
+     "p": 1.0
+    },
+    {
+     "w": "hoard",
+     "start": 13.62,
+     "end": 13.82,
+     "p": 0.947
+    },
+    {
+     "w": "unless",
+     "start": 13.82,
+     "end": 14.3,
+     "p": 0.995
+    },
+    {
+     "w": "you",
+     "start": 14.3,
+     "end": 14.5,
+     "p": 1.0
+    },
+    {
+     "w": "already",
+     "start": 14.5,
+     "end": 14.76,
+     "p": 0.999
+    },
+    {
+     "w": "have",
+     "start": 14.76,
+     "end": 15.04,
+     "p": 0.999
+    }
+   ]
+  }
+ ],
+ "span_wer": 0.222
+}

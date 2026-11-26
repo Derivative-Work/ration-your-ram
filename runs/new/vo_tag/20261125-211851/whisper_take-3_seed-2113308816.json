@@ -1,0 +1,277 @@
+{
+ "model": "large-v3",
+ "faster_whisper": "1.2.1",
+ "device": "cpu int8",
+ "prompt": null,
+ "take": "take-3_seed-2113308816.wav",
+ "reference": "This message was generated locally on one well-fed machine drawing eight hundred twenty-eight watts, and mended on another drawing a hundred seventy-four watts. Results not typical. Supplies limited. Prices as of November twenty-fifth. Please do not hoard. Unless you already have.",
+ "hypothesis": "This message was generated locally on one well-fed machine, drawing 828 watts, and mended on another drawing 174 watts. Results not typical, supplies limited, prices as of November 25th. Please do not hoard, unless you already have.",
+ "wer": 0.222,
+ "segments": [
+  {
+   "start": 0.0,
+   "end": 5.96,
+   "text": "This message was generated locally on one well-fed machine, drawing 828 watts,",
+   "no_speech_prob": 0.008,
+   "avg_logprob": -0.174,
+   "words": [
+    {
+     "w": "This",
+     "start": 0.0,
+     "end": 0.22,
+     "p": 0.899
+    },
+    {
+     "w": "message",
+     "start": 0.22,
+     "end": 0.58,
+     "p": 0.997
+    },
+    {
+     "w": "was",
+     "start": 0.58,
+     "end": 0.86,
+     "p": 0.997
+    },
+    {
+     "w": "generated",
+     "start": 0.86,
+     "end": 1.18,
+     "p": 0.994
+    },
+    {
+     "w": "locally",
+     "start": 1.18,
+     "end": 1.74,
+     "p": 0.993
+    },
+    {
+     "w": "on",
+     "start": 1.74,
+     "end": 2.16,
+     "p": 0.967
+    },
+    {
+     "w": "one",
+     "start": 2.16,
+     "end": 2.38,
+     "p": 0.981
+    },
+    {
+     "w": "well",
+     "start": 2.38,
+     "end": 2.74,
+     "p": 0.967
+    },
+    {
+     "w": "-fed",
+     "start": 2.74,
+     "end": 3.14,
+     "p": 0.904
+    },
+    {
+     "w": "machine,",
+     "start": 3.14,
+     "end": 3.6,
+     "p": 0.997
+    },
+    {
+     "w": "drawing",
+     "start": 3.98,
+     "end": 4.42,
+     "p": 0.993
+    },
+    {
+     "w": "828",
+     "start": 4.42,
+     "end": 5.42,
+     "p": 0.995
+    },
+    {
+     "w": "watts,",
+     "start": 5.42,
+     "end": 5.96,
+     "p": 0.949
+    }
+   ]
+  },
+  {
+   "start": 6.94,
+   "end": 10.84,
+   "text": "and mended on another drawing 174 watts.",
+   "no_speech_prob": 0.008,
+   "avg_logprob": -0.174,
+   "words": [
+    {
+     "w": "and",
+     "start": 6.71,
+     "end": 7.08,
+     "p": 0.991
+    },
+    {
+     "w": "mended",
+     "start": 7.08,
+     "end": 8.54,
+     "p": 0.737
+    },
+    {
+     "w": "on",
+     "start": 8.54,
+     "end": 8.68,
+     "p": 0.998
+    },
+    {
+     "w": "another",
+     "start": 8.68,
+     "end": 8.92,
+     "p": 0.999
+    },
+    {
+     "w": "drawing",
+     "start": 8.92,
+     "end": 9.38,
+     "p": 0.976
+    },
+    {
+     "w": "174",
+     "start": 9.38,
+     "end": 10.38,
+     "p": 0.972
+    },
+    {
+     "w": "watts.",
+     "start": 10.38,
+     "end": 10.84,
+     "p": 0.998
+    }
+   ]
+  },
+  {
+   "start": 11.46,
+   "end": 18.2,
+   "text": "Results not typical, supplies limited, prices as of November 25th.",
+   "no_speech_prob": 0.008,
+   "avg_logprob": -0.174,
+   "words": [
+    {
+     "w": "Results",
+     "start": 11.46,
+     "end": 12.2,
+     "p": 0.994
+    },
+    {
+     "w": "not",
+     "start": 12.2,
+     "end": 12.34,
+     "p": 0.987
+    },
+    {
+     "w": "typical,",
+     "start": 12.34,
+     "end": 12.78,
+     "p": 0.999
+    },
+    {
+     "w": "supplies",
+     "start": 13.02,
+     "end": 13.92,
+     "p": 0.98
+    },
+    {
+     "w": "limited,",
+     "start": 13.92,
+     "end": 14.46,
+     "p": 0.999
+    },
+    {
+     "w": "prices",
+     "start": 14.74,
+     "end": 15.52,
+     "p": 0.997
+    },
+    {
+     "w": "as",
+     "start": 15.52,
+     "end": 16.28,
+     "p": 0.991
+    },
+    {
+     "w": "of",
+     "start": 16.28,
+     "end": 16.62,
+     "p": 1.0
+    },
+    {
+     "w": "November",
+     "start": 16.62,
+     "end": 17.14,
+     "p": 0.995
+    },
+    {
+     "w": "25th.",
+     "start": 17.14,
+     "end": 18.2,
+     "p": 0.998
+    }
+   ]
+  },
+  {
+   "start": 18.22,
+   "end": 20.9,
+   "text": "Please do not hoard, unless you already have.",
+   "no_speech_prob": 0.008,
+   "avg_logprob": -0.174,
+   "words": [
+    {
+     "w": "Please",
+     "start": 18.22,
+     "end": 18.78,
+     "p": 0.999
+    },
+    {
+     "w": "do",
+     "start": 18.78,
+     "end": 18.94,
+     "p": 0.999
+    },
+    {
+     "w": "not",
+     "start": 18.94,
+     "end": 19.16,
+     "p": 1.0
+    },
+    {
+     "w": "hoard,",
+     "start": 19.16,
+     "end": 19.44,
+     "p": 0.995
+    },
+    {
+     "w": "unless",
+     "start": 19.56,
+     "end": 20.24,
+     "p": 1.0
+    },
+    {
+     "w": "you",
+     "start": 20.24,
+     "end": 20.48,
+     "p": 1.0
+    },
+    {
+     "w": "already",
+     "start": 20.48,
+     "end": 20.64,
+     "p": 1.0
+    },
+    {
+     "w": "have.",
+     "start": 20.64,
+     "end": 20.9,
+     "p": 1.0
+    }
+   ]
+  }
+ ],
+ "span_wer": 0.222
+}

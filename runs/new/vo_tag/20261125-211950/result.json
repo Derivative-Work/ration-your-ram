@@ -1,0 +1,110 @@
+{
+  "status": "ok",
+  "generator": "qwen3tts",
+  "box": "new",
+  "section": "vo_tag",
+  "started_at": "2026-11-25T21:19:53.534-05:00",
+  "pid": 189008,
+  "mode": "clone",
+  "seeds": [
+    1309715179,
+    859399898,
+    626979014,
+    411852073
+  ],
+  "text": "This message was generated locally on one well-fed machine drawing eight hundred twenty-eight watts, and mended on another drawing a hundred seventy-four watts. Results not typical. Supplies limited. Prices as of November twenty-fifth. Please do not hoard. Unless you already have.",
+  "language": "English",
+  "plan": [
+    {
+      "n": 1,
+      "seed": 1309715179,
+      "text": "This message was generated locally on one well-fed machine drawing eight hundred twenty-eight watts, and mended on another drawing a hundred seventy-four watts. Results not typical. Supplies limited. Prices as of November twenty-fifth. Please do not hoard. Unless you already have.",
+      "ref_audio": "/home/antiai-aiclub/Projects/ration-your-ram/runs/new/vo_intro/20261125-200108/take-1_seed-1507844213.wav",
+      "ref_text": "Attention, home builders! Your memory is needed at the front.",
+      "ref_take": "new/vo_intro/20261125-200108/take-1_seed-1507844213.wav"
+    },
+    {
+      "n": 2,
+      "seed": 859399898,
+      "text": "This message was generated locally on one well-fed machine drawing eight hundred twenty-eight watts, and mended on another drawing a hundred seventy-four watts. Results not typical. Supplies limited. Prices as of November twenty-fifth. Please do not hoard. Unless you already have.",
+      "ref_audio": "/home/antiai-aiclub/Projects/ration-your-ram/runs/new/vo_intro/20261125-200108/take-2_seed-1804750603.wav",
+      "ref_text": "Attention, home builders! Your memory is needed at the front.",
+      "ref_take": "new/vo_intro/20261125-200108/take-2_seed-1804750603.wav"
+    },
+    {
+      "n": 3,
+      "seed": 626979014,
+      "text": "This message was generated locally on one well-fed machine drawing eight hundred twenty-eight watts, and mended on another drawing a hundred seventy-four watts. Results not typical. Supplies limited. Prices as of November twenty-fifth. Please do not hoard. Unless you already have.",
+      "ref_audio": "/home/antiai-aiclub/Projects/ration-your-ram/runs/new/vo_intro/20261125-200108/take-3_seed-1395267775.wav",
+      "ref_text": "Attention, home builders! Your memory is needed at the front.",
+      "ref_take": "new/vo_intro/20261125-200108/take-3_seed-1395267775.wav"
+    },
+    {
+      "n": 4,
+      "seed": 411852073,
+      "text": "This message was generated locally on one well-fed machine drawing eight hundred twenty-eight watts, and mended on another drawing a hundred seventy-four watts. Results not typical. Supplies limited. Prices as of November twenty-fifth. Please do not hoard. Unless you already have.",
+      "ref_audio": "/home/antiai-aiclub/Projects/ration-your-ram/runs/new/vo_intro/20261125-200108/take-4_seed-807244723.wav",
+      "ref_text": "Attention, home builders! Your memory is needed at the front.",
+      "ref_take": "new/vo_intro/20261125-200108/take-4_seed-807244723.wav"
+    }
+  ],
+  "model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+  "model_revision": "fd4b254389122332181a7c3db7f27e918eec64e3",
+  "runtime": {
+    "dit_model": "Qwen3-TTS-12Hz-1.7B-Base @ fd4b254"
+  },
+  "beds": 20.5,
+  "versions": {
+    "python": "3.12.15",
+    "hostname": "antiai-aiclub",
+    "qwen_tts_code": "/home/antiai-aiclub/Code/Qwen3-TTS",
+    "qwen_tts_commit": "022e286b98fbec7e1e916cb940cdf532cd9f488e",
+    "torch": "2.10.0+cu128",
+    "cuda": "12.8",
+    "gpu": "NVIDIA GeForce RTX 5090"
+  },
+  "load_s": 0.95,
+  "generate_started_at": "2026-11-25T21:19:56.890-05:00",
+  "takes": [
+    {
+      "n": 1,
+      "seed": 1309715179,
+      "file": "take-1_seed-1309715179.wav",
+      "sample_rate": 24000,
+      "audio_seconds": 15.28,
+      "e2e_s": 9.84,
+      "ref_take": "new/vo_intro/20261125-200108/take-1_seed-1507844213.wav"
+    },
+    {
+      "n": 2,
+      "seed": 859399898,
+      "file": "take-2_seed-859399898.wav",
+      "sample_rate": 24000,
+      "audio_seconds": 15.76,
+      "e2e_s": 9.24,
+      "ref_take": "new/vo_intro/20261125-200108/take-2_seed-1804750603.wav"
+    },
+    {
+      "n": 3,
+      "seed": 626979014,
+      "file": "take-3_seed-626979014.wav",
+      "sample_rate": 24000,
+      "audio_seconds": 14.8,
+      "e2e_s": 8.68,
+      "ref_take": "new/vo_intro/20261125-200108/take-3_seed-1395267775.wav"
+    },
+    {
+      "n": 4,
+      "seed": 411852073,
+      "file": "take-4_seed-411852073.wav",
+      "sample_rate": 24000,
+      "audio_seconds": 15.68,
+      "e2e_s": 9.18,
+      "ref_take": "new/vo_intro/20261125-200108/take-4_seed-807244723.wav"
+    }
+  ],
+  "generate_ended_at": "2026-11-25T21:20:33.835-05:00",
+  "generate_s": 36.95,
+  "max_memory_allocated_mib": 4639.3,
+  "ended_at": "2026-11-25T21:20:33.835-05:00"
+}

@@ -1,0 +1,138 @@
+{
+  "run_id": "new/vo_tag/20261125-211950",
+  "box": "new",
+  "section": "vo_tag",
+  "kind": "batch",
+  "seeds": [
+    1309715179,
+    859399898,
+    626979014,
+    411852073
+  ],
+  "config": "config/song.toml",
+  "config_sha256": "2d64771697f16d3280243df725c0be41bdcde0891b11b6cbc5fd058d59f3b945",
+  "dry_run": false,
+  "env": [],
+  "guard": "user approved: Let's cut the takes and the \"just a little slower...\" to get it to fit (clone, paired with the intro takes, for comparison)",
+  "fulfills": null,
+  "src_take": null,
+  "reference_take": "new/vo_intro/20261125-200108",
+  "generator": "qwen3tts",
+  "src_score": null,
+  "model_label": "Qwen3-TTS 1.7B",
+  "command": [
+    "scripts/gen.py",
+    "run",
+    "new",
+    "vo_tag",
+    "--from-run",
+    "new/vo_intro/20261125-200108",
+    "--user-approved",
+    "Let's cut the takes and the \"just a little slower...\" to get it to fit (clone, paired with the intro takes, for comparison)"
+  ],
+  "created_at": "2026-11-25T21:19:50.500-05:00",
+  "worker_started_at": "2026-11-25T21:19:53.504-05:00",
+  "worker_ended_at": "2026-11-25T21:20:34.655-05:00",
+  "worker_exit_code": 0,
+  "status": "ok",
+  "error": null,
+  "wall_s": 41.15,
+  "generate_s": 36.95,
+  "energy_worker": {
+    "window": [
+      "2026-11-25T21:19:53.504-05:00",
+      "2026-11-25T21:20:34.655-05:00"
+    ],
+    "gpu_old": {
+      "energy_wh": 0.0,
+      "samples": 0,
+      "peak_power_w": null,
+      "peak_mem_mib": null,
+      "peak_util_pct": null
+    },
+    "gpu_new": {
+      "energy_wh": 1.457,
+      "samples": 42,
+      "peak_power_w": 147.97,
+      "peak_mem_mib": 6131.0,
+      "peak_util_pct": 51.0
+    },
+    "ups": {
+      "energy_wh": 2.971,
+      "samples": 45,
+      "failed_samples": 0,
+      "peak_power_w": 297.0,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  },
+  "energy_generate": {
+    "window": [
+      "2026-11-25T21:19:56.890-05:00",
+      "2026-11-25T21:20:33.835-05:00"
+    ],
+    "gpu_old": {
+      "energy_wh": 0.0,
+      "samples": 0,
+      "peak_power_w": null,
+      "peak_mem_mib": null,
+      "peak_util_pct": null
+    },
+    "gpu_new": {
+      "energy_wh": 1.387,
+      "samples": 37,
+      "peak_power_w": 147.97,
+      "peak_mem_mib": 6131.0,
+      "peak_util_pct": 40.0
+    },
+    "ups": {
+      "energy_wh": 2.636,
+      "samples": 42,
+      "failed_samples": 0,
+      "peak_power_w": 297.0,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  },
+  "takes": [
+    {
+      "n": 1,
+      "seed": 1309715179,
+      "file": "take-1_seed-1309715179.wav",
+      "sample_rate": 24000,
+      "audio_seconds": 15.28,
+      "e2e_s": 9.84,
+      "ref_take": "new/vo_intro/20261125-200108/take-1_seed-1507844213.wav"
+    },
+    {
+      "n": 2,
+      "seed": 859399898,
+      "file": "take-2_seed-859399898.wav",
+      "sample_rate": 24000,
+      "audio_seconds": 15.76,
+      "e2e_s": 9.24,
+      "ref_take": "new/vo_intro/20261125-200108/take-2_seed-1804750603.wav"
+    },
+    {
+      "n": 3,
+      "seed": 626979014,
+      "file": "take-3_seed-626979014.wav",
+      "sample_rate": 24000,
+      "audio_seconds": 14.8,
+      "e2e_s": 8.68,
+      "ref_take": "new/vo_intro/20261125-200108/take-3_seed-1395267775.wav"
+    },
+    {
+      "n": 4,
+      "seed": 411852073,
+      "file": "take-4_seed-411852073.wav",
+      "sample_rate": 24000,
+      "audio_seconds": 15.68,
+      "e2e_s": 9.18,
+      "ref_take": "new/vo_intro/20261125-200108/take-4_seed-807244723.wav"
+    }
+  ],
+  "finished_at": "2026-11-25T21:20:38.575-05:00"
+}

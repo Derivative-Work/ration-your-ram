@@ -1,0 +1,106 @@
+{
+  "status": "ok",
+  "generator": "qwen3tts",
+  "box": "new",
+  "section": "vo_tag",
+  "started_at": "2026-11-25T21:18:54.369-05:00",
+  "pid": 188623,
+  "mode": "design",
+  "seeds": [
+    606291146,
+    1741744207,
+    2113308816,
+    1528110733
+  ],
+  "text": "This message was generated locally on one well-fed machine drawing eight hundred twenty-eight watts, and mended on another drawing a hundred seventy-four watts. Results not typical. Supplies limited. Prices as of November twenty-fifth. Please do not hoard. Unless you already have.",
+  "language": "English",
+  "plan": [
+    {
+      "n": 1,
+      "seed": 606291146,
+      "text": "This message was generated locally on one well-fed machine drawing eight hundred twenty-eight watts, and mended on another drawing a hundred seventy-four watts. Results not typical. Supplies limited. Prices as of November twenty-fifth. Please do not hoard. Unless you already have.",
+      "voice": "newsreel",
+      "instruct": "Adult American man, about 40, the voice of a 1940s newsreel announcer: authoritative and upbeat, crisp Mid-Atlantic diction, bright forward tone, emphasis on key words. Unhurried, natural delivery with relaxed pauses between sentences; warm, conversational intonation, never sing-song or rushed."
+    },
+    {
+      "n": 2,
+      "seed": 1741744207,
+      "text": "This message was generated locally on one well-fed machine drawing eight hundred twenty-eight watts, and mended on another drawing a hundred seventy-four watts. Results not typical. Supplies limited. Prices as of November twenty-fifth. Please do not hoard. Unless you already have.",
+      "voice": "radio-baritone",
+      "instruct": "Adult American man, about 50, the deep warm baritone of a 1940s radio announcer: rich and resonant, polished Mid-Atlantic accent, smooth, reassuring and grand. Unhurried, natural delivery with relaxed pauses between sentences; warm, conversational intonation, never sing-song or rushed."
+    },
+    {
+      "n": 3,
+      "seed": 2113308816,
+      "text": "This message was generated locally on one well-fed machine drawing eight hundred twenty-eight watts, and mended on another drawing a hundred seventy-four watts. Results not typical. Supplies limited. Prices as of November twenty-fifth. Please do not hoard. Unless you already have.",
+      "voice": "pitchman",
+      "instruct": "Adult American man, about 35, a 1940s radio pitchman: cheerful and slightly nasal, clipped consonants, theatrical enthusiasm, every word distinct. Unhurried, natural delivery with relaxed pauses between sentences; warm, conversational intonation, never sing-song or rushed."
+    },
+    {
+      "n": 4,
+      "seed": 1528110733,
+      "text": "This message was generated locally on one well-fed machine drawing eight hundred twenty-eight watts, and mended on another drawing a hundred seventy-four watts. Results not typical. Supplies limited. Prices as of November twenty-fifth. Please do not hoard. Unless you already have.",
+      "voice": "narrator-woman",
+      "instruct": "Adult American woman, about 35, a 1940s newsreel narrator: clear, bright and authoritative, crisp Mid-Atlantic diction, cheerful public-service tone. Unhurried, natural delivery with relaxed pauses between sentences; warm, conversational intonation, never sing-song or rushed."
+    }
+  ],
+  "model": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+  "model_revision": "5ecdb67327fd37bb2e042aab12ff7391903235d3",
+  "runtime": {
+    "dit_model": "Qwen3-TTS-12Hz-1.7B-VoiceDesign @ 5ecdb67"
+  },
+  "beds": 20.5,
+  "versions": {
+    "python": "3.12.15",
+    "hostname": "antiai-aiclub",
+    "qwen_tts_code": "/home/antiai-aiclub/Code/Qwen3-TTS",
+    "qwen_tts_commit": "022e286b98fbec7e1e916cb940cdf532cd9f488e",
+    "torch": "2.10.0+cu128",
+    "cuda": "12.8",
+    "gpu": "NVIDIA GeForce RTX 5090"
+  },
+  "load_s": 1.25,
+  "generate_started_at": "2026-11-25T21:18:58.619-05:00",
+  "takes": [
+    {
+      "n": 1,
+      "seed": 606291146,
+      "file": "take-1_seed-606291146.wav",
+      "sample_rate": 24000,
+      "audio_seconds": 20.56,
+      "e2e_s": 12.73,
+      "voice": "newsreel"
+    },
+    {
+      "n": 2,
+      "seed": 1741744207,
+      "file": "take-2_seed-1741744207.wav",
+      "sample_rate": 24000,
+      "audio_seconds": 18.08,
+      "e2e_s": 10.61,
+      "voice": "radio-baritone"
+    },
+    {
+      "n": 3,
+      "seed": 2113308816,
+      "file": "take-3_seed-2113308816.wav",
+      "sample_rate": 24000,
+      "audio_seconds": 21.44,
+      "e2e_s": 12.79,
+      "voice": "pitchman"
+    },
+    {
+      "n": 4,
+      "seed": 1528110733,
+      "file": "take-4_seed-1528110733.wav",
+      "sample_rate": 24000,
+      "audio_seconds": 18.56,
+      "e2e_s": 10.8,
+      "voice": "narrator-woman"
+    }
+  ],
+  "generate_ended_at": "2026-11-25T21:19:45.548-05:00",
+  "generate_s": 46.93,
+  "max_memory_allocated_mib": 4626.5,
+  "ended_at": "2026-11-25T21:19:45.548-05:00"
+}
