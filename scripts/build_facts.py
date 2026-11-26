@@ -60,6 +60,10 @@ def main():
     facts["newbox_memory"] = {"ram_gb": int(ram.group(1)), "vram_gb": int(vram.group(1)),
                               "book_gb": facts["gtx970"]["total_gb"],
                               "books": (int(ram.group(1)) + int(vram.group(1))) // facts["gtx970"]["total_gb"],
+                              # S38's insert: the 5090's memory at the song render's peak (the take's run, log 56)
+                              "song_peak_mib": json.loads((REPO / "runs/new/song/20261125-144622-render/run.json").read_text())
+                                               ["energy_generate"]["gpu_new"]["peak_mem_mib"],
+                              "bar_cite": "Source: nvidia-smi during the song's render; setup notes",
                               "source": "RAM: the receipt's line (video/src/data/receipt.json, "
                                         f"'{rc['rows']['ram']['label']}'); graphics card: docs/setup.md machine table "
                                         "('RTX 5090, 32 GB'); one book = the GTX 970's memory (facts gtx970)"}
@@ -121,7 +125,16 @@ def main():
     # S40: the tag's two wattages, from the runs config/song.toml [placeholders] names (docs/sources.md).
     w1 = json.loads((REPO / "runs/new/song_take/20261105-212402/run.json").read_text())["energy_generate"]["ups"]["peak_power_w"]
     w2 = json.loads((REPO / "runs_aux/postfilter-970/20261105-050529/run.json").read_text())["energy"]["gpu_old"]["peak_power_w"]
-    facts["tag_watts"] = {"new_w": w1, "old_w": w2, "cite": "Source: the UPS on the new box; nvidia-smi on the GTX 970",
+    # S40, the tag without Act 3 (production log 98): its shortage date, from config/song.toml [placeholders] SINCE
+    # (spoken in words; shown as "FALL 2025"). old_w is kept for the record; the tag no longer says it.
+    since = tomllib.loads((REPO / "config/song.toml").read_text())["placeholders"]["SINCE"]
+    units = {"twenty": 20, "thirty": 30, "one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7,
+             "eight": 8, "nine": 9}
+    m = re.match(r"the (\w+) of twenty (\w+)-(\w+)$", since["value"])
+    facts["tag_since"] = {"spoken": since["value"],
+                          "shown": f"{m.group(1).upper()} {2000 + units[m.group(2)] + units[m.group(3)]}",
+                          "source": since["source"]}
+    facts["tag_watts"] = {"new_w": w1, "old_w": w2, "cite": "Source: the UPS on the new box; the sources file",
                           "source": "runs/new/song_take/20261105-212402/run.json (UPS peak); "
                                     "runs_aux/postfilter-970/20261105-050529/run.json (GPU peak)"}
     # S08, S26, S27, S40: claims and prices that wait on sources or on the user.

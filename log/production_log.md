@@ -1102,3 +1102,33 @@ On the user's instruction to get it running at all (not an Act 1 decision). Brin
   - The vertical cut needs a closer; S38 is the candidate.
 - **Milestones:** M2 Done.
 - Not changed: `video/src/data/timeline.json` and the animatic, which still have Verse 4A and the old S38–S40.
+
+## 104. 2026-11-26 — The user's new mix: Verse 4A cut, tag take 3; timing map and animatic v13 (3:00)
+
+- User: "I updated the audio in ~/Downloads in place. Pull it in to get the timing, then make the animatic". Copied unchanged into `audio/mix/mix_2026-11-26/`; the Nov 25 rough mix stays.
+  - `ration-your-ram.wav`, sha256 `d732d62c…`: 48 kHz 32-bit float stereo, 165.69 s of file, audio to 165.09 s. RMS −16.3 dBFS, peak −1.04 dBFS; the rough mix was −21.5 / −2.6.
+  - Stems, 16-bit: `Instrumental.aif` `f3d23910…`, `Sung.aif` `ee68dfb9…`, `Spoken.aif` `33f2cfd5…`.
+- **Measured against the rough mix's stems:**
+  - Sung and Instrumental line up at 0 s offset up to the cut, and at +38.370 s after it. That is 22 ms longer than entry 97's 33 bars (38.348 s).
+  - Outside the splice they match the old stems within −73 to −78 dB, 1.1 dB lower.
+  - The tag is take 3, placed at 146.367 s (speech from 146.72 s), 3.6 dB up. Its phrases are hand-placed: the later ones move by −0.25, +0.25 and +0.75 s.
+- **Transcription:** `scripts/transcribe_master.py`, faster-whisper large-v3 on the CPU, no prompt.
+  - The default sung sections no longer include `verse4a`, and "2025" now maps to its words.
+  - First pass: every sung line was placed. On the Spoken stem, Whisper heard the tag's first 3.3 s ("This message was generated locally on one well-fed machine") as "Thank you." at the edge of a 30 s window. That pass is moved to `archive/timing/mix_2026-11-26_first-pass/`.
+  - Fix: the Spoken stem is now transcribed one passage at a time (stretches above −45 dBFS, gaps under 1.5 s merged, 0.3 s padding).
+  - Second pass → `timing/mix_2026-11-26/`: all 31 lines placed. Tag 16/16, 22/22 and 8/8 words; intro 8/10 ("homebuilders"). Heard differently as before ("RAM" as "am" or "aim", "fabs" as "faps", "stocked" as "stopped", "its low" as "its load"), plus "foundries" as "foundry's"; for the user's ear.
+- **Timing map:** `scripts/build_timeline.py --mix audio/mix/mix_2026-11-26/ration-your-ram.wav --transcript timing/mix_2026-11-26` → `video/src/data/timeline.json`.
+  - No S33–S37 (brief rev 86). S38 is found after S32, with an insert window (`S38i`, 2.5 s) on "I've got plenty".
+  - S04 is noted as having no shot. The audio source is named after the mix folder (`video/public/audio/mix_2026-11-26.wav`, a hard link). Technicolor runs from S28 to S40.
+  - Result: 33 shots, 34 captions, 180.1 s (3:00). The song is 165.1 s; the end card is a 15 s placeholder.
+  - S32 now runs 2.66 s (123.82–126.48), into S38 (11.38 s), then S39 (8.54 s) and S40 (146.40–165.09).
+- **Animatic code:**
+  - `Animatic.jsx`: the S33 drain and the S37/S38 whip pan are gone. A shot's `insert_windows` cut a G scene in at its cue. Cards with a long description use a smaller type, with the insert note set below it; S38's text had run into the note.
+  - `Scenes.jsx` `NewBoxBar`: the 5090's 32 GB, filled to the song render's peak of 10,292 MiB (10.1 GB), in colour (`facts.newbox_memory.song_peak_mib`).
+  - `Scenes2.jsx` S40: in colour; the typed lines are now "ONE WELL-FED MACHINE: 828 W", "PRICES AS OF NOV 25", "SUPPLIES LIMITED SINCE FALL 2025" (`facts.tag_since`, from `[SINCE]`) and "PLEASE DO NOT HOARD."
+  - `Scenes3.jsx`: the end card's "GTX 970 · the restoration model, Act 3" row is gone.
+- **Render:** `video/out/animatic_v13_540p.mp4` (960×540, CRF 30), 180.10 s, 13.6 MB, 40 s on the CPU; the GPU was not used.
+  - Its audio is the new mix at 0 s lag (checked at 100 s), silent over the end card.
+  - Checked: S38's card, the insert, S40 and the end card at half size.
+  - It's much smaller than v12 (47 MB at 1.41 Mb/s against 0.28 Mb/s here) with the same mean brightness, so v12 was likely encoded at a lower CRF; the render settings v11 and v12 used aren't in the log.
+- `takes.json` is committed with the review page's tag notes (the user's: take 1 "cut off at the end", take 2 "needs gap between "do not hoard" and "unless..."", take 3 chosen).

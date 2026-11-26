@@ -145,12 +145,16 @@
       "repaints": []
     },
     "vo_tag": {
-      "chosen": "new/vo_tag/20261125-212907/take-4_seed-1805541714.wav",
+      "chosen": "new/vo_tag/20261126-155732/take-3_seed-1948800634.wav",
       "rejected": [
-        "new/vo_tag/20261125-211950/take-2_seed-859399898.wav"
+        "new/vo_tag/20261125-211950/take-2_seed-859399898.wav",
+        "new/vo_tag/20261126-155732/take-1_seed-1557333630.wav",
+        "new/vo_tag/20261126-155732/take-2_seed-2070066190.wav"
       ],
       "notes": {
-        "new/vo_tag/20261125-211950/take-2_seed-859399898.wav": "intonation off at the very end"
+        "new/vo_tag/20261125-211950/take-2_seed-859399898.wav": "intonation off at the very end",
+        "new/vo_tag/20261126-155732/take-1_seed-1557333630.wav": "cut off at the end",
+        "new/vo_tag/20261126-155732/take-2_seed-2070066190.wav": "needs gap between \"do not hoard\" and \"unless...\""
       },
       "more_takes": null,
       "repaints": []
@@ -792,7 +796,39 @@
       "action": "choose",
       "section": "vo_tag",
       "take": "new/vo_tag/20261125-212907/take-4_seed-1805541714.wav"
+    },
+    {
+      "at": "2026-11-26T16:07:09-05:00",
+      "action": "note",
+      "section": "vo_tag",
+      "take": "new/vo_tag/20261126-155732/take-1_seed-1557333630.wav",
+      "note": "cut off at the end"
+    },
+    {
+      "at": "2026-11-26T16:07:10-05:00",
+      "action": "reject",
+      "section": "vo_tag",
+      "take": "new/vo_tag/20261126-155732/take-1_seed-1557333630.wav"
+    },
+    {
+      "at": "2026-11-26T16:07:45-05:00",
+      "action": "note",
+      "section": "vo_tag",
+      "take": "new/vo_tag/20261126-155732/take-2_seed-2070066190.wav",
+      "note": "needs gap between \"do not hoard\" and \"unless...\""
+    },
+    {
+      "at": "2026-11-26T16:07:46-05:00",
+      "action": "reject",
+      "section": "vo_tag",
+      "take": "new/vo_tag/20261126-155732/take-2_seed-2070066190.wav"
+    },
+    {
+      "at": "2026-11-26T16:08:47-05:00",
+      "action": "choose",
+      "section": "vo_tag",
+      "take": "new/vo_tag/20261126-155732/take-3_seed-1948800634.wav"
     }
   ],
-  "updated_at": "2026-11-25T21:31:30-05:00"
+  "updated_at": "2026-11-26T16:08:47-05:00"
 }

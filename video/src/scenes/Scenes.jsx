@@ -48,6 +48,34 @@ export const MemoryBar = ({mode = 'tar'}) => {
   );
 };
 
+// ---- S38's insert, on "I've got plenty": S16's bar again, for the 5090, filled to the song render's logged peak and
+// mostly empty. In colour (Act 2's palette), since Technicolor holds to the end (brief rev 86).
+export const NewBoxBar = () => {
+  const f = useCurrentFrame();
+  const {fps} = useVideoConfig();
+  const nb = facts.newbox_memory;
+  const W = 1100, x0 = 170, y0 = 470, H = 150;
+  const usedGb = nb.song_peak_mib / 1024;
+  const usedW = (usedGb / nb.vram_gb) * W;
+  const grow = ease(f, 0, fps * 0.6);
+  return (
+    <AbsoluteFill style={{background: T.paper}}>
+      <Halftone color="rgba(34,22,14,0.08)" />
+      <div style={{position: 'absolute', left: x0, top: 200, fontFamily: HEAD, fontWeight: 700, fontSize: 96, color: T.ink}}>
+        RTX 5090 · {nb.vram_gb} GB</div>
+      <div style={{position: 'absolute', left: x0, top: 320, fontFamily: TYPE, fontSize: 34, color: T.ink}}>
+        {usedGb.toFixed(1)} GB at the song's peak. Plenty left.</div>
+      <div style={{position: 'absolute', left: x0, top: y0, width: W, height: H, border: `6px solid ${T.ink}`, background: T.cream}} />
+      <div style={{position: 'absolute', left: x0 + 6, top: y0 + 6, width: Math.max(0, usedW - 6) * grow, height: H - 12, background: T.red,
+        borderRight: `4px solid ${T.ink}`}} />
+      <div style={{position: 'absolute', left: x0, top: y0 + H + 18, fontFamily: TYPE, fontSize: 28, color: T.ink}}>0</div>
+      <div style={{position: 'absolute', left: x0 + usedW - 120, top: y0 - 46, fontFamily: TYPE, fontSize: 28, color: T.ink}}>{usedGb.toFixed(1)} GB</div>
+      <div style={{position: 'absolute', left: x0 + W - 90, top: y0 - 46, fontFamily: TYPE, fontSize: 28, color: T.ink}}>{nb.vram_gb} GB</div>
+      <Source>{nb.bar_cite}</Source>
+    </AbsoluteFill>
+  );
+};
+
 // ---- S18a: the ration card for the new tune: YuE2's stated requirement against the 970's real spec.
 export const RationCard = () => {
   const f = useCurrentFrame();
@@ -161,4 +189,5 @@ export const SCENES = {
   S29: Receipt,
   S31: PriceCard,
   S36: () => <MemoryBar mode="full" />,
+  S38i: NewBoxBar,   // an insert in S38 (timeline insert_windows), not a shot of its own
 };

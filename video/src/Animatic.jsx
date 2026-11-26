@@ -39,13 +39,14 @@ const Card = ({shot, fps}) => {
         </div>
       </div>
       <div style={{fontFamily: TYPE, fontWeight: 700, fontSize: 44, marginTop: 26, lineHeight: 1.2}}>{shot.cue}</div>
-      <div style={{fontFamily: TYPE, fontSize: 31, marginTop: 24, lineHeight: 1.35, maxHeight: 470, overflow: 'hidden'}}>{shot.picture}</div>
+      <div style={{fontFamily: TYPE, fontSize: shot.picture.length > 400 ? 26 : 31, marginTop: 24, lineHeight: 1.35, maxHeight: 470,
+        overflow: 'hidden'}}>{shot.picture}</div>
       <div style={{position: 'absolute', left: 72, bottom: 190, fontFamily: TYPE, fontSize: 24, color: C.muted, lineHeight: 1.5}}>
         <div>{shot.segment.toUpperCase()} · {tech ? 'TECHNICOLOR' : 'BLACK-AND-WHITE'} · {(shot.end - shot.start).toFixed(2)} s</div>
         <div>master {tc(shot.start + frame / fps, fps)}{mixAt != null ? `   ·   mix ${mixAt.toFixed(2)} s` : ''}</div>
       </div>
       {(shot.inserts || shot.merged_from || shot.underlay) && (
-        <div style={{position: 'absolute', left: 72, right: 72, top: 600, fontFamily: TYPE, fontSize: 24, lineHeight: 1.35,
+        <div style={{marginTop: 22, fontFamily: TYPE, fontSize: 24, lineHeight: 1.35,
           borderTop: `2px dashed ${C.muted}`, paddingTop: 12}}>
           {shot.underlay && <div><b>UNDER IT · {shot.underlay.id} ({shot.underlay.source}):</b> {shot.underlay.picture}</div>}
           {(shot.inserts || []).map((x) => <div key={x.id}><b>INSERT · {x.id} ({x.source}):</b> {x.picture}</div>)}
@@ -278,12 +279,13 @@ const gateDock = (timeline, frame) => {
   return interpolate(frame, [end, s.to_frame], [1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
 };
 
-// ---- The grade (brief, Visual system): black-and-white for Acts 1 and 3, faded two-strip Technicolor for Act 2, and
+// ---- The grade (brief, Visual system): black-and-white for Act 1, faded two-strip Technicolor from S28 to the end
+// (Act 3's return to black-and-white went with Act 3 on Nov 26, brief rev 86), and
 // film grain, a slight gate weave, flicker and occasional dust over all of it, so real and generated footage sit
 // together. Transitions (brief, Transitions) are straight cuts except these; Start -> S03 is the countdown itself.
 const IRIS_FRAMES = 12, BLOOM_FRAMES = 12, WHIP_FRAMES = 6, PAPER_SPIN = 14, PAPER_HOLD = 10;
-const TRANSITIONS = {S06: {in: 'iris'}, S11: {in: 'newspaper'}, S28: {in: 'bloom'}, S33: {in: 'drain'},
-  S37: {out: 'whip'}, S38: {in: 'whip'}, S40: {out: 'iris'}};
+// The S32 -> S33 drain and the S37 -> S38 whip pan went with Act 3 (brief rev 86); 'drain' and 'whip' stay available.
+const TRANSITIONS = {S06: {in: 'iris'}, S11: {in: 'newspaper'}, S28: {in: 'bloom'}, S40: {out: 'iris'}};
 const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'};
 
 const FilmDefs = () => (
@@ -296,7 +298,7 @@ const FilmDefs = () => (
   </svg>
 );
 
-// A shot's grade, with the grade transitions (S28 blooms into colour, S33 drains back) and the whip pan's motion.
+// A shot's grade, with the grade transitions (S28 blooms into colour; a 'drain' goes back) and a whip pan's motion.
 const Graded = ({shot, children}) => {
   const f = useCurrentFrame();
   const dur = shot.to_frame - shot.from_frame, tr = TRANSITIONS[shot.id] || {};
@@ -384,6 +386,13 @@ export const Animatic = ({timeline, monitorAsset}) => {
                   : SCENES[shot.id]
                     ? <>{(() => { const S = SCENES[shot.id]; return <S shot={shot} />; })()}<SceneTag shot={shot} /></>
                     : <Picture shot={shot} fps={fps} />}
+                {/* a G insert cut into a shot at its cue (S38: the 5090's memory bar on "I've got plenty") */}
+                {(shot.insert_windows || []).filter((w) => SCENES[w.id]).map((w) => (
+                  <Sequence key={w.id} from={w.from} durationInFrames={w.frames} name={`insert ${w.id}`}>
+                    <ShotDuration.Provider value={w.frames}>
+                      {(() => { const S = SCENES[w.id]; return <S shot={shot} />; })()}<SceneTag shot={{...shot, id: w.id, source: 'G', inserts: []}} />
+                    </ShotDuration.Provider>
+                  </Sequence>))}
               </Iris></Graded>
               {shot.source.includes('V') && <StampLayer shot={shot} />}
               </ShotDuration.Provider>

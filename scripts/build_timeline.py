@@ -4,7 +4,7 @@
     .venv/bin/python -I scripts/build_timeline.py --mix audio/mix/<mix>/ration-your-ram.wav \
         --transcript timing/<mix> --out video/src/data/timeline.json [--fps 24]
 
-Inputs: the shot tables in docs/brief.md (ID, cue, picture, source; branch A's Verse 4 only), Whisper's word timings
+Inputs: the shot tables in docs/brief.md (ID, cue, picture, source; no Verse 4 since Act 3 was cut), Whisper's word timings
 of the user's Sung and Spoken stems (scripts/transcribe_master.py), and the Sung stem itself (to find where a sung
 word actually stops). Lyric cues resolve to the time the cue's words start; event cues ("Fans only", "Full band
 arrives", "Chorus end", "Tag patter", "The bring-up") use the rules below. A shot runs until the next shot starts.
@@ -22,7 +22,9 @@ did this"): by default the music starts at frame 0, as in Effective Immediately 
 (Allegedly) (production log 22). S03's leader counts 5 to 1 on the fanfare's beats over S01's real room, its title
 card sits under "Attention, home builders!", then S06's newsreel plays with S05 as a panel beside it: the real
 terminal of the run that made the take (its terminal.cast), sliding out as Verse 1 starts. S02 (the settlement check)
-becomes an insert in S16, and S04 (the old box powering on) merges into S34, which shows the same thing.
+becomes an insert in S16, and S04 (the old box powering on) merged into S34 until Act 3 was cut (2026-11-26, brief rev 86;
+production log 104): the mix drops Verse 4A, S32 runs into the final chorus, S38 is the hoarder's drawer with the 5090's
+memory bar cut in on "I've got plenty" (an insert window), and Technicolor holds from S28 to the end.
 --opening preroll restores the 23 s cold open before the music.
 Non-song shots have no footage yet: they get PLACEHOLDER lengths (marked "placeholder": true), to be replaced by the
 real footage's length. The song's timing is the user's frozen mix and is never changed here.
@@ -41,6 +43,7 @@ import sys
 sys.path.insert(0, str(REPO / "scripts"))
 PLACEHOLDER = {"S01": 4.0, "S02": 4.0, "S03": 7.0, "S04": 4.0, "S05": 4.0,
                "S19": 8.0, "S20": 4.0, "S21": 5.0, "S22": 35.0, "S23": 24.0, "END": 15.0}
+INSERT_S = 2.5   # S38's memory-bar insert (brief: "a 2-3 s insert")
 BAR_S = 60 / 102 * 2 * (203.36 / 205.88)   # a 2/4 bar at the take's measured average tempo (production log 63)
 FIRST_INTERLUDE_AUDIO = "runs/old/intro/20261105-105703/take-1_seed-1228559104.flac"   # S23, the 970's first output
 
@@ -116,6 +119,8 @@ def main():
     tr = REPO / args.transcript
     sung_w, spoken_w = words_of(tr / "whisper_Sung.json"), words_of(tr / "whisper_Spoken.json")
     mix_path = REPO / args.mix
+    # the mix as video/public serves it: a hard link named after its folder (Remotion's bundle copy breaks symlinks)
+    audio_src = f"audio/{Path(args.mix).parent.name}.wav"
     info = sf.info(mix_path)
     sung, sr = sf.read(REPO / Path(args.mix).parent / "stems/Sung.aif", always_2d=True)
     sung = sung.mean(1)
@@ -148,10 +153,11 @@ def main():
     _, i_me, _ = find(sung_w, "sang it back to me", t["S27d"])
     t["S28"] = sung_w[i_me + 4]["end"] if i_me + 4 < len(sung_w) else t["S27d"] + 3   # Full band: after "…back to me"
     pos = t["S28"]
-    for sid in ["S29", "S30", "S31", "S32", "S33", "S34", "S35", "S36", "S37"]:
+    for sid in ["S29", "S30", "S31", "S32"]:
         t[sid], _, _ = find(sung_w, rows[sid]["cue"], pos)
         pos = t[sid]
-    t["S38"], _, _ = find(sung_w, "Ration your RAM, darling", t["S37"])
+    t["S38"], _, _ = find(sung_w, "Ration your RAM, darling", t["S32"])
+    plenty, _, _ = find(sung_w, "I've got plenty", t["S38"])   # S38's insert cue
     t["S39"], _, _ = find(sung_w, rows["S39"]["cue"], t["S38"])
     t["S40"], _, _ = find(spoken_w, "This message was generated locally", t["S39"])
 
@@ -186,10 +192,10 @@ def main():
         merged.update(S01="under S03 (the countdown and title play over the real room)",
                       S05="a panel beside S06: the real terminal of the run that made the take",
                       S02="an insert in S16 (the settlement check, on \"half a gig ran slow as tar\")",
-                      S04="merged into S34 (the old box powered on)")
+                      S04="no shot since Act 3 was cut (it had merged into S34); S17's BIOS screen could take it, the user's call")
     order1 = ["S06", "S07", "S08", "S09", "S10", "S11", "S12", "S13", "S14", "S15", "S16", "S17", "S18", "S18a", "S18b"]
     order2 = ["S24", "S25", "S26", "S27", "S27a", "S27b", "S27c", "S27d", "S28", "S29", "S30", "S31", "S32",
-              "S33", "S34", "S35", "S36", "S37", "S38", "S39", "S40"]
+              "S38", "S39", "S40"]
     if not args.with_interlude:   # the song straight through: no cut at "door", no interlude
         order = order1 + order2
         for k, sid in enumerate(order):
@@ -206,9 +212,12 @@ def main():
                                                  "its terminal.cast (" + args.cast + ")"}
             if merged and sid == "S16":
                 shots[-1]["inserts"] = [{"id": "S02", "source": rows["S02"]["source"], "picture": rows["S02"]["picture"]}]
-            if merged and sid == "S34":
-                shots[-1]["merged_from"] = [{"id": "S04", "source": rows["S04"]["source"], "picture": rows["S04"]["picture"]}]
-        audio.append({"src": "audio/rough_2026-11-25.wav", "at": round(song1_at, 3), "from": 0.0, "to": round(mix_end, 3),
+            if sid == "S38":   # brief S38: "On "I've got plenty", a 2-3 s insert: S16's memory bar for the 5090"
+                w0 = round((plenty - t["S38"]) * fps)
+                shots[-1]["inserts"] = [{"id": "S38i", "source": "G", "picture": "The 5090's memory bar, filled to the song "
+                                         "render's logged peak (on \"I've got plenty\")"}]
+                shots[-1]["insert_windows"] = [{"id": "S38i", "from": w0, "frames": round(INSERT_S * fps)}]
+        audio.append({"src": audio_src, "at": round(song1_at, 3), "from": 0.0, "to": round(mix_end, 3),
                       "what": "the song, mix 0 s to the end"})
         segments.append({"name": "the song (straight through)", "start": song1_at, "end": song1_at + mix_end})
         cut1 = resume = mix_end
@@ -218,7 +227,7 @@ def main():
         end = t[order1[k + 1]] if k + 1 < len(order1) else cut1
         add_shot(sid, song1_at + t[sid], end - t[sid], "song part 1", mix_from=t[sid])
     if args.with_interlude:
-        audio.append({"src": "audio/rough_2026-11-25.wav", "at": round(song1_at, 3), "from": 0.0, "to": round(cut1, 3),
+        audio.append({"src": audio_src, "at": round(song1_at, 3), "from": 0.0, "to": round(cut1, 3),
                       "what": "song part 1: mix 0 s to the end of \"door\""})
         segments.append({"name": "song part 1 (mix 0 s to the end of \"door\")", "start": song1_at, "end": song1_at + cut1})
         now = song1_at + cut1
@@ -237,7 +246,7 @@ def main():
         for k, sid in enumerate(order2[1:], 1):
             end = t[order2[k + 1]] if k + 1 < len(order2) else mix_end
             add_shot(sid, song2_at + t[sid], end - t[sid], "song part 2", mix_from=t[sid])
-        audio.append({"src": "audio/rough_2026-11-25.wav", "at": round(now, 3), "from": round(resume, 3),
+        audio.append({"src": audio_src, "at": round(now, 3), "from": round(resume, 3),
                       "to": round(mix_end, 3), "what": "song part 2: one bar before Verse 3 to the end of the mix"})
         segments.append({"name": "song part 2 (one bar before Verse 3 to the end)", "start": now, "end": song2_at + mix_end})
         now = song2_at + mix_end
@@ -261,7 +270,7 @@ def main():
     grade = {}
     for s in shots:
         n = s["id"]
-        grade[n] = "technicolor" if n in ("S28", "S29", "S30", "S31", "S32") else "bw"
+        grade[n] = "technicolor" if n in order2[order2.index("S28"):] else "bw"
     # V shots: the generated clip the user picked (config/picks.json "clips", e.g. "S07_s1201"), played in place of
     # the shot's card; None until picked. Production log 73.
     clip_picks = json.loads((REPO / "config/picks.json").read_text()).get("clips", {})
@@ -276,7 +285,7 @@ def main():
            "shots": [s | {"grade": grade[s["id"]]} for s in shots], "audio": audio, "captions": captions,
            "placeholders_s": PLACEHOLDER, "opening": args.opening, "merged_shots": merged,
            "notes": ["Shots marked placeholder have no footage yet; their lengths are guesses to be replaced.",
-                     "S38-S40 grade: the brief says Act 3 returns to black-and-white and doesn't say otherwise for the final chorus."]}
+                     "Technicolor from S28 to the end (brief rev 86: Act 3 and its return to black-and-white were cut)."]}
     Path(REPO / args.out).parent.mkdir(parents=True, exist_ok=True)
     (REPO / args.out).write_text(json.dumps(out, indent=1))
     print(f"total {total:.1f} s ({total / 60:.2f} min); song {mix_end:.1f} s; "

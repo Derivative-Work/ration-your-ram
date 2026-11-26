@@ -149,7 +149,7 @@ export const Newspaper = ({spin = 14}) => {
 };
 
 // ---- END: the end card, in the brief's order: the logs scrolling as typewriter text, the totals, the disclosure,
-// the sources, the series title. The 970's Act 3 run and the series title are still to come; the optional quote
+// the sources, the series title. The series title is still to come (Act 3, and its 970 run, was cut Nov 26); the optional quote
 // (item 5) waits on the user and isn't shown.
 const PARTS = [['logs', 0, 0.27], ['totals', 0.27, 0.5], ['disclosure', 0.5, 0.77], ['sources', 0.77, 0.92], ['title', 0.92, 1]];
 const wh = (v) => `${v.toLocaleString('en-US', {maximumFractionDigits: 1})} Wh`;
@@ -178,7 +178,6 @@ export const EndCard = () => {
         <H1>TOTALS</H1>
         <Row a="WHAT" b="RUNS" c="TIME · GPU" />
         <Row a={e.old_box.what} b={runs(e.old_box)} c={`${clock(e.old_box.wall_s)} · ${wh(e.old_box.gpu_wh)}`} />
-        <Row a="GTX 970 · the restoration model, Act 3" b="to come" c="to come" />
         <Row a={e.yue2.what} b={runs(e.yue2)} c={`${clock(e.yue2.wall_s)} · ${wh(e.yue2.gpu_wh)}`} />
         <Row a={e.announcer.what} b={runs(e.announcer)} c={`${clock(e.announcer.wall_s)} · ${wh(e.announcer.gpu_wh)}`} />
         <Row a={`RTX 5090 · ACE-Step, Act 2a: ${e.act2a.takes} takes, ${e.act2a.chosen || 'none'} chosen`} b={`${e.act2a.batches} batches`}

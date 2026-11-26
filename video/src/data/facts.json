@@ -83,6 +83,8 @@
   "vram_gb": 32,
   "book_gb": 4,
   "books": 24,
+  "song_peak_mib": 10292.0,
+  "bar_cite": "Source: nvidia-smi during the song's render; setup notes",
   "source": "RAM: the receipt's line (video/src/data/receipt.json, '64GB DDR5-6000 CL30'); graphics card: docs/setup.md machine table ('RTX 5090, 32 GB'); one book = the GTX 970's memory (facts gtx970)"
  },
  "act2a_keys": {
@@ -436,10 +438,15 @@
   "cite": "Source: the run folders (wall-clock time of each run)",
   "note": "per_audio_s: seconds of wall-clock per second of music made"
  },
+ "tag_since": {
+  "spoken": "the fall of twenty twenty-five",
+  "shown": "FALL 2025",
+  "source": "https://www.theregister.com/2025/11/14/samsung_price_jump/ (14 Nov 2025): a shortage under way, Samsung's prices up 60 percent since September (Reuters); docs/sources.md"
+ },
  "tag_watts": {
   "new_w": 828.0,
   "old_w": 173.81,
-  "cite": "Source: the UPS on the new box; nvidia-smi on the GTX 970",
+  "cite": "Source: the UPS on the new box; the sources file",
   "source": "runs/new/song_take/20261105-212402/run.json (UPS peak); runs_aux/postfilter-970/20261105-050529/run.json (GPU peak)"
  },
  "claims": {
@@ -565,7 +572,9 @@
    "98. 2026-11-26 \u2014 Tag without Act 3: 4 voice-over takes with \"Supplies have been limited since the fall of twenty twenty-five\"",
    "99. 2026-11-26 \u2014 Preview: the song with Verse 4A cut and each new tag take (for the user's ear; the real cut is theirs)",
    "100. 2026-11-26 \u2014 Chosen tag take delivered; what the Act 3 training left on disk (listed, nothing deleted)",
-   "101. 2026-11-26 \u2014 Disk: the M8 audition audio and training data deleted (user: \"yes go ahead\")"
+   "101. 2026-11-26 \u2014 Disk: the M8 audition audio and training data deleted (user: \"yes go ahead\")",
+   "102. 2026-11-26 \u2014 S38's props: the hoarder's 24 ration books",
+   "103. 2026-11-26 \u2014 Brief rev 86: Act 3 cut, S38 the hoarder's drawer"
   ],
   "old_box": {
    "runs": 3,
@@ -671,6 +680,14 @@
    },
    {
     "what": "S40, the tag",
+    "status": "sourced"
+   },
+   {
+    "what": "S38, the hoarder's ration books",
+    "status": "sourced"
+   },
+   {
+    "what": "S38's insert, the 5090's memory bar",
     "status": "sourced"
    },
    {

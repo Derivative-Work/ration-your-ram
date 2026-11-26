@@ -1,0 +1,328 @@
+{
+ "stem": "audio/mix/mix_2026-11-26/stems/Spoken.aif",
+ "model": "large-v3",
+ "faster_whisper": "1.2.1",
+ "prompt": null,
+ "segments": [
+  {
+   "start": 2.6,
+   "end": 3.92,
+   "text": "Attention, homebuilders!",
+   "words": [
+    {
+     "w": "Attention,",
+     "start": 2.6,
+     "end": 3.26,
+     "p": 0.882
+    },
+    {
+     "w": "homebuilders!",
+     "start": 3.26,
+     "end": 3.92,
+     "p": 0.788
+    }
+   ]
+  },
+  {
+   "start": 4.12,
+   "end": 6.46,
+   "text": "Your memory is needed at the front.",
+   "words": [
+    {
+     "w": "Your",
+     "start": 4.12,
+     "end": 4.78,
+     "p": 0.992
+    },
+    {
+     "w": "memory",
+     "start": 4.78,
+     "end": 5.22,
+     "p": 0.991
+    },
+    {
+     "w": "is",
+     "start": 5.22,
+     "end": 5.48,
+     "p": 0.999
+    },
+    {
+     "w": "needed",
+     "start": 5.48,
+     "end": 5.82,
+     "p": 1.0
+    },
+    {
+     "w": "at",
+     "start": 5.82,
+     "end": 6.02,
+     "p": 0.999
+    },
+    {
+     "w": "the",
+     "start": 6.02,
+     "end": 6.12,
+     "p": 0.999
+    },
+    {
+     "w": "front.",
+     "start": 6.12,
+     "end": 6.46,
+     "p": 0.989
+    }
+   ]
+  },
+  {
+   "start": 30.0,
+   "end": 30.08,
+   "text": "you",
+   "words": [
+    {
+     "w": "you",
+     "start": 30.0,
+     "end": 30.08,
+     "p": 0.341
+    }
+   ]
+  },
+  {
+   "start": 60.0,
+   "end": 60.08,
+   "text": "you",
+   "words": [
+    {
+     "w": "you",
+     "start": 60.0,
+     "end": 60.08,
+     "p": 0.341
+    }
+   ]
+  },
+  {
+   "start": 90.0,
+   "end": 90.08,
+   "text": "you",
+   "words": [
+    {
+     "w": "you",
+     "start": 90.0,
+     "end": 90.08,
+     "p": 0.341
+    }
+   ]
+  },
+  {
+   "start": 149.9,
+   "end": 149.96,
+   "text": "Thank you.",
+   "words": [
+    {
+     "w": "Thank",
+     "start": 149.9,
+     "end": 149.94,
+     "p": 0.149
+    },
+    {
+     "w": "you.",
+     "start": 149.94,
+     "end": 149.96,
+     "p": 0.997
+    }
+   ]
+  },
+  {
+   "start": 150.0,
+   "end": 157.8,
+   "text": "drawing 828 watts. Results not typical. Prices as of November 25th. Supplies limited. Supplies",
+   "words": [
+    {
+     "w": "drawing",
+     "start": 150.0,
+     "end": 150.34,
+     "p": 0.92
+    },
+    {
+     "w": "828",
+     "start": 150.34,
+     "end": 151.18,
+     "p": 0.952
+    },
+    {
+     "w": "watts.",
+     "start": 151.18,
+     "end": 151.7,
+     "p": 0.887
+    },
+    {
+     "w": "Results",
+     "start": 152.0,
+     "end": 152.6,
+     "p": 0.992
+    },
+    {
+     "w": "not",
+     "start": 152.6,
+     "end": 152.8,
+     "p": 0.96
+    },
+    {
+     "w": "typical.",
+     "start": 152.8,
+     "end": 153.16,
+     "p": 0.999
+    },
+    {
+     "w": "Prices",
+     "start": 153.42,
+     "end": 154.02,
+     "p": 0.998
+    },
+    {
+     "w": "as",
+     "start": 154.02,
+     "end": 154.24,
+     "p": 0.992
+    },
+    {
+     "w": "of",
+     "start": 154.24,
+     "end": 154.36,
+     "p": 0.999
+    },
+    {
+     "w": "November",
+     "start": 154.36,
+     "end": 154.7,
+     "p": 0.978
+    },
+    {
+     "w": "25th.",
+     "start": 154.7,
+     "end": 155.64,
+     "p": 0.981
+    },
+    {
+     "w": "Supplies",
+     "start": 155.9,
+     "end": 156.5,
+     "p": 0.998
+    },
+    {
+     "w": "limited.",
+     "start": 156.5,
+     "end": 156.84,
+     "p": 0.993
+    },
+    {
+     "w": "Supplies",
+     "start": 157.2,
+     "end": 157.8,
+     "p": 0.999
+    }
+   ]
+  },
+  {
+   "start": 157.8,
+   "end": 163.96,
+   "text": "have been limited since the fall of 2025. Please do not hoard unless you already have.",
+   "words": [
+    {
+     "w": "have",
+     "start": 157.8,
+     "end": 157.96,
+     "p": 0.997
+    },
+    {
+     "w": "been",
+     "start": 157.96,
+     "end": 158.12,
+     "p": 1.0
+    },
+    {
+     "w": "limited",
+     "start": 158.12,
+     "end": 158.42,
+     "p": 1.0
+    },
+    {
+     "w": "since",
+     "start": 158.42,
+     "end": 158.7,
+     "p": 1.0
+    },
+    {
+     "w": "the",
+     "start": 158.7,
+     "end": 158.88,
+     "p": 0.999
+    },
+    {
+     "w": "fall",
+     "start": 158.88,
+     "end": 159.18,
+     "p": 0.989
+    },
+    {
+     "w": "of",
+     "start": 159.18,
+     "end": 159.42,
+     "p": 1.0
+    },
+    {
+     "w": "2025.",
+     "start": 159.42,
+     "end": 159.84,
+     "p": 0.998
+    },
+    {
+     "w": "Please",
+     "start": 160.86,
+     "end": 161.46,
+     "p": 0.999
+    },
+    {
+     "w": "do",
+     "start": 161.46,
+     "end": 161.68,
+     "p": 0.992
+    },
+    {
+     "w": "not",
+     "start": 161.68,
+     "end": 161.9,
+     "p": 1.0
+    },
+    {
+     "w": "hoard",
+     "start": 161.9,
+     "end": 162.16,
+     "p": 0.993
+    },
+    {
+     "w": "unless",
+     "start": 162.16,
+     "end": 162.7,
+     "p": 0.553
+    },
+    {
+     "w": "you",
+     "start": 162.7,
+     "end": 163.34,
+     "p": 1.0
+    },
+    {
+     "w": "already",
+     "start": 163.34,
+     "end": 163.6,
+     "p": 1.0
+    },
+    {
+     "w": "have.",
+     "start": 163.6,
+     "end": 163.96,
+     "p": 1.0
+    }
+   ]
+  }
+ ]
+}

@@ -1,6 +1,6 @@
 import {AbsoluteFill, interpolate, random, spring, useCurrentFrame, useVideoConfig} from 'remotion';
 import {ShotDuration, useShotDuration} from '../shot.js';
-import {C, HEAD, Halftone, TYPE, money} from '../theme.js';
+import {C, HEAD, Halftone, T, TYPE, money} from '../theme.js';
 import facts from '../data/facts.json';
 import timeline from '../data/timeline.json';
 import {header, Staff, voiceBars} from './Sheet.jsx';
@@ -314,35 +314,40 @@ export const SheetMusic = () => {
   );
 };
 
-// ---- S40: the tag's two price cards (what each box costs to build today), and the wattages typed as they're spoken.
+// ---- S40: the tag's two price cards (what each box costs to build today), and the tag's numbers typed as they're
+// spoken: the new box's watts, the price date and the shortage date (the tag without Act 3, production log 98). In
+// colour since Technicolor holds to the end (brief rev 86).
 export const TagCards = ({shot}) => {
   const f = useCurrentFrame();
   const {fps} = useVideoConfig();
   const now = shot.start + f / fps;
   const b = facts.prices_today.builds, w = facts.tag_watts;
   const caps = timeline.captions.filter((c) => c.section === 'vo_tag');
+  // caps[1] carries two of the numbers ("…Prices as of [DATE]. Supplies limited. Supplies have been limited since
+  // [SINCE]."): the price date types at its start, the shortage date halfway through.
+  const half = caps[1] && {start: (caps[1].start + caps[1].end) / 2, end: caps[1].end};
   const lines = [
     [caps[0], `ONE WELL-FED MACHINE: ${Math.round(w.new_w)} W`],
-    [caps[1], `MENDED ON ANOTHER: ${Math.round(w.old_w)} W`],
-    [caps[2], `PRICES AS OF ${new Date(`${facts.prices_today.as_of}T12:00:00`).toLocaleDateString('en-US', {month: 'short', day: 'numeric'}).toUpperCase()}`],
-    [caps[3], 'PLEASE DO NOT HOARD.'],
+    [caps[1], `PRICES AS OF ${new Date(`${facts.prices_today.as_of}T12:00:00`).toLocaleDateString('en-US', {month: 'short', day: 'numeric'}).toUpperCase()}`],
+    [half, `SUPPLIES LIMITED SINCE ${facts.tag_since.shown}`],
+    [caps[2], 'PLEASE DO NOT HOARD.'],
   ];
   const Card = ({c, at}) => (
-    <div style={{width: 560, height: 360, background: C.paper, border: `6px solid ${C.ink}`, padding: '26px 30px', opacity: ease(f, at, at + 8),
+    <div style={{width: 560, height: 360, background: T.paper, border: `6px solid ${T.ink}`, padding: '26px 30px', opacity: ease(f, at, at + 8),
       position: 'relative'}}>
-      <div style={{fontFamily: TYPE, fontSize: 26, color: C.muted}}>TO BUILD TODAY</div>
-      <div style={{fontFamily: HEAD, fontWeight: 700, fontSize: 70, color: C.ink}}>{c.label}</div>
-      <div style={{fontFamily: HEAD, fontWeight: 700, fontSize: c.total != null ? 110 : 64, color: C.ink, marginTop: 20}}>
+      <div style={{fontFamily: TYPE, fontSize: 26, color: T.teal}}>TO BUILD TODAY</div>
+      <div style={{fontFamily: HEAD, fontWeight: 700, fontSize: 70, color: T.ink}}>{c.label}</div>
+      <div style={{fontFamily: HEAD, fontWeight: 700, fontSize: c.total != null ? 110 : 64, color: T.red, marginTop: 20}}>
         {c.total != null ? money(c.total, 0) : 'PRICE TO COME'}</div>
     </div>
   );
   return (
-    <AbsoluteFill style={{background: C.cream, ...BW}}>
-      <Halftone />
+    <AbsoluteFill style={{background: T.cream}}>
+      <Halftone color="rgba(34,22,14,0.08)" />
       <div style={{position: 'absolute', left: 80, top: 70, display: 'flex', gap: 60}}>
         <Card c={b.new} at={0} /><Card c={b.old} at={6} />
       </div>
-      <div style={{position: 'absolute', left: 80, top: 520, fontFamily: TYPE, fontSize: 40, color: C.ink, lineHeight: 1.6}}>
+      <div style={{position: 'absolute', left: 80, top: 500, fontFamily: TYPE, fontSize: 40, color: T.ink, lineHeight: 1.6}}>
         {lines.map(([cap, text], i) => {
           if (!cap || now < cap.start) return null;
           const n = Math.floor(interpolate(now, [cap.start, Math.min(cap.end, cap.start + 1.6)], [0, text.length], {extrapolateRight: 'clamp'}));
