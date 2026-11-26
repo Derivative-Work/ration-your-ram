@@ -1072,3 +1072,33 @@ On the user's instruction to get it running at all (not an Act 1 decision). Brin
   - `hoard-books_duplex_letter_300dpi.pdf`: 48 pages, cover then inside for each book, 31.7 MB;
   - a README. The images and PDF are out of git, in `MANIFEST.sha256`.
 - Checked at quarter size. The book-number stamp first crowded the headline; it now sits above "NOT TRANSFERABLE TO DATA CENTERS". `docs/sources.md` gains S38's books and the insert's 10,292 MiB, the song render's peak from production log 56; the insert itself isn't built yet.
+
+## 103. 2026-11-26 — Brief rev 86: Act 3 cut, S38 the hoarder's drawer
+
+- User: "update the brief". Claude Doc 67 → 86 (two update calls, direct edits; nobody had edited since rev 67). The mirror `docs/brief.md` is patched to match.
+- **Overview:**
+  - "Three acts" → "Two acts", with the Act 3 bullet now recording the cut and why.
+  - The deliverable runs about 3:00 (was 3:30), since the song runs 2:45.
+  - Division of labor: "runs the 970's part in Act 3" dropped.
+- **Inputs and pipeline:**
+  - Inputs: the mix row notes the cut (165.1 s); the restored-master row is gone; OBS captures no longer list the training run.
+  - Pipeline step 3 records that M2 and the retraining ran for Act 3, which was cut.
+  - Timing note: bars 109–141 cut, 165.1 s, about 3:00.
+- **Grade:** black-and-white for Act 1, then Technicolor from S28, held to the end (Act 3's return to black-and-white went with it). This is the user's to change.
+- **Lyrics:**
+  - Verse 4A/4B replaced by one line noting the cut.
+  - The final chorus's branch note is gone.
+  - The tag is the new text with `[SINCE]`.
+  - Open lines: the branch-A sentence is gone, and the tag's numbers are now 828 W, November 25 and "the fall of twenty twenty-five", the last awaiting the user's approval.
+- **Shot list:**
+  - Act 2's heading and grade note updated.
+  - Verse 4A and 4B's tables replaced by a short "Verse 4 (cut Nov 26)" note, which says S04's power-on has no shot now and S17's BIOS screen could take it.
+  - S38 is the hoarder's drawer with the memory-bar insert (C + G).
+  - S40's typed lines are now the patter's numbers.
+- **Transitions:** the S32 → S33 colour drain and the S37 → S38 whip pan are gone.
+- **Bookends, end card and vertical cut:**
+  - The video now closes on the drawer and the warm exhaust (S38, S39).
+  - The end card's "970's Act 3 run" totals are gone.
+  - The vertical cut needs a closer; S38 is the candidate.
+- **Milestones:** M2 Done.
+- Not changed: `video/src/data/timeline.json` and the animatic, which still have Verse 4A and the old S38–S40.
