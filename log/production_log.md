@@ -856,7 +856,7 @@ On the user's instruction to get it running at all (not an Act 1 decision). Brin
 
 | step | composite | LSD | MR-STFT | onset error | above 8 kHz | wobble |
 | --- | --- | --- | --- | --- | --- | --- |
-| M8y 20k (start) | 1.0978 | 6.830 | 1.051 | 0.1985 | −0.85 dB | 0.845 |
+| M8y 20k (start) | 1.1020 | 6.830 | 1.051 | 0.1985 | −0.85 dB | 0.845 |
 | 5k | 1.0899 | 6.830 | 1.047 | 0.1982 | −0.81 dB | 0.845 |
 | 10k | 1.0959 | 6.828 | 1.043 | 0.1977 | −0.82 dB | 0.836 |
 | 15k | 1.1007 | 6.820 | 1.029 | 0.1974 | −0.89 dB | 0.827 |
