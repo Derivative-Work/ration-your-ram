@@ -950,3 +950,22 @@ On the user's instruction to get it running at all (not an Act 1 decision). Brin
 | 10k | 1.1123 | 6.869 | 1.075 | 0.2013 | −0.65 dB | 0.907 |
 
 - On YuE2's own crops it scores a little below M8y (half its training is now ACE-Step and pool damage). It brings back more top end than M8y did, most at 2.5k. The validator picks 10,000. The deciding tests are next: M2's unseen excerpts and take 4, then the audition sweeps.
+
+## 95. 2026-11-26 — M8ym judged on M2's unseen excerpts and on take 4: no noise, and no gain
+
+- `scripts/m2_roundtrip.py checkpoints` (release chain, `--source other`) with M8ym's four checkpoints, scored beside every earlier checkpoint → `analysis/m2/20261126-002717/results_checkpoints.json`. `scripts/logged.py` → `runs_aux/m8ym-eval/20261126-132719`: wall 549.3 s; GPU (new) 21.381 Wh, peak 578.8 W, 4,661 MiB; UPS 42.573 Wh, peak 747 W (14 of 551 readings failed).
+- Take 4 measured as in entry 91.
+
+| checkpoint | LSD | MR-STFT | onset error | above 8 kHz | take 4 passed through | take 4 change | take 4 above 8 kHz |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| YuE2 round trip alone | 6.4433 | 1.2746 | 0.1687 | −1.362 dB | — | — | — |
+| M6f (released) | 6.4415 | 1.2753 | 0.1689 | −1.276 dB | 0 of 203 s | −36.2 dB | +0.017 dB |
+| M8y 15k | 6.4315 | 1.2756 | 0.1685 | −1.006 dB | 103 s | −36.9 dB | −0.027 dB |
+| M8ym 2.5k | 6.4425 | 1.2750 | 0.1689 | −1.317 dB | 0 s | −37.0 dB | +0.012 dB |
+| M8ym 5k | 6.4444 | 1.2750 | 0.1689 | −1.325 dB | 0 s | −37.0 dB | +0.014 dB |
+| M8ym 7.5k | 6.4451 | 1.2748 | 0.1689 | −1.327 dB | 0 s | −37.3 dB | +0.015 dB |
+| M8ym 10k | 6.4446 | 1.2746 | 0.1688 | −1.324 dB | 0 s | −37.0 dB | +0.014 dB |
+
+- **The noise is gone.** M8ym's raw output never trips the fallback on take 4, as with M6f.
+- **So is M8y's gain.** On the unseen excerpts M8ym restores almost no top end (−1.32 dB, against −1.36 untreated and −1.28 for M6f), and LSD and onset error don't move. By these measures M8ym behaves like M6f: stable on the song, no measurable mend of YuE2's decoder.
+- Unheard by me. Next: M8ym 10k (the validator's pick and the last checkpoint) into the audition tool.

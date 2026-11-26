@@ -1,0 +1,40 @@
+{
+  "label": "m8ym-eval",
+  "box": "new",
+  "command": "cd ~/Projects/ration-your-ram && export POSTFILTER_DATA=/home/antiai-aiclub/Code/music-deslop-data HF_HUB_OFFLINE=1 && ~/Code/music-deslop/.venv/bin/python scripts/m2_roundtrip.py checkpoints --out analysis/m2/20261126-002717 --take4  --ckpt m8ym_2500=/home/antiai-aiclub/Code/music-deslop-data/runs/m8ym/ckpt/step_0002500.pt --ckpt m8ym_5000=/home/antiai-aiclub/Code/music-deslop-data/runs/m8ym/ckpt/step_0005000.pt --ckpt m8ym_7500=/home/antiai-aiclub/Code/music-deslop-data/runs/m8ym/ckpt/step_0007500.pt --ckpt m8ym_10000=/home/antiai-aiclub/Code/music-deslop-data/runs/m8ym/ckpt/step_0010000.pt",
+  "note": "M8ym checkpoints through the release chain on M2's ten round trips and take 4 (user: 'Try option 2')",
+  "created_at": "2026-11-26T13:27:19.272-05:00",
+  "started_at": "2026-11-26T13:27:22.274-05:00",
+  "ended_at": "2026-11-26T13:36:31.582-05:00",
+  "exit_code": 0,
+  "wall_s": 549.31,
+  "energy": {
+    "window": [
+      "2026-11-26T13:27:22.274-05:00",
+      "2026-11-26T13:36:31.582-05:00"
+    ],
+    "gpu_old": {
+      "energy_wh": 2.187,
+      "samples": 537,
+      "peak_power_w": 14.89,
+      "peak_mem_mib": 150.0,
+      "peak_util_pct": 0.0
+    },
+    "gpu_new": {
+      "energy_wh": 21.381,
+      "samples": 550,
+      "peak_power_w": 578.81,
+      "peak_mem_mib": 4661.0,
+      "peak_util_pct": 100.0
+    },
+    "ups": {
+      "energy_wh": 42.573,
+      "samples": 537,
+      "failed_samples": 14,
+      "peak_power_w": 747.0,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  }
+}
