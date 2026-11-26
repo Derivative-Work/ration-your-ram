@@ -40,6 +40,7 @@ runner.lock
 # Printables for the user (deliverables/props_*): large images and PDFs, listed in MANIFEST.sha256
 deliverables/**/*.png
 deliverables/**/*.pdf
+deliverables/**/*.stl
 
 # Generated stills and their cutouts (MANIFEST.sha256)
 assets/gen/**/*.png

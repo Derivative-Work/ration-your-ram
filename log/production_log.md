@@ -817,3 +817,18 @@ On the user's instruction to get it running at all (not an Act 1 decision). Brin
 - **Fixed, a regression from v11:** v11's grade wrapped the whole shot, so the stamp went grey with the footage. The stamp now has its own layer above the grade (`StampLayer`), so it stays red. In S06 the layer follows the picture as it docks beside the S05 monitor and opens with the picture's iris, so it can't sit on black before the picture is there.
 - Checked at S06 (docked, and in the iris), S07 and S25. Rendered `video/out/animatic_v12_540p.mp4` (218.43 s, 47 MB).
 - The brief's Visual system still describes "a red, slightly rotated rectangular stamp reading 'GENERATED'". Not changed; that waits on the user.
+
+## 88. 2026-11-26 — Brief rev 67 (the round stamp); 3D-printable memory and SSDs for the S18 scrap bin
+
+- **Brief:** the user said "Yes go ahead", so the brief's two stamp lines were rewritten for the round "GENERATED LOCALLY" stamp (direct edit, rev 65 → 67). `docs/brief.md` was patched to match.
+- **3D props.** User: "I have 4 sticks of dead DDR4 to put in the box live, but it looks a little empty. Make me models of DDR3, 4, 5, and NVMe and 2.5" SSDs for me to 3D print. I have gray, black, clear, white, and yellow filament, and can switch colors at layer boundaries."
+  - New `scripts/props3d.py` (Blender 5.2.5, headless; exact booleans) → `deliverables/props3d_2026-11-26/`: five STLs, `models.json`, `README.md`, and two previews (Cycles on the CPU; the GPU was training M8y2).
+  - The five STLs are DDR3, DDR4 and DDR5 DIMMs, an M.2 2280 NVMe and a 2.5" SATA SSD. Each is one closed solid in mm (0 non-manifold edges), printed flat with no supports, at 0.2 mm layers.
+- **Colour by height**, so a single-extruder printer only needs filament changes at fixed heights:
+  - Memory sticks: gray board 0–1.2 mm, yellow 1.2–1.4 (the contacts, plus a hairline at each chip's foot), black chips 1.4–2.2, white label 2.2–2.4, black text 2.4–2.6.
+  - M.2: black board 0–0.8, yellow 0.8–1.0, black chips 1.0–1.8, white label, black text.
+  - 2.5" SSD: black or gray body 0–7.0 (the SATA recess with power and data blades; M3 holes on the sides and underneath), white label 7.0–7.2, black text 7.2–7.4.
+  - Clear isn't used.
+- **Outlines are real**; contact pitch, chip layouts, the DDR4/DDR5 key positions and the SSD's hole positions are approximate, and the README says which. The text is generic ("DDR3", "NVMe", "SOLID STATE DRIVE"): no brands, no capacities.
+- **The previews** render the exported solids, coloured by height as the filament changes will colour them. The first versions rendered the parts before the SSD's cuts, and an empty material slot left them white; both are fixed.
+- STLs and PNGs are out of git (`.gitignore`) and listed in `MANIFEST.sha256`.
