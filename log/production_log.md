@@ -1010,3 +1010,19 @@ On the user's instruction to get it running at all (not an Act 1 decision). Brin
 - `scripts/intelligibility.py`: WER 0.20 on all four takes. That's digits only ("828", "25th", "2025"); every word was heard. Whisper puts a comma after "drawing" in takes 1 and 2.
 - Speech length, from its onset to its end: take 1 17.97 s, take 2 16.87 s, take 3 16.73 s, take 4 16.54 s. All end before the tag bed does: the old tag's speech onset to the bed's end is 18.23 s.
 - Unheard by Claude; on the review page (section vo_tag), now served at http://192.168.122.107:8770/.
+
+## 99. 2026-11-26 — Preview: the song with Verse 4A cut and each new tag take (for the user's ear; the real cut is theirs)
+
+- New `scripts/preview_act3_cut.py` (CPU) → `audio/preview/20261126-160009-act3-cut/`: `preview_take-1.flac` … `preview_take-4.flac` (48 kHz, 24-bit), one per take of entry 98, and `preview.json` (sha256 of each). No take chosen.
+- **Stems:** the rough mix is its three stems summed at −3.00 dB (gain 0.707946, fitted on 30–120 s, residual −151.9 dB), so the preview is rebuilt from the stems.
+- **The cut:** bars 109–141 (38.3483 s; the Instrumental's onsets on the two pre-chorus cadences line up at 0 ms lag, entry 97).
+  - Each stem switches where it is silent on both sides, so there are no fades:
+    - Instrumental and Spoken at 125.30 s, resuming at 163.648 s: the band's half-bar stop before each chorus, −70.0 / −74.8 dBFS.
+    - Sung at 126.45 s, resuming at 164.798 s: after "place", before Verse 4A's pickup "The"; −86.4 / −81.9 dBFS.
+  - So the final chorus's lead-in hit is Verse 4A's (bar 141), under the bridge's last word.
+  - Before the cut the preview matches the user's mix to −92.3 dB.
+- **Tag:** the old voice-over is out of the Spoken stem; the intro voice-over stays. Each new take is laid in unedited (24 → 48 kHz, 0 dB, as the old one sits in the stem), its speech starting where the old tag's did (146.78 s after the cut).
+  - The user had placed the old take's phrases by hand; that spacing isn't reproduced.
+  - Speech ends at 164.75 / 163.65 / 163.51 / 163.32 s against the bed's end at 165.01 s.
+  - Files run 165.09–165.27 s; peaks −2.1 to −3.0 dBFS.
+- Unheard by Claude. The song would be 165.1 s; with the 15 s end card, the video about 3:00 (now 3:38). Not changed: the mix, `timeline.json`, the brief.

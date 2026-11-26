@@ -1,0 +1,87 @@
+{
+ "method": "A listening preview of the song with Verse 4A cut and a new tag voice-over, built from the user's rough-mix stems.\nA preview only: the user cuts the real master in their own mix. Chooses nothing: one file per take of the tag run.\nCPU only. The rough mix is its three stems summed at one fixed gain (fitted here on untouched audio; production log 99). The\ncut removes bars 109-141 (33 bars, scripts/act3_cut_check.py): output(t) = stem(t) before a stem's switch point,\nstem(t + 33 bars) after it. Each stem switches where it is silent on both sides, so no fade is needed:\nInstrumental and Spoken inside the band's half-bar stop before each chorus, Sung after \"place\" ends and before\nVerse 4A's pickup \"The\" (so the pickup goes with the verse). The old tag voice-over is removed from the Spoken stem\nand each new take is laid in unedited (24 -> 48 kHz), at 0 dB like the old one, its speech starting where the old\ntag's did. The user had placed the old take's phrases by hand; that spacing is not reproduced.",
+ "stems": "audio/mix/rough_2026-11-25",
+ "stem_gain": 0.707946,
+ "stem_gain_db": -3.0,
+ "fit_residual_db": -151.9,
+ "cut": {
+  "bars": [
+   109,
+   141
+  ],
+  "shift_s": 38.3483
+ },
+ "switch": {
+  "Instrumental": {
+   "switch_in_s": 125.3,
+   "resume_in_s": 163.648,
+   "dbfs_at_switch": -70.0,
+   "dbfs_at_resume": -74.8
+  },
+  "Spoken": {
+   "switch_in_s": 125.3,
+   "resume_in_s": 163.648,
+   "dbfs_at_switch": -300.0,
+   "dbfs_at_resume": -300.0
+  },
+  "Sung": {
+   "switch_in_s": 126.45,
+   "resume_in_s": 164.798,
+   "dbfs_at_switch": -86.4,
+   "dbfs_at_resume": -81.9
+  }
+ },
+ "tag_speech_onset_out_s": 146.781,
+ "bed_end_out_s": 165.012,
+ "previews": [
+  {
+   "file": "preview_take-1.flac",
+   "tag_take": "new/vo_tag/20261126-155732/take-1_seed-1557333630.wav",
+   "speech_s": [
+    146.78,
+    164.75
+   ],
+   "speech_past_bed_end_s": 0.0,
+   "seconds": 165.27,
+   "peak_dbfs": -2.99,
+   "sha256": "a871260d24c91d29e7f000c04847bb17fe900f8439a06ff7063f8514dd27f883"
+  },
+  {
+   "file": "preview_take-2.flac",
+   "tag_take": "new/vo_tag/20261126-155732/take-2_seed-2070066190.wav",
+   "speech_s": [
+    146.78,
+    163.65
+   ],
+   "speech_past_bed_end_s": 0.0,
+   "seconds": 165.09,
+   "peak_dbfs": -2.9,
+   "sha256": "f3e5224961b523f3ac63b6ad79ed52378ad3d85d9247711d2771b70df323593d"
+  },
+  {
+   "file": "preview_take-3.flac",
+   "tag_take": "new/vo_tag/20261126-155732/take-3_seed-1948800634.wav",
+   "speech_s": [
+    146.78,
+    163.51
+   ],
+   "speech_past_bed_end_s": 0.0,
+   "seconds": 165.09,
+   "peak_dbfs": -2.11,
+   "sha256": "8aec3aaeff38108bd0de50d006ea2ff745ca09115c2f7f7d15d5039b04d651a4"
+  },
+  {
+   "file": "preview_take-4.flac",
+   "tag_take": "new/vo_tag/20261126-155732/take-4_seed-2086951200.wav",
+   "speech_s": [
+    146.78,
+    163.32
+   ],
+   "speech_past_bed_end_s": 0.0,
+   "seconds": 165.09,
+   "peak_dbfs": -2.98,
+   "sha256": "dac6e00a13a27570595b03caa3e0477c57d144132d97fc058f74cd452cd2a996"
+  }
+ ],
+ "before_cut_vs_mix_db": -92.3
+}
