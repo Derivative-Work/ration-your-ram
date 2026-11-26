@@ -637,3 +637,20 @@ On the user's instruction to get it running at all (not an Act 1 decision). Brin
 - `scripts/logged.py --box old` → `runs_aux/s18b-requirement-check/20261126-002531` (16.4 s): its PyTorch step was labelled `$ python -c 'import torch; ...'`, which reads as a typed command that wasn't; relabelled "PyTorch on this card (inside this script):" and re-run → `runs_aux/s18b-requirement-check/20261126-002610` (11.5 s; GPU (old) 0.045 Wh, peak 14.89 W, 227 MiB). Result: GPU memory needs 24 GB, has 4.0 GB (4096 MiB): NOT MET; BF16 needs 8.0+, has compute 5.2, native bf16 False: NOT MET; "NVIDIA GeForce GTX 970 does not meet YuE2's stated requirement. No YuE2 run attempted." The first folder is kept, superseded by the second.
 - New `scripts/cast_json.py` (terminal.cast → output events, ANSI codes stripped, text as recorded) → `video/src/data/cast_s18b.json`. `video/src/Animatic.jsx` `TerminalShot`: S18b is the run's real terminal on the picked cabinet monitor (1103), full frame, black-and-white; the recording plays through by 60% of the shot and its last screen holds. `CabinetMonitor` takes `cols` to fit a 66-column terminal on the screen.
 - Rendered `video/out/animatic_v10_540p.mp4` (218.43 s, 5.8 MB).
+
+## 77. 2026-11-26 — M2: the round-trip check on YuE2's decoder (for the user's choice of Act 3's branch)
+
+- Brief M2: "round-trip check of YuE2's decoder (log-spectral distance and onset error against clean audio, plus a listen)"; review: the user chooses branch A (the mender) or B (the reader).
+- Clean audio: the ten 30 s Slakh2100 test excerpts (CC BY 4.0, 48 kHz stereo) music-deslop's M0 diagnostic left in `~/Code/music-deslop-data/m0_out/audio/`, beside their ACE-Step 1.5 VAE round-trips and MP3 128k/64k encodes. Read only; nothing in music-deslop or its data changed.
+- New `scripts/m2_roundtrip.py`. Step 1, `roundtrip` (YuE's venv; `scripts/logged.py` → `runs_aux/m2-roundtrip/20261126-002717`): YuE2's VAE (`m-a-p/YuE2-Vae` @ `152733a1`, encoder and decoder, FP32) encodes each excerpt and decodes the posterior mean; 750 latent frames each, 0.17 s per track; wall 5.45 s; GPU (new) 0.137 Wh, peak 404.2 W, 4,685 MiB; UPS 0.341 Wh, peak 558 W. Step 2, `metrics` (music-deslop's venv, CPU): its `postfilter/eval/metrics.py` `paired_metrics`, imported read only, after FFT alignment (every lag 0). Recomputed ACE-Step and MP3 numbers match music-deslop's M0 `results.json` (ACE-Step LSD 6.8739, onset error 0.1750; MP3 128k 3.5994, 0.0531), so the comparison is like for like. Outputs `analysis/m2/20261126-002717/`: `results.json`, `roundtrip.json`, `listen.flac` + `listen.txt` (per track, the most percussive 4 s: clean, YuE2's round trip, ACE-Step's; 132 s), the decoded WAVs (gitignored).
+- Means over the ten tracks (lower is better except the last column, 0 dB = same top end as clean):
+
+| | LSD (dB) | MR-STFT | onset error | energy above 8 kHz |
+| --- | --- | --- | --- | --- |
+| YuE2 VAE | 6.44 | 1.27 | 0.169 | −1.36 dB |
+| ACE-Step VAE | 6.87 | 1.24 | 0.175 | −0.26 dB |
+| MP3 128k | 3.60 | 1.40 | 0.053 | −0.73 dB |
+| MP3 64k | 6.78 | 2.80 | 0.160 | −2.53 dB |
+
+- Reading: YuE2's decoder smears onsets about as much as ACE-Step's (onset error 0.169 against 0.175; lower on 9 of 10 tracks), 3.2 times MP3 128k's and close to MP3 64k's, and it takes more off the top end than ACE-Step's (−1.36 dB above 8 kHz against −0.26; lower on all ten). A round trip is the decoder's best case (YuE2's songs decode latents its language model writes). Waiting for the user's listen and their choice of branch.
+- `scripts/manifest.sh` now covers `analysis/`.

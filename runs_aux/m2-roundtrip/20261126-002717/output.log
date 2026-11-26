@@ -1,0 +1,13 @@
+/home/antiai-aiclub/Code/YuE/.venv/lib/python3.12/site-packages/torch/nn/utils/weight_norm.py:144: FutureWarning: `torch.nn.utils.weight_norm` is deprecated in favor of `torch.nn.utils.parametrizations.weight_norm`.
+  WeightNorm.apply(module, name, dim)
+YuE2 VAE (m-a-p/YuE2-Vae @ 152733a1, encoder + decoder) loaded in 0.8 s
+Track01888: 30.00 s -> 750 frames -> 30.00 s in 0.38 s
+Track01968: 30.00 s -> 750 frames -> 30.00 s in 0.17 s
+Track01985: 30.00 s -> 750 frames -> 30.00 s in 0.17 s
+Track02003: 30.00 s -> 750 frames -> 30.00 s in 0.17 s
+Track02014: 30.00 s -> 750 frames -> 30.00 s in 0.17 s
+Track02020: 30.00 s -> 750 frames -> 30.00 s in 0.17 s
+Track02029: 30.00 s -> 750 frames -> 30.00 s in 0.17 s
+Track02050: 30.00 s -> 750 frames -> 30.00 s in 0.17 s
+Track02052: 30.00 s -> 750 frames -> 30.00 s in 0.17 s
+Track02063: 30.00 s -> 750 frames -> 30.00 s in 0.17 s

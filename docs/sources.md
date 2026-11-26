@@ -76,3 +76,10 @@ entry with where it came from. Entries marked **needs link** have no URL in the 
   `assets/gen/stills/kf_*`): its license terms for outputs **need checking** and a line here, as for YuE2.
 - **LTX-2.3** (the V shots' clips, `scripts/clips.py`, once the user picks keyframes): its license terms for outputs
   **need checking** too.
+
+## Analysis
+
+- **M2, YuE2's decoder round trip** (production log 77; not on screen yet): clean audio = ten Slakh2100 test excerpts
+  (Manilow et al., WASPAA 2019; CC BY 4.0) from music-deslop's M0 diagnostic; metrics = music-deslop's
+  `postfilter/eval/metrics.py`; results `analysis/m2/<stamp>/results.json`. If any of it goes on screen (S33), Slakh2100
+  needs a credit line here with its link.

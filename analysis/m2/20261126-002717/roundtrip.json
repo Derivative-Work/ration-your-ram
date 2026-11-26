@@ -1,0 +1,98 @@
+{
+ "vae": "m-a-p/YuE2-Vae",
+ "revision": "152733a19ad43aa67e367f9b5503ef8075bb5126",
+ "posterior": "mean",
+ "clean": "/home/antiai-aiclub/Code/music-deslop-data/m0_out/audio",
+ "tracks": [
+  {
+   "track": "Track01888",
+   "clean_samples": 1440000,
+   "encoded_samples": 1440000,
+   "latent_frames": 750,
+   "decoded_samples": 1439936,
+   "seconds": 0.376,
+   "peak": 0.6969
+  },
+  {
+   "track": "Track01968",
+   "clean_samples": 1440000,
+   "encoded_samples": 1440000,
+   "latent_frames": 750,
+   "decoded_samples": 1439936,
+   "seconds": 0.171,
+   "peak": 0.9053
+  },
+  {
+   "track": "Track01985",
+   "clean_samples": 1440000,
+   "encoded_samples": 1440000,
+   "latent_frames": 750,
+   "decoded_samples": 1439936,
+   "seconds": 0.173,
+   "peak": 0.7546
+  },
+  {
+   "track": "Track02003",
+   "clean_samples": 1440000,
+   "encoded_samples": 1440000,
+   "latent_frames": 750,
+   "decoded_samples": 1439936,
+   "seconds": 0.173,
+   "peak": 0.5974
+  },
+  {
+   "track": "Track02014",
+   "clean_samples": 1440000,
+   "encoded_samples": 1440000,
+   "latent_frames": 750,
+   "decoded_samples": 1439936,
+   "seconds": 0.17,
+   "peak": 0.6697
+  },
+  {
+   "track": "Track02020",
+   "clean_samples": 1440000,
+   "encoded_samples": 1440000,
+   "latent_frames": 750,
+   "decoded_samples": 1439936,
+   "seconds": 0.171,
+   "peak": 0.7152
+  },
+  {
+   "track": "Track02029",
+   "clean_samples": 1440000,
+   "encoded_samples": 1440000,
+   "latent_frames": 750,
+   "decoded_samples": 1439936,
+   "seconds": 0.171,
+   "peak": 0.6324
+  },
+  {
+   "track": "Track02050",
+   "clean_samples": 1440000,
+   "encoded_samples": 1440000,
+   "latent_frames": 750,
+   "decoded_samples": 1439936,
+   "seconds": 0.17,
+   "peak": 0.8866
+  },
+  {
+   "track": "Track02052",
+   "clean_samples": 1440000,
+   "encoded_samples": 1440000,
+   "latent_frames": 750,
+   "decoded_samples": 1439936,
+   "seconds": 0.171,
+   "peak": 0.8598
+  },
+  {
+   "track": "Track02063",
+   "clean_samples": 1440000,
+   "encoded_samples": 1440000,
+   "latent_frames": 750,
+   "decoded_samples": 1439936,
+   "seconds": 0.17,
+   "peak": 0.6995
+  }
+ ]
+}
