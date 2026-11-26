@@ -36,7 +36,7 @@ The old box's struggle is the honesty of the piece, so nothing about it may be s
 
 **Content guardrails**
 
-- No real company logos, retailer pages or product renders in generated footage. Real company names and the real quote, if used, appear only in the end card with sources.
+- No real company logos, retailer pages or product renders in generated footage. Real company names appear only in the end card with sources. The one real quote, Sam Altman's, appears verbatim on the S10 → S11 newspaper with his name, the show and the date, and its source is in the end card.
 - Generated shots carry the "GENERATED LOCALLY" censor stamp. Real footage never does.
 - Every on-screen number (price, wattage, days, percentage) comes from a log or a cited source. No estimates.
 - The 5090's build date is shown on screen; the bridge owns the hardware rather than hiding it.
@@ -266,7 +266,7 @@ Default is a straight cut on the beat. These are the exceptions.
 | --- | --- | --- |
 | Start → S03 | The leader countdown starts on the music's first beat, over S01 | Opens the newsreel frame with the music already playing |
 | S03 → S06 | Iris wipe into the newsreel as the S05 monitor slides in beside it; the monitor slides out over 12 frames as Verse 1 starts | Period convention for entering the newsreel world; the real terminal shows the song being made |
-| S10 → S11 | Spinning-newspaper headline: "RATIONING BEGINS" | Marks the first chorus |
+| S10 → S11 | Spinning-newspaper headline: "RATIONING BEGINS", with Sam Altman's DRAM remark quoted under it (Cheeky Pint, Oct 29, 2026); the paper holds 2 s into S11 so the quote can be read | Marks the first chorus |
 | S27 → S28 | Black-and-white blooms into Technicolor over 12 frames as the band enters | The new box can afford color |
 | S40 → end card | Iris close | Closes the newsreel |
 
@@ -280,7 +280,7 @@ Default is a straight cut on the beat. These are the exceptions.
 2. Totals from the logs: time and energy for each box's generation; plus Act 2a's 73 takes, none chosen, and 56.3 Wh.
 3. The disclosure: "Song and newsreel generated locally; everything else is real." Add "Generation driven by Claude Code; every take chosen by hand," a still of the review page, the new box's take and score counts, the score edit made at the user's request (version A of score 1), that the announcer's voice is generated (Qwen3-TTS, a designed voice, no real person's), and the YuE2 license with its carve-out for generated content (in the sources).
 4. Sources: every price, date and claim used on screen, with links, in small type.
-5. *Optional, pending your call:* Sam Altman's Oct 30 remark that home DRAM sitting mostly idle is bad for global allocation, quoted exactly and attributed with the date and source. It goes here only, never in the song or the newsreel.
+5. The Altman quote's source, since the quote is on the S10 → S11 newspaper (Nov 26): Cheeky Pint, "Why Sam Altman is against a single superintelligence", John Collison with Sam Altman, Oct 29, 2026, with a link to the transcript. The paper quotes him exactly: "…from a global allocation perspective, actually, it’s quite terrible to have everybody have a bunch of the world’s limited supply of DRAM sitting in their own computer." ("But", the sentence's first word, is left out.)
 6. The series title.
 
 **Vertical cut (9:16, 45–60 s).** Built from S11 and S32, a ration-book chorus and the UPS overload, plus a closer to choose: S37's before/after snare went with Act 3 on Nov 26, and S38's drawer is the candidate. S19–S21 (the real failure and the settlement check) and the hook on S19's error frame went with the Act 1 interlude on Nov 25, so the hook needs choosing again; the UPS overload (S32) and the ration-book chorus (S11) are the candidates. Crop to the center of the 4:3 frame; captions move above the bottom safe area.
@@ -299,7 +299,7 @@ The user reviews at each gate before work continues.
 | M3 | All footage in; transcription diff; timing map | **In progress:** transcription and timing map on the rough mix, animatic (production log 64–66). Gate: captions match the master as sung |
 | M4 | Every **G** scene built in Remotion, reading from the logs and the sources file | No hard-coded numbers |
 | M5 | Rough cut of the full video in the newsreel grade | **Review:** pacing, the turn from 2a to 2b and the Technicolor switch |
-| M6 | Facts checked; end card and sources file complete, including the YuE2 license | **Review:** every number traced; decide on the optional quote |
+| M6 | Facts checked; end card and sources file complete, including the YuE2 license | **Review:** every number traced, and the newspaper's quote checked against the transcript |
 | M7 | Final 16:9 master, 9:16 cut and captions | Acceptance criteria below |
 
 **Acceptance criteria**
@@ -310,7 +310,7 @@ The user reviews at each gate before work continues.
 - Every run folder and `takes.json` are kept, including rejected scores and takes.
 - Anything shown of the old box is shown as recorded, and no YuE2 run is forced on the old box.
 - Every **V** shot carries the censor stamp; no **C** or **S** shot does.
-- No real logos, retailer pages or real people in the song or the newsreel.
+- No real logos or retailer pages in the song or the newsreel, and no real people apart from Sam Altman's attributed quote on the S10 → S11 newspaper.
 - Captions match the master as sung.
 - The disclosure line, the review-page still, the take and score counts, the generated announcer and the YuE2 license appear in the end card or sources.
 - Loudness around −14 LUFS integrated, with true peak below −1 dBTP.

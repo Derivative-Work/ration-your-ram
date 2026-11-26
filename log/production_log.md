@@ -1145,3 +1145,16 @@ On the user's instruction to get it running at all (not an Act 1 decision). Brin
 - **Timing unchanged:** a 14-frame spin, then a 10-frame hold (0.42 s), so in the animatic only the headline reads.
 - Rendered `video/out/animatic_v14_540p.mp4` (180.10 s, 13.7 MB); otherwise the same as v13.
 - **The brief disagrees until the user says how to change it.** End card item 5 says the quote "goes here only, never in the song or the newsreel". The guardrails put "the real quote, if used" in the end card only. The acceptance criteria rule out real people in the newsreel.
+
+## 106. 2026-11-26 — The newspaper holds 2 s into S11; brief rev 90 for the quote; animatic v15
+
+- User: "Yes let it eat into S11, but not quite that much. Update the brief to match". Claude had offered about 3 s; `PAPER_HOLD` in `video/src/Animatic.jsx` goes from 10 frames to 48 (2.0 s).
+  - The paper spins in over the last 14 frames of S10 and stays up to 31.04 s, then S11 (29.06–33.88 s) has 2.8 s of its own.
+  - Checked at 30.9 s (the paper, the quote readable at 540p) and 31.2 s (S11).
+- Rendered `video/out/animatic_v15_540p.mp4` (180.10 s, 13.7 MB); otherwise the same as v14.
+- **Brief, Claude Doc 86 → 90** (one update call, direct; nobody had edited since 86). The mirror `docs/brief.md` is patched to match.
+  - Guardrails: real company names stay in the end card only; the one real quote appears verbatim on the S10 → S11 newspaper with the speaker, show and date, and its source goes in the end card.
+  - Transitions, S10 → S11: the quote under the headline, and the 2 s hold into S11.
+  - End card item 5: was the optional quote; now the quote's source (Cheeky Pint, Oct 29, 2026, not Oct 30) and the words as shown.
+  - M6: "decide on the optional quote" becomes checking the newspaper's quote against the transcript.
+  - Acceptance criteria: no real people in the newsreel apart from the attributed quote on the newspaper.

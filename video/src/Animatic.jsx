@@ -283,7 +283,9 @@ const gateDock = (timeline, frame) => {
 // (Act 3's return to black-and-white went with Act 3 on Nov 26, brief rev 86), and
 // film grain, a slight gate weave, flicker and occasional dust over all of it, so real and generated footage sit
 // together. Transitions (brief, Transitions) are straight cuts except these; Start -> S03 is the countdown itself.
-const IRIS_FRAMES = 12, BLOOM_FRAMES = 12, WHIP_FRAMES = 6, PAPER_SPIN = 14, PAPER_HOLD = 10;
+// PAPER_HOLD: the newspaper stays up 2 s into S11 so its Altman quote can be read (user: "let it eat into S11, but not
+// quite that much", of about 3 s; production log 106). It was 10 frames.
+const IRIS_FRAMES = 12, BLOOM_FRAMES = 12, WHIP_FRAMES = 6, PAPER_SPIN = 14, PAPER_HOLD = 48;
 // The S32 -> S33 drain and the S37 -> S38 whip pan went with Act 3 (brief rev 86); 'drain' and 'whip' stay available.
 const TRANSITIONS = {S06: {in: 'iris'}, S11: {in: 'newspaper'}, S28: {in: 'bloom'}, S40: {out: 'iris'}};
 const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'};
