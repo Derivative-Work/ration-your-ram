@@ -17,6 +17,21 @@ def _req(path, data=None, headers=None):
         return r.read()
 
 
+def upload_image(path):
+    """Upload a local image to ComfyUI's input folder; returns the name LoadImage uses (Effective Immediately's helper:
+    named after the last three path parts)."""
+    import uuid
+    path = Path(path)
+    name = "_".join(path.parts[-3:])
+    boundary = uuid.uuid4().hex
+    body = (f"--{boundary}\r\nContent-Disposition: form-data; name=\"image\"; filename=\"{name}\"\r\n"
+            f"Content-Type: image/png\r\n\r\n").encode() + path.read_bytes() + \
+        (f"\r\n--{boundary}\r\nContent-Disposition: form-data; name=\"overwrite\"\r\n\r\ntrue\r\n"
+         f"--{boundary}--\r\n").encode()
+    out = json.loads(_req("/upload/image", body, {"Content-Type": f"multipart/form-data; boundary={boundary}"}))
+    return out["name"]
+
+
 def run(graph, poll=1.0, timeout=3600):
     """Queue a graph and wait for it. Returns (outputs, seconds)."""
     t0 = time.time()

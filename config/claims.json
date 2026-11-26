@@ -1,0 +1,15 @@
+{
+ "_doc": "Claims the shots show that need a source (docs/sources.md). A null value shows on screen as 'SOURCE TO COME'. Production log 72.",
+ "server_dram_share": {
+  "value": null,
+  "label": "of DRAM demand now goes to servers",
+  "source": null,
+  "note": "brief S08: 'a caption gives the server share of DRAM demand from the sources file'"
+ },
+ "shortage_until": {
+  "from_year": 2026,
+  "year": 2030,
+  "source": null,
+  "note": "brief S27: the calendar flips to 2030 (the lyric's 'twenty-thirty'), with the source tagged in the corner; sources.md: waits on a source. from_year: the year of the price cards"
+ }
+}

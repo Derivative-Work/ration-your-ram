@@ -235,7 +235,7 @@ export const Animatic = ({timeline, monitorAsset}) => {
             {shot.panel && shot.panel.style === 'monitor'
               ? <MonitorSplit shot={shot} fps={fps} asset={monitorAsset || shot.panel.cabinet}><Card shot={shot} fps={fps} />{shot.source.includes('V') && <Stamp />}</MonitorSplit>
               : SCENES[shot.id]
-                ? <>{(() => { const S = SCENES[shot.id]; return <S />; })()}<SceneTag shot={shot} /></>
+                ? <>{(() => { const S = SCENES[shot.id]; return <S shot={shot} />; })()}<SceneTag shot={shot} /></>
                 : <><Card shot={shot} fps={fps} />{shot.source.includes('V') && <Stamp />}</>}
           </Sequence>
         ))}

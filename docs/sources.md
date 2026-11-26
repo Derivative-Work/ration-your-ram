@@ -50,10 +50,29 @@ entry with where it came from. Entries marked **needs link** have no URL in the 
   `1116bea` — https://github.com/multimodal-art-projection/YuE
 - **S16, S18a, S36, the GTX 970** (4 GB, 3.5 + 0.5 GB, compute capability 5.2, no bf16): `docs/setup.md`'s machine table
   (nvidia-smi on kepler) and production log 7. **The 3.5 + 0.5 GB split needs a link.**
-- **S27b, Act 2a keys** (15 batches, 59 takes, the key asked for and the key each take landed in): `runs/new/verse1/*/`
-  `key_*.json` and each run's `config.toml` (production log 30–41).
+- **S27b, Act 2a keys** (20 batches, 73 takes, none chosen; the key asked for and the key each take landed in; every
+  section, at the user's word): `runs/new/<section>/*/key_*.json` (`scripts/key_estimate.py`), each run's `config.toml`,
+  and `takes.json` for choices (production log 23–47, 72).
+- **S10, the 970's memory** (climbing to 3,707 MiB of 4,096; the 3.5 GB line): `runs/old/intro/20261105-105703/`
+  `gpu_old.csv` (nvidia-smi, one sample a second; the old box's one finished run).
+- **S24, each box's time** (old: the intro, 20.0 s, one take, 165.57 s, 8.3 s per second of music; new: 4 scores in
+  88.67 s and 4 takes of 3:23–3:26 in 178.35 s, 0.33 s per second): the run folders' `run.json` (`wall_s`) and the
+  takes' lengths (ffprobe). Runs `runs/old/intro/20261105-105703`, `runs/new/song/20261125-101103`,
+  `runs/new/song/20261125-144622-render`.
+- **S26, a 32GB DDR5-6000 kit** ($72 low, $439 on Nov 23, 6.1×): `config/prices.json`, from the brief. **Needs link.**
+- **S27, the calendar's 2030**: the lyric's year; `config/claims.json` `shortage_until`, **waits on a source** (shown
+  as "SOURCE TO COME").
+- **S08, the server share of DRAM demand**: `config/claims.json` `server_dram_share`, **needs a source** (shown as
+  "SOURCE TO COME").
+- **S27c, the sheet music**: the notes and chord symbols are version A of score 1
+  (`runs/new/song/20261125-135443-edit/score-1_seed-435847401/score.abc`, first verse), drawn by
+  `video/src/scenes/Sheet.jsx`; the cover's "price" is that file's size (3,530 bytes); the publisher is invented.
+- **S40, the tag** (828 W, 174 W): as in "Tag numbers" above, read from the same `run.json` files; each box's build
+  price today: `config/prices.json` `builds`, **for the user to fill** (shown as "PRICE TO COME").
 
 ## Generated stills
 
-- **FLUX.2 [dev]** (S05's cabinet, `assets/gen/stills/monitor_cabinet/`, the user's pick 1103): its license terms for
-  outputs **need checking** and a line here, as for YuE2.
+- **FLUX.2 [dev]** (S05's cabinet, `assets/gen/stills/monitor_cabinet/`, the user's pick 1103; the V shots' keyframes,
+  `assets/gen/stills/kf_*`): its license terms for outputs **need checking** and a line here, as for YuE2.
+- **LTX-2.3** (the V shots' clips, `scripts/clips.py`, once the user picks keyframes): its license terms for outputs
+  **need checking** too.

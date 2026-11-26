@@ -1,14 +1,59 @@
 {
-  "_doc": "FLUX.2 [dev] stills via ComfyUI (scripts/stills.py), the graph and settings of Effective Immediately's scripts/stills.py (read, not changed). Production log 69. Every word on screen is Remotion's: screens are prompted blank and the real text is composited onto them.",
-  "model": {"unet": "flux2_dev_fp8mixed.safetensors", "clip": "mistral_3_small_flux2_fp4_mixed.safetensors",
-            "vae": "flux2-vae.safetensors", "steps": 28, "guidance": 4.0, "sampler": "euler"},
-  "style": "clean studio photograph, plain light-gray backdrop, soft even light, clean image with no grain, no text, no logos, no signage",
-  "seeds": [1101, 1102, 1103, 1104],
-  "items": {
-    "monitor_cabinet": {
-      "shot": "S05 (beside S06)",
-      "size": [1024, 1344],
-      "subject": "A late-1940s wooden table-top television receiver, front view, straight on and centred, the whole set in frame with space around it: a walnut veneer cabinet with softly rounded corners, a rounded-rectangle picture tube set in a dark bezel, the screen blank and evenly glowing pale white, all four corners of the screen clearly visible, a woven cloth speaker grille and two round knobs below the screen, no brand name, no badge, nothing written anywhere"
-    }
+ "_doc": "FLUX.2 [dev] stills via ComfyUI (scripts/stills.py), the graph and settings of Effective Immediately's scripts/stills.py (read, not changed). Production log 69 (S05's cabinet) and 72 (the V shots' keyframes). Prompt = subject + the item's style (\"style\" names one in \"styles\"; without it, the studio style). Words on screen are Remotion's (screens are prompted blank), except S25's hand-lettered SOLD OUT sign, which the brief puts in the generated shot itself. Keyframes are generated black-and-white and clean; the film grade adds grain, weave and dust to everything in Remotion.",
+ "model": {
+  "unet": "flux2_dev_fp8mixed.safetensors",
+  "clip": "mistral_3_small_flux2_fp4_mixed.safetensors",
+  "vae": "flux2-vae.safetensors",
+  "steps": 28,
+  "guidance": 4.0,
+  "sampler": "euler"
+ },
+ "style": "clean studio photograph, plain light-gray backdrop, soft even light, clean image with no grain, no text, no logos, no signage",
+ "seeds": [
+  1101,
+  1102,
+  1103,
+  1104
+ ],
+ "items": {
+  "monitor_cabinet": {
+   "shot": "S05 (beside S06)",
+   "size": [
+    1024,
+    1344
+   ],
+   "subject": "A late-1940s wooden table-top television receiver, front view, straight on and centred, the whole set in frame with space around it: a walnut veneer cabinet with softly rounded corners, a rounded-rectangle picture tube set in a dark bezel, the screen blank and evenly glowing pale white, all four corners of the screen clearly visible, a woven cloth speaker grille and two round knobs below the screen, no brand name, no badge, nothing written anywhere"
+  },
+  "kf_S06_freight": {
+   "shot": "S06 \"Your memory is needed at the front\" (keyframe for LTX-2.3)",
+   "size": [
+    1280,
+    960
+   ],
+   "style": "newsreel",
+   "subject": "Wide shot at a railway siding at dawn: hundreds of computer memory modules, long thin circuit boards each lined with a row of black chips, standing upright on their edges in neat marching columns like soldiers on parade, filing up a wooden loading ramp into the open door of a wooden boxcar; beyond the train, across a flat empty field, a huge windowless concrete hall with no windows at all; low camera angle"
+  },
+  "kf_S07_fab": {
+   "shot": "S07 \"The foundries work the whole night through\" (keyframe for LTX-2.3)",
+   "size": [
+    1280,
+    960
+   ],
+   "style": "newsreel",
+   "subject": "Night exterior of a vast semiconductor factory: long low windowless clean-room buildings lit by floodlights, rows of rooftop exhaust stacks with plumes of white steam lit from below, a chain-link fence and an empty road in the foreground, wide shot from across the road"
+  },
+  "kf_S25_queue": {
+   "shot": "S25 \"to buy a single stick\" (keyframe for LTX-2.3)",
+   "size": [
+    1280,
+    960
+   ],
+   "style": "newsreel_sign",
+   "subject": "A long line of people in 1940s overcoats and hats queueing along the pavement outside a small corner shop selling radio parts on a city street; in the shop window a hand-lettered cardboard sign reads SOLD OUT in thick brush letters; the people seen from behind and in profile at a distance, no faces in close-up; eye-level wide shot from across the street"
   }
+ },
+ "styles": {
+  "newsreel": "1940s black-and-white newsreel film frame, 35mm period cinematography, natural contrast with deep blacks and soft highlights, 4:3 frame, clean image with no grain and no scratches, no text, no logos, no brand names, no writing anywhere",
+  "newsreel_sign": "1940s black-and-white newsreel film frame, 35mm period cinematography, natural contrast with deep blacks and soft highlights, 4:3 frame, clean image with no grain and no scratches, no logos, no brand names, no writing anywhere except the sign"
+ }
 }

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Stills with FLUX.2 [dev] via ComfyUI: Effective Immediately's graph (scripts/stills.py there, read, not changed).
 
-Prompt = the item's subject + config/stills.json "style". Outputs assets/gen/stills/<item>/<item>_s<seed>.png; the
+Prompt = the item's subject + its style from config/stills.json ("styles"[item "style"], else "style"). Outputs assets/gen/stills/<item>/<item>_s<seed>.png; the
 prompt verbatim in shots/prompts/<item>.txt; one row per take in shots/prompts.md. Existing takes are skipped, so a
 stopped batch resumes with the same command. The user picks the still; nothing here picks.
 Usage (inside scripts/comfy_batch.sh, itself inside scripts/logged.py for the GPU/UPS logs):
@@ -58,7 +58,7 @@ def main():
                        "| Item | Seed | Size | Output | Seconds | When |\n| --- | --- | --- | --- | --- | --- |\n")
     for item in a.items:
         spec = CFG["items"][item]
-        prompt = spec["subject"] + ", " + CFG["style"]
+        prompt = spec["subject"] + ", " + (CFG["styles"][spec["style"]] if "style" in spec else CFG["style"])
         (PROMPTS / f"{item}.txt").write_text(prompt + "\n")
         w, h = spec["size"]
         for seed in seeds:

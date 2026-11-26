@@ -7,14 +7,22 @@ Brief: "Every on-screen number comes from a log or a cited source. No estimates,
 The scenes read only this file (and the receipt data scripts/receipt_render.mjs writes). Each fact carries "source".
 Facts whose source still needs a link say so ("link needed"), for the M6 check.
 """
+import csv
 import glob
 import json
 import re
+import subprocess
 import tomllib
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
 YUE = Path.home() / "Code/YuE"
+
+
+def _chosen_takes():
+    """Every chosen take in takes.json (written only by the review page; read here, never written), as run paths."""
+    t = json.loads((REPO / "takes.json").read_text())
+    return [v["chosen"] for v in t.get("sections", {}).values() if isinstance(v.get("chosen"), str)]
 
 
 def main():
@@ -45,19 +53,73 @@ def main():
                        "source": "docs/setup.md machine table (nvidia-smi on kepler); bf16: production log 7 "
                                  "('Pre-Ampere cards get fp16 because they have no bf16'); the 3.5 + 0.5 GB split "
                                  "needs a link in docs/sources.md"}
-    # S27b: the key each Act 2a Verse 1 batch was asked for, and the key each take landed in (scripts/key_estimate.py).
+    # S27b: every Act 2a batch (ACE-Step on the new box, all sections; user: "S27b: use every section"), the key it was
+    # asked for and the key each take landed in (scripts/key_estimate.py), in the order they ran.
     batches = []
-    for rd in sorted(glob.glob(str(REPO / "runs/new/verse1/2026*"))):
+    act2a = []
+    for rd in glob.glob(str(REPO / "runs/new/*/2026*")):
         rd = Path(rd)
+        if not (rd / "run.json").exists():
+            continue
+        if json.loads((rd / "run.json").read_text()).get("generator", "acestep") != "acestep":
+            continue
+        act2a.append(rd)
+    for rd in sorted(act2a, key=lambda r: r.name):
         cfg = tomllib.loads((rd / "config.toml").read_text())
         asked = (dict(cfg["settings"]) | dict(cfg.get("box_settings", {}).get("new", {}))).get("keyscale")
         landed = [json.loads(Path(f).read_text())["key"] for f in sorted(rd.glob("key_*.json"))]
         if landed:
-            batches.append({"run": str(rd.relative_to(REPO / "runs")), "asked": asked, "landed": landed})
-    facts["act2a_keys"] = {"batches": batches, "note": "Gb major and F# major are the same key",
-                           "cite": "Source: key estimates of every Act 2a Verse 1 take",
-                           "source": "runs/new/verse1/*/key_*.json (scripts/key_estimate.py) and each run's config.toml; "
-                                     "production log 30-41"}
+            batches.append({"run": str(rd.relative_to(REPO / "runs")), "section": rd.parent.name, "asked": asked,
+                            "landed": landed})
+    facts["act2a_keys"] = {"batches": batches, "takes": sum(len(b["landed"]) for b in batches),
+                           "chosen": sum(1 for b in batches for c in _chosen_takes() if c.startswith(b["run"] + "/")),
+                           "note": "Gb major and F# major are the same key",
+                           "cite": "Source: key estimates of every Act 2a take",
+                           "source": "runs/new/<section>/*/key_*.json (scripts/key_estimate.py) and each run's config.toml; "
+                                     "takes.json for choices; production log 23-47"}
+    # S10: the GTX 970's memory over its one finished run (the intro, ACE-Step, production log 19), from nvidia-smi.
+    run = REPO / "runs/old/intro/20261105-105703"
+    rows = list(csv.reader(open(run / "gpu_old.csv")))[1:]
+    mem = [int(r[2].split()[0]) for r in rows if "MiB" in r[2]]
+    step = max(1, len(mem) // 80)
+    rj = json.loads((run / "run.json").read_text())
+    facts["old_intro_memory"] = {"mib": mem[::step], "peak_mib": max(mem), "total_mib": facts["gtx970"]["total_gb"] * 1024,
+                                 "fast_mib": int(facts["gtx970"]["fast_gb"] * 1024), "wall_s": rj["wall_s"],
+                                 "cite": "Source: nvidia-smi on the GTX 970, its intro run",
+                                 "source": f"{run.relative_to(REPO)}/gpu_old.csv, one sample a second ({len(mem)})"}
+    # S24: each box's time for the song it made, from the run folders. Old box: its intro (the only song it ever made).
+    # New box: the score batch of the song, then the render of version A (four takes).
+    def dur(f):
+        out = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(f)],
+                             capture_output=True, text=True).stdout
+        return float(out)
+    old_audio = sum(dur(f) for f in run.glob("take-*.flac"))
+    sc = json.loads((REPO / "runs/new/song/20261125-101103/run.json").read_text())
+    rd = json.loads((REPO / "runs/new/song/20261125-144622-render/run.json").read_text())
+    new_audio = [round(dur(f), 2) for f in sorted((REPO / "runs/new/song/20261125-144622-render").glob("take-*.flac"))]
+    facts["box_times"] = {
+        "old": {"model": "ACE-Step", "made": "the intro", "takes": len(list(run.glob("take-*.flac"))),
+                "audio_s": round(old_audio, 2), "wall_s": rj["wall_s"],
+                "per_audio_s": round(rj["wall_s"] / old_audio, 2), "run": str(run.relative_to(REPO))},
+        "new": {"model": "YuE2", "made": "the whole song", "scores": len(sc["seeds"]), "score_wall_s": sc["wall_s"],
+                "takes": len(new_audio), "audio_s": new_audio, "render_wall_s": rd["wall_s"],
+                "wall_s": round(sc["wall_s"] + rd["wall_s"], 2),
+                "per_audio_s": round((sc["wall_s"] + rd["wall_s"]) / sum(new_audio), 2),
+                "runs": ["runs/new/song/20261125-101103", "runs/new/song/20261125-144622-render"]},
+        "cite": "Source: the run folders (wall-clock time of each run)",
+        "note": "per_audio_s: seconds of wall-clock per second of music made"}
+    # S40: the tag's two wattages, from the runs config/song.toml [placeholders] names (docs/sources.md).
+    w1 = json.loads((REPO / "runs/new/song_take/20261105-212402/run.json").read_text())["energy_generate"]["ups"]["peak_power_w"]
+    w2 = json.loads((REPO / "runs_aux/postfilter-970/20261105-050529/run.json").read_text())["energy"]["gpu_old"]["peak_power_w"]
+    facts["tag_watts"] = {"new_w": w1, "old_w": w2, "cite": "Source: the UPS on the new box; nvidia-smi on the GTX 970",
+                          "source": "runs/new/song_take/20261105-212402/run.json (UPS peak); "
+                                    "runs_aux/postfilter-970/20261105-050529/run.json (GPU peak)"}
+    # S08, S26, S27, S40: claims and prices that wait on sources or on the user.
+    facts["claims"] = json.loads((REPO / "config/claims.json").read_text())
+    # S27c: version A of score 1, the score the song was rendered from, and its size (the cover's "price").
+    score = REPO / "runs/new/song/20261125-135443-edit/score-1_seed-435847401/score.abc"
+    facts["score"] = {"abc": score.read_text(), "bytes": score.stat().st_size, "path": str(score.relative_to(REPO)),
+                      "cite": "The real score: YuE2's score 1, version A"}
     out = REPO / "video/src/data/facts.json"
     out.write_text(json.dumps(facts, indent=1))
     print(f"{out.relative_to(REPO)}: {', '.join(facts)}; {len(batches)} key batches")

@@ -21,7 +21,7 @@
   }
  },
  "prices_today": {
-  "_doc": "S31 'today' prices: what the user gave in the brief (S31 row, 'As of Nov 25'). Each needs a link in docs/sources.md before release (brief: recapture on the price-card date). The 'paid' side comes from the receipt itself (video/src/data/receipt.json). Production log 71.",
+  "_doc": "Prices the shots show that don't come from the receipt or the logs. The user updates these ('I'll update the prices later'); each needs a link in docs/sources.md before release. A null shows on screen as 'PRICE TO COME'. Production log 71-72.",
   "as_of": "2026-11-25",
   "today": {
    "rtx5090": {
@@ -39,6 +39,26 @@
     "value": 771,
     "approx": true,
     "source": "brief S31 (user): 'about $771 now'; link needed"
+   }
+  },
+  "ddr5_32gb_kit": {
+   "label": "32GB DDR5-6000 kit",
+   "low": 72,
+   "now": 439,
+   "as_of": "2026-11-23",
+   "source": "brief S26 and docs/sources.md: a Nov 23 tracker, $439 against a historical low of $72; link needed"
+  },
+  "builds": {
+   "_doc": "S40: what each box costs to build today (the tag's two price cards). Totals, filled in by the user.",
+   "new": {
+    "label": "THE NEW BOX",
+    "total": null,
+    "source": null
+   },
+   "old": {
+    "label": "THE OLD BOX",
+    "total": null,
+    "source": null
    }
   }
  },
@@ -62,6 +82,7 @@
   "batches": [
    {
     "run": "new/verse1/20261105-163448",
+    "section": "verse1",
     "asked": "Bb major",
     "landed": [
      "G minor",
@@ -72,6 +93,7 @@
    },
    {
     "run": "new/verse1/20261105-164139",
+    "section": "verse1",
     "asked": "Bb major",
     "landed": [
      "Bb minor",
@@ -81,6 +103,7 @@
    },
    {
     "run": "new/verse1/20261105-164556",
+    "section": "verse1",
     "asked": "Bb major",
     "landed": [
      "G minor",
@@ -91,6 +114,7 @@
    },
    {
     "run": "new/verse1/20261105-191011",
+    "section": "verse1",
     "asked": "Bb major",
     "landed": [
      "Bb major",
@@ -101,6 +125,7 @@
    },
    {
     "run": "new/verse1/20261105-191608",
+    "section": "verse1",
     "asked": "Bb major",
     "landed": [
      "Db major",
@@ -111,6 +136,7 @@
    },
    {
     "run": "new/verse1/20261105-192058",
+    "section": "verse1",
     "asked": "Gb major",
     "landed": [
      "D major",
@@ -121,6 +147,7 @@
    },
    {
     "run": "new/verse1/20261105-192426",
+    "section": "verse1",
     "asked": "Gb major",
     "landed": [
      "D major",
@@ -131,6 +158,7 @@
    },
    {
     "run": "new/verse1/20261105-192733",
+    "section": "verse1",
     "asked": "F# major",
     "landed": [
      "Gb major",
@@ -141,6 +169,7 @@
    },
    {
     "run": "new/verse1/20261105-200752",
+    "section": "verse1",
     "asked": "F# major",
     "landed": [
      "Gb major",
@@ -151,6 +180,18 @@
    },
    {
     "run": "new/verse1/20261105-200845",
+    "section": "verse1",
+    "asked": "F# major",
+    "landed": [
+     "Db major",
+     "Db major",
+     "Gb major",
+     "Gb major"
+    ]
+   },
+   {
+    "run": "new/verse1_chorus/20261105-201548",
+    "section": "verse1_chorus",
     "asked": "F# major",
     "landed": [
      "Db major",
@@ -161,6 +202,7 @@
    },
    {
     "run": "new/verse1/20261105-203023",
+    "section": "verse1",
     "asked": "F# major",
     "landed": [
      "Gb major",
@@ -171,6 +213,7 @@
    },
    {
     "run": "new/verse1/20261105-203118",
+    "section": "verse1",
     "asked": "F# major",
     "landed": [
      "Db major",
@@ -181,6 +224,7 @@
    },
    {
     "run": "new/verse1/20261105-203213",
+    "section": "verse1",
     "asked": "F# major",
     "landed": [
      "Db major",
@@ -191,6 +235,7 @@
    },
    {
     "run": "new/verse1/20261105-203307",
+    "section": "verse1",
     "asked": "F# major",
     "landed": [
      "Gb major",
@@ -201,6 +246,7 @@
    },
    {
     "run": "new/verse1/20261105-203402",
+    "section": "verse1",
     "asked": "F# major",
     "landed": [
      "Gb major",
@@ -208,10 +254,206 @@
      "Gb major",
      "Db major"
     ]
+   },
+   {
+    "run": "new/song_take/20261105-211444",
+    "section": "song_take",
+    "asked": "F# major",
+    "landed": [
+     "Gb major",
+     "Gb minor",
+     "Gb major"
+    ]
+   },
+   {
+    "run": "new/song_take/20261105-211953",
+    "section": "song_take",
+    "asked": "F# major",
+    "landed": [
+     "Gb major",
+     "Gb major",
+     "B minor"
+    ]
+   },
+   {
+    "run": "new/song_take/20261105-212402",
+    "section": "song_take",
+    "asked": "F# major",
+    "landed": [
+     "Db major",
+     "Db major"
+    ]
+   },
+   {
+    "run": "new/song_take/20261105-213007",
+    "section": "song_take",
+    "asked": "F# major",
+    "landed": [
+     "Gb major",
+     "Gb major"
+    ]
    }
   ],
+  "takes": 73,
+  "chosen": 0,
   "note": "Gb major and F# major are the same key",
-  "cite": "Source: key estimates of every Act 2a Verse 1 take",
-  "source": "runs/new/verse1/*/key_*.json (scripts/key_estimate.py) and each run's config.toml; production log 30-41"
+  "cite": "Source: key estimates of every Act 2a take",
+  "source": "runs/new/<section>/*/key_*.json (scripts/key_estimate.py) and each run's config.toml; takes.json for choices; production log 23-47"
+ },
+ "old_intro_memory": {
+  "mib": [
+   155,
+   155,
+   155,
+   155,
+   155,
+   155,
+   224,
+   224,
+   222,
+   222,
+   222,
+   222,
+   222,
+   222,
+   222,
+   222,
+   222,
+   222,
+   222,
+   222,
+   222,
+   222,
+   222,
+   222,
+   1510,
+   1719,
+   1739,
+   1741,
+   1743,
+   1743,
+   2213,
+   3707,
+   629,
+   3387,
+   605,
+   1439,
+   3544,
+   3571,
+   3571,
+   3571,
+   3571,
+   3571,
+   3571,
+   3571,
+   3571,
+   3571,
+   3571,
+   3571,
+   3571,
+   3571,
+   3571,
+   3571,
+   3571,
+   3571,
+   3571,
+   3571,
+   3571,
+   3571,
+   3571,
+   3571,
+   3571,
+   3571,
+   3571,
+   3571,
+   3571,
+   3571,
+   3571,
+   3571,
+   3571,
+   3571,
+   3571,
+   3571,
+   3571,
+   3571,
+   3571,
+   3571,
+   3571,
+   3571,
+   3571,
+   3571,
+   3571,
+   1859,
+   1861,
+   503,
+   155,
+   155
+  ],
+  "peak_mib": 3707,
+  "total_mib": 4096,
+  "fast_mib": 3584,
+  "wall_s": 165.57,
+  "cite": "Source: nvidia-smi on the GTX 970, its intro run",
+  "source": "runs/old/intro/20261105-105703/gpu_old.csv, one sample a second (171)"
+ },
+ "box_times": {
+  "old": {
+   "model": "ACE-Step",
+   "made": "the intro",
+   "takes": 1,
+   "audio_s": 20.0,
+   "wall_s": 165.57,
+   "per_audio_s": 8.28,
+   "run": "runs/old/intro/20261105-105703"
+  },
+  "new": {
+   "model": "YuE2",
+   "made": "the whole song",
+   "scores": 4,
+   "score_wall_s": 88.67,
+   "takes": 4,
+   "audio_s": [
+    205.6,
+    205.0,
+    204.6,
+    203.36
+   ],
+   "render_wall_s": 178.35,
+   "wall_s": 267.02,
+   "per_audio_s": 0.33,
+   "runs": [
+    "runs/new/song/20261125-101103",
+    "runs/new/song/20261125-144622-render"
+   ]
+  },
+  "cite": "Source: the run folders (wall-clock time of each run)",
+  "note": "per_audio_s: seconds of wall-clock per second of music made"
+ },
+ "tag_watts": {
+  "new_w": 828.0,
+  "old_w": 173.81,
+  "cite": "Source: the UPS on the new box; nvidia-smi on the GTX 970",
+  "source": "runs/new/song_take/20261105-212402/run.json (UPS peak); runs_aux/postfilter-970/20261105-050529/run.json (GPU peak)"
+ },
+ "claims": {
+  "_doc": "Claims the shots show that need a source (docs/sources.md). A null value shows on screen as 'SOURCE TO COME'. Production log 72.",
+  "server_dram_share": {
+   "value": null,
+   "label": "of DRAM demand now goes to servers",
+   "source": null,
+   "note": "brief S08: 'a caption gives the server share of DRAM demand from the sources file'"
+  },
+  "shortage_until": {
+   "from_year": 2026,
+   "year": 2030,
+   "source": null,
+   "note": "brief S27: the calendar flips to 2030 (the lyric's 'twenty-thirty'), with the source tagged in the corner; sources.md: waits on a source. from_year: the year of the price cards"
+  }
+ },
+ "score": {
+  "abc": "X:1\nT:\nM:2/4\nL:1/16\nQ:1/4=102\nV: Vocal clef=treble name=\"Vocal Melody\" snm=\"Vocal\"\nV: Ins clef=treble name=\"Ins Melody\" snm=\"Inst.\"\nK:C\n% intro\nV: Vocal\nZ|Z|\"F\"z8|\"F\"z8|\nV: Ins\nZ|z6e2|c2z6|z6A2|\nV: Vocal\n\"C\"z8|\"C\"z8|\"Dm7\"z4\"F6\"z4|\"F#m7b5\"z8|\nV: Ins\nc2z6|z4zGAc|e2c2A2c2|e2ce2cA2|\nV: Vocal\n\"G\"z8|\"G\"z6zG|\nV: Ins\nG2G^F=F^DEG-|G6-Gz|\n% verse\nV: Vocal\n\"C\"e2e2e2cd-|\"C\"de2g3c2|\"E7\"B2B2B2Be-|\"E7\"e3z3B2|\nV: Ins\nZ|Z|Z|Z|\nV: Vocal\n\"Am\"c2c2cB2c-|\"Am\"cc2a3c2|\"Gm7\"_B2B2B2Be-|\"C7\"e3z3e2|\nV: Ins\nZ|Z|Z|Z|\nV: Vocal\n\"F\"ff2f3g2|\"Fm\"^g2=gf3c2|\"C\"e2e2\"Cmaj7/B\"e2c2|\"Am\"A4z3A|\nV: Ins\nZ|Z|Z|Z|\nV: Vocal\n\"Dm7\"d2d2d2d2|\"Dm7\"dd2e3d2|\"G\"e2g2ed3|\"G\"c4z4|\nV: Ins\nZ|Z|Z|Z|\n% chorus\nV: Vocal\n\"C\"g3c3g2|\"C\"e4d2c2|\"E7\"^g3B3g2|\"E7\"e4z4|\nV: Ins\nZ|Z|Z|Z|\nV: Vocal\n\"Am\"a3e3a2|\"Am\"e4d2c2|\"Gm7\"_b4ag2e-|\"C7\"e2c4zc|\nV: Ins\nZ|Z|Z|Z|\nV: Vocal\n\"F\"f2f2f2g2|\"Fm\"^g2=gf3z2|\"C\"ee2e-\"Cmaj7/B\"e2g2|\"A7\"a2g2e2^c2|\nV: Ins\nZ|Z|Z|Z|\nV: Vocal\n\"Dm7\"d3e3f2|\"Dm7\"a4g2f2|\"G\"g3e-e2d2|\"C\"c4z4|\nV: Ins\nZ|Z|Z|z4zgag|\nV: Vocal\n\"C\"z6zG|\nV: Ins\nc'2ag3Gz|\n% verse\nV: Vocal\n\"C\"e2e2e2c2|\"C\"de2g3c2|\"E7\"B2B2B2Be-|\"E7\"e2z4B2|\nV: Ins\nZ|Z|Z|Z|\nV: Vocal\n\"Am\"c2cc3B2|\"Am\"cc2a3c2|\"Gm7\"_B2BB2B3|\"C7\"e4z2e2|\nV: Ins\nZ|Z|Z|Z|\nV: Vocal\n\"F\"f2f2f2g2|\"Fm\"^g=g2f3c2|\"C\"ee2e-\"Cmaj7/B\"e2cA-|\"Am\"A3z3A2|\nV: Ins\nZ|Z|Z|Z|\nV: Vocal\n\"Dm7\"d2dd3d2|\"Dm7\"dd2e3dd|\"G\"e2g2e2d2|\"G\"c4z3c|\nV: Ins\nZ|Z|Z|Z|\nV: Vocal\n\"F\"c'2a2a2ff|\"F\"c'2aa3z2|\"C\"gge2g2eg-|\"C\"g3z3g2|\nV: Ins\nZ|Z|Z|Z|\nV: Vocal\n\"Dm\"a2d4d2|\"Dm\"ddde3d2|\"G\"e2g2e2dc-|\"C\"c3z4z|\nV: Ins\nZ|Z|Z|z3gagag|\nV: Vocal\n\"C\"z8|\"C\"e2e2e2cc|\"C\"de2g3c2|\"E7\"B2B2BB3|\nV: Ins\nc'gag4z|Z|Z|Z|\nV: Vocal\n\"E7\"e2z4Bc-|\"Am\"c2c2c2B2|\"Am\"c2ca3c2|\"Gm\"_B2B2B2B2|\nV: Ins\nZ|Z|Z|Z|\nV: Vocal\n\"C7\"e2z4ef-|\"F\"f2f2f2g2|\"Fm\"^g=g2f3c2|\"C\"e2e2\"Cmaj7/B\"e2c2|\nV: Ins\nZ|Z|Z|Z|\nV: Vocal\n\"Am\"A2z4A2|\"Dm\"d2d2dd3|\"Dm\"dd2e3d2|\"G\"eg3e2d2|\nV: Ins\nZ|Z|Z|Z|\nV: Vocal\n\"C\"c2z4zc|\"F\"c'2a2a2f2|\"Fm\"c'aaa4g|\"C\"ge2g3eg-|\nV: Ins\nZ|Z|Z|Z|\nV: Vocal\n\"C\"g3zg2g2|\"Dm\"a2d2d2dd-|\"Dm\"d2d2e2d2|\"G\"eg3e2dc-|\nV: Ins\nZ|Z|Z|Z|\nV: Vocal\n\"C\"c3z4z|\"C\"z6c2|\"C\"e2e2ec3|\"C\"de2g3c2|\nV: Ins\nz3gagag|c'gag3z2|Z|Z|\nV: Vocal\n\"E7\"B2B2B2Be-|\"E7\"e2z6|\"Am\"ccc2c2BB|\"Am\"c2ca3c2|\nV: Ins\nZ|Z|Z|Z|\nV: Vocal\n\"Gm\"_B2B2zB3|\"C7\"e2z4e2|\"F\"f2f2f2g2|\"Fm\"^g=g2f3c2|\nV: Ins\nZ|Z|Z|Z|\nV: Vocal\n\"C\"ee3\"Cmaj7/B\"e2cA-|\"Am\"A3zA2A2|\"Dm\"dd2d3d2|\"Dm\"ddd2e4|\nV: Ins\nZ|Z|Z|Z|\nV: Vocal\n\"G\"eg3e2d2|\"C\"c4z3c|\nV: Ins\nZ|Z|\n% chorus\nV: Vocal\n\"C\"e2ee3c2|\"C\"d2e2g2c2|\"E7\"BB3BB3|\"E7\"e2z4Bc-|\nV: Ins\nZ|Z|Z|Z|\nV: Vocal\n\"Am\"c2c2c3B|\"Am\"cc2a3c2|\"Gm\"_B2B2BB2e-|\"C7\"e2z4e2|\nV: Ins\nZ|Z|Z|Z|\nV: Vocal\n\"F\"f2f2f2g2|\"Fm\"^g2=gf3c2|\"C\"e3e\"Cmaj7/B\"ec2A-|\"Am\"A3z3A2|\nV: Ins\nZ|Z|Z|Z|\nV: Vocal\n\"Dm\"d3ddd3|\"Dm\"d2d2e2d2|\"G\"eg3e2d2|\"C\"c4z4|\nV: Ins\nZ|Z|Z|Z|\nV: Vocal\n\"C\"z8|\nV: Ins\nZ|\n% verse\nV: Vocal\n\"C\"eeeee2c2|\"C\"d2e2g3c|\"E7\"B3BBB3|\"E7\"e2z4B2|\nV: Ins\nZ|Z|Z|Z|\nV: Vocal\n\"Am\"c2c2c2B2|\"Am\"cc2a3c2|\"Gm\"_B3BB2B2|\"C7\"e2z4e2|\nV: Ins\nZ|Z|Z|Z|\nV: Vocal\n\"F\"f2ff3g2|\"Fm\"^g2=gf3c2|\"C\"e3e\"Cmaj7/B\"e2c2|\"Am\"A2A2z4|\nV: Ins\nZ|Z|Z|Z|\nV: Vocal\n\"Dm\"d2dd3d2|\"Dm\"dd2e3d2|\"G\"eg3e2d2|\"C\"c2z6|\nV: Ins\nZ|Z|Z|Z|\n% chorus\nV: Vocal\n\"C\"g3c3g2|\"C\"e4d2c2|\"E7\"^g3B3g2|\"E7\"e4z4|\nV: Ins\nZ|Z|Z|Z|\nV: Vocal\n\"Am\"a4e4|\"Am\"ed3dc3|\"Gm\"_bbbb2ag2|\"C7\"e6e2|\nV: Ins\nZ|Z|Z|Z|\nV: Vocal\n\"F\"f2f2f2g2|\"Fm\"^g2=gf3c2|\"C\"e2ee-\"Cmaj7/B\"e2g2|\"A7\"a2g2e2^c2|\nV: Ins\nZ|Z|Z|Z|\nV: Vocal\n\"Dm\"d3e3f2|\"Dm\"a4g2f2|\"G\"g3e-e2d2|\"C\"c4z4|\nV: Ins\nZ|Z|Z|z4agag|\nV: Vocal\n\"C\"z8|\nV: Ins\nc'gag4z|\n% interlude\nV: Vocal\n\"C\"z8|\"C\"z8|\"E7\"z8|\"E7\"z8|\nV: Ins\ne8-|e8|^g8-|^g8|\nV: Vocal\n\"Am\"z8|\"Am\"z8|\"Gm7\"z8|\"C7\"z8|\nV: Ins\na8-|a8|_b8|g4z4|\nV: Vocal\n\"Fm\"z8|\"Fm\"z8|\"C\"z4\"Cmaj7/B\"z4|\"A7\"z8|\nV: Ins\nf8-|f8|e4e4|a4e4|\nV: Vocal\n\"Dm\"z8|\"Dm\"z8|\"G\"z8|\"C\"z8|\nV: Ins\nd4f2z2|d2f2a2a2|g2g2f2f2|e2z6|\n",
+  "bytes": 3530,
+  "path": "runs/new/song/20261125-135443-edit/score-1_seed-435847401/score.abc",
+  "cite": "The real score: YuE2's score 1, version A"
  }
 }

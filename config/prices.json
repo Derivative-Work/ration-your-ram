@@ -1,9 +1,42 @@
 {
-  "_doc": "S31 'today' prices: what the user gave in the brief (S31 row, 'As of Nov 25'). Each needs a link in docs/sources.md before release (brief: recapture on the price-card date). The 'paid' side comes from the receipt itself (video/src/data/receipt.json). Production log 71.",
-  "as_of": "2026-11-25",
-  "today": {
-    "rtx5090": {"low": 6200, "high": 6550, "approx": true, "source": "brief S31 (user): 'about $6,200 to $6,550 now'; link needed"},
-    "ram": {"value": 1154.99, "approx": false, "source": "brief S31 (user): '$1,154.99 now'; link needed"},
-    "ssd": {"value": 771, "approx": true, "source": "brief S31 (user): 'about $771 now'; link needed"}
+ "_doc": "Prices the shots show that don't come from the receipt or the logs. The user updates these ('I'll update the prices later'); each needs a link in docs/sources.md before release. A null shows on screen as 'PRICE TO COME'. Production log 71-72.",
+ "as_of": "2026-11-25",
+ "today": {
+  "rtx5090": {
+   "low": 6200,
+   "high": 6550,
+   "approx": true,
+   "source": "brief S31 (user): 'about $6,200 to $6,550 now'; link needed"
+  },
+  "ram": {
+   "value": 1154.99,
+   "approx": false,
+   "source": "brief S31 (user): '$1,154.99 now'; link needed"
+  },
+  "ssd": {
+   "value": 771,
+   "approx": true,
+   "source": "brief S31 (user): 'about $771 now'; link needed"
   }
+ },
+ "ddr5_32gb_kit": {
+  "label": "32GB DDR5-6000 kit",
+  "low": 72,
+  "now": 439,
+  "as_of": "2026-11-23",
+  "source": "brief S26 and docs/sources.md: a Nov 23 tracker, $439 against a historical low of $72; link needed"
+ },
+ "builds": {
+  "_doc": "S40: what each box costs to build today (the tag's two price cards). Totals, filled in by the user.",
+  "new": {
+   "label": "THE NEW BOX",
+   "total": null,
+   "source": null
+  },
+  "old": {
+   "label": "THE OLD BOX",
+   "total": null,
+   "source": null
+  }
+ }
 }

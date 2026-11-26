@@ -2,6 +2,7 @@ import {AbsoluteFill, Img, interpolate, spring, staticFile, useCurrentFrame, use
 import {C, HEAD, Halftone, T, TYPE, money} from '../theme.js';
 import facts from '../data/facts.json';
 import receipt from '../data/receipt.json';
+import {Calendar, KeyBoard, PriceChart, Question, SheetMusic, Skyscraper, TagCards, Thermometer, TimeCard} from './Scenes2.jsx';
 
 // G scenes, each filling the 4:3 picture (1440 x 1080). Every number comes from facts.json (scripts/build_facts.py) or
 // receipt.json (scripts/receipt_render.mjs); nothing is typed in here. Production log 71.
@@ -79,39 +80,6 @@ export const RationCard = () => {
   );
 };
 
-// ---- S27b: the key asked for against the key each Act 2a batch landed in, flipping like a split-flap board.
-export const KeyReadout = () => {
-  const f = useCurrentFrame();
-  const {fps, durationInFrames} = useVideoConfig();
-  const bs = facts.act2a_keys.batches;
-  const per = Math.max(1, Math.floor((durationInFrames - fps * 0.5) / bs.length));
-  const i = Math.min(bs.length - 1, Math.floor(f / per));
-  const b = bs[i];
-  const done = f >= per * bs.length;
-  const takes = bs.reduce((a, x) => a + x.landed.length, 0);
-  const Flap = ({label, value}) => (
-    <div style={{margin: '0 24px', textAlign: 'center'}}>
-      <div style={{fontFamily: TYPE, fontSize: 30, color: C.buff, marginBottom: 10}}>{label}</div>
-      <div style={{fontFamily: HEAD, fontWeight: 700, fontSize: 70, color: C.cream, background: '#111', padding: '14px 26px',
-        minWidth: 420, borderTop: '2px solid #333', boxShadow: 'inset 0 -38px 0 rgba(255,255,255,0.04)'}}>{value}</div>
-    </div>
-  );
-  return (
-    <AbsoluteFill style={{background: C.ink, filter: 'grayscale(1)', alignItems: 'center', justifyContent: 'center'}}>
-      {!done ? (<>
-        <div style={{fontFamily: TYPE, fontSize: 30, color: C.buff, marginBottom: 30}}>Act 2a · batch {i + 1} of {bs.length}</div>
-        <div style={{display: 'flex'}}>
-          <Flap label="KEY ASKED FOR" value={b.asked.toUpperCase()} />
-          <Flap label="KEY IT LANDED IN" value={b.landed[f % b.landed.length].toUpperCase()} />
-        </div>
-      </>) : (
-        <div style={{fontFamily: HEAD, fontWeight: 700, fontSize: 84, color: C.cream, textAlign: 'center', lineHeight: 1.15}}>
-          {bs.length} BATCHES · {takes} TAKES<br /><span style={{color: C.red}}>NONE CHOSEN</span></div>)}
-      <Source dark>{facts.act2a_keys.cite} · {facts.act2a_keys.note}</Source>
-    </AbsoluteFill>
-  );
-};
-
 // ---- S29: the real receipt, redacted, with the date and the 5090, RAM and SSD lines marked in turn.
 export const Receipt = () => {
   const f = useCurrentFrame();
@@ -176,7 +144,15 @@ export const PriceCard = () => {
 export const SCENES = {
   S16: () => <MemoryBar mode="tar" />,
   S18a: RationCard,
-  S27b: KeyReadout,
+  S08: Skyscraper,
+  S10: Thermometer,
+  S13: Question,
+  S24: TimeCard,
+  S26: PriceChart,
+  S27: Calendar,
+  S27b: KeyBoard,
+  S27c: SheetMusic,
+  S40: TagCards,
   S29: Receipt,
   S31: PriceCard,
   S36: () => <MemoryBar mode="full" />,
