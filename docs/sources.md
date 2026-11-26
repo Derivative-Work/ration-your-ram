@@ -10,6 +10,10 @@ entry with where it came from. Entries marked **needs link** have no URL in the 
   The two differ; see `runs/licenses/README.md`. Repo: https://github.com/multimodal-art-projection/YuE ·
   weights: https://huggingface.co/m-a-p/YuE2-3B (revision `8f24312f`).
 
+## Stem separation
+
+- **Vocal/instrumental split of the chosen take** (production log 57): python-audio-separator 0.48.0 (MIT, https://github.com/karaokenerds/python-audio-separator) with `vocals_mel_band_roformer.ckpt`, MelBand RoFormer by Kimberley Jensen, downloaded from UVR's model repository (https://github.com/TRvlvr/model_repo). **License of the model weights: needs checking** (not stated in what was downloaded).
+
 ## Tag numbers (config/song.toml [placeholders], production log 51)
 
 - **828 watts** ("one well-fed machine drawing … watts"): the highest UPS reading over generate on a new-box run with a

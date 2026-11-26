@@ -69,3 +69,8 @@ new-box ACE-Step runs are refused until it is reinstalled; kepler's copy is unto
 - GPU: `nvidia-smi --query-gpu=timestamp,utilization.gpu,memory.used,power.draw --format=csv -l 1`. This works on both boxes.
 - Terminal: `terminal.cast` in each run folder (asciinema v2, timestamped), since the screen can't be filmed.
 - UPS: `scripts/ups_log.py`. It covers the new box only; kepler is on another circuit with no UPS. The APC UPS is plugged into the VM host, so the VM can't see it over USB. The script reads it over the network from apcupsd (NIS, port 3551) or NUT (port 3493) on the host, `192.168.122.1` by default.
+
+## New box: stem separation (from 2026-11-25)
+
+- `python-audio-separator` 0.48.0 (MIT) in `~/Code/audio-separator/.venv` (Python 3.12, torch 2.10.0+cu128, `audio-separator[gpu]`, plus `audioread`, which 0.48.0 needs but doesn't install). Models in `~/Code/audio-separator/models` (`--model_file_dir`), downloaded by the tool on first use.
+- Used: `vocals_mel_band_roformer.ckpt` (MelBand RoFormer, vocals, by Kimberley Jensen, via UVR's model repository; sha256 `87201f4d…`; license not stated in what was downloaded). Run through `scripts/logged.py`; stems into `audio/stems/…` (MANIFEST), never into run folders.

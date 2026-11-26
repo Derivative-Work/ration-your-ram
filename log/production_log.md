@@ -474,3 +474,11 @@ On the user's instruction to get it running at all (not an Act 1 decision). Brin
 - Take 3 (seed 1288611585): 204.6 s, not truncated; Whisper WER 0.04, span 0.04; key estimate C major (margin 0.13); after the Final Chorus only Whisper's filler ("Thank you." at 204.1 s).
 - Take 4 (seed 1073551200): 203.36 s, not truncated; Whisper WER 0.07, span 0.06; key estimate C major (margin 0.208); after the Final Chorus only Whisper's filler ("Thanks for watching!" at 191.9 s); last sung word ends 200.2 s.
 - In all four, nothing heard over the intro fanfare: Verse 1 starts at 9.7–10.8 s. Whisper's filler phrases are its usual output on instrumental audio, so takes 2–4 likely have no voice over the tag bed, but that, and whether any take has a second voice, is for the user's ear. Unheard by Claude; on the review page (section "song").
+
+## 57. 2026-11-25 — Stems of version A take 4: MelBand RoFormer vocal split
+
+- User: "Take 4 is the best of these. Let's try one of the RoFormer models on it". Installed python-audio-separator 0.48.0 (`docs/setup.md`); of its vocal models, `vocals_mel_band_roformer.ckpt` (MelBand RoFormer, Kimberley Jensen) has the highest vocals SDR in its list, 12.6 dB (BS-RoFormer Viperx models 11.8–12.1).
+- `scripts/logged.py` → `runs_aux/stems-song-take4/20261125-195024`: input `runs/new/song/20261125-144622-render/take-4_seed-1073551200.flac`, output `audio/stems/song/20261125-144622-render_take-4/vocals_mel_band_roformer/` (vocals and other, FLAC 24-bit, 48 kHz). Separation 5 s; wall 19.91 s; GPU (new) peak 535.92 W / 4601.0 MiB, 0.544 Wh; UPS peak 702.0 W, 1.214 Wh (20 samples, 0 failed).
+- Checks (RMS, dBFS): take −16.7, vocals −21.4, other −19.9; take − (vocals + other) = −37.4, so the two stems sum back to within about 21 dB of the take, not exactly. Vocal stem over the intro fanfare (0–10 s) −77.1 (loudest second −72.6); over the tag bed (183–199 s) −67 to −94 per second; digital silence from 200 s; −21.1 over the sung span. Drops between sections at 48, 78 and 145 s.
+- Correction to entry 56: take 4's singing ends at about 182 s, not 200.2 s; the last "word" was Whisper's filler ("Thanks for watching!" from 191.9 s). Its tag bed is about 20 s.
+- Whether the vocal stem is one voice (no harmony) is not measured here; for the user's ear. Model weights' license still to check (`docs/sources.md`).

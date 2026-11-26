@@ -116,7 +116,7 @@
       "repaints": []
     },
     "song": {
-      "chosen": "new/song/20261125-132337-render/take-4_seed-963161922.flac",
+      "chosen": "new/song/20261125-144622-render/take-4_seed-1073551200.flac",
       "rejected": [],
       "notes": {},
       "more_takes": null,
@@ -705,7 +705,13 @@
       "action": "choose",
       "section": "song",
       "take": "new/song/20261125-132337-render/take-4_seed-963161922.flac"
+    },
+    {
+      "at": "2026-11-25T19:48:06-05:00",
+      "action": "choose",
+      "section": "song",
+      "take": "new/song/20261125-144622-render/take-4_seed-1073551200.flac"
     }
   ],
-  "updated_at": "2026-11-25T14:44:48-05:00"
+  "updated_at": "2026-11-25T19:48:06-05:00"
 }
