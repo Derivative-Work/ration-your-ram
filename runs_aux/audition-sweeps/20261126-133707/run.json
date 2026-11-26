@@ -1,0 +1,40 @@
+{
+  "label": "audition-sweeps",
+  "box": "new",
+  "command": "bash ~/Projects/ration-your-ram/scripts/audition_sweeps_ckpt.sh m8ym 10000",
+  "note": "M8ym 10k (validator's pick and last) in music-deslop's audition tool (user: 'Try option 2')",
+  "created_at": "2026-11-26T13:37:07.048-05:00",
+  "started_at": "2026-11-26T13:37:10.050-05:00",
+  "ended_at": "2026-11-26T13:56:40.845-05:00",
+  "exit_code": 0,
+  "wall_s": 1170.8,
+  "energy": {
+    "window": [
+      "2026-11-26T13:37:10.050-05:00",
+      "2026-11-26T13:56:40.845-05:00"
+    ],
+    "gpu_old": {
+      "energy_wh": 4.757,
+      "samples": 1167,
+      "peak_power_w": 14.89,
+      "peak_mem_mib": 150.0,
+      "peak_util_pct": 0.0
+    },
+    "gpu_new": {
+      "energy_wh": 36.709,
+      "samples": 1171,
+      "peak_power_w": 579.63,
+      "peak_mem_mib": 9183.0,
+      "peak_util_pct": 100.0
+    },
+    "ups": {
+      "energy_wh": 77.118,
+      "samples": 1155,
+      "failed_samples": 16,
+      "peak_power_w": 747.0,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  }
+}

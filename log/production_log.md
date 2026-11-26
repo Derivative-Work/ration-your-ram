@@ -969,3 +969,20 @@ On the user's instruction to get it running at all (not an Act 1 decision). Brin
 - **The noise is gone.** M8ym's raw output never trips the fallback on take 4, as with M6f.
 - **So is M8y's gain.** On the unseen excerpts M8ym restores almost no top end (−1.32 dB, against −1.36 untreated and −1.28 for M6f), and LSD and onset error don't move. By these measures M8ym behaves like M6f: stable on the song, no measurable mend of YuE2's decoder.
 - Unheard by me. Next: M8ym 10k (the validator's pick and the last checkpoint) into the audition tool.
+
+## 96. 2026-11-26 — M8ym 10k in music-deslop's audition tool
+
+- `scripts/audition_sweeps_ckpt.sh m8ym 10000` (the validator's pick is also the last checkpoint). `scripts/logged.py` → `runs_aux/audition-sweeps/20261126-133707`: wall 1,170.8 s; GPU (new) 36.709 Wh, peak 579.6 W, 9,183 MiB; UPS 77.118 Wh, peak 747 W (16 of 1,171 readings failed). New sweeps `m8ym_step0010000_t0_lp18[_dp_cut1.5_sm0.333x5[_fb]]` (12.7 GB).
+- Measured (`scripts/audition_summary.py` → `analysis/audition/20261126-135937/summary.json`, the same method as entries 83 and 92):
+
+| chain | take 4: passed through · change · above 8 kHz | rough mix (204 s of audio) | music-deslop's 13 tracks passed through |
+| --- | --- | --- | --- |
+| M6f release | 0 s · −36.2 dB · +0.02 dB | 0 s · −36.2 dB · +0.01 dB | 110 of 3,302 s (3.3%) |
+| M8y 15k release | 103 s · −36.9 dB · −0.03 dB | 95 s · −36.7 dB · −0.03 dB | 1,895 s (57.4%) |
+| M8y2 35k release | 169 s · −49.1 dB · −0.01 dB | 169 s · −49.7 dB · −0.01 dB | 2,215 s (67.1%) |
+| M8ym 10k release | 0 s · −37.0 dB · +0.01 dB | 0 s · −37.0 dB · +0.01 dB | 35 s (1.1%) |
+| M8ym 10k, no fallback | 0 s · −37.0 dB · +0.01 dB | −37.0 dB · +0.01 dB | 0 s |
+
+- M8ym never trips the fallback on the song. It trips it on less of the other generators' music than M6f does (1.1% against 3.3%), and it changes the song by as much as M6f does.
+- With the pool and ACE-Step's decoder back, the model holds steady everywhere, but it doesn't measurably mend YuE2's decoder (entry 95). Unheard by me. In the audition tool as "m8ym 10k …".
+- Disk: 33 GB free (97% used). music-deslop-data now holds the sweeps of entries 83, 92 and 96 (about 50 GB) and `prepared_ace` (23 GB). Nothing deleted; that's the user's call.
