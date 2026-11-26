@@ -1,0 +1,15 @@
+YuE2 asks for: "NVIDIA GPU with BF16 support and 24 GB VRAM."
+  (README, Quick start; github.com/multimodal-art-projection/YuE)
+
+$ nvidia-smi --query-gpu=name,memory.total,compute_cap --format=csv,noheader
+NVIDIA GeForce GTX 970, 4096 MiB, 5.2
+
+$ python -c 'import torch; ...'
+torch 2.14.1+cu126: NVIDIA GeForce GTX 970, compute capability 5.2, native bf16: False
+
+requirement   needs           this card             
+GPU memory    24 GB           4.0 GB (4096 MiB)     NOT MET
+BF16          yes (8.0+)      no (compute 5.2)      NOT MET
+
+NVIDIA GeForce GTX 970 does not meet YuE2's stated requirement. No YuE2 run attempted.
+Connection to 192.168.0.103 closed.

@@ -1,0 +1,100 @@
+{
+ "source": "runs_aux/s18b-requirement-check/20261126-002610/terminal.cast",
+ "width": 120,
+ "height": 40,
+ "duration_s": 18.093,
+ "events": [
+  {
+   "t": 0.0,
+   "text": "==============================================================================\r\n"
+  },
+  {
+   "t": 0.0,
+   "text": "LOGGED RUN   OLD BOX   s18b-requirement-check\r\n"
+  },
+  {
+   "t": 0.0,
+   "text": "$ cd ~/Projects/ration-your-ram && ~/Code/ACE-Step-1.5/.venv/bin/python -I scripts/requirement_check.py\r\n"
+  },
+  {
+   "t": 0.0,
+   "text": "run dir   runs_aux/s18b-requirement-check/20261126-002610\r\n"
+  },
+  {
+   "t": 0.0,
+   "text": "==============================================================================\r\n"
+  },
+  {
+   "t": 3.378,
+   "text": "YuE2 asks for: \"NVIDIA GPU with BF16 support and 24 GB VRAM.\"\r\n"
+  },
+  {
+   "t": 3.991,
+   "text": "  (README, Quick start; github.com/multimodal-art-projection/YuE)\r\n"
+  },
+  {
+   "t": 4.591,
+   "text": "\r\n"
+  },
+  {
+   "t": 5.192,
+   "text": "$ nvidia-smi --query-gpu=name,memory.total,compute_cap --format=csv,noheader\r\n"
+  },
+  {
+   "t": 5.817,
+   "text": "NVIDIA GeForce GTX 970, 4096 MiB, 5.2\r\n"
+  },
+  {
+   "t": 6.406,
+   "text": "\r\n"
+  },
+  {
+   "t": 7.02,
+   "text": "PyTorch on this card (inside this script):\r\n"
+  },
+  {
+   "t": 9.004,
+   "text": "torch 2.14.1+cu126: NVIDIA GeForce GTX 970, compute capability 5.2, native bf16: False\r\n"
+  },
+  {
+   "t": 9.594,
+   "text": "\r\n"
+  },
+  {
+   "t": 10.205,
+   "text": "requirement   needs           this card             \r\n"
+  },
+  {
+   "t": 10.804,
+   "text": "GPU memory    24 GB           4.0 GB (4096 MiB)     NOT MET\r\n"
+  },
+  {
+   "t": 11.392,
+   "text": "BF16          yes (8.0+)      no (compute 5.2)      NOT MET\r\n"
+  },
+  {
+   "t": 12.005,
+   "text": "\r\n"
+  },
+  {
+   "t": 12.605,
+   "text": "NVIDIA GeForce GTX 970 does not meet YuE2's stated requirement. No YuE2 run attempted.\r\n"
+  },
+  {
+   "t": 14.472,
+   "text": "Connection to 192.168.0.103 closed.\r\n"
+  },
+  {
+   "t": 18.093,
+   "text": "==============================================================================\r\n"
+  },
+  {
+   "t": 18.093,
+   "text": "EXIT 0   wall 11.47 s   GPU (old) 0.045 Wh   peak 14.89 W   peak mem 227.0 MiB   peak util 0.0 %\r\n"
+  },
+  {
+   "t": 18.093,
+   "text": "==============================================================================\r\n"
+  }
+ ]
+}

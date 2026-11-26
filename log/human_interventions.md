@@ -96,3 +96,4 @@ Append-only. Every action the human takes, in their words where possible.
 - **V picks:** "S07: regenerate / S25: 1201 / S06: 1104" (clip `S25_s1201`; S06 keyframe `kf_S06_ship_s1104`; S07's four clips rejected, regenerated), recorded in `config/picks.json`.
 - **V clips:** "S06: 1201 / S07: 1206" (`S06_s1201`, `S07_s1206`), recorded in `config/picks.json`.
 - **Brief:** "Yes, update the brief" (S06's row: the cargo ship in place of the freight car).
+- **Kepler:** "Kepler is back, keep going" (the user brought the old box back online; Claude pulled kepler's repo from `a76a465` to current).

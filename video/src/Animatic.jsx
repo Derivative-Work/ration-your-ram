@@ -1,5 +1,6 @@
 import {AbsoluteFill, Audio, OffthreadVideo, Sequence, interpolate, staticFile, useCurrentFrame} from 'remotion';
 import cast from './data/cast_take.json';
+import castS18b from './data/cast_s18b.json';
 import cutouts from './data/monitor_cutouts.json';
 import {SCENES} from './scenes/Scenes.jsx';
 import {Img} from 'remotion';
@@ -131,7 +132,7 @@ const Monitor = ({text}) => (
 
 // S05's monitor as a generated still (FLUX.2 [dev], cut out by scripts/cutouts.py), with the real terminal text
 // composited onto its blank screen through the screen's own mask (production log 69). Every word on it is Remotion's.
-const CabinetMonitor = ({asset, text, height = 790}) => {
+const CabinetMonitor = ({asset, text, height = 790, cols = 0}) => {
   const c = cutouts[asset];
   const k = height / c.height, w = c.width * k, b = c.screen;
   const mask = `url(${staticFile(`gen/${asset}_screen_alpha.png`)})`;
@@ -142,7 +143,9 @@ const CabinetMonitor = ({asset, text, height = 790}) => {
         maskSize: '100% 100%'}}>
         <div style={{position: 'absolute', inset: 0, background: '#0b0e0b'}} />
         <pre style={{position: 'absolute', left: (b.x + b.w * 0.07) * k, top: (b.y + b.h * 0.08) * k, width: b.w * 0.86 * k,
-          height: b.h * 0.84 * k, overflow: 'hidden', margin: 0, fontFamily: TYPE, fontSize: Math.round(b.w * k / 34),
+          height: b.h * 0.84 * k, overflow: 'hidden', margin: 0, fontFamily: TYPE,
+          // cols: fit that many monospace columns across the screen (Courier's advance is 0.6 em); else S05's size
+          fontSize: cols ? (b.w * 0.86 * k) / (cols * 0.6) : Math.round(b.w * k / 34),
           lineHeight: 1.3, color: '#dcf3d6', whiteSpace: 'pre-wrap', wordBreak: 'break-all',
           textShadow: '0 0 6px rgba(200,255,200,0.5)', display: 'flex', flexDirection: 'column', justifyContent: 'flex-end'}}>{text}</pre>
         <div style={{position: 'absolute', inset: 0,
@@ -171,6 +174,26 @@ const MonitorSplit = ({shot, fps, asset, children}) => {
         <div style={{fontFamily: TYPE, fontSize: 20, color: C.cream, marginTop: 10, textShadow: '0 1px 2px #000'}}>
           S05 · real terminal · {cast.source.split('/').slice(1, 4).join('/')}</div>
       </div>
+    </AbsoluteFill>
+  );
+};
+
+// S shots of a terminal that can't be filmed: the run's real terminal.cast on the cabinet monitor, full frame, graded
+// with the act. The recording plays through by 60% of the shot, then its last screen holds so it can be read.
+const TERMINAL_SHOTS = {S18b: castS18b};
+const cabinetOf = (timeline) => timeline.shots.find((x) => x.panel && x.panel.cabinet)?.panel.cabinet;
+const TerminalShot = ({shot, rec, asset}) => {
+  const frame = useCurrentFrame();
+  const dur = shot.to_frame - shot.from_frame;
+  const p = Math.min(1, frame / Math.max(1, dur * 0.6));
+  let s = '';
+  for (const e of rec.events) { if (e.t > p * rec.duration_s) break; s += e.text; }
+  const text = s.replace(/\r\n?/g, '\n').split('\n').slice(-22).join('\n');
+  return (
+    <AbsoluteFill style={{background: '#1b1812', alignItems: 'center', justifyContent: 'center', filter: 'grayscale(1) contrast(1.08)'}}>
+      <CabinetMonitor asset={asset} text={text} height={930} cols={rec.cols || 66} />
+      <div style={{position: 'absolute', left: 30, top: 20, fontFamily: TYPE, fontSize: 20, color: C.cream}}>
+        {shot.id} · real terminal · {rec.source.split('/').slice(1, 3).join('/')}</div>
     </AbsoluteFill>
   );
 };
@@ -244,6 +267,8 @@ export const Animatic = ({timeline, monitorAsset}) => {
           <Sequence key={shot.id} from={shot.from_frame} durationInFrames={Math.max(1, shot.to_frame - shot.from_frame)} name={shot.id}>
             {shot.panel && shot.panel.style === 'monitor'
               ? <MonitorSplit shot={shot} fps={fps} asset={monitorAsset || shot.panel.cabinet}><Picture shot={shot} fps={fps} />{shot.source.includes('V') && <Stamp />}</MonitorSplit>
+              : TERMINAL_SHOTS[shot.id] && (monitorAsset || cabinetOf(timeline))
+                ? <TerminalShot shot={shot} rec={TERMINAL_SHOTS[shot.id]} asset={monitorAsset || cabinetOf(timeline)} />
               : SCENES[shot.id]
                 ? <>{(() => { const S = SCENES[shot.id]; return <S shot={shot} />; })()}<SceneTag shot={shot} /></>
                 : <><Picture shot={shot} fps={fps} />{shot.source.includes('V') && <Stamp />}</>}

@@ -1,0 +1,40 @@
+{
+  "label": "s18b-requirement-check",
+  "box": "old",
+  "command": "cd ~/Projects/ration-your-ram && ~/Code/ACE-Step-1.5/.venv/bin/python -I scripts/requirement_check.py",
+  "note": "",
+  "created_at": "2026-11-26T00:25:31.931-05:00",
+  "started_at": "2026-11-26T00:25:34.932-05:00",
+  "ended_at": "2026-11-26T00:25:51.333-05:00",
+  "exit_code": 0,
+  "wall_s": 16.4,
+  "energy": {
+    "window": [
+      "2026-11-26T00:25:34.932-05:00",
+      "2026-11-26T00:25:51.333-05:00"
+    ],
+    "gpu_old": {
+      "energy_wh": 0.066,
+      "samples": 17,
+      "peak_power_w": 14.79,
+      "peak_mem_mib": 227.0,
+      "peak_util_pct": 0.0
+    },
+    "gpu_new": {
+      "energy_wh": 0.066,
+      "samples": 17,
+      "peak_power_w": 15.66,
+      "peak_mem_mib": 311.0,
+      "peak_util_pct": 13.0
+    },
+    "ups": {
+      "energy_wh": 0.48,
+      "samples": 17,
+      "failed_samples": 0,
+      "peak_power_w": 108.0,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  }
+}
