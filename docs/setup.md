@@ -5,13 +5,28 @@ Both run Ubuntu 26.04.1 with the same kernel. Clocks are NTP-synced and both are
 
 | | New box (this VM) | Old box (`kepler`) |
 | --- | --- | --- |
-| CPU / RAM | Ryzen 9 9950X3D (24 vCPU, 38 GB to VM) | i7-5820K, 6C/12T, 30 GB DDR3 |
+| CPU / RAM | Ryzen 9 9950X3D (24 vCPU, 38 GB to VM) | i7-5820K, 6C/12T, 32 GB DDR4-2400 (4 × 8 GB; 30 GB usable) |
 | GPU | RTX 5090, 32 GB, driver 595.99.02 | GTX 970, 4 GB (3.5 + 0.5), sm_52, driver 580.178.04 |
 | PyTorch | 2.10.0+cu128 (ACE-Step's lockfile, `uv sync`) | 2.14.1+cu126, torchvision 0.29.1, torchaudio 2.11.0 |
 | DiT models | `acestep-v15-xl-sft` (used), `acestep-v15-xl-turbo`, `acestep-v15-turbo` | `acestep-v15-sft` (used from 2026-11-05, rev `c410d24`), `acestep-v15-turbo` |
 | LM | `acestep-5Hz-lm-4B` (used), `acestep-5Hz-lm-1.7B` | `acestep-5Hz-lm-1.7B`, `acestep-5Hz-lm-0.6B` (tier1 loads none; 0.6B for the LM test, rev `148d8ea`) |
 | Shared | `Qwen3-Embedding-0.6B`, `vae` | same (rsynced from the new box) |
 | Power logging | UPS (apcupsd on the VM host) + nvidia-smi | nvidia-smi only: no UPS (separate circuit), no wattmeter |
+
+## Old box parts
+
+Read from kepler on Nov 27, 2026 with `sudo dmidecode`, `lshw`, `lspci`, `hdparm` and `nvidia-smi` (passwordless sudo enabled by the user that day). The full read, with serial numbers, UUIDs and MAC addresses removed, is `runs_aux/kepler-hardware/20261127-154114/hardware.txt`. For pricing S40's old-box card (`config/prices.json` `builds.old`).
+
+| Part | What kepler reports | Notes |
+| --- | --- | --- |
+| CPU | Intel Core i7-5820K, 6 cores / 12 threads, 3.3 GHz (3.6 GHz turbo), LGA2011-3 | Haswell-E, launched 2014 |
+| Motherboard | ASRock X99 OC Formula, BIOS P3.10 (06/17/2016) | Onboard: Intel I218-V and Qualcomm Atheros QCA8171 gigabit Ethernet, Realtek ALC1150 audio (`/proc/asound`), ASMedia USB 3.0 hubs |
+| Memory | 4 × 8 GB DDR4-2400, part BLS8G4D240FSA.16FBD (Crucial Ballistix Sport by its BLS prefix; which colour isn't confirmed), dual-rank, non-ECC, in DIMM A1, B1, C1, D1 | 32 GB, quad channel; four of eight slots empty. Ballistix is discontinued (2022) |
+| Graphics | NVIDIA GeForce GTX 970, 4 GB GDDR5, EVGA board (subsystem 3842:2974), VBIOS 84.04.36.00.70, power limit 170 W (max 187 W) | 2974 is EVGA's model code for the 04G-P4-2974-KR, the GTX 970 SC GAMING ACX 2.0; the sticker on the card would confirm it |
+| Storage | 256 GB M.2 SATA SSD, model string "SPCC M.2 SSD" (Silicon Power), firmware H190505 | The only drive. The model string doesn't name the product line |
+| Wi-Fi / Bluetooth | MediaTek MT7922 (Wi-Fi 6E, Bluetooth over USB), AzureWave module (1a3b:5916), in a PCIe slot | An add-in card, not onboard |
+| Display | Samsung over HDMI (EDID name "SAMSUNG", model year 2025) | Probably a TV; likely not part of the build |
+| Not readable | Case, power supply, CPU cooler, case fans | None report to software: the DMI chassis and system fields are "To Be Filled By O.E.M.", and no fan sensors are loaded |
 
 ## Old box install
 

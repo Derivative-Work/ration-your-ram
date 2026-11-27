@@ -1851,3 +1851,19 @@ On the user's instruction to get it running at all (not an Act 1 decision). Brin
   - `Scenes2.jsx`: S08 gets its Cite; S26's names its tracker; S27 shows the cite; S40's cards show their source.
   - `facts.json` rebuilt. The end card's list now marks S08, S26, S27, the GTX 970 and the settlement as sourced; S31 and S40 still read "link to come".
 - `video/out/animatic_v35_540p.mp4` (180.10 s, 15.6 MB, 68 s on the CPU).
+
+## 137. 2026-11-27 — The old box's parts read from kepler, for S40's price card
+
+- User: "passwordless sudo on kepler enabled, pull the hardware details for me so I can get the pricing".
+- **How:** read-only commands over SSH: `sudo dmidecode` (BIOS, board, chassis, CPU, memory), `sudo lshw -short`, `lspci -nn` and `-vnn`, `sudo hdparm -I`, `lsblk`, `lsusb`, `nvidia-smi`, the HDMI display's EDID and `/proc/asound`. Nothing installed or changed on kepler; no GPU work. Serial numbers, UUIDs and MAC addresses were removed before saving: `runs_aux/kepler-hardware/20261127-154114/hardware.txt`.
+- **Parts** (table in `docs/setup.md`, "Old box parts"):
+  - **CPU:** Intel Core i7-5820K, 6C/12T, LGA2011-3.
+  - **Motherboard:** ASRock X99 OC Formula, BIOS P3.10 (06/17/2016). Onboard Intel I218-V and Qualcomm Atheros QCA8171 Ethernet, Realtek ALC1150 audio.
+  - **Memory:** 4 × 8 GB DDR4-2400, part BLS8G4D240FSA.16FBD (Crucial Ballistix Sport), dual-rank, in DIMM A1/B1/C1/D1; four slots empty.
+  - **Graphics:** GTX 970 4 GB, EVGA (subsystem 3842:2974; EVGA's 04G-P4-2974-KR is the GTX 970 SC GAMING ACX 2.0, by Newegg's listing), power limit 170 W.
+  - **Storage:** one 256 GB M.2 SATA SSD reporting "SPCC M.2 SSD" (Silicon Power), firmware H190505.
+  - **Wi-Fi/Bluetooth:** MediaTek MT7922 on an AzureWave module, in a PCIe slot.
+  - **Display:** a Samsung over HDMI (model year 2025), probably a TV.
+  - **Not readable from software:** case, power supply, CPU cooler, case fans.
+- **Fixed:** `docs/setup.md` had the old box at "30 GB DDR3"; it's 32 GB DDR4-2400 (30 GB usable). The brief and the song already say DDR4 (since Nov 25, production log 51).
+- `config/prices.json` `builds.old`: still no total; its note points at the parts list. `facts.json` rebuilt.

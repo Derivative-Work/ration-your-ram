@@ -41,7 +41,8 @@
   "old": {
    "label": "THE OLD BOX",
    "total": null,
-   "source": null
+   "source": null,
+   "note": "Total for the user to price. The parts, read from kepler Nov 27: docs/setup.md (Old box parts); the full read runs_aux/kepler-hardware/20261127-154114/hardware.txt. Production log 137."
   }
  }
 }

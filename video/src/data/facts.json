@@ -63,7 +63,8 @@
    "old": {
     "label": "THE OLD BOX",
     "total": null,
-    "source": null
+    "source": null,
+    "note": "Total for the user to price. The parts, read from kepler Nov 27: docs/setup.md (Old box parts); the full read runs_aux/kepler-hardware/20261127-154114/hardware.txt. Production log 137."
    }
   }
  },
@@ -628,7 +629,9 @@
    "132. 2026-11-27 \u2014 S27d from the real review page: the approved score, then the chosen take",
    "133. 2026-11-27 \u2014 S30 rendered: the new box's RGB through a blackout curtain, a warden's flashlight; the RGB round the whole wheel (S28 again); animatic v32",
    "134. 2026-11-27 \u2014 S39 rendered: a household at the new box beside a cold coal stove; the brief updated (S17, S30, S39); animatic v33",
-   "135. 2026-11-27 \u2014 S39's family checked: a man of 1.69 m for the one of 2.17 m; hands re-posed so none meet; re-rendered; animatic v34"
+   "135. 2026-11-27 \u2014 S39's family checked: a man of 1.69 m for the one of 2.17 m; hands re-posed so none meet; re-rendered; animatic v34",
+   "136. 2026-11-27 \u2014 Sources pulled: S08, S26, S27, the new box's build price, the GTX 970's split, the settlement and the generators' licences; source names on screen; animatic v35",
+   "137. 2026-11-27 \u2014 The old box's parts read from kepler, for S40's price card"
   ],
   "old_box": {
    "runs": 3,
