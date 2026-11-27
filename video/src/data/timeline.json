@@ -434,6 +434,10 @@
    "mix_start": 105.72,
    "from_frame": 2537,
    "to_frame": 2635,
+   "render": {
+    "src": "renders/S28.mp4",
+    "run": "renders/S28/20261127-104537"
+   },
    "grade": "technicolor"
   },
   {

@@ -1,0 +1,40 @@
+{
+  "label": "render-S28",
+  "box": "new",
+  "command": "cd /home/antiai-aiclub/Projects/ration-your-ram && blender -b --factory-startup --python scenes/blender/shots/s28.py -- --frames 30,60 --samples 32",
+  "note": "S28 test stills: the board lit",
+  "created_at": "2026-11-27T10:45:06.612-05:00",
+  "started_at": "2026-11-27T10:45:09.614-05:00",
+  "ended_at": "2026-11-27T10:45:16.056-05:00",
+  "exit_code": 0,
+  "wall_s": 6.44,
+  "energy": {
+    "window": [
+      "2026-11-27T10:45:09.614-05:00",
+      "2026-11-27T10:45:16.056-05:00"
+    ],
+    "gpu_old": {
+      "energy_wh": 0.02,
+      "samples": 6,
+      "peak_power_w": 14.6,
+      "peak_mem_mib": 150.0,
+      "peak_util_pct": 0.0
+    },
+    "gpu_new": {
+      "energy_wh": 0.04,
+      "samples": 7,
+      "peak_power_w": 128.07,
+      "peak_mem_mib": 2407.0,
+      "peak_util_pct": 63.0
+    },
+    "ups": {
+      "energy_wh": 0.337,
+      "samples": 7,
+      "failed_samples": 0,
+      "peak_power_w": 288.0,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  }
+}

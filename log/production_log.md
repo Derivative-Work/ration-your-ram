@@ -1497,3 +1497,63 @@ On the user's instruction to get it running at all (not an Act 1 decision). Brin
   - Fixed during the check: the title was hidden behind the render (stacking), now drawn above it.
   - Rendered `video/out/animatic_v22_540p.mp4` (180.10 s, 14.6 MB, 49.6 s on the CPU). Its audio is entry 120's master: at 2, 30, 60 and 130 s the residual against it is −10.7 dB (the AAC floor), while against entry 116's it is −6.3 to −8.8 dB where the harmonies changed.
 - Not changed: the brief. Its S01 row still has "Both boxes side by side, powered off, in a room dressed with period posters" as C.
+
+## 122. 2026-11-27 — S28 rendered: the new box beside the probe band, its UPS playing take 4's run (superseded by 123)
+
+- User: "Also render S28. Show a depiction of the box next to the band of probes, and use real power data from one of the runs. I put a video of the machine in ~/Downloads: most obvious visible internals: the 5090, RGB RAM, and Noctua CPU fan; the UPS showing both load in watts and later mains voltage sag as a result. I also sent reference photos of the UPS and case here (marketing photos direct from APC and Lian Li)."
+- **Inputs:**
+  - The video: `~/Downloads/20261015_185043.mp4` (filmed Oct 15; 24.05 s, 3840×2160, HEVC, 59 fps), copied unchanged to `footage/new_box_2026-10-15/`.
+    - Through the glass, from the front corner, it shows a twin-tower air cooler with beige-framed brown fans, RGB memory glowing purple beside it, and the black graphics card under them with its 12V-2x6 cable.
+    - The UPS's LCD shows an ON LINE plug icon, a five-step LOAD wedge and a battery gauge, then "LOAD 845 W" and "IN 114 V" in seven-segment digits.
+  - The two product photos (UPS and case), copied to `footage/reference_2026-11-27/`. `.gitignore` keeps them out of git: they are reference only.
+  - No maker's name, logo or model text is modelled. The brief keeps real names to the end card.
+- **Which run:** take 4's render, `runs/new/song/20261125-144622-render` (the run S05 and S24 show). Its `ups.csv` has 181 readings with power, one a second:
+  - from 162 W at 119 V at the start, to a peak of 819 W 87.2 s in;
+  - the line voltage at its lowest, 114 V, 134 s in.
+  - Other runs peaked higher (936 W, the M8y2 training), but this is the run that made the song.
+- **Music:** S28 (105.72–109.80 s) is a stop and a hit.
+  - The band is silent until 106.08 s, then comes in: a cymbal crash and the snare, the brass line A3–C5, the bass and the kicks.
+  - It stops about 108.4 s, under "I've a cellar full of chips".
+  - `scripts/music_map.py` gained `--from`/`--name`: event times stay song times, and a later window's beat grid is anchored on its first strong drum hit. That produced `timing/mix_2026-11-27/music_map_S28.json` (105.2–110.4 s). Re-run without the new options, S01's map comes out byte-identical.
+- **Code:**
+  - `ryr_band.py`: S01's set, band and stage lights move into `bandstand()`, `band()`, `stage_lights()`, `kick_bumps()` and `solve()`. `use_map()` sets a shot's window and start time. The beat bob is anchored to the map.
+    - Sticking change: the snare is now always the left hand's. In S01 every snare hit already went to the left, but in S28 one alternated to the right, which can't reach the snare (17 mm short).
+    - `scenes/blender/shots/s01.py` now calls these functions. Re-rendered on the new code (frames 8, 31, 50 and 80, `runs_aux/render-S01/20261127-103137`), it matches the committed S01 render within one level per channel (PSNR 80–90 dB), so that render stands.
+  - `scenes/blender/lib/ryr_box.py` (new): the case, the UPS and its LCD.
+    - The LCD's digits are seven-segment bars, each a lit copy over a faint "ghost", switched per frame (`key_lcd`).
+  - `scenes/blender/shots/s28.py` (new): the bandstand and band, then the new box at real size on the floor beside the stand, the UPS in front of it.
+    - On the band's entrance (frame 9) the box powers up. The cooler, rear and intake fans spin up from idle, the card's fans start from stopped, and the memory's RGB comes on, cycling purple to blue as in the video.
+    - **The LCD:** it shows LOAD from the run's first reading (162 W) to its peak (819 W) over frames 9–58, which is 42.7× real time, holding the peak. It then switches to IN and shows the voltage from 119 V to its low of 114 V over frames 65–90 (128.6×). Each reading is the run's own, changing at most every other frame. The load bars follow `load_pct`; the battery reads full.
+    - **Camera:** wide on band and box, then pushing in to the LCD from frame 26 to 64, its focus following.
+- **Renders** (`runs_aux/render-S28/`): two test-still runs (the second turned the case to a three-quarter view as in the photo, and fixed the fins, glass, wall and sticking), then all 98 frames → `renders/S28/20261127-103832` (wall 51.96 s; GPU 4.682 Wh, peak 378.61 W; UPS 6.864 Wh, peak 540 W).
+  - Rendered `video/out/animatic_v23_540p.mp4` with it (14.7 MB). It was not sent: the user's notes (entry 123) came in during the check, so it is superseded and kept.
+
+## 123. 2026-11-27 — S28 after the user's notes: the digits spaced, the case and motherboard detailed; animatic v24
+
+- User: "add some more spacing between the 7-segment numbers: the digits are blending together, making it hard to read. also add more detail to the case, particularly the motherboard".
+- **The LCD** (`ryr_box.ups`): the digits are 7.2 mm wide (from 9.5), 11.8 mm apart, with about 3 mm between them (it was 0.2 mm). The segments are thinner (1.5 mm), and the LOAD/IN label and W/V unit are moved clear of the digits.
+- **The motherboard** (`ryr_box.pc_case`): it was modelled sideways (305 mm front to back), with the memory off its front edge. It is now an ATX board, 244 mm front to back and 305 mm tall, laid out as real boards are:
+  - a textured board with faint traces;
+  - the rear I/O shroud with an accent line, the VRM heatsink over the socket (machined grooves), capacitors beside it, and the 8-pin CPU power with its cable up through the top;
+  - the socket, four DIMM slots with latches, and the two RGB sticks in slots 2 and 4;
+  - the 24-pin with its sleeved cable into a tray grommet, and three grommets in the tray;
+  - SATA ports, three expansion slots (the first and third steel-armoured), an M.2 plate, the chipset heatsink, and headers along the bottom edge.
+  - The cooler sits on the socket (a nickel base, heat pipes up into the towers), held clear of the I/O shroud and the memory. The card hangs from the first slot with its fan side down.
+- **The case:**
+  - slot covers on the back wall, the card's bracket over the first four;
+  - two intake fans behind the front mesh, spinning up with the rest;
+  - the glass's printed black border and a perforated PSU shroud;
+  - the card's backplate perforated, with end caps and its power plug.
+  - A soft light inside the glass, on the board, comes up with the power so the board's parts read. The glass reflects less.
+- **Renders** (`runs_aux/render-S28/`): two test-still runs, then all 98 frames → `renders/S28/20261127-104537`.
+  - Wall 53.66 s; GPU (new) 4.897 Wh, peak 395.54 W / 2,408 MiB; UPS 7.218 Wh, peak 567 W (56 samples, 0 failed).
+  - Encoded (3.6 MB). `config/renders.json` lists entry 122's run as superseded.
+  - **Checks:**
+    - IK: the drummer and horn players are within reach; the bassist's left hand is 4.3 mm short at frame 49.
+    - Hits: a stick tip is closest to the cymbal on the hit's frame for 2 of 2, and to the snare for 2 of 3.
+    - The LCD reads 162, 198, 522, 783, 594, 549 and 819 (W), then 117, 116 and 114 (V).
+- **Animatic:** timeline rebuilt (S28 gets its render; still 4,322 frames). Rendered `video/out/animatic_v24_540p.mp4` (180.10 s, 14.7 MB, 50.5 s on the CPU).
+  - Against v22, only frames 2537–2750 differ: S28, and the encoder settling into S29.
+  - Checked: the bloom into Technicolor and the RENDERED LOCALLY stamp on S28. "IN 114" sits above the caption.
+- Entries 122 and 123 are one commit: the notes came in while 122's render was being checked, so its code was changed before it was committed.
+- Not changed: the brief. Its S28 row still says "The new box's fans spin up; wattmeter on the wall", source C.

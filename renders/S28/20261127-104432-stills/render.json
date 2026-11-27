@@ -1,0 +1,37 @@
+{
+ "shot": "S28",
+ "note": "the new box beside the probe band powers up as the band comes in; its UPS shows take 4's run, load to the peak, then the mains sag",
+ "frames": [
+  30,
+  60,
+  95
+ ],
+ "frame_count": 98,
+ "fps": 24,
+ "timeline": {
+  "start": 105.72,
+  "end": 109.8,
+  "from_frame": 2537,
+  "to_frame": 2635
+ },
+ "size": [
+  1440,
+  1080
+ ],
+ "engine": "BLENDER_EEVEE",
+ "samples": 32,
+ "view": [
+  "AgX",
+  "AgX - Medium High Contrast"
+ ],
+ "blender": "5.2.5 LTS",
+ "git": "2281422",
+ "script": "scenes/blender/shots/s28.py",
+ "textures": {
+  "deliverables/props_2026-11-26/poster_loose-tabs-sink-ships.png": "d0430058bfc73480110ad2e5d305e45c2e37635fffd299e129b28ca52794be8f",
+  "deliverables/props_2026-11-26/poster_ration-your-ram.png": "a9a8cce9a046223e70f403c1884dc91215dcf95bb21559797cd866ffebae9ac9",
+  "deliverables/props_2026-11-26/poster_your-memory-is-needed.png": "31ac41d0f5b623d1e2cf8229931ddf3dece511d5ee3a5cd71339d8faed73ecfe"
+ },
+ "started_at": "2026-11-27T10:44:32",
+ "ended_at": "2026-11-27T10:44:34"
+}

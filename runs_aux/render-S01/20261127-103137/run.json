@@ -1,0 +1,40 @@
+{
+  "label": "render-S01",
+  "box": "new",
+  "command": "cd /home/antiai-aiclub/Projects/ration-your-ram && blender -b --factory-startup --python scenes/blender/shots/s01.py -- --frames 8,31,50,80",
+  "note": "S01 after moving its band into ryr_band: frames 8, 31, 50, 80 to compare with the committed render",
+  "created_at": "2026-11-27T10:31:37.632-05:00",
+  "started_at": "2026-11-27T10:31:40.634-05:00",
+  "ended_at": "2026-11-27T10:31:45.190-05:00",
+  "exit_code": 0,
+  "wall_s": 4.56,
+  "energy": {
+    "window": [
+      "2026-11-27T10:31:40.634-05:00",
+      "2026-11-27T10:31:45.190-05:00"
+    ],
+    "gpu_old": {
+      "energy_wh": 0.017,
+      "samples": 5,
+      "peak_power_w": 14.89,
+      "peak_mem_mib": 155.0,
+      "peak_util_pct": 0.0
+    },
+    "gpu_new": {
+      "energy_wh": 0.048,
+      "samples": 5,
+      "peak_power_w": 212.25,
+      "peak_mem_mib": 2397.0,
+      "peak_util_pct": 56.0
+    },
+    "ups": {
+      "energy_wh": 0.188,
+      "samples": 5,
+      "failed_samples": 0,
+      "peak_power_w": 342.0,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  }
+}

@@ -8,13 +8,16 @@ lists of {t, end, vel, pitch} and the envelopes are per frame, 0-1. The stems ar
 Instrumental stem (production log 118); under the countdown only the drums, the bass and "other" (the brass) play.
 
     .venv/bin/python -I scripts/music_map.py [--mix mix_2026-11-27] [--to 4.8]
+    .venv/bin/python -I scripts/music_map.py --from 105.2 --to 110.4 --name music_map_S28.json   # S28's window
 
-Writes timing/<mix>/music_map.json. CPU only; no random process.
+Writes timing/<mix>/music_map.json (or --name). Event times are song times; envelopes start at --from. CPU only; no
+random process.
   kick, snare, cymbal  drum-stem onsets in three bands (under 120 Hz; 2-5 kHz; over 7 kHz), with each hit's level
   bass, brass          notes from pYIN on the bass and "other" stems (MIDI pitch, start, end), at least 70 ms long
   env                  per-frame RMS envelopes of the drums, bass and brass, 0-1 over the window (-50 to 0 dB re the
                        window's peak), smoothed over 3 frames
-  beats                the countdown's beat grid (timeline S03: beat_s from the fanfare), counted from 0
+  beats                the countdown's beat grid (timeline S03: beat_s from the fanfare), counted from 0; for a window
+                       later in the song, the same spacing anchored on the window's first strong drum hit
 """
 import argparse
 import hashlib
@@ -34,9 +37,9 @@ def sha(p):
     return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 
 
-def load(p, to):
+def load(p, t0, t1):
     x, sr = sf.read(str(p), always_2d=True)
-    return librosa.resample(x.mean(1)[:int(to * sr)], orig_sr=sr, target_sr=SR)
+    return librosa.resample(x.mean(1)[int(t0 * sr):int(t1 * sr)], orig_sr=sr, target_sr=SR)
 
 
 def band_hits(S, freqs, lo, hi, delta, floor_db):
@@ -87,22 +90,24 @@ def envelope(y, fps, n):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--mix", default="mix_2026-11-27")
+    ap.add_argument("--from", dest="t0", type=float, default=0.0, help="start of the window, s")
     ap.add_argument("--to", type=float, default=4.8, help="end of the window, s (S03 runs to 4.24 s)")
+    ap.add_argument("--name", default="music_map.json")
     a = ap.parse_args()
     tl = json.loads((REPO / "video/src/data/timeline.json").read_text())
     fps = tl["fps"]
     s03 = next(s for s in tl["shots"] if s["id"] == "S03")
     stems = REPO / "audio/stems" / a.mix / "instrumental_htdemucs_6s"
     path = {k: stems / f"Instrumental_({k})_htdemucs_6s.flac" for k in ("Drums", "Bass", "Other")}
-    y = {k: load(p, a.to) for k, p in path.items()}
+    y = {k: load(p, a.t0, a.to) for k, p in path.items()}
 
     S = np.abs(librosa.stft(y["Drums"], n_fft=2048, hop_length=HOP))
     freqs = librosa.fft_frequencies(sr=SR, n_fft=2048)
-    n = int(round(a.to * fps))
+    n = int(round((a.to - a.t0) * fps))
     beat = s03["countdown"]["beat_s"]
     out = {
         "_doc": "scripts/music_map.py: the S01 probe band's events and envelopes (see the script's docstring).",
-        "mix": a.mix, "fps": fps, "window_s": [0.0, a.to],
+        "mix": a.mix, "fps": fps, "window_s": [a.t0, a.to],
         "stems": {k: {"file": str(p.relative_to(REPO)), "sha256": sha(p)} for k, p in path.items()},
         "kick": band_hits(S, freqs, 30, 120, 0.3, -12),
         "snare": band_hits(S, freqs, 2000, 5000, 0.3, -24),
@@ -113,7 +118,22 @@ def main():
         "beats": {"beat_s": beat, "t": [round(i * beat, 3) for i in range(int(a.to / beat) + 1)],
                   "source": "timeline S03 countdown.beat_s"},
     }
-    dst = REPO / "timing" / a.mix / "music_map.json"
+    if a.t0 > 0:
+        def shift(evs):
+            for e in evs:
+                e["t"] = round(e["t"] + a.t0, 3)
+                if "end" in e:
+                    e["end"] = round(e["end"] + a.t0, 3)
+            return evs
+        for k in ("kick", "snare", "cymbal", "bass", "brass"):
+            out[k] = shift(out[k])
+        strong = sorted(e["t"] for e in out["kick"] + out["snare"] if e["db"] >= -6)
+        anchor = strong[0] if strong else a.t0
+        k0 = int(np.ceil((a.t0 - anchor) / beat))
+        out["beats"] = {"beat_s": beat, "anchor": anchor,
+                        "t": [round(anchor + k * beat, 3) for k in range(k0, int((a.to - anchor) / beat) + 1)],
+                        "source": "timeline S03 countdown.beat_s, anchored on the window's first strong drum hit"}
+    dst = REPO / "timing" / a.mix / a.name
     dst.parent.mkdir(exist_ok=True)
     dst.write_text(json.dumps(out, indent=1))
     for k in ("kick", "snare", "cymbal", "bass", "brass"):

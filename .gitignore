@@ -57,3 +57,6 @@ renders/**/*.png
 renders/**/*.blend
 renders/**/*.blend1
 assets/render/**/*.png
+
+# Reference photos the user sent (makers' product photos): reference only, never on screen or published
+footage/reference_*/

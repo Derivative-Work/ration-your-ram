@@ -1,0 +1,10 @@
+00:05.969  render           | Saved: '/home/antiai-aiclub/Projects/ration-your-ram/renders/S28/20261127-104432-stills/frames/0030.png'
+00:06.364  render           | Saved: '/home/antiai-aiclub/Projects/ration-your-ram/renders/S28/20261127-104432-stills/frames/0060.png'
+00:06.752  render           | Saved: '/home/antiai-aiclub/Projects/ration-your-ram/renders/S28/20261127-104432-stills/frames/0095.png'
+LCD: {'run': 'runs/new/song/20261125-144622-render', 'samples': 181, 'first': (162.0, 119.0), 'peak': (819.0, 87.2), 'low_v': (114.0, 134.0), 'load_speedup': 42.7, 'volt_speedup': 128.6}
+IK: worst overreach per arm, mm: {'tp': {'l': (0.0, 97), 'r': (0.0, 97)}, 'tb': {'l': (0.0, 97), 'r': (0.0, 97)}, 'bs': {'l': (4.3, 49), 'r': (0.5, 28)}, 'dr': {'l': (0.0, 97), 'r': (0.0, 97)}}
+Info: Saved as "scene.blend"
+RENDERED renders/S28/20261127-104432-stills
+Blender 5.2.5 LTS (hash 5f2fd03c4701 built 2026-11-24 02:15:05)
+
+Blender quit
