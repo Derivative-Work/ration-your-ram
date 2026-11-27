@@ -145,16 +145,22 @@
       "repaints": []
     },
     "vo_tag": {
-      "chosen": "new/vo_tag/20261126-155732/take-3_seed-1948800634.wav",
+      "chosen": "new/vo_tag/20261127-155733/take-2_seed-121669358.wav",
       "rejected": [
         "new/vo_tag/20261125-211950/take-2_seed-859399898.wav",
         "new/vo_tag/20261126-155732/take-1_seed-1557333630.wav",
-        "new/vo_tag/20261126-155732/take-2_seed-2070066190.wav"
+        "new/vo_tag/20261126-155732/take-2_seed-2070066190.wav",
+        "new/vo_tag/20261127-155733/take-3_seed-1764895477.wav",
+        "new/vo_tag/20261127-155733/take-4_seed-250593247.wav",
+        "new/vo_tag/20261127-155733/take-1_seed-449329782.wav"
       ],
       "notes": {
         "new/vo_tag/20261125-211950/take-2_seed-859399898.wav": "intonation off at the very end",
         "new/vo_tag/20261126-155732/take-1_seed-1557333630.wav": "cut off at the end",
-        "new/vo_tag/20261126-155732/take-2_seed-2070066190.wav": "needs gap between \"do not hoard\" and \"unless...\""
+        "new/vo_tag/20261126-155732/take-2_seed-2070066190.wav": "needs gap between \"do not hoard\" and \"unless...\"",
+        "new/vo_tag/20261127-155733/take-3_seed-1764895477.wav": "too British",
+        "new/vo_tag/20261127-155733/take-4_seed-250593247.wav": "mostly good but cut off at the end",
+        "new/vo_tag/20261127-155733/take-1_seed-449329782.wav": "cut off at the end"
       },
       "more_takes": null,
       "repaints": []
@@ -828,7 +834,52 @@
       "action": "choose",
       "section": "vo_tag",
       "take": "new/vo_tag/20261126-155732/take-3_seed-1948800634.wav"
+    },
+    {
+      "at": "2026-11-27T16:02:00-05:00",
+      "action": "note",
+      "section": "vo_tag",
+      "take": "new/vo_tag/20261127-155733/take-3_seed-1764895477.wav",
+      "note": "too British"
+    },
+    {
+      "at": "2026-11-27T16:02:01-05:00",
+      "action": "reject",
+      "section": "vo_tag",
+      "take": "new/vo_tag/20261127-155733/take-3_seed-1764895477.wav"
+    },
+    {
+      "at": "2026-11-27T16:02:12-05:00",
+      "action": "note",
+      "section": "vo_tag",
+      "take": "new/vo_tag/20261127-155733/take-4_seed-250593247.wav",
+      "note": "mostly good but cut off at the end"
+    },
+    {
+      "at": "2026-11-27T16:02:14-05:00",
+      "action": "reject",
+      "section": "vo_tag",
+      "take": "new/vo_tag/20261127-155733/take-4_seed-250593247.wav"
+    },
+    {
+      "at": "2026-11-27T16:02:42-05:00",
+      "action": "note",
+      "section": "vo_tag",
+      "take": "new/vo_tag/20261127-155733/take-1_seed-449329782.wav",
+      "note": "cut off at the end"
+    },
+    {
+      "at": "2026-11-27T16:02:44-05:00",
+      "action": "reject",
+      "section": "vo_tag",
+      "take": "new/vo_tag/20261127-155733/take-1_seed-449329782.wav"
+    },
+    {
+      "at": "2026-11-27T16:03:22-05:00",
+      "action": "choose",
+      "section": "vo_tag",
+      "take": "new/vo_tag/20261127-155733/take-2_seed-121669358.wav"
     }
   ],
-  "updated_at": "2026-11-26T16:08:47-05:00"
+  "updated_at": "2026-11-27T16:03:22-05:00"
 }

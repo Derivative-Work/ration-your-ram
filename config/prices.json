@@ -1,22 +1,27 @@
 {
- "_doc": "Prices the shots show that don't come from the receipt or the logs. The user updates these ('I'll update the prices later'); each needs a link in docs/sources.md before release. A null shows on screen as 'PRICE TO COME'. Production log 71-72.",
- "as_of": "2026-11-25",
+ "_doc": "Prices the shots show that don't come from the receipt or the logs. The user updates these ('I'll update the prices later'); each needs a link in docs/sources.md before release. A null shows on screen as 'PRICE TO COME'. Production log 71-72. S31's today prices moved to Nov 27 (user, 2026-11-27: \"Use today's prices\"; production log 139).",
+ "as_of": "2026-11-27",
  "today": {
   "rtx5090": {
-   "low": 6200,
-   "high": 6550,
-   "approx": true,
-   "source": "brief S31 (user): 'about $6,200 to $6,550 now'; link needed"
+   "value": 6499.99,
+   "approx": false,
+   "cite": "Newegg",
+   "source": "Newegg search https://www.newegg.com/p/pl?d=rtx+5090 in the user's S12 recording (Nov 27, 2026): the Gigabyte card at $6,499.99 (was $6,599.99), \"More options from $6,499.99 - $7,999.00\". Tom's Hardware's GPU price tracking shows $6,499 the same day.",
+   "was": "about $6,200 to $6,550, as of Nov 25 (brief S31; no link found)"
   },
   "ram": {
-   "value": 1154.99,
+   "value": 1049.99,
    "approx": false,
-   "source": "brief S31 (user): '$1,154.99 now'; link needed"
+   "cite": "pgrid.app",
+   "source": "pgrid.app, \"Updated 27 Nov 2026\", https://www.pgrid.app/us/advice/compare-64gb-ddr5-ram : \"DDR5-6000 CL30 kits start at $1,049.99.\" (KLEVV CRAS V RGB at Amazon)",
+   "was": "$1,154.99, as of Nov 25 (brief S31; no link found)"
   },
   "ssd": {
-   "value": 771,
-   "approx": true,
-   "source": "brief S31 (user): 'about $771 now'; link needed"
+   "value": 975,
+   "approx": false,
+   "cite": "Tom's Hardware",
+   "source": "Tom's Hardware SSD price tracking, \"last updated 27 November 2026\", https://www.tomshardware.com/pc-components/ssds/ssd-price-tracking-2026-lowest-price-on-every-m-2-ssd : \"Samsung 9100 Pro 4TB | $975 | $345\" (best US price | lowest ever)",
+   "was": "about $771, as of Nov 25 (brief S31; no link found)"
   }
  },
  "ddr5_32gb_kit": {

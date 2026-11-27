@@ -183,7 +183,7 @@ export const Newspaper = ({spin = 14}) => {
 };
 
 // ---- END: the end card, in the brief's order: the logs scrolling as typewriter text, the totals, the disclosure,
-// the sources, the series title. The series title is still to come (Act 3, and its 970 run, was cut Nov 26); the optional quote
+// the sources, the series title: Derivative Work (user, Nov 27: "Series title is Derivative Work"; production log 139); the optional quote
 // (item 5) waits on the user and isn't shown.
 const PARTS = [['logs', 0, 0.27], ['totals', 0.27, 0.5], ['disclosure', 0.5, 0.77], ['sources', 0.77, 0.92], ['title', 0.92, 1]];
 const wh = (v) => `${v.toLocaleString('en-US', {maximumFractionDigits: 1})} Wh`;
@@ -240,7 +240,7 @@ export const EndCard = () => {
         </div></>)}
       {part[0] === 'title' && (
         <AbsoluteFill style={{alignItems: 'center', justifyContent: 'center'}}>
-          <div style={{fontFamily: HEAD, fontWeight: 700, fontSize: 110, letterSpacing: '0.06em', opacity: ease(local, 0, 8)}}>SERIES TITLE TO COME</div>
+          <div style={{fontFamily: HEAD, fontWeight: 700, fontSize: 110, letterSpacing: '0.06em', opacity: ease(local, 0, 8)}}>DERIVATIVE WORK</div>
         </AbsoluteFill>)}
     </AbsoluteFill>
   );

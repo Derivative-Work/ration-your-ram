@@ -1892,3 +1892,23 @@ On the user's instruction to get it running at all (not an Act 1 decision). Brin
 - Unheard by Claude; no take chosen. On the review page (section vo_tag, http://192.168.122.107:8770/).
 - **S40's typed line:** new `facts.tag_date` (`build_facts.py`, from DATE: spoken "November twenty twenty-six", shown "NOVEMBER 2026"). `Scenes2.jsx` types "PRICES AS OF NOVEMBER 2026" only when the mix's tag caption says those words; until the user remixes with a new take, it stays "PRICES AS OF NOV 25", matching the audio. Checked with a still at frame 3800, the captions patched in a copy and then restored: the line fits.
 - Not changed: the mix, `timeline.json`, the animatic, the brief (its Open lines still say "\[DATE\]" is November 25).
+
+## 139. 2026-11-27 — Tag take 2 delivered; S31 at today's prices; the Altman source approved; Demucs's licence; the series title, Derivative Work
+
+- **Tag:** the user chose take 2 of `runs/new/vo_tag/20261127-155733` on the review page (`takes.json`; notes on the others: take 1 "cut off at the end", take 3 "too British", take 4 "mostly good but cut off at the end"). User: "Chose a take, send it to me so I can put it in my mix".
+  - `deliverables/vo_tag_2026-11-27/`: `vo_tag_take-2_48k.wav` (48 kHz 24-bit mono, 16.56 s, soxr as before; peak −3.92 dBFS; speech 0.48–16.54 s; sha256 `ae92a645…`), `originals/take-2_seed-121669358.wav` (sha256 `317ea4ff…`) and `README.md`. Sent.
+  - To start its speech where the old tag's did, the file goes 0.13 s earlier than the old one (speech onsets 0.48 s against 0.35 s).
+- User on the rest of entry 136's list:
+  - "Use today's prices": **S31** now shows Nov 27 prices, each with a link (`config/prices.json` `today`, `as_of` 2026-11-27; the old figures kept under `was`):
+    - RTX 5090 $6,499.99, Newegg (in the user's S12 recording; Tom's Hardware's tracker $6,499); 2.8×.
+    - 64GB DDR5-6000 CL30 $1,049.99, pgrid.app; 4.7×.
+    - 4TB 9100 Pro $975, Tom's Hardware's SSD tracker; 2.5×.
+    - The card's footnote names them and moved up under the table (the burned caption covered it). The end card now lists S31 as sourced; S40 is the only "link to come".
+  - "I'll get you the new box's PCPartPicker along with the old box's": waiting.
+  - "Altman source is the linked YouTube video. It's the primary source.": `claims.json` `altman_dram` and `docs/sources.md` give https://youtu.be/iMsUcCYNKqY?t=1762 as the primary source, approved.
+  - "I'll validate your settlement sources when I validate the rest of the sources (but $30 is correct)": recorded in both.
+  - "The Demucs output is used as the input for the harmonies. Per the GitHub repo, the weights are CC NC-BY but do not specify an output license. CC NC-BY is sufficient for this project.": `docs/sources.md` corrected (entry 136 said none of the six stems' audio was in the film), quoting the maintainer's README (adefossez/demucs at `829d218`): "The 6 source variant of htdemucs was trained only on Meta internal dataset, which likely means CC-NC-BY license is applicable".
+  - "Series title is Derivative Work": the end card's last frame reads DERIVATIVE WORK.
+- `docs/sources.md`: the tag's date entry is now November 2026 (entry 138); S40's Nov 25 / Nov 27 conflict note removed.
+- Checked with stills (frames 2950, 4262, 4310). No animatic: the next one waits for the user's mix with the new tag. Until then S40's typed line would read "PRICES AS OF NOV 27" against the old take's "November twenty-fifth"; with the new take it reads "PRICES AS OF NOVEMBER 2026" (entry 138).
+- Not changed: the brief.

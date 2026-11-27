@@ -21,24 +21,29 @@
   }
  },
  "prices_today": {
-  "_doc": "Prices the shots show that don't come from the receipt or the logs. The user updates these ('I'll update the prices later'); each needs a link in docs/sources.md before release. A null shows on screen as 'PRICE TO COME'. Production log 71-72.",
-  "as_of": "2026-11-25",
+  "_doc": "Prices the shots show that don't come from the receipt or the logs. The user updates these ('I'll update the prices later'); each needs a link in docs/sources.md before release. A null shows on screen as 'PRICE TO COME'. Production log 71-72. S31's today prices moved to Nov 27 (user, 2026-11-27: \"Use today's prices\"; production log 139).",
+  "as_of": "2026-11-27",
   "today": {
    "rtx5090": {
-    "low": 6200,
-    "high": 6550,
-    "approx": true,
-    "source": "brief S31 (user): 'about $6,200 to $6,550 now'; link needed"
+    "value": 6499.99,
+    "approx": false,
+    "cite": "Newegg",
+    "source": "Newegg search https://www.newegg.com/p/pl?d=rtx+5090 in the user's S12 recording (Nov 27, 2026): the Gigabyte card at $6,499.99 (was $6,599.99), \"More options from $6,499.99 - $7,999.00\". Tom's Hardware's GPU price tracking shows $6,499 the same day.",
+    "was": "about $6,200 to $6,550, as of Nov 25 (brief S31; no link found)"
    },
    "ram": {
-    "value": 1154.99,
+    "value": 1049.99,
     "approx": false,
-    "source": "brief S31 (user): '$1,154.99 now'; link needed"
+    "cite": "pgrid.app",
+    "source": "pgrid.app, \"Updated 27 Nov 2026\", https://www.pgrid.app/us/advice/compare-64gb-ddr5-ram : \"DDR5-6000 CL30 kits start at $1,049.99.\" (KLEVV CRAS V RGB at Amazon)",
+    "was": "$1,154.99, as of Nov 25 (brief S31; no link found)"
    },
    "ssd": {
-    "value": 771,
-    "approx": true,
-    "source": "brief S31 (user): 'about $771 now'; link needed"
+    "value": 975,
+    "approx": false,
+    "cite": "Tom's Hardware",
+    "source": "Tom's Hardware SSD price tracking, \"last updated 27 November 2026\", https://www.tomshardware.com/pc-components/ssds/ssd-price-tracking-2026-lowest-price-on-every-m-2-ssd : \"Samsung 9100 Pro 4TB | $975 | $345\" (best US price | lowest ever)",
+    "was": "about $771, as of Nov 25 (brief S31; no link found)"
    }
   },
   "ddr5_32gb_kit": {
@@ -480,8 +485,9 @@
    "quote": "\u2026from a global allocation perspective, actually, it\u2019s quite terrible to have everybody have a bunch of the world\u2019s limited supply of DRAM sitting in their own computer.",
    "full_sentence": "But from a global allocation perspective, actually, it\u2019s quite terrible to have everybody have a bunch of the world\u2019s limited supply of DRAM sitting in their own computer.",
    "attribution": "SAM ALTMAN ON THE CHEEKY PINT PODCAST, OCT. 29, 2026",
-   "source": "Cheeky Pint (John Collison with Sam Altman), \"Why Sam Altman is against a single superintelligence\", Oct 29, 2026: transcript https://cheekypint.substack.com/p/why-sam-altman-is-against-a-single ; video https://www.youtube.com/watch?v=iMsUcCYNKqY&t=1747s ; reported by Moneywise via Yahoo Finance, Oct 31, 2026, https://finance.yahoo.com/technology/ai/articles/quite-terrible-sam-altman-says-184500058.html",
-   "note": "S10 -> S11 newspaper (user 2026-11-26: \"Oh put the Sam Altman quote on the newspaper\"). Verbatim from the transcript, curly apostrophes as printed; the sentence's first word, \"But\", is left out and marked by the ellipsis. Production log 105."
+   "source": "Primary source (user, 2026-11-27: \"Altman source is the linked YouTube video. It's the primary source.\"): Cheeky Pint (John Collison with Sam Altman), \"Why Sam Altman is against a single superintelligence\", Oct 29, 2026, https://youtu.be/iMsUcCYNKqY?t=1762 (the tab in the user's S12 recording). Transcript: https://cheekypint.substack.com/p/why-sam-altman-is-against-a-single ; reported by Moneywise via Yahoo Finance, Oct 31, 2026, https://finance.yahoo.com/technology/ai/articles/quite-terrible-sam-altman-says-184500058.html",
+   "note": "S10 -> S11 newspaper (user 2026-11-26: \"Oh put the Sam Altman quote on the newspaper\"). Verbatim from the transcript, curly apostrophes as printed; the sentence's first word, \"But\", is left out and marked by the ellipsis. Production log 105.",
+   "approved": "2026-11-27"
   },
   "gtx970_settlement": {
    "per_card_usd": 30,
@@ -489,7 +495,7 @@
    "payer": "GTX 970 SETTLEMENT FUND",
    "payee": "ONE GTX 970 OWNER",
    "source": "In re: NVIDIA GTX 970 Graphics Chip Litigation, No. 4:15-cv-00760 (N.D. Cal.): $30 per GTX 970 to class members with valid claims, no cap; final approval Dec 7, 2016. Tom's Hardware, \"GTX 970 Owners Get $30 From Settlement With Nvidia, Gigabyte, Asus, EVGA\", https://www.tomshardware.com/news/gtx-970-lawsuit-settlement-nvidia,32358.html ; Game Informer, Jul 29, 2016, https://www.gameinformer.com/b/news/archive/2016/07/29/nvidia-will-pay-30-per-customer-in-gtx-970-class-action-settlement.aspx ; Top Class Actions, https://topclassactions.com/lawsuit-settlements/closed-settlements/nvidia-gtx-970-graphics-card-class-action-settlement",
-   "note": "S02, the check in S16's insert, now a render (user 2026-11-26: \"make a mockup of the check, I can't find mine\"). A mockup, marked RENDERED LOCALLY: the amount is the settlement's; the payer is a description, not the administrator's name; the payee is anonymous; no date, check number, bank, routing or account numbers, and no real signature. Waits on the user's approval of the source (docs/sources.md)."
+   "note": "S02, the check in S16's insert, now a render (user 2026-11-26: \"make a mockup of the check, I can't find mine\"). A mockup, marked RENDERED LOCALLY: the amount is the settlement's; the payer is a description, not the administrator's name; the payee is anonymous; no date, check number, bank, routing or account numbers, and no real signature. Waits on the user's approval of the source (docs/sources.md). User, 2026-11-27: \"$30 is correct\"; the sources wait on the user's review with the rest (production log 139)."
   }
  },
  "score": {
@@ -637,7 +643,8 @@
    "135. 2026-11-27 \u2014 S39's family checked: a man of 1.69 m for the one of 2.17 m; hands re-posed so none meet; re-rendered; animatic v34",
    "136. 2026-11-27 \u2014 Sources pulled: S08, S26, S27, the new box's build price, the GTX 970's split, the settlement and the generators' licences; source names on screen; animatic v35",
    "137. 2026-11-27 \u2014 The old box's parts read from kepler, for S40's price card",
-   "138. 2026-11-27 \u2014 The tag says \"November twenty twenty-six\": 4 voice-over takes; S40's typed line follows the mix"
+   "138. 2026-11-27 \u2014 The tag says \"November twenty twenty-six\": 4 voice-over takes; S40's typed line follows the mix",
+   "139. 2026-11-27 \u2014 Tag take 2 delivered; S31 at today's prices; the Altman source approved; Demucs's licence; the series title, Derivative Work"
   ],
   "old_box": {
    "runs": 3,
@@ -704,7 +711,7 @@
    },
    {
     "what": "S31 today's prices",
-    "status": "link to come"
+    "status": "sourced"
    },
    {
     "what": "S18a, YuE2's requirement",

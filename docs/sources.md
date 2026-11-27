@@ -13,7 +13,7 @@ entry with where it came from. Entries marked **needs link** have no URL in the 
 ## Stem separation
 
 - **Vocal/instrumental split of the chosen take** (production log 57): python-audio-separator 0.48.0 (MIT, "Copyright (c) 2023 karaokenerds", https://github.com/nomadkaraoke/python-audio-separator, formerly karaokenerds) with `vocals_mel_band_roformer.ckpt`, MelBand RoFormer by Kimberley Jensen, downloaded from UVR's model repository (https://github.com/TRvlvr/model_repo). The file is Jensen's `MelBandRoformer.ckpt` under another name (sha256 `87201f4d31af…`, the same as the LFS hash on https://huggingface.co/KimberleyJSN/melbandroformer). **Weights' licence: MIT**, from that repository's model card (`license: mit`). It has no LICENSE file and no copyright line, and neither Jensen's GitHub repository nor UVR's model repository states a licence. audio-separator's README asks for credit to UVR and its developers. (Checked Nov 27, production log 136.)
-- **The instrumental's six stems** (production log 2026-11-27, `runs_aux/stems-instrumental-6s/20261127-095115`): Demucs v4 `htdemucs_6s` (Rouard, Massa, Défossez, "Hybrid Transformers for Music Source Separation", ICASSP 2023) through python-audio-separator. They drive S01's band (`scripts/music_map.py`); none of their audio is in the film. Code: MIT ("Copyright (c) Meta Platforms, Inc. and affiliates.", https://github.com/facebookresearch/demucs). **Weights' licence: unconfirmed.** The README gives MIT for the repository and says nothing about the pretrained weights (`5c90dfd2-34c22ccb.th`, from dl.fbaipublicfiles.com). An open question on Hugging Face asks whether the weights' MIT tag is intended, noting that earlier issues called them research-only; the owner hasn't answered (https://huggingface.co/adefossez/HTDemucs/discussions/1).
+- **The instrumental's six stems** (production log 2026-11-27, `runs_aux/stems-instrumental-6s/20261127-095115`): Demucs v4 `htdemucs_6s` (Rouard, Massa, Défossez, "Hybrid Transformers for Music Source Separation", ICASSP 2023) through python-audio-separator. They drive S01's band (`scripts/music_map.py`) and, per the user, are the input for the harmonies (user, Nov 27: "The Demucs output is used as the input for the harmonies"). Code: MIT ("Copyright (c) Meta Platforms, Inc. and affiliates.", https://github.com/facebookresearch/demucs). **Weights' licence: CC BY-NC**, by the maintainer's README (https://github.com/adefossez/demucs, License, at `829d218`): "The 6 source variant of htdemucs was trained only on Meta internal dataset, which likely means CC-NC-BY license is applicable, as it was the case for all models released by FAIR." No licence is given for outputs. The user: "CC NC-BY is sufficient for this project" (Nov 27, production log 139); credit as above. (facebookresearch/demucs's README gives MIT for the code only and says nothing about the weights, `5c90dfd2-34c22ccb.th` from dl.fbaipublicfiles.com; see also https://huggingface.co/adefossez/HTDemucs/discussions/1.)
 
 ## Tag numbers (config/song.toml [placeholders], production log 51)
 
@@ -24,9 +24,9 @@ entry with where it came from. Entries marked **needs link** have no URL in the 
 - **174 watts** ("mended on another drawing … watts"): 173.81 W, the GTX 970's GPU peak while running the restoration
   model, `runs_aux/postfilter-970/20261105-050529/run.json` (`energy.gpu_old.peak_power_w`; nvidia-smi only, kepler has
   no UPS).
-- **November 25** ("Prices as of …"): the date of the brief's price cards ("As of Nov 25", S31). The brief says to
-  recapture prices on the price-card date. The prices found with links are dated Nov 27 (below); the Nov 25 ones have
-  none yet.
+- **November 2026** ("Prices as of November twenty twenty-six"; production log 138): user, Nov 27: "Make me a version
+  of the tag that says "November 2026" so it doesn't keep having to be re-generated as we approach release date". It
+  covers every price reading on screen (Nov 27: S26, S31, S40). Was "November 25", the brief's price-card date.
 - **Seventy-three takes, fifty-six watt-hours**: Act 2a, the brief's addendum (production log 23–47: 73 takes in
   20 batches; 56.3 Wh over generate). Note: 38 of the 73 were rejected on the page with notes; none was chosen and the
   other 35 were left unmarked, so "seventy-three takes rejected" is the brief's wording, not a count of rejections.
@@ -42,9 +42,8 @@ entry with where it came from. Entries marked **needs link** have no URL in the 
   last week to US$44.25 this week (November 17)." DDR4 is still far above where it started the year: XenoSpectrum,
   Nov 25, 2026, https://xenospectrum.com/en/ddr4-spot-price-down-supply-tight/ : "Even so, it remains about 55.5%
   higher than the $27.857 shown in the Jan. 14 report." S18 shows no number; only the brief's wording needs changing.
-- Receipt (Aug 20, 2025) against today's lowest prices, as of Nov 25: RTX 5090 $2,299.99 paid, about $6,200–6,550 now;
-  64GB DDR5-6000 CL30 $223.26 paid, $1,154.99 now; 4TB 9100 Pro $389.99 paid, about $771 now (S31). **No link found
-  for these figures** (S31 below).
+- Receipt (Aug 20, 2025) against today's lowest prices: now as of Nov 27 (user, Nov 27: "Use today's prices"), each
+  with a link (S31 below). The brief's Nov 25 figures (about $6,200–6,550; $1,154.99; about $771) had none.
 
 ## Shot graphics (video/src/data/facts.json, scripts/build_facts.py; production log 71)
 
@@ -52,23 +51,21 @@ entry with where it came from. Entries marked **needs link** have no URL in the 
   the user's Micro Center receipt, read from the email by `scripts/receipt_render.mjs`. The email stays in `private/`
   (gitignored); the shot uses the redacted image (name, staff names, reference number and barcode, serial numbers,
   card digits and the game voucher blacked out before rendering; the store's remote images never loaded).
-- **S31 today's prices** (about $6,200–6,550; $1,154.99; about $771, as of Nov 25, 2026): `config/prices.json`, from the
-  brief's S31 row. **Needs links**, recaptured on the price-card date. The "×" column is today ÷ paid.
-  The prices found with links (Nov 27 searches) differ, so they aren't on screen until the user chooses:
-  - **RTX 5090:** $6,599 best US price on Nov 25 (Tom's Hardware GPU price tracking, "last updated 25 November 2026",
-    Wayback copy https://web.archive.org/web/20261125234329/https://www.tomshardware.com/pc-components/gpus/lowest-gpu-prices-tracking :
-    "GeForce RTX 5090 $6,599 $1,999 $1,999"; "Gigabyte Gaming RTX 5090: $6,599.99 at Newegg"). On Nov 27, $6,499
-    (the same page, https://www.tomshardware.com/pc-components/gpus/lowest-gpu-prices-tracking), and in the user's S12
-    recording, Newegg's search https://www.newegg.com/p/pl?d=rtx+5090 : the Gigabyte card at $6,499.99 (was
-    $6,599.99), "More options from $6,499.99 - $7,999.00". Micro Center (Westbury) had no 5090 in stock that day, only
-    RTX PRO 6000s (same recording).
-  - **4TB 9100 Pro:** $975 best US price, lowest ever $345, Nov 27 (Tom's Hardware SSD price tracking, "last updated 27
-    November 2026", https://www.tomshardware.com/pc-components/ssds/ssd-price-tracking-2026-lowest-price-on-every-m-2-ssd :
-    "Samsung 9100 Pro 4TB | $975 | $345"). No Nov 25 copy is archived.
-  - **64GB DDR5-6000 CL30:** $1,049.99 (KLEVV CRAS V RGB at Amazon), Nov 27, pgrid.app, "Updated 27 Nov 2026",
+- **S31 today's prices** ($6,499.99; $1,049.99; $975, as of Nov 27, 2026): `config/prices.json` `today`. User, Nov 27:
+  "Use today's prices" (production log 139; the brief's Nov 25 figures had no links). The "×" column is today ÷ paid
+  (2.8×, 4.7×, 2.5×). The card names the three sources.
+  - **RTX 5090: $6,499.99**, Newegg, in the user's S12 recording (Nov 27): the search https://www.newegg.com/p/pl?d=rtx+5090
+    shows the Gigabyte card at $6,499.99 (was $6,599.99), "More options from $6,499.99 - $7,999.00". Tom's Hardware's
+    GPU price tracking shows $6,499 the same day (https://www.tomshardware.com/pc-components/gpus/lowest-gpu-prices-tracking;
+    its Nov 25 copy, https://web.archive.org/web/20261125234329/https://www.tomshardware.com/pc-components/gpus/lowest-gpu-prices-tracking ,
+    had $6,599). Micro Center (Westbury) had no 5090 in stock that day, only RTX PRO 6000s (same recording).
+  - **64GB DDR5-6000 CL30: $1,049.99** (KLEVV CRAS V RGB at Amazon), pgrid.app, "Updated 27 Nov 2026",
     https://www.pgrid.app/us/advice/compare-64gb-ddr5-ram : "DDR5-6000 CL30 kits start at $1,049.99." A smaller
     aggregator; some of its listings are eBay. (Tom's Hardware's "DDR5-6000 64GB | $947" is a CL38 kit, so it doesn't
     match the receipt's line.)
+  - **4TB 9100 Pro: $975**, best US price (lowest ever $345), Tom's Hardware SSD price tracking, "last updated 27
+    November 2026", https://www.tomshardware.com/pc-components/ssds/ssd-price-tracking-2026-lowest-price-on-every-m-2-ssd :
+    "Samsung 9100 Pro 4TB | $975 | $345".
 - **S18a, YuE2's requirement** ("NVIDIA GPU with BF16 support and 24 GB VRAM"): YuE2's README, Quick start, at
   `1116bea` — https://github.com/multimodal-art-projection/YuE
 - **S16, S18a, S36, the GTX 970** (4 GB, 3.5 + 0.5 GB, compute capability 5.2, no bf16): `docs/setup.md`'s machine table
@@ -124,18 +121,18 @@ entry with where it came from. Entries marked **needs link** have no URL in the 
   `video/src/scenes/Sheet.jsx`; the cover's "price" is that file's size (3,530 bytes); the publisher is invented.
 - **S40, the tag** (828 W, 174 W): as in "Tag numbers" above, read from the same `run.json` files; each box's build
   price today: `config/prices.json` `builds`. **The new box: $9,894.12**, PCPartPicker's total for its parts list in
-  the user's S12 screen recording (Nov 27, 2026; named on the card as "PCPartPicker, Nov. 27, 2026"; the list is unsaved, so **needs link**: a saved list's permalink). It
-  is dated Nov 27, while the tag's price date says Nov 25. **The old box: for the user to fill** (shown as "PRICE TO
+  the user's S12 screen recording (Nov 27, 2026; named on the card as "PCPartPicker, Nov. 27, 2026"; the list is unsaved, so **needs link**: a saved list's permalink). The
+  user will send the saved list's permalink with the old box's list (Nov 27). **The old box: for the user to fill** (shown as "PRICE TO
   COME").
 - **S10 → S11, the newspaper's quote** (user: "Oh put the Sam Altman quote on the newspaper"; production log 105):
-  `config/claims.json` `altman_dram`, verbatim from the transcript of Cheeky Pint (John Collison with Sam Altman), "Why
-  Sam Altman is against a single superintelligence", Oct 29, 2026, https://cheekypint.substack.com/p/why-sam-altman-is-against-a-single
-  (video: https://www.youtube.com/watch?v=iMsUcCYNKqY&t=1747s). The full sentence: "But from a global allocation
+  `config/claims.json` `altman_dram`. **Primary source: the video**, Cheeky Pint (John Collison with Sam Altman), "Why
+  Sam Altman is against a single superintelligence", Oct 29, 2026, https://youtu.be/iMsUcCYNKqY?t=1762 (approved by the
+  user, Nov 27: "Altman source is the linked YouTube video. It's the primary source."; it's the tab in S12). Quoted
+  verbatim from its transcript, https://cheekypint.substack.com/p/why-sam-altman-is-against-a-single . The full sentence: "But from a global allocation
   perspective, actually, it’s quite terrible to have everybody have a bunch of the world’s limited supply of DRAM sitting
   in their own computer." The newspaper leaves out "But", marked with an ellipsis. Also reported by Moneywise via Yahoo
   Finance, Oct 31, 2026, https://finance.yahoo.com/technology/ai/articles/quite-terrible-sam-altman-says-184500058.html
-  (Tom's Hardware's article, linked in the planning chat, didn't return its text to the fetch tool). **Needs the user's
-  approval**, like every source.
+  (Tom's Hardware's article, linked in the planning chat, didn't return its text to the fetch tool).
 - **S02, the settlement check** ($30.00, "THIRTY AND 00/100"; now a rendered mockup, production log 107):
   `config/claims.json` `gtx970_settlement`. In re: NVIDIA GTX 970 Graphics Chip Litigation, No. 4:15-cv-00760 (N.D.
   Cal.): $30 per GTX 970 to class members with valid claims, no cap; final approval Dec 7, 2016. Tom's Hardware, "GTX
@@ -156,7 +153,8 @@ entry with where it came from. Entries marked **needs link** have no URL in the 
   - Only Top Class Actions gives the Dec 7 date; the final order itself wasn't reachable (CourtListener refused the
     fetch). Tom's Hardware's article body didn't load. The rest of the check is invented and says nothing
   further: a descriptive payer ("GTX 970 SETTLEMENT FUND", not the administrator's name), an anonymous payee, no date,
-  check number, bank, routing or account numbers, and no real signature. **Needs the user's approval.**
+  check number, bank, routing or account numbers, and no real signature. The amount is confirmed by the user (Nov 27:
+  "$30 is correct"); the user will review these sources with the rest.
 - **S15, the box** ("GTX 970", "4GB"): a mockup with the model's name and `facts.json` `gtx970.total_gb`; no maker's
   name, logo or trade dress.
 - **S18, the sticks** ("DDR4", "DDR3", "DDR5" labels): the memory generation only, as on the printable models; no brand

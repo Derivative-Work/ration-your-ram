@@ -166,8 +166,9 @@ export const PriceCard = () => {
             <div style={{width: 180, textAlign: 'right'}}>{ratio(l.paid, t)}</div>
           </div>);
       })}
-      <div style={{position: 'absolute', left: 80, bottom: 40, fontFamily: TYPE, fontSize: 22, color: T.ink, maxWidth: 1260}}>
-        Paid: the receipt. Lowest prices as of {asOf}: the sources file (links to come).</div>
+      {/* under the table, clear of the burned caption (it names the sources: production log 139) */}
+      <div style={{marginTop: 22, fontFamily: TYPE, fontSize: 22, lineHeight: 1.4, color: T.ink, maxWidth: 1260}}>
+        Paid: the receipt. Lowest prices as of {asOf}: {Object.entries(lines).map(([key, l]) => `${l.label}, ${today[key].cite}`).join('; ')}.</div>
     </AbsoluteFill>
   );
 };
