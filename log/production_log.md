@@ -2049,3 +2049,37 @@ On the user's instruction to get it running at all (not an Act 1 decision). Brin
 - Checked with stills: the four text cards at full size, plus S08, S13, S12 before and after the pan, S40 and S39 at half size.
 - `video/out/animatic_v40_1440x1080.mp4` (1440 × 1080, CRF 23): 331.2 s, 115.9 MB, 4 min 24 s on the CPU. Its audio is the Nov 27c mix (residual −38 to −40 dB).
 - Not changed: the brief. Its M7 row still says "Final 16:9 master", and its end card still lists the logs.
+
+## 145. 2026-11-27 — A piano cover for the end card: YuE2's instrumental recipe on score 1, version A; 4 takes on the review page
+
+- User: "hm let's see what YuE2 can make of a piano cover" (for the end card, which runs 166 s at a readable pace, entry 144; earlier: "I'll arrange and record a period-appropriate piano cover to run underneath").
+- **Method:** YuE2's own instrumental recipe. It's the yue2-music skill's instrumental workflow in the pinned checkout (`~/Code/YuE/skills/yue2-music/instrumental`, at `1116bea`): for an ABC score, it moves the sung melody into the score's instrumental part, gives YuE2 only the section names as lyrics, and asks for "Instrumental, …, no vocals, no singing, no choir, no spoken words."
+  - It uses the same model and decoder revisions as the song (YuE2-3B `8f24312`, YuE2-Vae `152733a`), not the recipe's pinned older ones (yue2-infer 0.1.5, YuE2-3B `14fc6c6`), so nothing new was installed or downloaded.
+  - Its `validate_request` checks each request.
+- **Code:**
+  - `scripts/worker_yue2.py` `--stage instrumental`: `convert_score(overlap="vocal", keep_chords=True)` on the approved score, the recipe's style form and section-tag lyrics. It saves `instrumental_score.abc`, `conversion.json` and `prompt.txt` in the run folder. A section may now set its own `style` template.
+  - `scripts/gen.py cover <section>`: the section's `cover_of` must be a score approved in `takes.json`. It runs one batch for a new section, on the user's words, logged like every run.
+- **`config/song.toml`:**
+  - `[captions] piano`, proposed by Claude: "1940s solo stride piano, warm upright piano, bright swing tempo, the melody in the right hand over a stride left hand, cheerful wartime public service tune".
+  - Section `credits_piano`: `cover_of` the edit of score 1 (`new/song/20261125-135443-edit/score-1_seed-435847401`, version A, the one take 4 was rendered from); style template without "English".
+  - `git pull` on kepler.
+- **Conversion** (`conversion.json`): 495 sung notes moved to the instrumental part, the 77 instrumental notes kept with no overlaps (572 in all), and the tempo, meter and chords kept. On paper it's 205.9 s: the whole song as rendered, from the intro to the tag's bed, Verse 4A included (the master cuts it).
+  - Style as sent: "Instrumental, 1940s solo stride piano, warm upright piano, bright swing tempo, the melody in the right hand over a stride left hand, cheerful wartime public service tune, 132 BPM, F# major, 4/4 time, no vocals, no singing, no choir, no spoken words." Those are the song's score request's tempo and key words.
+  - Lyrics: [Intro] [Verse] [Chorus] [Verse] [Chorus] [Verse] [Chorus] [Interlude]. The ABC is 3,185 tokens; the recipe's budget is 4,096.
+  - The worker's dry run checked it (no model loaded). `gen.py cover --dry-run` can't, since it reads `runs_dry/takes.json`, which has no approved score.
+- **Run:** `scripts/gen.py cover credits_piano --user-approved "hm let's see what YuE2 can make of a piano cover"` → `runs/new/credits_piano/20261127-184220-render`.
+  - Seeds 231264955, 654695755, 1654909385, 7190669. Wall 180.44 s, generate 174.25 s.
+  - Over generate: GPU (new) 18.32 Wh, peak 576.93 W; UPS 25.18 Wh, peak 738 W, 3 readings failed; GTX 970 idle.
+  - Each take's saved score is the converted score.
+
+  | Take | Length | RMS | Samples at full scale | sha256 |
+  | --- | --- | --- | --- | --- |
+  | 1 | 204.80 s | −17.2 dBFS | 0 (peak 0.996) | `e40f3e9b…` |
+  | 2 | 200.16 s | −17.1 dBFS | 6 | `b17aa6fe…` |
+  | 3 | 204.00 s | −18.9 dBFS | 29 | `506416c5…` |
+  | 4 | 204.56 s | −16.4 dBFS | 196 | `e1175cd5…` |
+
+  - All four play from the start to the end with no gap over 2 s. None is truncated.
+  - The song's take 4 peaks at 0.991 and doesn't reach full scale, so takes 2–4 may clip a little.
+- **Not checked:** whether any take has a voice, and whether it plays the score faithfully. The recipe says files and checks can't confirm either, and Claude hasn't heard them. They're for the user's ear, on the review page (section credits_piano); none chosen.
+- Not changed: the end card's audio (silent until a take is chosen) and its length (166 s against about 200 s of piano).

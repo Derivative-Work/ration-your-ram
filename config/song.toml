@@ -22,6 +22,11 @@ spoken newsreel announcer, cheerful wartime public service message"""
 sung = """1940s home-front jingle, bright swing tempo, small swing band, brass fanfares, clarinet, \
 walking upright bass, crisp snappy snare, stride piano, one female lead vocal in 1940s radio style, \
 cheerful wartime public service message"""
+# The credits' piano cover (section credits_piano, production log 145). Proposed by Claude for the user's "let's see
+# what YuE2 can make of a piano cover" (Nov 27; earlier: "a period-appropriate piano cover to run underneath" the end
+# card). worker_yue2.py's instrumental stage adds "Instrumental" and the recipe's no-vocals conditions.
+piano = """1940s solo stride piano, warm upright piano, bright swing tempo, the melody in the right hand over a \
+stride left hand, cheerful wartime public service tune"""
 
 [models]
 old = "acestep-v15-sft"        # 2B SFT, user 2026-11-05 "Yes try the model" (was acestep-v15-turbo, ACE-Step's tier1 pick); rev c410d24
@@ -370,6 +375,19 @@ voice_of = "vo_intro"
 bed_seconds = 20.5
 # Added to each voice description in design mode (production log 60; user: "too fast and the intonation is unnatural").
 delivery = "Unhurried, natural delivery with relaxed pauses between sentences; warm, conversational intonation, never sing-song or rushed."
+
+[[sections]]
+# The end card's music (production log 145): the approved score the song was rendered from (version A of score 1)
+# played on solo piano, by YuE2's own instrumental recipe (worker_yue2.py --stage instrumental; `gen.py cover
+# credits_piano`). User, Nov 27: "hm let's see what YuE2 can make of a piano cover"; the end card runs 166 s at a
+# readable pace. The score is the whole song as rendered (intro to the tag's bed, Verse 4A included), not cut.
+id = "credits_piano"
+tag = "[Instrumental] score 1, version A, on solo piano"
+boxes = ["new"]
+cover_of = "new/song/20261125-135443-edit/score-1_seed-435847401"
+caption = "piano"
+style = "{caption}, {bpm} BPM, {keyscale}, {timesignature}/4 time"   # the song's template without "English": no words
+lyrics = ""
 
 # Values for the placeholders, each copied from a log or the sources file (with where it came from).
 # Two [WATTS] in the tag are different numbers, so they are filled in order of appearance.

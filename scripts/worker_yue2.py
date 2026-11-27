@@ -14,6 +14,14 @@ scripts/gen.py calls this; don't run it by hand, since gen.py does the logging. 
                  YuE2 is given the score (abc=, cot as the score was made) with the score's own style and lyrics,
                  so the composition is the approved one; take-<n>_seed-<seed>.flac plus YuE2's artifacts in
                  take-<n>_seed-<seed>/. result.json lists them under "takes", as scripts/worker.py does.
+  --stage instrumental  (gen.py cover <section>): takes of an approved score played without a voice, by YuE2's own
+                 instrumental recipe (its yue2-music skill, ~/Code/YuE/skills/yue2-music/instrumental at the pinned
+                 checkout): the score's sung melody moved into its instrumental part (convert_score, vocal first where
+                 they overlap, chords kept), lyrics only the score's section tags, and the recipe's style form
+                 ("Instrumental, <the section's style>, no vocals, no singing, no choir, no spoken words."), checked by
+                 the recipe's own validate_request. Same model and decoder revisions as the song, not the recipe's
+                 pinned older ones. The converted score and the conversion's report are saved in the run folder.
+                 User, Nov 27: "hm let's see what YuE2 can make of a piano cover" (production log 145).
 
 What YuE2 is asked for comes from config/song.toml, nothing chosen here:
 - style: [generators.yue2] style, a template filled with the section's caption ([captions]) and the new box's
@@ -56,7 +64,7 @@ def yue2_lyrics(text):
 def style_for(cfg, section):
     gen = cfg["generators"]["yue2"]
     settings = dict(cfg["settings"]) | dict(cfg.get("box_settings", {}).get("new", {}))
-    return gen["style"].format(caption=caption_for(cfg, section), bpm=settings["bpm"],
+    return section.get("style", gen["style"]).format(caption=caption_for(cfg, section), bpm=settings["bpm"],
                                keyscale=settings["keyscale"], timesignature=settings["timesignature"])
 
 
@@ -87,11 +95,11 @@ def main():
     ap.add_argument("--dry-run", action="store_true", help="resolve and print everything, load no models")
     ap.add_argument("--param", action="append", default=[], metavar="KEY=VALUE",
                     help="set one YuE2 request field (cot, cfg_scale); user-approved only, recorded in result.json")
-    ap.add_argument("--stage", choices=["plan", "audio"], default="plan")
-    ap.add_argument("--score", help="--stage audio: the approved score's folder (score-<n>_seed-<seed>/)")
+    ap.add_argument("--stage", choices=["plan", "audio", "instrumental"], default="plan")
+    ap.add_argument("--score", help="--stage audio/instrumental: the approved score's folder (score-<n>_seed-<seed>/)")
     args = ap.parse_args()
-    if args.stage == "audio" and not args.score:
-        ap.error("--stage audio needs --score")
+    if args.stage in ("audio", "instrumental") and not args.score:
+        ap.error(f"--stage {args.stage} needs --score")
 
     os.makedirs(args.out, exist_ok=True)
     result = {"status": "started", "generator": "yue2", "stage": args.stage, "box": args.box, "section": args.section,
@@ -137,6 +145,35 @@ def main():
             style, lyrics = request["style"], request["lyrics"]
             result["src_score"] = str(sdir)
             result["src_score_request"] = made
+        if args.stage == "instrumental":
+            sys.path.insert(0, str(Path.cwd() / "skills/yue2-music/instrumental/scripts"))
+            import instrumental as recipe                      # noqa: E402  (stdlib only until it generates)
+            from instrumentalize import convert_score          # noqa: E402
+            sdir = Path(args.score)
+            made = json.loads((sdir / "plan.json").read_text())["request"]
+            converted, check = convert_score((sdir / "score.abc").read_text(encoding="utf-8"), overlap="vocal",
+                                             keep_chords=True)
+            style = style_for(cfg, section).strip().rstrip(".,")
+            if not re.match(r"^instrumental\b", style, re.I):
+                style = "Instrumental, " + style
+            for condition in ("no vocals", "no singing", "no choir", "no spoken words"):
+                if condition not in style.lower():
+                    style += ", " + condition
+            style += "."
+            score = recipe.parse_abc(converted)
+            request = {"style": style, "lyrics": recipe.lyric_tags(converted), "abc": converted,
+                       "cot": "full" if score.voices["Vocal"].chords else "melody"}
+            recipe.validate_request({"id": "check", "seed": 1, **request})
+            request.update(overrides)
+            lyrics = request["lyrics"]
+            (Path(args.out) / "instrumental_score.abc").write_text(converted, encoding="utf-8")
+            (Path(args.out) / "conversion.json").write_text(json.dumps(check, indent=1, default=str))
+            (Path(args.out) / "prompt.txt").write_text(recipe.prompt_text({**request}), encoding="utf-8")
+            result["src_score"] = str(sdir)
+            result["src_score_request"] = made
+            result["recipe"] = {"skill": "skills/yue2-music/instrumental", "convert_score": {"overlap": "vocal", "keep_chords": True},
+                                "affected_ins_notes": len(check.get("affected_ins_notes") or []),
+                                "nominal_seconds": recipe.report(score).get("nominal_duration_seconds")}
         result.update(seeds=seeds, request={k: v for k, v in request.items() if k != "abc"},
                       source_lyrics=source_lyrics, param_overrides=overrides or None,
                       model=gen["model"], model_revision=gen["model_revision"], vae=gen["vae"],
@@ -190,14 +227,16 @@ def main():
         if args.stage == "plan":
             with pipe:
                 result["scores"] = make_scores(pipe, request, seeds, Path(args.out), save)
+        if args.stage == "instrumental":
+            result["abc_tokens"] = len(pipe.tokenizer.encode(request["abc"]))   # the recipe's budget is 4096
         if args.stage == "audio":
             ids = pipe.tokenizer.encode(request["abc"])
             src_ids = Path(args.score) / "abc_tokens.npy"
             if src_ids.exists():
                 import numpy as np
                 result["abc_ids_match_saved_plan"] = list(map(int, np.load(src_ids))) == list(map(int, ids))
-        with (pipe if args.stage == "audio" else _NoPipe()):
-            for n, seed in (enumerate(seeds, 1) if args.stage == "audio" else []):
+        with (pipe if args.stage in ("audio", "instrumental") else _NoPipe()):
+            for n, seed in (enumerate(seeds, 1) if args.stage in ("audio", "instrumental") else []):
                 stem = f"take-{n}_seed-{seed}"
                 banner(f"take {n}/{len(seeds)}  seed {seed}")
                 t = time.time()

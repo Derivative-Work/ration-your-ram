@@ -610,6 +610,38 @@ def cmd_render(args):
                   extra_worker=extra, fulfills=rq["id"], generator="yue2", src_score=score)
 
 
+def cmd_cover(args):
+    """YuE2: takes of an approved score played by instruments alone (the section's cover_of; worker_yue2.py --stage
+    instrumental, YuE2's own instrumental recipe). One batch for a new section, on the user's words; the score must be
+    approved in takes.json. User, Nov 27: "hm let's see what YuE2 can make of a piano cover" (production log 145)."""
+    cfg = load_config(args.config)
+    takes = load_takes(args.runs_dir)
+    if not args.user_approved:
+        raise SystemExit("cover needs --user-approved \"<their words>\"")
+    section = get_section(cfg, args.section, "new")
+    score = section.get("cover_of", "")
+    if not SCORE_ID.fullmatch(score):
+        raise SystemExit(f"section {args.section!r} has no cover_of score id")
+    src_sec = score.split("/")[1]
+    if score not in ((takes.get("sections", {}).get(src_sec, {}).get("scores") or {}).get("approved", [])):
+        raise SystemExit(f"score {score} is not approved in takes.json")
+    sdir = Path(args.runs_dir) / score
+    if not (sdir / "score.abc").exists():
+        raise SystemExit(f"{sdir}/score.abc not found")
+    done = [r for _, r in section_runs(args.runs_dir, "new", args.section) if not r.get("dry_run")]
+    if done and not args.dry_run:
+        raise SystemExit(f"{args.section} already has a batch ({done[-1].get('run_id')}); more takes come from the review page")
+    if not args.dry_run and not generator_installed("yue2"):
+        raise SystemExit("YuE2-3B is not installed on this machine (~/Code/YuE/.venv not found)")
+    n = args.count
+    if not 1 <= n <= 8:
+        raise SystemExit("cover count must be 1-8")
+    seeds = [secrets.randbelow(2**31 - 1) + 1 for _ in range(n)]
+    extra = ["--stage", "instrumental", "--score", str(sdir.resolve())]
+    return do_run(args, "new", args.section, seeds, "render", f"instrumental cover of {score}, user approved: {args.user_approved}",
+                  extra_worker=extra, generator="yue2", src_score=score)
+
+
 def cmd_repaint(args):
     cfg = load_config(args.config)
     takes = load_takes(args.runs_dir)
@@ -690,6 +722,12 @@ def main():
     rn.add_argument("--seeds", help="seeds to use first (rest random), e.g. a chosen take's; needs --user-approved")
     rn.add_argument("--dry-run", action="store_true")
     rn.set_defaults(env=[], generator="yue2")
+    cv = sub.add_parser("cover", help="YuE2: an approved score played by instruments alone (the section's cover_of)")
+    cv.add_argument("section")
+    cv.add_argument("--count", type=int, default=4)
+    cv.add_argument("--user-approved", metavar="QUOTE")
+    cv.add_argument("--dry-run", action="store_true")
+    cv.set_defaults(env=[], generator="yue2")
     s = sub.add_parser("status")
     s.set_defaults(dry_run=False)
     args = ap.parse_args()
@@ -697,7 +735,7 @@ def main():
         args.runs_dir = str(REPO / ("runs_dry" if getattr(args, "dry_run", False) else "runs"))
     args.runs_dir = str(Path(args.runs_dir).resolve())
     Path(args.runs_dir).mkdir(exist_ok=True)
-    sys.exit({"run": cmd_run, "repaint": cmd_repaint, "render": cmd_render, "status": cmd_status}[args.cmd](args) or 0)
+    sys.exit({"run": cmd_run, "repaint": cmd_repaint, "render": cmd_render, "cover": cmd_cover, "status": cmd_status}[args.cmd](args) or 0)
 
 
 if __name__ == "__main__":
