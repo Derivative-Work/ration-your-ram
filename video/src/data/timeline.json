@@ -619,7 +619,7 @@
   {
    "id": "S31",
    "cue": "\"It's worth more now than what I paid\"",
-   "picture": "Card: each receipt line against today's lowest price, from the sources file. As of Nov 27 (user: \"Use today's prices\"): RTX 5090 $2,299.99 paid, $6,499.99 now (Newegg); 64GB DDR5-6000 CL30 $223.26 paid, $1,049.99 now (pgrid.app); 4TB 9100 Pro $389.99 paid, $975 now (Tom's Hardware). The sources are named under the table",
+   "picture": "Card: each receipt line against today's lowest price, from the sources file. As of Nov 27 (user: \"Use today's prices\"): RTX 5090 $2,299.99 paid, $5,799.99 now (PCPartPicker); 64GB DDR5-6000 CL30 $223.26 paid, $1,049.99 now (pgrid.app); 4TB 9100 Pro $389.99 paid, $975 now (Tom's Hardware). The sources are named under the table",
    "source": "G",
    "start": 116.66,
    "end": 123.82,
@@ -697,7 +697,7 @@
   {
    "id": "S40",
    "cue": "Tag patter (voice-over on the tag bed)",
-   "picture": "Two price cards: what each box costs to build today, from PCPartPicker on Nov 27 (named on the cards): the new box $9,894, its parts list; the old box $1,002, a representative list (equivalents for parts not sold today; the motherboard has no price), which its card says. The patter's numbers (828 W, November 2026, fall 2025) appear as typed lines, from the logs and the sources file",
+   "picture": "Two price cards: what each box costs to build today, from PCPartPicker on Nov 27 (named on the cards): the new box $9,894, its parts list priced with an Asus RTX 5090 in place of its MSI, which its card says; the old box $1,012 without the list's mail-in rebate, a representative list (equivalents for parts not sold today; the motherboard has no price), which its card says. The patter's numbers (828 W, November 2026, fall 2025) appear as typed lines, from the logs and the sources file",
    "source": "G",
    "start": 146.45,
    "end": 165.091,

@@ -1968,3 +1968,16 @@ On the user's instruction to get it running at all (not an Act 1 decision). Brin
 - `config/captures.json` `S12.redact`: box `[2800, 1688, 680, 158]` (recording pixels, to the Firefox window's bottom edge), 15.70 s to the recording's end. The bar's times map onto shot frames as before the jump (frame 125), so it holds through the jump to S12's last frame (timeline: frames 106–229). The chips stay. `not_redacted` now names this bar and keeps the three things the user cleared.
 - Checked with stills: frame 918 (the camelcamelcamel tab, no bar), 919 and 982 (barred, before and after the pan).
 - `video/out/animatic_v37_540p.mp4` (180.10 s, 15.8 MB, 68 s on the CPU; the GPU was not used). Its audio is the Nov 27c mix at 0 ms lag; residual −38 to −40 dB at 60, 150 and 158 s, against −0.7 dB for the Nov 27b mix in the tag.
+
+## 142. 2026-11-27 — S40: the new box's card notes its Asus card, the old box without the rebate; S31's 5090 at PCPartPicker's $5,799.99; animatic v38
+
+- User, on entry 140's three questions: "Put the note on the new box and update S31. Remove the rebate from the old box."
+- **S40, the new box:** `config/prices.json` `builds.new.screen_note`, under its price: "PRICED WITH AN ASUS RTX 5090 IN PLACE OF THE BOX'S MSI." The total stays $9,894.12.
+- **S40, the old box:** $1,011.69, PCPartPicker's "Base Total" (was $1,001.69, its "Total" after a $10.00 mail-in rebate on the case). On screen: $1,012. The rebate is kept in `builds.old.rebate_not_counted`, and the case's price in the parts list is now $59.99.
+- **S31, the RTX 5090:** $5,799.99 now, cite "PCPartPicker". That's the Asus ROG Astral OC at Asus, in stock, in the new box's list (Nov 27, 17:20 EST). It was $6,499.99 from Newegg (entry 139), kept under `was`.
+  - The "×" is 2.5× (was 2.8×); the RAM and SSD lines are unchanged (4.7×, 2.5×).
+  - The footnote now reads "RTX 5090, PCPartPicker".
+  - `docs/sources.md` is updated to match. Newegg's $6,499.99 and Tom's Hardware's $6,499 stay there as the other readings that day.
+- **The brief** (rev 148 → 150; `docs/brief.md` synced): the S31 row's 5090 price; the S40 row's two caveats and $1,012.
+- Checked with stills: S31 (frame 2950: $5,799.99, 2.5×, the footnote under the table) and S40 (frame 3950: both notes clear of their prices).
+- `video/out/animatic_v38_540p.mp4` (180.10 s, 15.8 MB, 67 s on the CPU; the GPU was not used).

@@ -51,10 +51,13 @@ entry with where it came from. Entries marked **needs link** have no URL in the 
   the user's Micro Center receipt, read from the email by `scripts/receipt_render.mjs`. The email stays in `private/`
   (gitignored); the shot uses the redacted image (name, staff names, reference number and barcode, serial numbers,
   card digits and the game voucher blacked out before rendering; the store's remote images never loaded).
-- **S31 today's prices** ($6,499.99; $1,049.99; $975, as of Nov 27, 2026): `config/prices.json` `today`. User, Nov 27:
+- **S31 today's prices** ($5,799.99; $1,049.99; $975, as of Nov 27, 2026): `config/prices.json` `today`. User, Nov 27:
   "Use today's prices" (production log 139; the brief's Nov 25 figures had no links). The "×" column is today ÷ paid
-  (2.8×, 4.7×, 2.5×). The card names the three sources.
-  - **RTX 5090: $6,499.99**, Newegg, in the user's S12 recording (Nov 27): the search https://www.newegg.com/p/pl?d=rtx+5090
+  (2.5×, 4.7×, 2.5×). The card names the three sources.
+  - **RTX 5090: $5,799.99**, PCPartPicker: the Asus ROG Astral OC at Asus, in stock, in the new box's parts list
+    https://pcpartpicker.com/list/LXtZqd (the user's PDF, Nov 27, 17:20 EST; user, Nov 27: "update S31"; production log
+    142). The lowest RTX 5090 price found that day. Before it, S31 used Newegg's $6,499.99 (production log 139), from the
+    user's S12 recording (Nov 27): the search https://www.newegg.com/p/pl?d=rtx+5090
     shows the Gigabyte card at $6,499.99 (was $6,599.99), "More options from $6,499.99 - $7,999.00". Tom's Hardware's
     GPU price tracking shows $6,499 the same day (https://www.tomshardware.com/pc-components/gpus/lowest-gpu-prices-tracking;
     its Nov 25 copy, https://web.archive.org/web/20261125234329/https://www.tomshardware.com/pc-components/gpus/lowest-gpu-prices-tracking ,
@@ -125,10 +128,12 @@ entry with where it came from. Entries marked **needs link** have no URL in the 
   27, 2026".
   - **The new box: $9,894.12**, https://pcpartpicker.com/list/LXtZqd ("Total: $9894.12"; the same total as in the
     user's S12 recording). User: "the new box is exact". Its graphics card is the Asus ROG Astral OC ($5,799.99, Asus);
-    the receipt's, and this machine's (PCI subsystem vendor MSI), is the MSI RTX 5090 Ventus 3X OC. Raised with the user
-    (production log 140). The other parts match the receipt.
-  - **The old box: $1,001.69**, https://pcpartpicker.com/list/tBVkbp ("Base Total: $1011.69", "Mail-in Rebates:
-    -$10.00", "Total: $1001.69"). User: "the old box is a representation only that replaces unavailable or unpriced
+    the receipt's, and this machine's (PCI subsystem vendor MSI), is the MSI RTX 5090 Ventus 3X OC. The other parts match
+    the receipt. The card says so (user, Nov 27: "Put the note on the new box"): "Priced with an Asus RTX 5090 in place
+    of the box's MSI".
+  - **The old box: $1,011.69**, https://pcpartpicker.com/list/tBVkbp ("Base Total: $1011.69"; the list's "Total:
+    $1001.69" takes off a $10.00 mail-in rebate on the case, not counted here; user, Nov 27: "Remove the rebate from the
+    old box"). User: "the old box is a representation only that replaces unavailable or unpriced
     parts with viable equivalents (noting that there is no available replacement for the mobo...)". The CPU, motherboard
     and graphics card are kepler's models (the motherboard has "No Prices Available", so it isn't in the total); the
     memory and SSD stand in for kepler's; the cooler, case and power supply are the list's picks (kepler can't report

@@ -21,15 +21,15 @@
   }
  },
  "prices_today": {
-  "_doc": "Prices the shots show that don't come from the receipt or the logs. The user updates these ('I'll update the prices later'); each needs a link in docs/sources.md before release. A null shows on screen as 'PRICE TO COME'. Production log 71-72. S31's today prices moved to Nov 27 (user, 2026-11-27: \"Use today's prices\"; production log 139).",
+  "_doc": "Prices the shots show that don't come from the receipt or the logs. The user updates these ('I'll update the prices later'); each needs a link in docs/sources.md before release. A null shows on screen as 'PRICE TO COME'. Production log 71-72. S31's today prices moved to Nov 27 (user, 2026-11-27: \"Use today's prices\"; production log 139). S31's RTX 5090 moved to PCPartPicker's $5,799.99, below Newegg's (user, Nov 27: \"update S31\"; production log 142).",
   "as_of": "2026-11-27",
   "today": {
    "rtx5090": {
-    "value": 6499.99,
+    "value": 5799.99,
     "approx": false,
-    "cite": "Newegg",
-    "source": "Newegg search https://www.newegg.com/p/pl?d=rtx+5090 in the user's S12 recording (Nov 27, 2026): the Gigabyte card at $6,499.99 (was $6,599.99), \"More options from $6,499.99 - $7,999.00\". Tom's Hardware's GPU price tracking shows $6,499 the same day.",
-    "was": "about $6,200 to $6,550, as of Nov 25 (brief S31; no link found)"
+    "cite": "PCPartPicker",
+    "source": "PCPartPicker, the new box's parts list https://pcpartpicker.com/list/LXtZqd (the user's PDF, Nov 27, 2026 17:20 EST: footage/pcpartpicker_2026-11-27/new_box.pdf): \"Asus ROG Astral OC GeForce RTX 5090 32 GB\", $5,799.99 at Asus, in stock. The lowest RTX 5090 price found on Nov 27: Newegg's search showed $6,499.99 (the user's S12 recording) and Tom's Hardware's GPU price tracking $6,499 the same day.",
+    "was": "$6,499.99, Newegg, Nov 27 (production log 139: Newegg search https://www.newegg.com/p/pl?d=rtx+5090 in the user's S12 recording (Nov 27, 2026): the Gigabyte card at $6,499.99 (was $6,599.99), \"More options from $6,499.99 - $7,999.00\". Tom's Hardware's GPU price tracking shows $6,499 the same day.); before that about $6,200 to $6,550, as of Nov 25 (brief S31; no link found)"
    },
    "ram": {
     "value": 1049.99,
@@ -119,14 +119,18 @@
     ],
     "parts_note": "Prices and retailers as the user's PDF shows them (retailers are logos in it, read by eye).",
     "as_of": "2026-11-27",
-    "note": "User, Nov 27: \"the new box is exact\". One part differs from the receipt: the list's graphics card is the Asus ROG Astral OC; the receipt's is the MSI RTX 5090 Ventus 3X OC, and so is this machine's (PCI subsystem vendor MSI, 1462). The receipt's other parts all match. Raised with the user (production log 140); the total stands until they answer.",
-    "cite": "PCPartPicker, Nov. 27, 2026"
+    "note": "User, Nov 27: \"the new box is exact\". One part differs from the receipt: the list's graphics card is the Asus ROG Astral OC; the receipt's is the MSI RTX 5090 Ventus 3X OC, and so is this machine's (PCI subsystem vendor MSI, 1462). The receipt's other parts all match. The card says so (user, Nov 27: \"Put the note on the new box\"; production log 142).",
+    "cite": "PCPartPicker, Nov. 27, 2026",
+    "screen_note": "Priced with an Asus RTX 5090 in place of the box's MSI"
    },
    "old": {
     "label": "THE OLD BOX",
-    "total": 1001.69,
-    "base_total": 1011.69,
-    "mail_in_rebates": -10.0,
+    "total": 1011.69,
+    "rebate_not_counted": {
+     "mail_in_rebate": -10.0,
+     "pcpartpicker_total_with_it": 1001.69,
+     "why": "User, Nov 27: \"Remove the rebate from the old box\" (production log 142). The total is PCPartPicker's \"Base Total\", every part at its listed price; the $10.00 mail-in rebate on the case isn't counted."
+    },
     "source": "PCPartPicker, the old box's parts list, https://pcpartpicker.com/list/tBVkbp : \"Base Total: $1011.69\", \"Mail-in Rebates: -$10.00\", \"Total: $1001.69\" (the rebate is $10 on the case). The user's PDF of the list, Nov 27, 2026 17:19 EST (footage/pcpartpicker_2026-11-27/old_box.pdf).",
     "parts": [
      [
@@ -167,8 +171,8 @@
      ],
      [
       "Case",
-      "Phanteks XT PRO (after a $10.00 mail-in rebate)",
-      49.99,
+      "Phanteks XT PRO",
+      59.99,
       "Newegg"
      ],
      [
@@ -760,7 +764,8 @@
    "138. 2026-11-27 \u2014 The tag says \"November twenty twenty-six\": 4 voice-over takes; S40's typed line follows the mix",
    "139. 2026-11-27 \u2014 Tag take 2 delivered; S31 at today's prices; the Altman source approved; Demucs's licence; the series title, Derivative Work",
    "140. 2026-11-27 \u2014 The user's mix with the November 2026 tag; both boxes' PCPartPicker lists on S40; the brief updated (rev 148); animatic v36",
-   "141. 2026-11-27 \u2014 S12: a censor bar over the YouTube suggestion; animatic v37"
+   "141. 2026-11-27 \u2014 S12: a censor bar over the YouTube suggestion; animatic v37",
+   "142. 2026-11-27 \u2014 S40: the new box's card notes its Asus card, the old box without the rebate; S31's 5090 at PCPartPicker's $5,799.99; animatic v38"
   ],
   "old_box": {
    "runs": 3,
