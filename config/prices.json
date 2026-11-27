@@ -23,15 +23,20 @@
   "label": "32GB DDR5-6000 kit",
   "low": 72,
   "now": 439,
-  "as_of": "2026-11-23",
-  "source": "brief S26 and docs/sources.md: a Nov 23 tracker, $439 against a historical low of $72; link needed"
+  "as_of": "2026-11-27",
+  "source": "Tom's Hardware, Stewart Bendle and Zhiye Liu, \"The lowest priced RAM in 2026 — price tracking on DDR5 and DDR4 memory of all capacities\", last updated 27 November 2026, https://www.tomshardware.com/gift-guides-seasonal-sales/the-lowest-priced-ram-in-2026-price-tracking-on-ddr5-and-ddr4-memory-of-all-capacities (archived https://web.archive.org/web/20261127185156/https://www.tomshardware.com/gift-guides-seasonal-sales/the-lowest-priced-ram-in-2026-price-tracking-on-ddr5-and-ddr4-memory-of-all-capacities): table row \"DDR5-6000 32GB | $439 | $72\" (Best U.S. Price | Lowest-Ever U.S. Price). The lowest price of any 32GB DDR5-6000 kit, not one kit. The brief's Nov 23 reading isn't archived; the Nov 16 copy showed $438 | $72.",
+  "note": "Rechecked Nov 27 (brief: 'Recheck it before release'): still $439 against $72, 6.1x. Production log 136.",
+  "cite": "Tom's Hardware's RAM price tracker"
  },
  "builds": {
   "_doc": "S40: what each box costs to build today (the tag's two price cards). Totals, filled in by the user.",
   "new": {
    "label": "THE NEW BOX",
-   "total": null,
-   "source": null
+   "total": 9894.12,
+   "source": "PCPartPicker, the new box's parts list (user: 'PCPartPicker populated with the new box build, showing its current price'), Total: $9894.12, in the user's S12 screen recording (footage/s12_2026-11-27/Screen Recording 2026-11-27 at 11.46.06.mov, 13.48-14.00 s). An unsaved list (pcpartpicker.com/list/): no permalink yet.",
+   "as_of": "2026-11-27",
+   "note": "Dated Nov 27; the tag's price date (voice-over and the card's typed line) says Nov 25. Production log 136.",
+   "cite": "PCPartPicker, Nov. 27, 2026"
   },
   "old": {
    "label": "THE OLD BOX",

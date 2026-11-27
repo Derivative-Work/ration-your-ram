@@ -1,16 +1,18 @@
 {
  "_doc": "Claims the shots show that need a source (docs/sources.md). A null value shows on screen as 'SOURCE TO COME'. Production log 72.",
  "server_dram_share": {
-  "value": null,
-  "label": "of DRAM demand now goes to servers",
-  "source": null,
-  "note": "brief S08: 'a caption gives the server share of DRAM demand from the sources file'"
+  "value": 57,
+  "label": "of the DRAM shipped in 2026 goes to data centers",
+  "source": "Counterpoint Research, \"2026년 D램 출하량의 절반이상, 데이터 센터로 향해\" (More than half of 2026's DRAM shipments head to data centers), Memory Tracker, June 29, 2026, https://counterpointresearch.com/en/insights/2026-dram-datacenter-hbm-growth : \"2026년 D램 출하량의 48%가 서버용, 9%가 HBM용으로 사용 ... 서버용 D램과 HBM 합산 시 전체 D램 출하량의 57%가 데이터 센터 수요에 대응\". In English: TechTimes, Allen Lee, \"More Than Half of DRAM Now Goes to Data Centers, Counterpoint Says\", Jul 1, 2026, https://www.techtimes.com/articles/319284/20260701/more-half-dram-now-goes-data-centers-counterpoint-says.htm : \"server DRAM accounted for 48% of total DRAM shipments this year and high-bandwidth memory (HBM) for 9% — together 57%.\"",
+  "note": "brief S08: 'a caption gives the server share of DRAM demand from the sources file'. 57% = server DRAM (48%) + HBM for AI servers (9%), of 2026 DRAM shipments (bits shipped, not revenue: 65% by revenue). Server DRAM alone would be 48%. Production log 136. Cite names the source on screen (user, Nov 27: \"You can put the names of the sources mid-video\").",
+  "cite": "Source: Counterpoint Research, Memory Tracker, June 29, 2026"
  },
  "shortage_until": {
   "from_year": 2026,
   "year": 2030,
-  "source": null,
-  "note": "brief S27: the calendar flips to 2030 (the lyric's 'twenty-thirty'), with the source tagged in the corner; sources.md: waits on a source. from_year: the year of the price cards"
+  "source": "The Korea Times, Lee Gyu-lee, \"SK chairman warns global memory shortage may last through 2030\", Mar 17, 2026, https://www.koreatimes.co.kr/business/companies/20260317/sk-chair-warns-global-memory-shortage-may-last-through-2030 : Chey Tae-won, SK Group's chairman: \"We expect the industry-wide supply shortfall to persist at over 20 percent through 2030.\" Also Tom's Hardware, Luke James, \"SK Group chairman says memory chip shortage will last until 2030\", Mar 18, 2026, https://www.tomshardware.com/pc-components/dram/sk-group-chairman-says-memory-chip-shortage-will-last-until-2030",
+  "note": "brief S27: the calendar flips to 2030 (the lyric's 'twenty-thirty'), with the source tagged in the corner (cite: the source named on screen; user, Nov 27: \"You can put the names of the sources mid-video\"). from_year: the year of the price cards. Production log 136.",
+  "cite": "SK Group's chairman, via The Korea Times, Mar. 17, 2026"
  },
  "altman_dram": {
   "quote": "…from a global allocation perspective, actually, it’s quite terrible to have everybody have a bunch of the world’s limited supply of DRAM sitting in their own computer.",

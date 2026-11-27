@@ -1809,3 +1809,45 @@ On the user's instruction to get it running at all (not an Act 1 decision). Brin
 - **Render:** `renders/S39/20261127-134019`, 205 frames (`runs_aux/render-S39/20261127-134012`). Wall 109.78 s; GPU (new) 12.316 Wh, peak 444.49 W; UPS 17.053 Wh, peak 612 W, 110 samples, none failed. Encoded (7.7 MB); `config/renders.json` points to it, and `20261127-132503` (v33's) is listed as superseded.
 - The brief's S39 row still describes the shot; unchanged.
 - Timeline rebuilt; `video/out/animatic_v34_540p.mp4` (180.10 s, 15.3 MB, 67 s on the CPU).
+
+## 136. 2026-11-27 — Sources pulled: S08, S26, S27, the new box's build price, the GTX 970's split, the settlement and the generators' licences; source names on screen; animatic v35
+
+- User: "once done, pull sources for everything you can and let me know what you can't. Ideally the only thing left for me once you're done would be the two remaining (that's it, right?) real shots". Mid-task: "You can put the names of the sources mid-video".
+- **How:** two research subagents searched and fetched public pages; no personal data went into any query. The figures that go on screen were checked against the downloaded pages before use. One subagent asked the Wayback Machine to archive five public pages; one archive (Tom's Hardware's RAM tracker, 20261127185156) is cited.
+- **Also read:** the user's S12 recording (`footage/s12_2026-11-27/…11.46.06.mov`; frames at 13.80, 14.35, 14.95 and 15.50 s), as the source tabs it shows:
+  - **PCPartPicker:** the new box's list, "Total: $9894.12". The list is unsaved: `pcpartpicker.com/list/`, no permalink.
+  - **Newegg:** RTX 5090 from $6,499.99 (was $6,599.99), "More options from $6,499.99 - $7,999.00".
+  - **Micro Center Westbury:** only RTX PRO 6000s in stock, no 5090.
+  - **camelcamelcamel:** a Crucial 64GB DDR5-5600 laptop kit; Amazon low $130.99, latest $629.99; third-party new $1,147.00 (Nov 25); Walmart $1,199.99 (Nov 27).
+- **On screen now (all in `docs/sources.md` with links and verbatim quotes):**
+  - **S08:** 57%, "of the DRAM shipped in 2026 goes to data centers". Counterpoint Research's Memory Tracker, June 29, 2026: server DRAM 48% plus HBM 9% of 2026 shipments (65% by revenue). Tag: "Source: Counterpoint Research, Memory Tracker, June 29, 2026".
+  - **S26:** $439 against a lowest-ever $72, 6.1×, Tom's Hardware's RAM price tracker ("DDR5-6000 32GB | $439 | $72"), last updated Nov 27, 2026, with an archived copy. The values are unchanged; the date is now Nov 27 (was the unarchived Nov 23 reading).
+  - **S27:** 2030, from The Korea Times, Mar 17, 2026, quoting SK Group's chairman: "We expect the industry-wide supply shortfall to persist at over 20 percent through 2030." Tag: "Source: SK Group's chairman, via The Korea Times, Mar. 17, 2026".
+  - **S40, the new box:** $9,894 (PCPartPicker's $9,894.12 in the user's recording), on the card with "SOURCE: PCPARTPICKER, NOV. 27, 2026". The cards are 30 px taller to fit it.
+- **Sourced in the file only:**
+  - **GTX 970's 3.5 + 0.5 GB:** NVIDIA's statement via PC Perspective, Jan 24, 2015.
+  - **Settlement:** the court motion (Doc 130, $30 per unit), Top Class Actions (final approval Dec 7, 2016) and Game Informer.
+  - **The Register:** the full sentence.
+  - **Licences:**
+    - MelBand RoFormer: MIT (its model card).
+    - ACE-Step 1.5: MIT; its card allows commercial use of outputs.
+    - Qwen3-TTS: Apache 2.0.
+    - FLUX.2 [dev]: FLUX Non-Commercial License v2.1. Outputs are allowed, with AI disclosure where the law requires; commercial production use is barred.
+    - LTX-2.3: LTX-2 Community License. Outputs must be disclaimed as machine generated, which the GENERATED LOCALLY stamps and the end card's disclosure do.
+    - Slakh2100: CC BY 4.0, with its citation.
+- **Not sourced (left for the user):**
+  - **S31's Nov 25 prices** ($6,200–6,550; $1,154.99; about $771): no link found.
+    - The RTX 5090's best US price on Nov 25 was $6,599 (Tom's Hardware's GPU tracker, Wayback copy 20261125234329).
+    - On Nov 27: 4TB 9100 Pro $975 (Tom's SSD tracker); 64GB DDR5-6000 CL30 $1,049.99 (pgrid.app); RTX 5090 $6,499.
+    - Not changed on screen.
+  - **The new box's PCPartPicker permalink**, and its Nov 27 date against the tag's "Prices as of Nov 25".
+  - **The old box's build price.**
+  - **S18's "DDR4 at a tracker high on Nov 16":** not supported. TrendForce shows DDR4 spot down 1.43% that week, though about 55.5% above January (XenoSpectrum). S18 shows no number; only the brief's Open line says it.
+  - **Demucs htdemucs_6s weights' licence:** unconfirmed. Its stems only drive S01's animation; none of their audio is in the film.
+  - **Still awaiting the user's approval:** the Altman quote's and the settlement's sources.
+- **Code:**
+  - `config/claims.json`: S08 value, label, cite and source; S27 cite and source.
+  - `config/prices.json`: S26 as_of, cite and source; S40 new box total, as_of, cite and source.
+  - `Scenes2.jsx`: S08 gets its Cite; S26's names its tracker; S27 shows the cite; S40's cards show their source.
+  - `facts.json` rebuilt. The end card's list now marks S08, S26, S27, the GTX 970 and the settlement as sourced; S31 and S40 still read "link to come".
+- `video/out/animatic_v35_540p.mp4` (180.10 s, 15.6 MB, 68 s on the CPU).

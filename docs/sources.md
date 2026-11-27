@@ -12,7 +12,8 @@ entry with where it came from. Entries marked **needs link** have no URL in the 
 
 ## Stem separation
 
-- **Vocal/instrumental split of the chosen take** (production log 57): python-audio-separator 0.48.0 (MIT, https://github.com/karaokenerds/python-audio-separator) with `vocals_mel_band_roformer.ckpt`, MelBand RoFormer by Kimberley Jensen, downloaded from UVR's model repository (https://github.com/TRvlvr/model_repo). **License of the model weights: needs checking** (not stated in what was downloaded).
+- **Vocal/instrumental split of the chosen take** (production log 57): python-audio-separator 0.48.0 (MIT, "Copyright (c) 2023 karaokenerds", https://github.com/nomadkaraoke/python-audio-separator, formerly karaokenerds) with `vocals_mel_band_roformer.ckpt`, MelBand RoFormer by Kimberley Jensen, downloaded from UVR's model repository (https://github.com/TRvlvr/model_repo). The file is Jensen's `MelBandRoformer.ckpt` under another name (sha256 `87201f4d31af…`, the same as the LFS hash on https://huggingface.co/KimberleyJSN/melbandroformer). **Weights' licence: MIT**, from that repository's model card (`license: mit`). It has no LICENSE file and no copyright line, and neither Jensen's GitHub repository nor UVR's model repository states a licence. audio-separator's README asks for credit to UVR and its developers. (Checked Nov 27, production log 136.)
+- **The instrumental's six stems** (production log 2026-11-27, `runs_aux/stems-instrumental-6s/20261127-095115`): Demucs v4 `htdemucs_6s` (Rouard, Massa, Défossez, "Hybrid Transformers for Music Source Separation", ICASSP 2023) through python-audio-separator. They drive S01's band (`scripts/music_map.py`); none of their audio is in the film. Code: MIT ("Copyright (c) Meta Platforms, Inc. and affiliates.", https://github.com/facebookresearch/demucs). **Weights' licence: unconfirmed.** The README gives MIT for the repository and says nothing about the pretrained weights (`5c90dfd2-34c22ccb.th`, from dl.fbaipublicfiles.com). An open question on Hugging Face asks whether the weights' MIT tag is intended, noting that earlier issues called them research-only; the owner hasn't answered (https://huggingface.co/adefossez/HTDemucs/discussions/1).
 
 ## Tag numbers (config/song.toml [placeholders], production log 51)
 
@@ -24,19 +25,26 @@ entry with where it came from. Entries marked **needs link** have no URL in the 
   model, `runs_aux/postfilter-970/20261105-050529/run.json` (`energy.gpu_old.peak_power_w`; nvidia-smi only, kepler has
   no UPS).
 - **November 25** ("Prices as of …"): the date of the brief's price cards ("As of Nov 25", S31). The brief says to
-  recapture prices on the price-card date.
+  recapture prices on the price-card date. The prices found with links are dated Nov 27 (below); the Nov 25 ones have
+  none yet.
 - **Seventy-three takes, fifty-six watt-hours**: Act 2a, the brief's addendum (production log 23–47: 73 takes in
   20 batches; 56.3 Wh over generate). Note: 38 of the 73 were rejected on the page with notes; none was chosen and the
   other 35 were left unmarked, so "seventy-three takes rejected" is the brief's wording, not a count of rejections.
 
-## Prices and claims (from the brief; **needs link**)
+## Prices and claims (from the brief; checked Nov 27, production log 136)
 
-- "The price had climbed six times its low": a Nov 23 tracker, 32GB DDR5-6000 at $439 against a historical low of $72.
-  Recheck before release.
-- "Come back in twenty-thirty": waits on a source.
-- DDR4 chip spot price at a tracker high on Nov 16 (S18).
+- "The price had climbed six times its low": **sourced** (S26 below): $439 against a lowest-ever $72 on Nov 27, 6.1×.
+- "Come back in twenty-thirty": **sourced** (S27 below).
+- DDR4 chip spot price "at a tracker high on Nov 16" (S18; the brief's Open lines): **not supported.** DDR4 spot
+  prices dipped that week. TrendForce, "[Insights] Memory Spot Price Update: NAND Spot-Contract Price Gap Exceeds 20%
+  amid Weak Demand", Nov 18, 2026, https://www.trendforce.com/news/2026/11/18/insights-memory-spot-price-update-nand-spot-contract-price-gap-exceeds-20-amid-weak-demand :
+  "The average spot price of the mainstream chips (i.e., DDR4 1Gx8 3200MT/s) slightly decreased by 1.43% from US$44.89
+  last week to US$44.25 this week (November 17)." DDR4 is still far above where it started the year: XenoSpectrum,
+  Nov 25, 2026, https://xenospectrum.com/en/ddr4-spot-price-down-supply-tight/ : "Even so, it remains about 55.5%
+  higher than the $27.857 shown in the Jan. 14 report." S18 shows no number; only the brief's wording needs changing.
 - Receipt (Aug 20, 2025) against today's lowest prices, as of Nov 25: RTX 5090 $2,299.99 paid, about $6,200–6,550 now;
-  64GB DDR5-6000 CL30 $223.26 paid, $1,154.99 now; 4TB 9100 Pro $389.99 paid, about $771 now (S31).
+  64GB DDR5-6000 CL30 $223.26 paid, $1,154.99 now; 4TB 9100 Pro $389.99 paid, about $771 now (S31). **No link found
+  for these figures** (S31 below).
 
 ## Shot graphics (video/src/data/facts.json, scripts/build_facts.py; production log 71)
 
@@ -46,10 +54,31 @@ entry with where it came from. Entries marked **needs link** have no URL in the 
   card digits and the game voucher blacked out before rendering; the store's remote images never loaded).
 - **S31 today's prices** (about $6,200–6,550; $1,154.99; about $771, as of Nov 25, 2026): `config/prices.json`, from the
   brief's S31 row. **Needs links**, recaptured on the price-card date. The "×" column is today ÷ paid.
+  The prices found with links (Nov 27 searches) differ, so they aren't on screen until the user chooses:
+  - **RTX 5090:** $6,599 best US price on Nov 25 (Tom's Hardware GPU price tracking, "last updated 25 November 2026",
+    Wayback copy https://web.archive.org/web/20261125234329/https://www.tomshardware.com/pc-components/gpus/lowest-gpu-prices-tracking :
+    "GeForce RTX 5090 $6,599 $1,999 $1,999"; "Gigabyte Gaming RTX 5090: $6,599.99 at Newegg"). On Nov 27, $6,499
+    (the same page, https://www.tomshardware.com/pc-components/gpus/lowest-gpu-prices-tracking), and in the user's S12
+    recording, Newegg's search https://www.newegg.com/p/pl?d=rtx+5090 : the Gigabyte card at $6,499.99 (was
+    $6,599.99), "More options from $6,499.99 - $7,999.00". Micro Center (Westbury) had no 5090 in stock that day, only
+    RTX PRO 6000s (same recording).
+  - **4TB 9100 Pro:** $975 best US price, lowest ever $345, Nov 27 (Tom's Hardware SSD price tracking, "last updated 27
+    November 2026", https://www.tomshardware.com/pc-components/ssds/ssd-price-tracking-2026-lowest-price-on-every-m-2-ssd :
+    "Samsung 9100 Pro 4TB | $975 | $345"). No Nov 25 copy is archived.
+  - **64GB DDR5-6000 CL30:** $1,049.99 (KLEVV CRAS V RGB at Amazon), Nov 27, pgrid.app, "Updated 27 Nov 2026",
+    https://www.pgrid.app/us/advice/compare-64gb-ddr5-ram : "DDR5-6000 CL30 kits start at $1,049.99." A smaller
+    aggregator; some of its listings are eBay. (Tom's Hardware's "DDR5-6000 64GB | $947" is a CL38 kit, so it doesn't
+    match the receipt's line.)
 - **S18a, YuE2's requirement** ("NVIDIA GPU with BF16 support and 24 GB VRAM"): YuE2's README, Quick start, at
   `1116bea` — https://github.com/multimodal-art-projection/YuE
 - **S16, S18a, S36, the GTX 970** (4 GB, 3.5 + 0.5 GB, compute capability 5.2, no bf16): `docs/setup.md`'s machine table
-  (nvidia-smi on kepler) and production log 7. **The 3.5 + 0.5 GB split needs a link.**
+  (nvidia-smi on kepler) and production log 7. The 3.5 + 0.5 GB split: NVIDIA's statement, PC Perspective, Ryan
+  Shrout, "NVIDIA Responds to GTX 970 3.5GB Memory Issue", Jan 24, 2015,
+  https://pcper.com/2015/01/nvidia-responds-to-gtx-970-3-5gb-memory-issue/ : "The GeForce GTX 970 is equipped with 4GB
+  of dedicated graphics memory." … "To optimally manage memory traffic in this configuration, we segment graphics
+  memory into a 3.5GB section and a 0.5GB section. The GPU has higher priority access to the 3.5GB section." Also
+  bit-tech, Jan 26, 2015, https://bit-tech.net/news/tech/graphics/gtx-970-flaw/1/ (the same sentence, from "an Nvidia
+  spokesperson").
 - **S27b, Act 2a keys** (20 batches, 73 takes, none chosen; the key asked for and the key each take landed in; every
   section, at the user's word): `runs/new/<section>/*/key_*.json` (`scripts/key_estimate.py`), each run's `config.toml`,
   and `takes.json` for choices (production log 23–47, 72).
@@ -59,16 +88,45 @@ entry with where it came from. Entries marked **needs link** have no URL in the 
   88.67 s and 4 takes of 3:23–3:26 in 178.35 s, 0.33 s per second): the run folders' `run.json` (`wall_s`) and the
   takes' lengths (ffprobe). Runs `runs/old/intro/20261105-105703`, `runs/new/song/20261125-101103`,
   `runs/new/song/20261125-144622-render`.
-- **S26, a 32GB DDR5-6000 kit** ($72 low, $439 on Nov 23, 6.1×): `config/prices.json`, from the brief. **Needs link.**
-- **S27, the calendar's 2030**: the lyric's year; `config/claims.json` `shortage_until`, **waits on a source** (shown
-  as "SOURCE TO COME").
-- **S08, the server share of DRAM demand**: `config/claims.json` `server_dram_share`, **needs a source** (shown as
-  "SOURCE TO COME").
+- **S26, a 32GB DDR5-6000 kit** ($72 lowest ever, $439 on Nov 27, 6.1×): `config/prices.json`. Tom's Hardware, Stewart
+  Bendle and Zhiye Liu, "The lowest priced RAM in 2026 — price tracking on DDR5 and DDR4 memory of all capacities",
+  last updated 27 November 2026,
+  https://www.tomshardware.com/gift-guides-seasonal-sales/the-lowest-priced-ram-in-2026-price-tracking-on-ddr5-and-ddr4-memory-of-all-capacities
+  (archived: https://web.archive.org/web/20261127185156/https://www.tomshardware.com/gift-guides-seasonal-sales/the-lowest-priced-ram-in-2026-price-tracking-on-ddr5-and-ddr4-memory-of-all-capacities):
+  "DDR5-6000 32GB | $439 | $72" (Best U.S. Price | Lowest-Ever U.S. Price). The lowest price of any 32GB DDR5-6000
+  kit, as the page says: "We list the lowest price for each available memory kit, regardless of manufacturer". The
+  $439 links to a Team Group T-Force Delta RGB DDR5-6000 CL38 at Newegg. The brief's Nov 23 reading isn't archived;
+  the page's Nov 16 copy showed $438 | $72. The card is dated Nov 27 and names the tracker (user, Nov 27: "You can put the names of the sources mid-video").
+- **S27, the calendar's 2030**: the lyric's year; `config/claims.json` `shortage_until`. The Korea Times, Lee Gyu-lee,
+  "SK chairman warns global memory shortage may last through 2030", Mar 17, 2026,
+  https://www.koreatimes.co.kr/business/companies/20260317/sk-chair-warns-global-memory-shortage-may-last-through-2030 :
+  SK Group chairman Chey Tae-won, "We expect the industry-wide supply shortfall to persist at over 20 percent through
+  2030." Also Tom's Hardware, Luke James, "SK Group chairman says memory chip shortage will last until 2030 — wafer
+  supply trails demand by 20%", Mar 18, 2026, https://www.tomshardware.com/pc-components/dram/sk-group-chairman-says-memory-chip-shortage-will-last-until-2030 ;
+  and SK hynix's CEO to Reuters, via Tom's Hardware, Jul 11, 2026, https://www.tomshardware.com/pc-components/dram/sk-hynix-says-2027-will-be-the-worst-year-for-memory-shortage-forecasts-crunch-to-last-until-2030-ceo-shares-grim-outlook-on-the-day-sk-hynix-gets-listed-on-nasdaq :
+  "We still forecast that customer demand will remain higher than our supply capacity even beyond 2030." The corner
+  tag reads "Source: SK Group's chairman, via The Korea Times, Mar. 17, 2026". For balance: Acer's CEO has
+  said memory makers are hyping 2030 shortage fears (a Tom's Hardware headline; not fetched).
+- **S08, the server share of DRAM demand** (57%, "of the DRAM shipped in 2026 goes to data centers"):
+  `config/claims.json` `server_dram_share`. Counterpoint Research, Memory Tracker, June 29, 2026,
+  https://counterpointresearch.com/en/insights/2026-dram-datacenter-hbm-growth (in Korean): "2026년 D램 출하량의 48%가
+  서버용, 9%가 HBM용으로 사용 … 서버용 D램과 HBM 합산 시 전체 D램 출하량의 57%가 데이터 센터 수요에 대응" (48% of 2026's DRAM
+  shipments for servers and 9% for HBM; together, 57% go to data centers). In English: TechTimes, Allen Lee, Jul 1,
+  2026, https://www.techtimes.com/articles/319284/20260701/more-half-dram-now-goes-data-centers-counterpoint-says.htm :
+  "server DRAM accounted for 48% of total DRAM shipments this year and high-bandwidth memory (HBM) for 9% — together
+  57%." By revenue the share is 65%. Server DRAM alone (no HBM) would be 48%. Goldman Sachs' forecast ("more than 50%
+  of total DRAM demand in 2026 and 2027", via Benzinga, Feb 9, 2026,
+  https://finviz.com/news/304723/the-memory-shortage-trade-7-stocks-goldman-says-can-keep-running) is where the
+  planning chat's "more than half" came from. The caption's tag reads "Source: Counterpoint Research, Memory Tracker, June
+  29, 2026".
 - **S27c, the sheet music**: the notes and chord symbols are version A of score 1
   (`runs/new/song/20261125-135443-edit/score-1_seed-435847401/score.abc`, first verse), drawn by
   `video/src/scenes/Sheet.jsx`; the cover's "price" is that file's size (3,530 bytes); the publisher is invented.
 - **S40, the tag** (828 W, 174 W): as in "Tag numbers" above, read from the same `run.json` files; each box's build
-  price today: `config/prices.json` `builds`, **for the user to fill** (shown as "PRICE TO COME").
+  price today: `config/prices.json` `builds`. **The new box: $9,894.12**, PCPartPicker's total for its parts list in
+  the user's S12 screen recording (Nov 27, 2026; named on the card as "PCPartPicker, Nov. 27, 2026"; the list is unsaved, so **needs link**: a saved list's permalink). It
+  is dated Nov 27, while the tag's price date says Nov 25. **The old box: for the user to fill** (shown as "PRICE TO
+  COME").
 - **S10 → S11, the newspaper's quote** (user: "Oh put the Sam Altman quote on the newspaper"; production log 105):
   `config/claims.json` `altman_dram`, verbatim from the transcript of Cheeky Pint (John Collison with Sam Altman), "Why
   Sam Altman is against a single superintelligence", Oct 29, 2026, https://cheekypint.substack.com/p/why-sam-altman-is-against-a-single
@@ -85,7 +143,18 @@ entry with where it came from. Entries marked **needs link** have no URL in the 
   https://www.tomshardware.com/news/gtx-970-lawsuit-settlement-nvidia,32358.html ; Game Informer, Jul 29, 2016,
   https://www.gameinformer.com/b/news/archive/2016/07/29/nvidia-will-pay-30-per-customer-in-gtx-970-class-action-settlement.aspx ;
   Top Class Actions, https://topclassactions.com/lawsuit-settlements/closed-settlements/nvidia-gtx-970-graphics-card-class-action-settlement .
-  From the search results' summaries; the pages weren't fetched. The rest of the check is invented and says nothing
+  Checked Nov 27 (production log 136):
+  - The motion for preliminary approval, Case 4:15-cv-00760-PJH, Document 130, filed 07/25/16,
+    https://truthinadvertising.org/wp-content/uploads/2015/10/In-Re-Nvidia-motion-for-pre-app-of-settlement.pdf ,
+    p. 10: "Settlement Class Members shall be entitled to a $30 cash payment for each Unit for which a timely Claim is
+    submitted and approved by the Administrator."
+  - Top Class Actions (Sept 12, 2016): "Nvidia has agreed to pay $30 for each GTX 970 GPU purchased, with no limit on
+    the total amount each Class Member can claim." and "UPDATE: On December 7, 2016, the court granted the Nvidia GTX
+    970 class action settlement final approval."
+  - Game Informer: "The resulting settlement in the class action suit will see $30 paid out to eligible GTX 970
+    purchasers."
+  - Only Top Class Actions gives the Dec 7 date; the final order itself wasn't reachable (CourtListener refused the
+    fetch). Tom's Hardware's article body didn't load. The rest of the check is invented and says nothing
   further: a descriptive payer ("GTX 970 SETTLEMENT FUND", not the administrator's name), an anonymous payee, no date,
   check number, bank, routing or account numbers, and no real signature. **Needs the user's approval.**
 - **S15, the box** ("GTX 970", "4GB"): a mockup with the model's name and `facts.json` `gtx970.total_gb`; no maker's
@@ -102,7 +171,8 @@ entry with where it came from. Entries marked **needs link** have no URL in the 
   `SINCE`, voice-over run `runs/new/vo_tag/20261126-155732`, production log 98): The Register, 14 Nov 2025, "Memory
   boom-bust cycle booms again as Samsung reportedly jacks memory prices 60%",
   https://www.theregister.com/2025/11/14/samsung_price_jump/ : "Amid a shortage broadly attributed to a surge in demand
-  for AI infrastructure, Reuters reports that memory giant Samsung has hiked prices 60 percent since September". So a
+  for AI infrastructure, Reuters reports that memory giant Samsung has hiked prices 60 percent since September, citing
+  two persons familiar with the matter." (checked Nov 27). So a
   shortage was under way by mid-November 2025, with prices climbing since September; "the fall of 2025" covers both.
   It doesn't date the start of the shortage itself. **Needs the user's approval.** If Act 3 goes, the tag's 174 W
   line goes with it.
@@ -113,16 +183,41 @@ entry with where it came from. Entries marked **needs link** have no URL in the 
 - **END, the totals and counts**: `facts.json` `endcard` from the run folders' `run.json` (wall time; GPU energy over each worker run; Act 2a's 56.3 Wh during generation, as the brief's addendum), `takes.json` and the run folders (103 takes, 6 scores), and the production log's entry titles.
 - **S11, S14, the ration book's stamps** (8 × 512 MB = 4 GB: 7 fast, 1 slow): `facts.json` `gtx970` (from `docs/setup.md`); the props are in `deliverables/props_2026-11-26/`.
 
+## Generators' licences (checked Nov 27, production log 136)
+
+- **ACE-Step 1.5** (Act 2a, the old box's runs): code MIT ("Copyright (c) 2026 ACEStep",
+  https://github.com/ace-step/ACE-Step-1.5); weights tagged MIT on Hugging Face. On outputs, the model card
+  (https://huggingface.co/ACE-Step/Ace-Step1.5): "ACE-Step v1.5 is designed for creators. You can strictly use the
+  generated music for commercial purposes." The README asks users to "clearly disclose AI involvement".
+- **Qwen3-TTS** (the announcer): `Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign` and `-Base`, Apache 2.0 (model cards' metadata;
+  code: https://github.com/QwenLM/Qwen3-TTS, "Copyright 2026 Alibaba Cloud"). Apache 2.0 says nothing about outputs.
+  Qwen3-TTS Technical Report, arXiv:2601.15621.
+
 ## Generated stills
 
 - **FLUX.2 [dev]** (S05's cabinet, `assets/gen/stills/monitor_cabinet/`, the user's pick 1103; the V shots' keyframes,
-  `assets/gen/stills/kf_*`): its license terms for outputs **need checking** and a line here, as for YuE2.
-- **LTX-2.3** (the V shots' clips, `scripts/clips.py`, once the user picks keyframes): its license terms for outputs
-  **need checking** too.
+  `assets/gen/stills/kf_*`): the FLUX Non-Commercial License v2.1,
+  https://huggingface.co/black-forest-labs/FLUX.2-dev/blob/main/LICENSE.md . §2(d): "We claim no ownership rights in
+  and to the Outputs." … "You may use Output for any purpose (including for commercial purposes), except as expressly
+  prohibited herein." and "You may not use the Output to train, fine-tune, or distill a model that is competitive with
+  a FLUX Model." §2(e) asks that Output "includes disclosure (or other indication) that the Output was generated or
+  modified using artificial intelligence technologies to the extent required under applicable law" (the V and R stamps
+  and the end card's disclosure). §4(a) bars using the model, or "any data produced by the FLUX Model", "for any
+  commercial or production purposes"; this series is non-commercial (CC BY-NC-SA). No attribution is required for
+  outputs.
+- **LTX-2.3** (the V shots' clips, `scripts/clips.py`; `ltx-2.3-22b-dev` fp8 via ComfyUI): the LTX-2 Community License
+  Agreement (Jan 5, 2026), https://huggingface.co/Lightricks/LTX-2.3 , text
+  https://raw.githubusercontent.com/Lightricks/LTX-2/main/LICENSE-2 . Free for any purpose below $10,000,000 annual
+  revenue. §5: "Except as set forth herein, Licensor claims no rights in the Output you generate using LTX-2." Its use
+  restrictions (Attachment A, item 5) bar placing generated content "in any context ... without expressly and
+  intelligibly disclaiming that the information and/or content is machine generated": every V shot carries its
+  GENERATED stamp, and the end card states that the newsreel is generated. No attribution is required for outputs.
 
 ## Analysis
 
 - **M2, YuE2's decoder round trip** (production log 77; not on screen yet): clean audio = ten Slakh2100 test excerpts
   (Manilow et al., WASPAA 2019; CC BY 4.0) from music-deslop's M0 diagnostic; metrics = music-deslop's
-  `postfilter/eval/metrics.py`; results `analysis/m2/<stamp>/results.json`. If any of it goes on screen (S33), Slakh2100
-  needs a credit line here with its link.
+  `postfilter/eval/metrics.py`; results `analysis/m2/<stamp>/results.json`. If any of it goes on screen (S33), credit
+  Slakh2100: CC BY 4.0, https://zenodo.org/records/4599666 (DOI 10.5281/zenodo.4599666); E. Manilow, G. Wichern,
+  P. Seetharaman, J. Le Roux, "Cutting Music Source Separation Some Slakh: A Dataset to Study the Impact of Training
+  Data Quality and Quantity", Proc. IEEE WASPAA 2019, pp. 45–49, https://doi.org/10.1109/WASPAA.2019.8937170 .

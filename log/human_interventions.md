@@ -140,3 +140,4 @@ Append-only. Every action the human takes, in their words where possible.
 - **Brief; S39:** "Yes, update the brief. Make a render for S39 too. Put the PC next to a coal stove, with the PC visibly on and the stove visibly off. Find a suitable group of people from the Ever Present/All Systems Operational kit and show them silhouetted, with the PC's RGB being the primary source of light (it's okay if it has to be unrealistically bright)" (Doc rev 134; production log 134).
 - **Sources and what's left:** "once done, pull sources for everything you can and let me know what you can't. Ideally the only thing left for me once you're done would be the two remaining (that's it, right?) real shots" (S09 and S32; production log 136).
 - **S39's family:** "check the family, particularly for intersecting hands and height differences" (production log 135).
+- **Source names on screen:** "You can put the names of the sources mid-video" (production log 136).

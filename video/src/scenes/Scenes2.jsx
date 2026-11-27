@@ -152,6 +152,7 @@ export const Skyscraper = () => {
         border: `4px solid ${C.ink}`, padding: '14px 18px', opacity: ease(f, durationInFrames * 0.35, durationInFrames * 0.45)}}>
         {c.value != null ? <><b style={{fontSize: 56}}>{c.value}%</b><br />{c.label}</> : <>Server share of DRAM demand:<br /><b>SOURCE TO COME</b></>}
       </div>
+      {c.value != null && c.cite && <Cite>{c.cite}</Cite>}
     </AbsoluteFill>
   );
 };
@@ -244,7 +245,7 @@ export const PriceChart = () => {
       {known && (
         <div style={{position: 'absolute', left: 1060, top: 420, fontFamily: HEAD, fontWeight: 700, fontSize: 150, color: C.red,
           opacity: ease(f, durationInFrames * 0.58, durationInFrames * 0.66), transform: 'rotate(-8deg)'}}>{ratio.toFixed(1)}×</div>)}
-      <Cite>Source: a price tracker, {asOf} (link to come)</Cite>
+      <Cite>Source: {k.cite || 'a price tracker'}, {asOf}</Cite>
     </AbsoluteFill>
   );
 };
@@ -273,7 +274,7 @@ export const Calendar = () => {
       {i + 1 < years.length && <Page year={years[i + 1]} />}
       <Page year={years[i]} style={{transformOrigin: '50% 0%', transform: `perspective(1400px) rotateX(${flip * 100}deg)`, opacity: 1 - flip * 0.3}} />
       <div style={{position: 'absolute', right: 40, top: 22, fontFamily: TYPE, fontSize: 24, color: C.ink, background: C.paper,
-        border: `2px solid ${C.ink}`, padding: '4px 12px'}}>{c.source ? `Source: ${c.source}` : 'SOURCE TO COME'}</div>
+        border: `2px solid ${C.ink}`, padding: '4px 12px'}}>{c.source ? `Source: ${c.cite || c.source}` : 'SOURCE TO COME'}</div>
     </AbsoluteFill>
   );
 };
@@ -333,12 +334,13 @@ export const TagCards = ({shot}) => {
     [caps[2], 'PLEASE DO NOT HOARD.'],
   ];
   const Card = ({c, at}) => (
-    <div style={{width: 560, height: 360, background: T.paper, border: `6px solid ${T.ink}`, padding: '26px 30px', opacity: ease(f, at, at + 8),
+    <div style={{width: 560, height: 390, background: T.paper, border: `6px solid ${T.ink}`, padding: '26px 30px', opacity: ease(f, at, at + 8),
       position: 'relative'}}>
       <div style={{fontFamily: TYPE, fontSize: 26, color: T.teal}}>TO BUILD TODAY</div>
       <div style={{fontFamily: HEAD, fontWeight: 700, fontSize: 70, color: T.ink}}>{c.label}</div>
-      <div style={{fontFamily: HEAD, fontWeight: 700, fontSize: c.total != null ? 110 : 64, color: T.red, marginTop: 20}}>
+      <div style={{fontFamily: HEAD, fontWeight: 700, fontSize: c.total != null ? 110 : 64, color: T.red, marginTop: 12}}>
         {c.total != null ? money(c.total, 0) : 'PRICE TO COME'}</div>
+      {c.total != null && c.cite && <div style={{position: 'absolute', left: 30, bottom: 18, fontFamily: TYPE, fontSize: 22, color: T.ink}}>SOURCE: {c.cite.toUpperCase()}</div>}
     </div>
   );
   return (
