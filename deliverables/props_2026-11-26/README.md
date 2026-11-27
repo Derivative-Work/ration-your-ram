@@ -19,3 +19,9 @@ at 300 dpi. `props_print_letter_300dpi.pdf` has all six pages in this order.
 - The issuer ("Home Builders' Memory Board") and the newspaper in the S10 → S11 transition ("The Daily Allocation")
   are invented; no real agency, seal or masthead appears. The wording is the song's or the brief's.
 - Everything is graded with its act on screen (Act 1 black-and-white), so the red reads as a dark grey there.
+
+**Nov 27:** the memory sticks on the two posters (`poster_your-memory-is-needed.png`, `poster_ration-your-ram.png`)
+were redrawn as real sticks are built: the gold contacts are pads on the board at its bottom edge (they had hung below
+it), the key notch is a slot cut into that edge with the contacts stopping either side (it had been a tab, with the
+contacts running across it), and the ends have chamfered corners and clip notches. The PDF was rebuilt with them. The
+first versions are in `archive/props_2026-11-26_v1/`.

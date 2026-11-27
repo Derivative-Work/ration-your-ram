@@ -26,16 +26,35 @@ const Border = ({color = C.ink, inset = 70, w = 22}) => (
   <div style={{position: 'absolute', inset, border: `${w}px solid ${color}`}} />
 );
 
-// A memory stick (DIMM), drawn flat: board, chips, the key notch and the gold contacts.
-const Dimm = ({w = 1800, h = 420, chips = 8}) => (
-  <svg width={w} height={h} viewBox={`0 0 ${w} ${h}`}>
-    <path d={`M 0 0 H ${w} V ${h - 70} H ${w * 0.58 + 40} V ${h - 20} H ${w * 0.58} V ${h - 70} H 0 Z`} fill={C.ink} />
-    {Array.from({length: chips}, (_, i) => (
-      <rect key={i} x={70 + i * ((w - 140) / chips)} y={70} width={(w - 140) / chips - 34} height={h - 200} fill="#3b362d" stroke={C.cream} strokeWidth={6} />))}
-    {Array.from({length: 60}, (_, i) => (
-      <rect key={i} x={30 + i * ((w - 60) / 60)} y={h - 66} width={(w - 60) / 60 - 10} height={58} fill={C.buff} />))}
-  </svg>
-);
+// A memory stick (DIMM), drawn flat as a real one is built (user, Nov 27: "the RAM sticks don't look quite right (pins
+// in air, etc.)"). The board runs to its bottom edge, where the gold contacts are pads printed on it, flush with the
+// edge. The key notch is a slot cut up into that edge, off-centre as on DDR4, and the contacts stop either side of
+// it. The bottom corners are chamfered, and each end has a round notch for the slot's retention clip. Before, the
+// contacts hung below the board in the air, ran straight across the notch, and the notch was a tab sticking out.
+const Dimm = ({w = 1800, h = 420, chips = 8}) => {
+  const ch = Math.round(h * 0.15);            // contact height
+  const nx = w * 0.58, nw = w * 0.022, nd = ch * 0.62;   // key notch: centre, width, depth up from the edge
+  const cr = h * 0.075, cy = h * 0.6;          // retention notches at the ends: radius, centre height
+  const cf = h * 0.035;                        // bottom-corner chamfer
+  const board = [
+    `M 0 0 H ${w} V ${cy - cr} A ${cr} ${cr} 0 0 0 ${w} ${cy + cr} V ${h - cf} L ${w - cf} ${h}`,
+    `H ${nx + nw / 2} V ${h - nd + nw / 2} A ${nw / 2} ${nw / 2} 0 0 0 ${nx - nw / 2} ${h - nd + nw / 2} V ${h}`,
+    `H ${cf} L 0 ${h - cf} V ${cy + cr} A ${cr} ${cr} 0 0 0 0 ${cy - cr} Z`].join(' ');
+  // Contacts: one pitch along the edge, from just inside the chamfers, skipping the pads the notch would cut.
+  const n = 64, x0 = cf + w * 0.012, x1 = w - cf - w * 0.012, pitch = (x1 - x0) / n, pad = pitch * 0.62;
+  const pads = Array.from({length: n}, (_, i) => x0 + i * pitch + (pitch - pad) / 2)
+    .filter((x) => x + pad < nx - nw / 2 - pitch * 0.3 || x > nx + nw / 2 + pitch * 0.3);
+  const top = h * 0.14, chipH = h - ch - top - h * 0.12, gap = w * 0.02;
+  const cw = (w - 2 * w * 0.04 - (chips - 1) * gap) / chips;
+  return (
+    <svg width={w} height={h} viewBox={`0 0 ${w} ${h}`}>
+      <path d={board} fill={C.ink} />
+      {Array.from({length: chips}, (_, i) => (
+        <rect key={i} x={w * 0.04 + i * (cw + gap)} y={top} width={cw} height={chipH} fill="#3b362d" stroke={C.cream} strokeWidth={6} />))}
+      {pads.map((x, i) => <rect key={i} x={x} y={h - ch} width={pad} height={ch} fill={C.buff} />)}
+    </svg>
+  );
+};
 
 // ---- S01 / S02: "Loose tabs sink ships" (the brief's S02 caption): a browser tab going down like a ship.
 export const PosterTabs = () => (

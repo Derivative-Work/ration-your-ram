@@ -1399,3 +1399,20 @@ On the user's instruction to get it running at all (not an Act 1 decision). Brin
   - **Audio:** it is the new mix, at 0 ms lag. At 30, 60, 90 and 135 s, the residual against the new mix is −10.3 to −10.7 dB, the AAC floor (v20 measures −10.7 / −10.3 against its own mix). Against yesterday's mix it is −4.9 to −7.2 dB. The end card is silent.
   - **Picture:** against v20, average PSNR is 51.7 dB. The 258 frames under 45 dB all fall in S27a–S28 (frames 2357–2635), down to 35.6 dB, and the difference is encoder block noise. Rendered as a still, frame 2498 is bit-identical on both timelines.
 - Not changed: the brief. Its Inputs row lists three stems (Instrumental, Sung, Spoken), and the mix now has five.
+
+## 117. 2026-11-27 — The posters' memory sticks redrawn
+
+- User: "while you're at it, also look into the posters themselves: the RAM sticks don't look quite right (pins in air, etc.)".
+- **What was wrong** (`Dimm` in `video/src/props/Props.jsx`, used only by the "Your memory is needed at the front" and "Ration your RAM" posters):
+  - The gold contacts were separate strips below the board's edge, on the poster's background.
+  - They ran straight across the key notch.
+  - The notch was a black tab sticking down out of the board, not a slot cut into it.
+- **Now:**
+  - The board runs to its bottom edge, and the contacts are pads on it, flush with that edge.
+  - The key notch is a round-topped slot cut up into the edge, off-centre as on DDR4, and the contacts stop either side of it.
+  - The bottom corners are chamfered, and each end has the round notch for the slot's retention clip.
+  - The chips sit above the contacts.
+- **Re-rendered** with `npx remotion still src/index.jsx PropPosterFront|PropPosterRation` (CPU): `deliverables/props_2026-11-26/poster_your-memory-is-needed.png` and `poster_ration-your-ram.png`, 2550×3300 (Letter at 300 dpi).
+  - The six-page `props_print_letter_300dpi.pdf` was rebuilt with PIL in the same page order. The other four pages are unchanged.
+  - The first versions (both posters and the PDF) moved unchanged to `archive/props_2026-11-26_v1/`, which has a README. `.gitignore` keeps them out of git like the deliverables; they are listed in `MANIFEST.sha256`.
+- No rendered shot used these two posters yet: S02 has only "Loose tabs sink ships". They are for S01.
