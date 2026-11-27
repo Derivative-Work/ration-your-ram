@@ -4,7 +4,7 @@
  "height": 1080,
  "duration_s": 180.091,
  "duration_frames": 4322,
- "mix": "audio/mix/mix_2026-11-27/ration-your-ram.wav",
+ "mix": "audio/mix/mix_2026-11-27b/ration-your-ram.wav",
  "mix_end_s": 165.091,
  "interlude": false,
  "cut_after_door_mix_s": null,
@@ -564,7 +564,7 @@
  ],
  "audio": [
   {
-   "src": "audio/mix_2026-11-27.wav",
+   "src": "audio/mix_2026-11-27b.wav",
    "at": 0.0,
    "from": 0.0,
    "to": 165.091,

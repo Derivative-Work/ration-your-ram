@@ -1448,3 +1448,12 @@ On the user's instruction to get it running at all (not an Act 1 decision). Brin
 - `PosterFront` (`video/src/props/Props.jsx`): the top of the poster, behind the headline, is now a plain cream panel (halftone kept) with a heavy ink rule where the rays begin. It mirrors the ink panel under "IS NEEDED AT THE FRONT". The stick and the rays below are unchanged.
 - Re-rendered with `npx remotion still src/index.jsx PropPosterFront` (CPU) → `deliverables/props_2026-11-26/poster_your-memory-is-needed.png`. `props_print_letter_300dpi.pdf` was rebuilt again with PIL.
 - The versions from entry 117 (this poster and the PDF) moved unchanged to `archive/props_2026-11-26_v2/`, which has a README.
+
+## 120. 2026-11-27 — The master again, harmonies tightened
+
+- User: "for the next animatic (likely this one): I updated the master in ~/Downloads again. The only change is tightened timing on the harmonies (nothing you need to handle differently on your part)."
+- Only `ration-your-ram.wav` changed (sha256 `c9998534…`, 165.691 s of file; audio still ends at 165.00 s; RMS −16.5 dBFS, peak −1.04 dBFS). The five stems are byte-identical to entry 116's.
+- Copied unchanged into `audio/mix/mix_2026-11-27b/`. The stems there are hard links to `audio/mix/mix_2026-11-27/stems/` (the same files), and that mix stays.
+- **Against entry 116's master:** differences only at 28–45, 52–54, 56–65, 68–76, 81–83, 86–93, 95–97 and 126–141 s. Those are the spans where the Sung harmonies and Ooohs stems play. Elsewhere it is within −81 dB, and it is identical under the countdown (0–4.3 s).
+- **Timing map** rebuilt on it (`--mix audio/mix/mix_2026-11-27b/ration-your-ram.wav --transcript timing/mix_2026-11-26 --opening panel`; hard link `video/public/audio/mix_2026-11-27b.wav`). Every shot and caption is on the same frame as before; still 4,322 frames.
+- The S01 band's music map (entry 118) stays `timing/mix_2026-11-27/music_map.json`: it comes from the Instrumental stem, which hasn't changed. `scenes/blender/lib/ryr_band.py` names it directly.

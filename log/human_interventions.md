@@ -126,3 +126,4 @@ Append-only. Every action the human takes, in their words where possible.
 - **The posters' memory sticks:** "while you're at it, also look into the posters themselves: the RAM sticks don't look quite right (pins in air, etc.)" (sent while the S01 probe band was being started; production log 117).
 - **S01, a probe band:** "For the intro scene (at the countdown), use the techniques from Sandbox and All Systems Operational to animate a "band" of probes with the posters behind them" (production log 118 on).
 - **"YOUR MEMORY":** "also, "YOUR MEMORY" is hard to read" (the headline now on a plain panel above the rays; production log 119).
+- **The master again:** "for the next animatic (likely this one): I updated the master in ~/Downloads again. The only change is tightened timing on the harmonies (nothing you need to handle differently on your part)." (production log 120).
