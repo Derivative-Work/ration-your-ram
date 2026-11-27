@@ -1,0 +1,36 @@
+{
+ "shot": "S02",
+ "note": "the settlement check (a mockup) pinned under 'Loose tabs sink ships'",
+ "frames": [
+  0,
+  44
+ ],
+ "frame_count": 45,
+ "fps": 24,
+ "timeline": {
+  "insert_in": "S16",
+  "from": 47,
+  "frames": 45,
+  "start": 56.278,
+  "end": 58.153
+ },
+ "size": [
+  1440,
+  1080
+ ],
+ "engine": "BLENDER_EEVEE",
+ "samples": 64,
+ "view": [
+  "AgX",
+  "AgX - Medium High Contrast"
+ ],
+ "blender": "5.2.5 LTS",
+ "git": "2e34004",
+ "script": "scenes/blender/shots/s02.py",
+ "textures": {
+  "assets/render/textures/check.png": "465a292f666997ba033ab004c4bb300cf2a2c2b2cc7d84c0b8aed1f0fe6cbe9c",
+  "deliverables/props_2026-11-26/poster_loose-tabs-sink-ships.png": "d0430058bfc73480110ad2e5d305e45c2e37635fffd299e129b28ca52794be8f"
+ },
+ "started_at": "2026-11-26T20:40:15",
+ "ended_at": "2026-11-26T20:40:28"
+}

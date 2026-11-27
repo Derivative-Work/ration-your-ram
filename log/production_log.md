@@ -1249,3 +1249,26 @@ On the user's instruction to get it running at all (not an Act 1 decision). Brin
   - `20261126-203733`: 85.6 s, GPU (new) 0.70 Wh, peak 200 W, UPS 7.84 Wh.
   - `20261126-203943`: 5.1 s, 0.125 Wh, UPS 0.45 Wh.
   - Stills in `renders/<SHOT>/*-stills/`.
+
+## 111. 2026-11-26 — S11 rendered; S02, S15, S18 and S38 rendered again
+
+- One logged run, `runs_aux/render-shots/20261126-204011`. Eevee, 64 samples, every frame. 287.4 s; GPU (new) 17.86 Wh, peak 375 W, 3.5 GB; UPS 37.5 Wh, peak 630 W.
+
+  | Shot | Run | Frames |
+  | --- | --- | --- |
+  | S02 | `renders/S02/20261126-204015` (superseded below) | 45 |
+  | S11 | `renders/S11/20261126-204029` | 116 |
+  | S15 | `renders/S15/20261126-204105` | 125 |
+  | S18 | `renders/S18/20261126-204220` | 43 |
+  | S38 | `renders/S38/20261126-204320` | 273 |
+
+- **S02, again.** In animatic v17 the lyric caption covered the bottom of the check.
+  - The check moved up under the poster (its centre from Z − 0.115 to Z − 0.075). The camera now frames the poster and the check in the upper four fifths of the picture, easing in from 1.06 m to 0.96 m.
+  - Logged run `runs_aux/render-shots/20261126-204702`: 14.1 s, GPU (new) 0.83 Wh, UPS 1.50 Wh → `renders/S02/20261126-204706`.
+- **Which scripts made them.**
+  - The S02 (first), S11, S15 and S18 renders record git `2e34004` in their `render.json`, because the run started before entry 110's commit. They were made by the scripts committed in 110 (`726390f`).
+  - S38 records `726390f`.
+  - The second S02 records `726390f` plus the check move, which is committed here.
+- All six were encoded (`scripts/encode_render.sh`) and linked into `video/public/renders/`.
+- `config/renders.json` now names these runs and adds S11. The runs they replace stay in `renders/` and are listed under `superseded`: S02 (`192237`, `204015`), S15 (`192335`), S18 (`192417`), S38 (`192437`). S14 is unchanged.
+- Timeline rebuilt: S11 gets its render. Nothing else changed; still 33 shots, 180.1 s.

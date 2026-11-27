@@ -1,0 +1,10 @@
+{"version": 2, "width": 120, "height": 40, "timestamp": 1795744022.1564403, "env": {"TERM": "tmux-256color", "TZ": "America/New_York"}, "title": "scripts/logged.py --box new --label render-shots --note S02 again: the check moved up under the poster, clear of the captions -- cd ~/Projects/ration-your-ram && blender -b --factory-startup --python scenes/blender/shots/s02.py -- --samples 64 2>&1 | grep -E \"Error|RENDERED|Traceback|File \\\"\" | head"}
+[7.3e-05, "o", "==============================================================================\r\n"]
+[0.000103, "o", "LOGGED RUN   NEW BOX   render-shots\r\n"]
+[0.00011, "o", "$ cd ~/Projects/ration-your-ram && blender -b --factory-startup --python scenes/blender/shots/s02.py -- --samples 64 2>&1 | grep -E \"Error|RENDERED|Traceback|File \\\"\" | head\r\n"]
+[0.000149, "o", "run dir   runs_aux/render-shots/20261126-204702\r\n"]
+[0.000162, "o", "==============================================================================\r\n"]
+[17.112087, "o", "RENDERED renders/S02/20261126-204706\n"]
+[21.080885, "o", "==============================================================================\r\n"]
+[21.080919, "o", "EXIT 0   wall 14.11 s   GPU (new) 0.834 Wh   peak 277.73 W   peak mem 2321.0 MiB   peak util 89.0 %\r\n"]
+[21.080937, "o", "==============================================================================\r\n"]

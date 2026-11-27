@@ -64,7 +64,7 @@ poster = paper("poster", R.image_mat("poster", R.PROPS / "poster_loose-tabs-sink
 pin("pin_p1", -0.13 - 0.095, Z + 0.12 + 0.125)
 pin("pin_p2", -0.13 + 0.095, Z + 0.12 + 0.128)
 cw, ch = 8.5 * IN, 3.5 * IN
-check_z = Z - 0.115
+check_z = Z - 0.075   # close under the poster, so both sit above the lyric captions (was Z - 0.115)
 chk = paper("check", R.image_mat("check", R.TEX / "check.png", 0.7), cw, ch, -0.10, check_z, -2.5, 0.18, y=-0.0135)
 pin("pin_c", -0.10 + 0.002, check_z + ch / 2 - 0.009, y=-0.0135)
 # other notices on the board, plain card, so it reads as a working board (moved in from the edge, Nov 26, to sit in
@@ -81,12 +81,13 @@ R.area("top", (-0.1, -0.3, 2.1), (-0.1, 0, Z), 12, 0.8, "#ffd9ae")
 # The framing holds the whole poster, so "Loose tabs sink ships" reads, with the check under it (user, Nov 26:
 # "reframe so that the text is visible"; it had pushed from the poster's lower half down to the check). The camera
 # eases in a little across the window; poster and check stay in frame, focus on the check (they share the board).
-start_t, end_t = (-0.115, 0, Z + 0.05), (-0.112, -0.013, Z + 0.045)
-cam, tgt = R.camera("cam", (-0.09, -1.00, Z + 0.09), start_t, 50, fstop=5.6)
+# Both sit in the upper four fifths of the frame, clear of the animatic's lyric captions.
+start_t, end_t = (-0.115, 0, Z + 0.02), (-0.112, -0.013, Z + 0.02)
+cam, tgt = R.camera("cam", (-0.09, -1.06, Z + 0.06), start_t, 50, fstop=5.6)
 cam.data.dof.focus_object = chk
-R.key(cam, "location", 0, (-0.09, -1.00, Z + 0.09))
+R.key(cam, "location", 0, (-0.09, -1.06, Z + 0.06))
 R.key(tgt, "location", 0, start_t)
-R.key(cam, "location", N - 1, (-0.10, -0.86, Z + 0.07))
+R.key(cam, "location", N - 1, (-0.10, -0.96, Z + 0.045))
 R.key(tgt, "location", N - 1, end_t)
 
 R.render(SID, a, "the settlement check (a mockup) pinned under 'Loose tabs sink ships'")
