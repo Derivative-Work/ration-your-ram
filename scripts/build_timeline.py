@@ -282,6 +282,12 @@ def main():
     for s in shots:
         if "V" in s["source"]:
             s["clip"] = clip_picks.get(s["id"])
+    # A shot's own cabinet (config/picks.json "stills" "monitor_cabinet_<id>"; S24's, the user, Nov 27: "1101", so the new
+    # box's terminal isn't on the old box's set); every other monitor uses "monitor_cabinet". Production log 114.
+    still_picks = json.loads((REPO / "config/picks.json").read_text()).get("stills", {})
+    for s in shots:
+        if still_picks.get(f"monitor_cabinet_{s['id']}"):
+            s["cabinet"] = still_picks[f"monitor_cabinet_{s['id']}"]
     # Rendered shots (user 2026-11-26: "Let's do some of these are as renders and/or Remotion to speed this up: S02, S14,
     # S15, S18, S38"): config/renders.json names each one's Blender render (renders/<id>/<run>/), encoded by
     # scripts/encode_render.sh to video/public/renders/<id>.mp4, played in place of the card or in the insert window.

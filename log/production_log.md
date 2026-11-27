@@ -1318,3 +1318,28 @@ On the user's instruction to get it running at all (not an Act 1 decision). Brin
   - S18b is the same as in v17 (PSNR 46.5 dB over 75.2–78.3 s, which is encoder noise).
 - Rendered `video/out/animatic_v18_540p.mp4` (180.10 s, 14.4 MB, CPU).
 - **The brief's S24 row** still describes the review page and the side-by-side card. It hasn't been changed: that waits for the user.
+
+## 114. 2026-11-27 — S24 on cabinet 1101; the old box's screen worn (S10, S18b); animatic v19
+
+- User, of v18: "I think my biggest issue with this is that it's hard to tell the two apart. Show me the other cabinet options again so they can be distinct" (S18b, the old box turned away, and S24, the new box let in, were the same cabinet, 1103, with the same screen).
+- **The options:** stills of all four cabinets from entry 69 (`monitor_cabinet_s1101`–`s1104`), each at S18b's opening and held frames and S24's held frame, rendered with `--props monitorAsset`. Claude noted that once pushed in, all four look almost alike.
+- User: "1101, and modify the CRT effect on the older one to have more CRT artifacts".
+  - Claude read "1101" as S24's cabinet, following its own suggestion to give S24 a cabinet different from S18b's.
+  - It read "the older one" as the old box's screen. That covers S18b and S10, the 970's terminal; both stay on 1103.
+- **The pick:**
+  - `config/picks.json` `stills.monitor_cabinet_S24` = `monitor_cabinet_s1101`. `monitor_cabinet` (1103) stays every other monitor's.
+  - `scripts/build_timeline.py` puts a shot's own `monitor_cabinet_<id>` pick on the shot as `cabinet`. `Animatic.jsx` `TerminalShot` uses it before the default.
+  - Timeline rebuilt: only S24 gained `cabinet`; still 33 shots, 180.092 s.
+- **The worn screen** (`video/src/Monitor.jsx` `CabinetMonitor` `worn`, set on S18b in `TERMINAL_SHOTS` and on S10's `TerminalThermo`):
+  - A ghost: the same text at 26%, blurred, 1.2% of the text width to the right.
+  - The hold slips: on each tick (every 2 frames), each of three slots has a 45% chance to tear 1–2 whole rows sideways by up to ±0.45 of a line height. The rows follow the text's own line grid, counted from the bottom. Rows only move; letters don't slant.
+    - The first try, an SVG displacement filter from noise, slanted letters within a line so they read as italics, and was replaced.
+  - A hum bar rolling down the screen every 70 frames, and per-frame flicker (up to 14% darker).
+  - Snow at 13%, scanlines at 0.36 (was 0.22), bloom at 9 px (was 6), and a darker edge (vignette from 38% to 0.88, was 50% to 0.65).
+  - All of it is seeded by the frame number, so renders repeat. The text and its timing are unchanged.
+  - S05, S24 and S27a (`worn` off) render as before.
+- **Checked:**
+  - Test stills at frames 1850, 1876, 1878 and 1880 (S18b), and 670 (S10).
+  - Frames 1808, 1879, 1886 and 1935 taken from v19: the worn 1103 next to the clean 1101.
+  - "NOT MET" and "No YuE2 run attempted" still read through the wear.
+- Rendered `video/out/animatic_v19_540p.mp4` (180.10 s, 14.4 MB, CPU).

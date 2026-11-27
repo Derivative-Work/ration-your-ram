@@ -167,7 +167,7 @@ const MonitorSplit = ({shot, fps, asset, children}) => {
 // its last screen holds so it can be read. `cols`: the columns across the screen. `above`: push in on the bottom of
 // the screen's text instead of its centre, ending with it at that height, above the lyric caption (two lines: y 896).
 const TERMINAL_SHOTS = {
-  S18b: {rec: castS18b, play: 0.6, cols: 66},
+  S18b: {rec: castS18b, play: 0.6, cols: 66, worn: true},   // the old box's screen, worn (Monitor.jsx)
   // S24, on "I went down to the corner shop": the new box's batch (the render that made take 4, the run S05 shows),
   // fast-forwarded through its four takes and stopped on its result line, the new box let in where S18b's old box was
   // turned away (user, Nov 27, "Yes go ahead" to: one beat; push in on the last lines, "done: 4 take(s) in 173.45 s"
@@ -181,7 +181,7 @@ const cabinetOf = (timeline) => timeline.shots.find((x) => x.panel && x.panel.ca
 // (user, Nov 26, of S18b on animatic v16: "this appears to show a YuE2 run in error"; at the cabinet's full size the
 // text was too small to read, so its "NOT MET" and "No YuE2 run attempted" didn't come across). Nothing is re-typeset.
 const TERMINAL_PUSH = [6, 0.45];   // the push: from frame 6 to 45% of the shot, eased; it holds from there
-const TerminalShot = ({shot, term: {rec, play, upTo, cols, above}, asset}) => {
+const TerminalShot = ({shot, term: {rec, play, upTo, cols, above, worn}, asset}) => {
   const frame = useCurrentFrame();
   const dur = shot.to_frame - shot.from_frame;
   const last = upTo ? rec.events.findIndex((e) => upTo.test(e.text)) : -1;
@@ -201,7 +201,7 @@ const TerminalShot = ({shot, term: {rec, play, upTo, cols, above}, asset}) => {
   return (
     <AbsoluteFill style={{background: '#1b1812', alignItems: 'center', justifyContent: 'center', filter: 'grayscale(1) contrast(1.08)'}}>
       <div style={{transform: `translate(${-ox * sc * push}px, ${(ty - oy * sc) * push}px) scale(${sc})`}}>
-        <CabinetMonitor asset={asset} text={text} height={H} cols={cols} /></div>
+        <CabinetMonitor asset={asset} text={text} height={H} cols={cols} worn={worn} /></div>
       <div style={{position: 'absolute', left: 30, top: 20, fontFamily: TYPE, fontSize: 20, color: C.cream}}>
         {shot.id} · real terminal · {rec.source.split('/').slice(1, -1).join('/')}</div>
     </AbsoluteFill>
@@ -457,7 +457,7 @@ export const Animatic = ({timeline, monitorAsset}) => {
                 {shot.panel && shot.panel.style === 'monitor'
                   ? <MonitorSplit shot={shot} fps={fps} asset={monitorAsset || shot.panel.cabinet}><Picture shot={shot} fps={fps} /></MonitorSplit>
                   : TERMINAL_SHOTS[shot.id] && (monitorAsset || cabinetOf(timeline))
-                    ? <TerminalShot shot={shot} term={TERMINAL_SHOTS[shot.id]} asset={monitorAsset || cabinetOf(timeline)} />
+                    ? <TerminalShot shot={shot} term={TERMINAL_SHOTS[shot.id]} asset={monitorAsset || shot.cabinet || cabinetOf(timeline)} />
                   : shot.render
                     ? <RenderClip render={shot.render} />
                   : SCENES[shot.id]

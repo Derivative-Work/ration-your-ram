@@ -44,7 +44,7 @@ export const TerminalThermo = () => {
     <AbsoluteFill style={{background: C.paper, filter: 'grayscale(1)'}}>
       <Halftone />
       <div style={{position: 'absolute', left: 36, top: 96}}>
-        <CabinetMonitor asset={CABINET} text={castAt(castS10, t, 34)} height={640} cols={72} />
+        <CabinetMonitor asset={CABINET} text={castAt(castS10, t, 34)} height={640} cols={72} worn />
         <div style={{width: 590, marginTop: 12, fontFamily: TYPE, fontSize: 30, color: C.ink, background: C.cream,
           border: `4px solid ${C.ink}`, padding: '6px 14px', opacity: ease(f, d * 0.3, d * 0.34), fontVariantNumeric: 'tabular-nums'}}>
           no new output for {clock(quiet)}</div>
