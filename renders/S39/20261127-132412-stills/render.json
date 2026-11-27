@@ -1,0 +1,32 @@
+{
+ "shot": "S39",
+ "note": "a household warms their hands at the new box beside a cold coal stove, silhouetted against its RGB",
+ "frames": [
+  0,
+  204
+ ],
+ "frame_count": 205,
+ "fps": 24,
+ "timeline": {
+  "start": 137.86,
+  "end": 146.4,
+  "from_frame": 3309,
+  "to_frame": 3514
+ },
+ "size": [
+  1440,
+  1080
+ ],
+ "engine": "BLENDER_EEVEE",
+ "samples": 16,
+ "view": [
+  "AgX",
+  "AgX - Medium High Contrast"
+ ],
+ "blender": "5.2.5 LTS",
+ "git": "38f0918",
+ "script": "scenes/blender/shots/s39.py",
+ "textures": {},
+ "started_at": "2026-11-27T13:24:12",
+ "ended_at": "2026-11-27T13:24:13"
+}

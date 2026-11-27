@@ -1,0 +1,40 @@
+{
+  "label": "render-S39",
+  "box": "new",
+  "command": "cd /home/antiai-aiclub/Projects/ration-your-ram && blender -b --factory-startup --python scenes/blender/shots/s39.py -- --frames 0,100,204 --samples 16",
+  "note": "S39 test stills: the household at the new box beside the cold stove (user, Nov 27)",
+  "created_at": "2026-11-27T13:22:44.133-05:00",
+  "started_at": "2026-11-27T13:22:47.135-05:00",
+  "ended_at": "2026-11-27T13:22:52.158-05:00",
+  "exit_code": 0,
+  "wall_s": 5.02,
+  "energy": {
+    "window": [
+      "2026-11-27T13:22:47.135-05:00",
+      "2026-11-27T13:22:52.158-05:00"
+    ],
+    "gpu_old": {
+      "energy_wh": 0.0,
+      "samples": 0,
+      "peak_power_w": null,
+      "peak_mem_mib": null,
+      "peak_util_pct": null
+    },
+    "gpu_new": {
+      "energy_wh": 0.018,
+      "samples": 5,
+      "peak_power_w": 25.93,
+      "peak_mem_mib": 2577.0,
+      "peak_util_pct": 88.0
+    },
+    "ups": {
+      "energy_wh": 0.22,
+      "samples": 5,
+      "failed_samples": 0,
+      "peak_power_w": 288.0,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  }
+}

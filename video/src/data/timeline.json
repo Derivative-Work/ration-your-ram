@@ -394,8 +394,8 @@
   {
    "id": "S17",
    "cue": "\"My CPU's twelve winters old\"",
-   "picture": "Close on the old box's dusty CPU cooler or a BIOS date screen",
-   "source": "C",
+   "picture": "Rendered: the old box's set showing its power-on screen, typed from kepler's own readings (firmware version P3.10, dated 06/17/2016, and the i7-5820K; the makers' names left off), the camera pushing in on the firmware's date. A depiction made for the render, not a capture",
+   "source": "R",
    "start": 58.16,
    "end": 65.88,
    "segment": "song",
@@ -590,8 +590,8 @@
   {
    "id": "S30",
    "cue": "\"I keep it hush-hush\"",
-   "picture": "Exterior at night: the RGB glows through a blackout curtain as an air-raid warden's flashlight sweeps past",
-   "source": "C",
+   "picture": "Rendered: outside at night, a taped window in a brick wall. The new box's RGB glows through a gap in the blackout curtain and round its edges; the gap is pulled shut as an air-raid warden's flashlight sweeps the wall",
+   "source": "R",
    "start": 114.64,
    "end": 116.66,
    "segment": "song",
@@ -668,8 +668,8 @@
   {
    "id": "S39",
    "cue": "\"And my machine is helping too\"",
-   "picture": "Someone warms their hands over the new box's exhaust like a coal stove",
-   "source": "C",
+   "picture": "Rendered: a household of four (people from the Ever Present / All Systems Operational figure library) warms their hands at the new box instead of the cold coal stove beside it, silhouetted against its RGB, which lights the room round the colour wheel",
+   "source": "R",
    "start": 137.86,
    "end": 146.4,
    "segment": "song",
@@ -677,6 +677,10 @@
    "mix_start": 137.86,
    "from_frame": 3309,
    "to_frame": 3514,
+   "render": {
+    "src": "renders/S39.mp4",
+    "run": "renders/S39/20261127-132503"
+   },
    "grade": "technicolor"
   },
   {

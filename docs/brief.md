@@ -200,7 +200,7 @@ Cues are lyric lines or real events; the timing map resolves them to frames. Bla
 | --- | --- | --- | --- |
 | S15 | "My card was sold with four whole gigs" | Rendered: a mockup of the GTX 970 retail box on a shelf (the user no longer has it; no maker's name or trade dress), at f/22 so the whole box stays sharp. The camera pushes in to its "4GB" label | R |
 | S16 | "half a gig ran slow as tar" | A memory bar: 3.5 GB in cream, the last 0.5 GB dripping black like tar. Insert (from S02, rendered): the mockup GTX 970 settlement check pinned to the corkboard | G + R |
-| S17 | "My CPU's twelve winters old" | Close on the old box's dusty CPU cooler or a BIOS date screen | C |
+| S17 | "My CPU's twelve winters old" | Rendered: the old box's set showing its power-on screen, typed from kepler's own readings (firmware version P3.10, dated 06/17/2016, and the i7-5820K; the makers' names left off), the camera pushing in on the firmware's date. A depiction made for the render, not a capture | R |
 | S18 | "like it's 1944" | Rendered: a scrap-drive bin marked "For the data centers", packed with scrap RAM. Two DDR4 sticks drop in; two probes, Sandbox Rhapsody's and Not Yet's, swoop in, grab one each and zip off with them: DDR4 isn't scrap this year (see Open lines) | R |
 
 ### Verse 2, the requirements couplet
@@ -241,7 +241,7 @@ Act 2 switches to faded Technicolor when the full band arrives (S28) and holds i
 | --- | --- | --- | --- |
 | S28 | Full band arrives | The grade blooms into faded Technicolor. Rendered: the new box, at real size beside the probe band, powers up as the band comes in (its fans spin up, the RGB memory comes on), and its UPS's display plays the UPS log of take 4's run, time-lapsed: the load climbing to its peak, with the mains voltage sagging on a line below it (a line the real display doesn't have) | R |
 | S29 | "I stocked it 'fore the rush" | The real Micro Center receipt, redacted, with the date (Aug 20, 2025) and the 5090, RAM and SSD lines left legible. Redact the name, serial numbers, card digits, reference number, barcode, staff names and the game voucher code | G |
-| S30 | "I keep it hush-hush" | Exterior at night: the RGB glows through a blackout curtain as an air-raid warden's flashlight sweeps past | C |
+| S30 | "I keep it hush-hush" | Rendered: outside at night, a taped window in a brick wall. The new box's RGB glows through a gap in the blackout curtain and round its edges; the gap is pulled shut as an air-raid warden's flashlight sweeps the wall | R |
 | S31 | "It's worth more now than what I paid" | Card: each receipt line against today's lowest price, from the sources file. As of Nov 25: RTX 5090 $2,299.99 paid, about $6,200 to $6,550 now; 64GB DDR5-6000 CL30 $223.26 paid, $1,154.99 now; 4TB 9100 Pro $389.99 paid, about $771 now. Recapture on the price-card date | G |
 | S32 | "from a well-stocked place" | The real UPS display climbs to overload; its alarm beep lands on the beat | C + A |
 
@@ -254,7 +254,7 @@ Verse 4A (the mender: S33–S37) and Verse 4B (the reader: S33B–S37B) went wit
 | ID | Cue | Picture | Source |
 | --- | --- | --- | --- |
 | S38 | "Ration your RAM, darling" (final chorus) | Rendered: the hoarder's drawer. On "Ration your RAM", S14's emptied ration book lies open on a desk, then the desk's drawer slides open, packed with full ration books: the new box's 64 GB of RAM and 32 GB graphics card, as 24 books the size of the 970's. On "I've got plenty", a 2–3 s insert: S16's memory bar for the 5090, filled to the song render's logged peak (10,292 MiB, production log 56). Under the insert, the top book of one pile opens; on "but I'm doing the best that I can", one stamp peels up, sags back, then tears free: reluctantly, with no hand. On "The server needs it more than you", the stamp flutters down into S18's scrap bin. Props: deliverables/props_hoard_2026-11-26 | R + G |
-| S39 | "And my machine is helping too" | Someone warms their hands over the new box's exhaust like a coal stove | C |
+| S39 | "And my machine is helping too" | Rendered: a household of four (people from the Ever Present / All Systems Operational figure library) warms their hands at the new box instead of the cold coal stove beside it, silhouetted against its RGB, which lights the room round the colour wheel | R |
 | S40 | Tag patter (voice-over on the tag bed) | Two price cards: what each box costs to build today. The patter's numbers (828 W, the price date, the shortage date) appear as typed lines, from the logs and the sources file | G |
 
 ## Transitions
@@ -271,7 +271,7 @@ Default is a straight cut on the beat. These are the exceptions.
 
 ## Bookends, end card and vertical cut
 
-**Bookends.** The video opens on a band of probes playing before the posters (S01), under the leader countdown with the music already playing, and closes on the hoarder's drawer of full ration books (S38) and hands warming over the new box's exhaust (S39). No talking head and no narration beyond the announcer.
+**Bookends.** The video opens on a band of probes playing before the posters (S01), under the leader countdown with the music already playing, and closes on the hoarder's drawer of full ration books (S38) and a household warming their hands at the new box beside a cold coal stove (S39). No talking head and no narration beyond the announcer.
 
 **End card (about 15 s), in order:**
 

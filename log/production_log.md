@@ -1758,3 +1758,32 @@ On the user's instruction to get it running at all (not an Act 1 decision). Brin
   - Its S17 row still has "Close on the old box's dusty CPU cooler or a BIOS date screen" (C), and S30's "Exterior at night … air-raid warden's flashlight sweeps past" (C).
   - S30's picture now matches its row, apart from the source.
 - Entries 131–133 are one commit: their files overlap (the renders list, the timeline).
+
+## 134. 2026-11-27 — S39 rendered: a household at the new box beside a cold coal stove; the brief updated (S17, S30, S39); animatic v33
+
+- User: "Yes, update the brief. Make a render for S39 too. Put the PC next to a coal stove, with the PC visibly on and the stove visibly off. Find a suitable group of people from the Ever Present/All Systems Operational kit and show them silhouetted, with the PC's RGB being the primary source of light (it's okay if it has to be unrealistically bright)".
+- **The people:** All Systems Operational's copy of Ever Present's figure library v6. That is MakeHuman/MPFB adults of 32–70, of mixed gender, build and height, on a Mixamo rig, 48 people in 9 poses.
+  - Copied unchanged with its textures into `assets/vendor/aso/` (431 MB, out of git, in the manifest; `figures.blend` sha256 `a587ce45…`, byte-identical to the source). Also copied: `figlib.py`, the kit's README and both licences, into `scenes/blender/vendor/all_systems_operational/` (`VENDORED.md`). All Systems Operational's tree is unchanged.
+  - Chosen from a lineup render of all 48 (`runs_aux/render-S39`, the first run), by outline since they are silhouettes: 6 (a tall man in a suit), 1 and 7 (women in skirts) and 4 (an older, grey-haired man). Suits and skirts give period outlines.
+- **New `scenes/blender/lib/ryr_people.py`:** links the library's standing people (never copied into a saved scene) and adds the pose it lacks, "warm": elbows bent and a little out, forearms forward and down, open hands held out, the head bowed toward the heat.
+  - The pose is made on a posed copy of the person's rig, as All Systems Operational's `poses.variant()` does, and keeps that project's rule against straight-armed forward arms.
+- **The shot** (`scenes/blender/shots/s39.py`, 205 frames, colour):
+  - **Room:** a dim room at night.
+  - **Stove:** a pot-belly coal stove stands cold: cast iron, its door ajar on grey ash, no glow, its pipe up into the wall, a coal scuttle beside it.
+  - **Box:** next to the stove, on a crate at stove height, the new box: fans turning, its memory's RGB going round the colour wheel on the song's clock. It is the room's light: brighter than real inside, three coloured panels keyed with it (on the people, up the wall, on the stove's near side), and a faint cool window light so the cold stove can be seen.
+  - **People:** the four stand round the box in two pairs, the middle left open so it glows between them, the outer two side-on, hands out to it. Each sways and breathes a little at their own pace.
+  - **Camera:** behind them, so they are silhouettes; it eases in over the shot.
+- **Tests and fixes** (four test-still runs):
+  - The camera was too close and the people hid the box and stove. They were rearranged round it and the camera moved back and up.
+  - The fourth person was hidden; they were spread out.
+  - The box didn't read as on; its inside was made brighter.
+  - The stove was too dark; light from the box now catches its near side.
+  - A floor light's square showed on the floor; that light was dropped, the RGB lights' reflections turned off and the floor roughened.
+- **Render:** `renders/S39/20261127-132503`, 205 frames (`runs_aux/render-S39/20261127-132457`). Wall 110.95 s; GPU (new) 12.571 Wh, peak 450.75 W; encoded (7.4 MB), in `config/renders.json`.
+- **The brief** (Doc rev 127 → 134, edited directly; mirror patched):
+  - S17: rendered, the old box's set and its power-on screen from kepler's readings, "a depiction made for the render, not a capture"; C → R.
+  - S30: rendered, the taped window and the curtain pulled shut as the flashlight sweeps; C → R.
+  - S39: rendered, as above; C → R.
+  - Bookends: the video closes on "a household warming their hands at the new box beside a cold coal stove (S39)".
+  - Two camera shots remain: S09 (the old box dusted, a panel taped) and S32 (the real UPS display climbing to overload, its beep).
+- Timeline rebuilt; `video/out/animatic_v33_540p.mp4` (180.10 s, 15.3 MB, 67 s on the CPU).

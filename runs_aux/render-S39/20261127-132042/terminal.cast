@@ -1,0 +1,13 @@
+{"version": 2, "width": 120, "height": 40, "timestamp": 1795803642.4856958, "env": {"TERM": "tmux-256color", "TZ": "America/New_York"}, "title": "scripts/logged.py --box new --label render-S39 --note S39: a lineup of the people library's 48 standing people, to choose the group (user, Nov 27) -- cd /home/antiai-aiclub/Projects/ration-your-ram && blender -b --factory-startup --python /tmp/claude-1000/-home-antiai-aiclub-Projects-ration-your-ram/3811d6d5-4504-4c4d-ac68-4b4ce052a20e/scratchpad/lineup.py -- /tmp/claude-1000/-home-antiai-aiclub-Projects-ration-your-ram/3811d6d5-4504-4c4d-ac68-4b4ce052a20e/scratchpad/lineup.png"}
+[7.4e-05, "o", "==============================================================================\r\n"]
+[0.000108, "o", "LOGGED RUN   NEW BOX   render-S39\r\n"]
+[0.000117, "o", "$ cd /home/antiai-aiclub/Projects/ration-your-ram && blender -b --factory-startup --python /tmp/claude-1000/-home-antiai-aiclub-Projects-ration-your-ram/3811d6d5-4504-4c4d-ac68-4b4ce052a20e/scratchpad/lineup.py -- /tmp/claude-1000/-home-antiai-aiclub-Projects-ration-your-ram/3811d6d5-4504-4c4d-ac68-4b4ce052a20e/scratchpad/lineup.png\r\n"]
+[0.000162, "o", "run dir   runs_aux/render-S39/20261127-132042\r\n"]
+[0.000178, "o", "==============================================================================\r\n"]
+[5.793241, "o", "/tmp/claude-1000/-home-antiai-aiclub-Projects-ration-your-ram/3811d6d5-4504-4c4d-ac68-4b4ce052a20e/scratchpad/lineup.py:18: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0\n  w = bpy.data.worlds.new('w'); w.use_nodes = True; w.node_tree.nodes['Background'].inputs['Strength'].default_value = 1.0; sc.world = w\n"]
+[7.753599, "o", "00:04.622  render           | Saved: '/tmp/claude-1000/-home-antiai-aiclub-Projects-ration-your-ram/3811d6d5-4504-4c4d-ac68-4b4ce052a20e/scratchpad/lineup.png'\n"]
+[7.942276, "o", "Blender 5.2.5 LTS (hash 5f2fd03c4701 built 2026-11-24 02:15:05)\n"]
+[8.021364, "o", "\nBlender quit\n"]
+[12.070029, "o", "==============================================================================\r\n"]
+[12.070066, "o", "EXIT 0   wall 5.1 s   GPU (new) 0.036 Wh   peak 74.8 W   peak mem 1185.0 MiB   peak util 12.0 %\r\n"]
+[12.070087, "o", "==============================================================================\r\n"]

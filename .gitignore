@@ -60,3 +60,6 @@ assets/render/**/*.png
 
 # Reference photos the user sent (makers' product photos): reference only, never on screen or published
 footage/reference_*/
+
+# The figure library and its textures, vendored from All Systems Operational (large; in MANIFEST.sha256)
+assets/vendor/aso/
