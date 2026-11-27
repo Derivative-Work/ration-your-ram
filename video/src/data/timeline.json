@@ -178,18 +178,18 @@
      {
       "f": 0,
       "box": [
-       1380,
-       40,
-       2136
+       1062,
+       60,
+       2768
       ],
-      "what": "the whole Firefox window: the tab strip, and each tab's page as the tab before it closes (closes at 13.48, 14.00, 14.54, 15.15 and 15.72 s of the recording, master 36.06-38.30 s, on the beat); from y 40, so the tab strip clears the gate's rounded corners (a sliver of the menu bar shows above the window)"
+      "what": "the whole Firefox window (x 1388-3503, y 85-1845), each tab's page as the tab before it closes (closes at 13.48, 14.00, 14.54, 15.15 and 15.72 s of the recording, master 36.06-38.30 s, on the beat), all of it above the lyric caption (user, Nov 27: \"watch the positioning of the burned captions atop it: it's currently covering the PCPartPicker price quote\"; the total, $9894.12 at y 1647-1690, had been below the picture's edge behind the caption). Before: [1380, 40, 2136], the window's lower 200 px cut off"
      },
      {
       "f": 112,
       "box": [
-       1380,
-       40,
-       2136
+       1062,
+       60,
+       2768
       ]
      },
      {
@@ -279,6 +279,31 @@
       105
      ],
      "until": 136
+    },
+    "mask": {
+     "what": "Only the windows show (rounded corners, radius 26): Firefox, and from the pan on Activity Monitor below it; the rest of the screen (QuickTime with the animatic, the desktop and its file icons) and past its edge is black.",
+     "holes": [
+      {
+       "box": [
+        1388,
+        85,
+        2115,
+        1760
+       ],
+       "what": "Firefox"
+      },
+      {
+       "box": [
+        1316,
+        1830,
+        1914,
+        290
+       ],
+       "from_f": 112,
+       "what": "Activity Monitor, from the pan on (before that its top peeked out under the window, beside the caption)"
+      }
+     ],
+     "r": 26
     },
     "redact": []
    },

@@ -1690,3 +1690,16 @@ On the user's instruction to get it running at all (not an Act 1 decision). Brin
 - **The drawn pointer** stays on the last tab's close button and leaves the frame with the pan (until frame 136).
 - **Checked** (stills at half size, master frames 925–960): the wide framing, the pan with the jump at 938 (frame 125), and the quote above the lyric caption.
 - Rendered `video/out/animatic_v30_540p.mp4` (180.10 s, 14.9 MB, CPU). Against v29 only S12's frames differ.
+
+## 130. 2026-11-27 — S12: the whole Firefox window above the caption, the rest of the screen masked; animatic v31
+
+- User: "watch the positioning of the burned captions atop it: it's currently covering the PCPartPicker price quote".
+- **What was wrong:** the wide framing (`[1380, 40, 2136]`, 0.67×) cut off the window's lower 200 px behind the lyric caption. PCPartPicker's total, "$9894.12" (recording y 1647–1690), was below the picture's edge.
+- **Now** (`config/captures.json`):
+  - The wide framing is `[1062, 60, 2768]` (0.52×), centred on the Firefox window (x 1388–3503, y 85–1845), so the whole window sits above the one-line caption. That includes the total and its "Buy From Amazon" button, and every page shown in full.
+  - The pan to the captions over Activity Monitor (frames 112–136) and that framing are unchanged.
+- **Mask** (new, `mask` in the config; `CaptureShot` draws it as an even-odd SVG): only the windows show, with rounded corners (radius 26).
+  - Firefox shows throughout; Activity Monitor from the pan on (until then its top peeked out under the window, beside the caption).
+  - The rest of the screen is black: QuickTime with the animatic on the left, the desktop's file icons on the right, and the area past the screen's edge that the wider framing now takes in.
+- **Checked** (stills at half size): the PCPartPicker total above the caption (master frame 870); no Activity Monitor under the window before the pan (924); the pan (930) and the captions framing (940).
+- Rendered `video/out/animatic_v31_540p.mp4` (180.10 s, CPU). Against v30 only S12's frames differ.

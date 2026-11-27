@@ -231,6 +231,17 @@ const CaptureShot = ({shot, cap}) => {
               <OffthreadVideo src={staticFile(cap.src)} muted trimBefore={g.trim} style={{width: cap.size[0], height: cap.size[1]}} />
             </Sequence>);
         })}
+        {cap.mask && (() => {   // black everywhere but the windows shown (rounded rectangles cut out, even-odd)
+          const r = cap.mask.r;
+          const hole = ([x, y, w, h]) => `M${x + r},${y} H${x + w - r} A${r},${r} 0 0 1 ${x + w},${y + r} V${y + h - r} ` +
+            `A${r},${r} 0 0 1 ${x + w - r},${y + h} H${x + r} A${r},${r} 0 0 1 ${x},${y + h - r} V${y + r} A${r},${r} 0 0 1 ${x + r},${y} Z`;
+          const d = `M-4000,-4000 H8000 V7000 H-4000 Z ` +
+            cap.mask.holes.filter((h) => f >= (h.from_f || 0)).map((h) => hole(h.box)).join(' ');
+          return (
+            <svg style={{position: 'absolute', left: 0, top: 0, overflow: 'visible'}} width={cap.size[0]} height={cap.size[1]}>
+              <path d={d} fill="#000" fillRule="evenodd" />
+            </svg>);
+        })()}
         {cap.pointer && f < cap.pointer.until && (() => {
           const [px, py] = along(cap.pointer.path, f);
           return <Pointer x={px} y={py} press={cap.pointer.clicks.some((c) => f >= c && f < c + 2)} />;

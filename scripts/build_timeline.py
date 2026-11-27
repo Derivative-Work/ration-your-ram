@@ -328,6 +328,7 @@ def main():
                             "segments": [{"f": g["f"], "trim": round((g["recording_s"] - e0) * fps)}
                                          for g in c.get("segments", [{"f": 0, "recording_s": r0}])],
                             "pointer": c.get("pointer"),
+                            "mask": c.get("mask"),
                             "redact": [{"from": round((r["from_s"] - r0) * fps), "to": round((r["to_s"] - r0) * fps),
                                         "box": r["box"]} for r in c["redact"]]}
     out = {"fps": fps, "width": 1920, "height": 1080, "duration_s": round(total, 3),
