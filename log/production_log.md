@@ -1380,3 +1380,22 @@ On the user's instruction to get it running at all (not an Act 1 decision). Brin
 - **Timeline rebuilt** from the patched mirror: the sources above changed; still 33 shots, 180.092 s.
 - **Checked:** stills at frames 150 (S05 on 1101), 2350 (S27a on 1101), 670 (S10, worn 1103) and 1880 (S18b, worn 1103).
 - Rendered `video/out/animatic_v20_540p.mp4` (180.10 s, 14.4 MB, CPU).
+
+## 116. 2026-11-27 — The user's updated mix: harmonies and oohs added, timing unchanged; animatic v21
+
+- User: "stems and master updated in place in ~/Downloads/ration-your-ram*". Copied unchanged (sha256 checked) into `audio/mix/mix_2026-11-27/`; the Nov 26 mix stays. `.DS_Store` not copied.
+  - `ration-your-ram.wav` `ace8d75f…`: 48 kHz 32-bit float stereo, 165.116 s of file (was 165.691 s). Audio still ends at 165.00 s (−90 dBFS), as yesterday's did. RMS −16.5 dBFS, peak −1.04 dBFS (was −16.3 / −1.04).
+  - Stems, 16-bit: `Instrumental.aif` `6d069f06…`, `Sung.aif` `9202bea2…`, `Spoken.aif` `912004d3…`, and two new ones, `Ooohs.aif` `9f637517…` and `Sung harmonies.aif` `e1d68df1…`.
+- **Measured against the Nov 26 stems** (CPU, numpy):
+  - Instrumental and Spoken: the audio is sample-identical. Only the files' bytes outside it differ.
+  - Sung: the same timing; cross-correlation lag is 0.00 ms (within ±0.08 ms) in every 4 s window from 8 to 148 s. It is 1.2–4.4 dB quieter, about 3 dB in most windows. It is also processed differently: after matching lag and gain, the residual is −6 to −12 dB.
+  - New stems, spans above −45 dBFS (0.1 s steps, gaps under 1.5 s merged):
+    - Ooohs (94.21 s of file): 59.3–64.2, 68.6–71.0 and 88.3–93.2 s.
+    - Sung harmonies (141.32 s of file): 27.8–43.9, 52.2–53.8, 56.9–58.6, 70.8–75.3, 81.2–82.8, 85.9–87.5, 95.3–96.7 and 126.6–140.5 s.
+- **Transcription not rerun:** the lead vocal's and the voice-overs' timing is unchanged, so `timing/mix_2026-11-26/` still applies.
+- **Timing map:** `scripts/build_timeline.py --mix audio/mix/mix_2026-11-27/ration-your-ram.wav --transcript timing/mix_2026-11-26 --opening panel` → `video/src/data/timeline.json`. The mix is hard-linked as `video/public/audio/mix_2026-11-27.wav`.
+  - Every shot (33) and caption (34) lands on the same frame as in v20. The song's end moves from 165.092 to 165.091 s, and the total is still 4,322 frames.
+- Rendered `video/out/animatic_v21_540p.mp4` (180.10 s, 14.4 MB, 49 s on the CPU; the GPU was not used).
+  - **Audio:** it is the new mix, at 0 ms lag. At 30, 60, 90 and 135 s, the residual against the new mix is −10.3 to −10.7 dB, the AAC floor (v20 measures −10.7 / −10.3 against its own mix). Against yesterday's mix it is −4.9 to −7.2 dB. The end card is silent.
+  - **Picture:** against v20, average PSNR is 51.7 dB. The 258 frames under 45 dB all fall in S27a–S28 (frames 2357–2635), down to 35.6 dB, and the difference is encoder block noise. Rendered as a still, frame 2498 is bit-identical on both timelines.
+- Not changed: the brief. Its Inputs row lists three stems (Instrumental, Sung, Spoken), and the mix now has five.

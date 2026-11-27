@@ -2,10 +2,10 @@
  "fps": 24,
  "width": 1920,
  "height": 1080,
- "duration_s": 180.092,
+ "duration_s": 180.091,
  "duration_frames": 4322,
- "mix": "audio/mix/mix_2026-11-26/ration-your-ram.wav",
- "mix_end_s": 165.092,
+ "mix": "audio/mix/mix_2026-11-27/ration-your-ram.wav",
+ "mix_end_s": 165.091,
  "interlude": false,
  "cut_after_door_mix_s": null,
  "resume_mix_s": null,
@@ -14,12 +14,12 @@
   {
    "name": "the song (straight through)",
    "start": 0.0,
-   "end": 165.092
+   "end": 165.091
   },
   {
    "name": "end card (placeholder length)",
-   "start": 165.092,
-   "end": 180.092
+   "start": 165.091,
+   "end": 180.091
   }
  ],
  "shots": [
@@ -539,7 +539,7 @@
    "picture": "Two price cards: what each box costs to build today. The patter's numbers (828 W, the price date, the shortage date) appear as typed lines, from the logs and the sources file",
    "source": "G",
    "start": 146.4,
-   "end": 165.092,
+   "end": 165.091,
    "segment": "song",
    "placeholder": false,
    "mix_start": 146.4,
@@ -552,8 +552,8 @@
    "cue": "",
    "picture": "",
    "source": "",
-   "start": 165.092,
-   "end": 180.092,
+   "start": 165.091,
+   "end": 180.091,
    "segment": "end card",
    "placeholder": true,
    "mix_start": null,
@@ -564,10 +564,10 @@
  ],
  "audio": [
   {
-   "src": "audio/mix_2026-11-26.wav",
+   "src": "audio/mix_2026-11-27.wav",
    "at": 0.0,
    "from": 0.0,
-   "to": 165.092,
+   "to": 165.091,
    "what": "the song, mix 0 s to the end"
   }
  ],
