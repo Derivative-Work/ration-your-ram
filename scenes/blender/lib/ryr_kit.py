@@ -587,7 +587,8 @@ def crate(name="bin", loc=(0, 0, 0), rot_z=0.0, w=0.40, d=0.30, h=0.30, parent=N
 
 
 def scrap_fill(root, w, d, z, seed=4):
-    """Scrap already in the bin: old sticks lying at angles (deterministic), so the bin isn't empty."""
+    """Scrap already in the bin: old sticks lying at angles (deterministic), so the bin isn't empty.
+    Superseded by scrap_heap (user, Nov 26: "bin of RAM: the false floor is visible"); kept for the first renders."""
     import random
     rng = random.Random(seed)
     for i in range(9):
@@ -595,6 +596,36 @@ def scrap_fill(root, w, d, z, seed=4):
         x = (rng.random() - 0.5) * (w - 0.16)
         y = (rng.random() - 0.5) * (d - 0.1)
         dimm(f"{root.name}.scrap{i}", gen, (x, y, z + 0.006 * i), (math.pi / 2 + rng.uniform(-0.15, 0.15), 0, rng.uniform(0, math.pi)), root)
+
+
+def scrap_heap(root, w, d, heap, seed=4, layers=3, grid=(4, 4)):
+    """The scrap in the bin, piled to `heap` (m above the crate's floor): a dark core (unseen) under `layers` layers of
+    old sticks, each layer a jittered grid of sticks at any angle, packed so nothing under them shows (user, Nov 26:
+    "bin of RAM: the false floor is visible"). Deterministic. Returns the pile's top, for things that land on it."""
+    import random
+    rng = random.Random(seed)
+    box(f"{root.name}.core", (w, d, heap - 0.03), (0, 0, 0.03 + (heap - 0.03) / 2),
+        _m("heap_core", lambda: principled("heap_core", "#120f0c", 0.9)), root)
+    L, Hs = DIMM["ddr3"]["L"] * 0.001, DIMM["ddr3"]["H"] * 0.001
+    nx, ny = grid
+    i, top = 0, heap
+    for layer in range(layers):
+        for gx in range(nx):
+            for gy in range(ny):
+                yaw = rng.uniform(0, math.pi)
+                ex = L / 2 * abs(math.cos(yaw)) + Hs / 2 * abs(math.sin(yaw))
+                ey = L / 2 * abs(math.sin(yaw)) + Hs / 2 * abs(math.cos(yaw))
+                x = ((gx + 0.5 + rng.uniform(-0.45, 0.45)) / nx - 0.5) * w
+                y = ((gy + 0.5 + rng.uniform(-0.45, 0.45)) / ny - 0.5) * d
+                x = max(-w / 2 + ex, min(w / 2 - ex, x))
+                y = max(-d / 2 + ey, min(d / 2 - ey, y))
+                z = heap + 0.003 + layer * 0.0042 + (gx * ny + gy) * 0.0003
+                gen = ["ddr3", "ddr3", "ddr5"][i % 3]
+                dimm(f"{root.name}.scrap{i}", gen, (x, y, z),
+                     (math.pi / 2 + rng.uniform(-0.12, 0.12), rng.uniform(-0.05, 0.05), yaw), root)
+                top = max(top, z + 0.0016 + L / 2 * 0.05)
+                i += 1
+    return top
 
 
 # ---------------------------------------------------------------- probes

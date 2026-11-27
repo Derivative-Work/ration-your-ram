@@ -31,14 +31,13 @@ wall.location = (0, 0.55, 1.0)
 W, D, H = 0.36, 0.26, 0.28
 crate, label = R.crate("bin", (0, 0, 0), 0.0, W, D, H)
 HEAP = 0.19
-R.box("heap", (W - 0.04, D - 0.04, HEAP - 0.03), (0, 0, 0.03 + (HEAP - 0.03) / 2), R.principled("heap", "#2b2620", 0.85), crate)
-R.scrap_fill(crate, W - 0.03, D - 0.04, HEAP + 0.004)
+TOP = R.scrap_heap(crate, W - 0.04, D - 0.04, HEAP)   # packed, so no floor shows under the scrap
 
 # The two DDR4 sticks: each falls in (free fall from above the frame), lands flat on the heap, and is swapped at the
 # grab for its twin in the probe's hold.
 G = 9.81
 FALL = 9                                   # frames to land
-LAND = [(-0.075, -0.035, HEAP + 0.022), (0.07, 0.02, HEAP + 0.026)]
+LAND = [(-0.075, -0.035, TOP + 0.002), (0.07, 0.02, TOP + 0.006)]
 SPIN = [0.5, -0.35]
 HOLD = (0.0, 0.0, -0.052)                  # a held stick, below the probe's sphere between its pincers
 GRAB = 19

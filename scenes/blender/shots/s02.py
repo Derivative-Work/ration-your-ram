@@ -3,8 +3,8 @@
 
 The check is a mockup (video/src/props/Props.jsx TexCheck: the settlement's $30 from config/claims.json, no date,
 check number, bank or account numbers, an anonymous payee). It hangs from one red pin on a corkboard, under the S01
-poster "Loose tabs sink ships" (deliverables/props_2026-11-26). The camera pushes in from the poster to the check
-across the window (S16, "I learned to count my blocks" to the shot's end).
+poster "Loose tabs sink ships" (deliverables/props_2026-11-26). The whole poster and the check stay in frame as the
+camera eases in across the window (S16, "I learned to count my blocks" to the shot's end).
 
     blender -b --factory-startup --python scenes/blender/shots/s02.py -- [--frames 0,44] [--samples 64]
 """
@@ -67,22 +67,26 @@ cw, ch = 8.5 * IN, 3.5 * IN
 check_z = Z - 0.115
 chk = paper("check", R.image_mat("check", R.TEX / "check.png", 0.7), cw, ch, -0.10, check_z, -2.5, 0.18, y=-0.0135)
 pin("pin_c", -0.10 + 0.002, check_z + ch / 2 - 0.009, y=-0.0135)
-# other notices on the board, plain card, so it reads as a working board
-paper("card1", R.principled("card1", "#e8dcc0", 0.85), 0.127, 0.076, 0.25, Z + 0.15, 4.0, 0.08)
-pin("pin_k1", 0.25, Z + 0.15 + 0.03)
-paper("card2", R.principled("card2", "#d8c39a", 0.85), 0.10, 0.15, 0.27, Z - 0.13, -3.0, 0.06)
-pin("pin_k2", 0.27, Z - 0.13 + 0.065)
+# other notices on the board, plain card, so it reads as a working board (moved in from the edge, Nov 26, to sit in
+# the wider frame)
+paper("card1", R.principled("card1", "#e8dcc0", 0.85), 0.127, 0.076, 0.115, Z + 0.17, 4.0, 0.08)
+pin("pin_k1", 0.115, Z + 0.17 + 0.03)
+paper("card2", R.principled("card2", "#d8c39a", 0.85), 0.10, 0.15, 0.11, Z - 0.06, -3.0, 0.06)
+pin("pin_k2", 0.11, Z - 0.06 + 0.065)
 
 R.area("key", (0.55, -0.55, 1.75), (-0.1, 0, Z - 0.05), 45, 0.35)
 R.area("fill", (-0.8, -0.9, 1.3), (-0.1, 0, Z), 10, 1.2, "#ffe3c4")
 R.area("top", (-0.1, -0.3, 2.1), (-0.1, 0, Z), 12, 0.8, "#ffd9ae")
 
-start_t, end_t = (-0.12, 0, Z + 0.0), (-0.10, -0.013, check_z + 0.002)
-cam, tgt = R.camera("cam", (-0.05, -0.80, Z + 0.06), start_t, 50, fstop=4.0)
+# The framing holds the whole poster, so "Loose tabs sink ships" reads, with the check under it (user, Nov 26:
+# "reframe so that the text is visible"; it had pushed from the poster's lower half down to the check). The camera
+# eases in a little across the window; poster and check stay in frame, focus on the check (they share the board).
+start_t, end_t = (-0.115, 0, Z + 0.05), (-0.112, -0.013, Z + 0.045)
+cam, tgt = R.camera("cam", (-0.09, -1.00, Z + 0.09), start_t, 50, fstop=5.6)
 cam.data.dof.focus_object = chk
-R.key(cam, "location", 0, (-0.06, -0.80, Z + 0.08))
+R.key(cam, "location", 0, (-0.09, -1.00, Z + 0.09))
 R.key(tgt, "location", 0, start_t)
-R.key(cam, "location", N - 1, (-0.085, -0.43, check_z + 0.03))
+R.key(cam, "location", N - 1, (-0.10, -0.86, Z + 0.07))
 R.key(tgt, "location", N - 1, end_t)
 
 R.render(SID, a, "the settlement check (a mockup) pinned under 'Loose tabs sink ships'")

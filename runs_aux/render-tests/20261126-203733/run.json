@@ -1,0 +1,40 @@
+{
+  "label": "render-tests",
+  "box": "new",
+  "command": "cd ~/Projects/ration-your-ram && blender -b --factory-startup --python scenes/blender/shots/s11.py -- --frames 50,76,88,100,115 --samples 32 2>&1 | grep -E \"Error|RENDERED|Traceback|rror:\" | head; blender -b --factory-startup --python scenes/blender/shots/s02.py -- --frames 0,44 --samples 32 2>&1 | grep -E \"Error|RENDERED|Traceback|rror:\" | head; blender -b --factory-startup --python scenes/blender/shots/s15.py -- --frames 0,90,124 --samples 32 2>&1 | grep -E \"Error|RENDERED|Traceback|rror:\" | head; blender -b --factory-startup --python scenes/blender/shots/s18.py -- --frames 2,22,35 --samples 32 2>&1 | grep -E \"Error|RENDERED|Traceback|rror:\" | head; blender -b --factory-startup --python scenes/blender/shots/s38.py -- --frames 255,272 --samples 32 2>&1 | grep -E \"Error|RENDERED|Traceback|rror:\" | head",
+  "note": "v16 notes: S11 new, S02 reframed, S15 f/16, S18/S38 packed heap",
+  "created_at": "2026-11-26T20:37:33.695-05:00",
+  "started_at": "2026-11-26T20:37:36.696-05:00",
+  "ended_at": "2026-11-26T20:39:02.330-05:00",
+  "exit_code": 0,
+  "wall_s": 85.63,
+  "energy": {
+    "window": [
+      "2026-11-26T20:37:36.696-05:00",
+      "2026-11-26T20:39:02.330-05:00"
+    ],
+    "gpu_old": {
+      "energy_wh": 0.342,
+      "samples": 85,
+      "peak_power_w": 14.8,
+      "peak_mem_mib": 150.0,
+      "peak_util_pct": 0.0
+    },
+    "gpu_new": {
+      "energy_wh": 0.7,
+      "samples": 86,
+      "peak_power_w": 200.38,
+      "peak_mem_mib": 2874.0,
+      "peak_util_pct": 80.0
+    },
+    "ups": {
+      "energy_wh": 7.842,
+      "samples": 86,
+      "failed_samples": 0,
+      "peak_power_w": 540.0,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  }
+}

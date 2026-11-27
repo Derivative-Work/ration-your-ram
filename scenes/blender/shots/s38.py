@@ -126,8 +126,7 @@ R.booklet("empty_book", R.PROPS / "ration-book_1-outside.png", R.PROPS / "ration
 BIN = (0.86, -0.30, 0.0)
 crate, _ = R.crate("bin", BIN, math.radians(-8), 0.36, 0.26, 0.28)
 HEAP = 0.19
-R.box("heap", (0.32, 0.22, HEAP - 0.03), (0, 0, 0.03 + (HEAP - 0.03) / 2), R.principled("heap", "#2b2620", 0.85), crate)
-R.scrap_fill(crate, 0.33, 0.22, HEAP + 0.004)
+HEAP_TOP = R.scrap_heap(crate, 0.32, 0.22, HEAP)      # S18's pile, packed so no floor shows
 hs = R.HOLES["stamps"][TORN_K]
 W_, H_ = R.HOLES["size"]
 x0, y0, w, hh = hs["hole_px"]
@@ -138,7 +137,7 @@ fl = R.plane("stamp_falling", -sw / 2, -sht / 2, sw / 2, sht / 2, R.sheet("stamp
 for prop in ("hide_render", "hide_viewport"):
     R.key(fl, prop, 0, True, interp="CONSTANT")
     R.key(fl, prop, c_server, False, interp="CONSTANT")
-land = (BIN[0] + 0.01, BIN[1] + 0.01, HEAP + 0.062)   # on top of the scrap sticks
+land = (BIN[0] + 0.01, BIN[1] + 0.01, HEAP_TOP + 0.004)   # on top of the scrap sticks
 z_top = 0.70
 fall = c_you - 6 - c_server                    # it settles a few frames before the shot ends
 for i in range(0, fall + 1, 2):

@@ -50,7 +50,8 @@ rot = math.radians(-22)
 sticker = (u * math.cos(rot), 0.05 - D / 2 * math.cos(rot) + u * math.sin(rot) - 0.0, H / 2 + v)
 title = ((-0.08) * math.cos(rot), 0.05 - D / 2 + (-0.08) * math.sin(rot), H / 2 + 0.03)
 
-cam, tgt = R.camera("cam", (0.02, -0.62, 0.20), title, 50, fstop=2.8)
+# f/22, so the box reads sharp across the push (user, Nov 26: "use a higher f stop so more is in focus"; was f/2.8)
+cam, tgt = R.camera("cam", (0.02, -0.62, 0.20), title, 50, fstop=22.0)
 cam.data.dof.focus_object = None
 R.key(cam, "location", 0, (0.0, -0.62, 0.21))
 R.key(tgt, "location", 0, title)

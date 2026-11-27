@@ -1227,3 +1227,25 @@ On the user's instruction to get it running at all (not an Act 1 decision). Brin
   - The stamp up close at full size: the cube and its diagonals read.
 - **The brief still lists these shots as camera (C) shots.** It hasn't been changed: that waits for the user.
 - `assets/render/textures/book_holes.json` (from 107, read by the kit) was left out of 107's commit; it's committed on its own after this one.
+
+## 110. 2026-11-26 — The user's notes on the renders: S11 rendered too; S02 reframed; S15 at f/22; a packed scrap heap (test stills)
+
+- User, on animatic v16: "S11: render this one too", "GTX 970 box: use a higher f stop so more is in focus", ""loose tabs sink ships": reframe so that the text is visible", "bin of RAM: the false floor is visible" (and S18b, entry 112).
+- **S11**, new `scenes/blender/shots/s11.py` (116 frames):
+  - The S11/S14 ration book open on S14's table, under S14's light, full: all eight stamps.
+  - The S10 newspaper covers the first 48 frames (`PAPER_HOLD`). After that the camera eases from the whole book in on the stamp page.
+  - On the second "ration your RAM" (32.22 s), stamp 2 (second row, by the spine) peels up, curls, tears free and lifts away, leaving its hole. It is torn the way S14's is, a little faster, because the shot ends on "RAM".
+  - The first test tore stamp 0, top of the page. It peeled out of the top of the frame, so stamp 2 was used instead.
+- **S02** (`s02.py`):
+  - The camera now holds the whole poster, "LOOSE TABS" to "SINK SHIPS", with the check under it. It eases from 1.00 m to 0.86 m and stays at f/5.6, focused on the check.
+  - The two plain cards moved in from the board's edge to sit in the wider frame.
+  - Before, the camera pushed from the poster's lower half down to the check, and the first frame cut off "LOOSE".
+- **S15** (`s15.py`): f/2.8 → f/22, with the same push and focus pull. A test at f/16 still left "970" soft at the end of the push.
+- **The bin** (`ryr_kit.py`): new `scrap_heap()` replaces the flat dark box and the 9 loose sticks.
+  - 48 old sticks (DDR3 and DDR5), 3 layers of a jittered 4×4 grid, any angle, each kept inside the crate. They sit over a near-black core that no longer shows.
+  - It returns the pile's top, where S18's two DDR4 sticks and S38's stamp now land.
+  - `scrap_fill()` is kept, marked superseded, for the first renders' scripts. S18 and S38 use the new heap.
+- Logged test stills, `runs_aux/render-tests/`:
+  - `20261126-203733`: 85.6 s, GPU (new) 0.70 Wh, peak 200 W, UPS 7.84 Wh.
+  - `20261126-203943`: 5.1 s, 0.125 Wh, UPS 0.45 Wh.
+  - Stills in `renders/<SHOT>/*-stills/`.
