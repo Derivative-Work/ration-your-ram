@@ -1703,3 +1703,58 @@ On the user's instruction to get it running at all (not an Act 1 decision). Brin
   - The rest of the screen is black: QuickTime with the animatic on the left, the desktop's file icons on the right, and the area past the screen's edge that the wider framing now takes in.
 - **Checked** (stills at half size): the PCPartPicker total above the caption (master frame 870); no Activity Monitor under the window before the pan (924); the pan (930) and the captions framing (940).
 - Rendered `video/out/animatic_v31_540p.mp4` (180.10 s, CPU). Against v30 only S12's frames differ.
+
+## 131. 2026-11-27 — S17 rendered: the old box's set and its power-on screen, from kepler's own readings
+
+- User: "S17: let's do a render for this one too as the CPU cooler is not dusty (I had dusted it before starting this song...) and I don't have a good setup to capture of the BIOS screen. Check kepler directly for something compelling".
+- **kepler, read directly** (new `scripts/kepler_facts.py`; read-only over SSH, no root, nothing on the GPU → `video/src/data/kepler.json` with each command, its output and the time):
+  - The firmware is version P3.10, dated **06/17/2016**, the date it has had ever since. That is the compelling part.
+  - The CPU is the i7-5820K at 3.30 GHz (3.60 GHz max), 6 cores and 12 threads: the CPU the song calls "twelve winters old".
+  - The board and the firmware's maker are kept in the file as read, but not put on screen.
+  - The installed memory isn't shown: it needs root (`dmidecode`), and kepler has no passwordless sudo. `/proc/meminfo` gives only what's usable.
+- **The screen:** a texture (`Props.jsx` `PostScreen`, registered as `TexPostScreen` → `assets/render/textures/post-screen.png`, 1600×1200): a period power-on screen typed from those readings, with the makers' names and trademark marks left off.
+  - It is a depiction made for the render, not a capture. The brief's rule against re-creating real screens covers captures shown as captures; this is flagged for the user.
+- **The render** (`scenes/blender/shots/s17.py`):
+  - The set is the old box's, modelled on the cabinet still its screens use in S10 and S18b (`monitor_cabinet_s1103`): a wooden 1940s cabinet, a bulging rounded screen behind a black bezel, a cloth grille and two knobs, on a table in a dim, lamp-lit room.
+  - Its screen has the old box's wear: about 300 scanlines, a hum bar rolling once every 70 frames (as `Monitor.jsx`'s worn screen does), flicker (seeded, 1703) and a trace of snow.
+  - The camera holds on the set for 26 frames, then pushes in until "BIOS Date : 06/17/2016" fills the upper frame above the caption (frame 150), and holds.
+  - Two test-still runs. Fixed between them: the snow, at 0.10, had washed the screen grey; it is now 0.012.
+  - The shot: `renders/S17/20261127-130002`, 185 frames, 1440×1080, 64 samples (`runs_aux/render-S17/20261127-125958`). Wall 53.9 s; GPU (new) 4.155 Wh, peak 319.65 W / 2,276 MiB; UPS 6.338 Wh, peak 477 W (54 samples, 0 failed). Encoded (19 MB, the dark screen's grain).
+
+## 132. 2026-11-27 — S27d from the real review page: the approved score, then the chosen take
+
+- User: "S27d: script something using the actual review page (read-only)".
+- **Capture:** `scripts/review_capture.mjs` (read-only: only GETs to the review server and its fonts get through, and nothing is clicked or focused) of the page's song section, at `http://192.168.122.107:8770/`.
+  - It now also records each score card's box and whether it was approved or rejected.
+  - The first capture, `assets/gen/review/20261127-125058`, was made before that. The second, `20261127-125147`, has the same pixels.
+  - One request was blocked, the page's score engraver from a CDN. Its "Sheet music" panels are collapsed on the page, so nothing visible is missing.
+- **Data** (new `scripts/build_review_song.py`): hard-links the screenshot to `video/public/gen/review_song.png` (1232×3550) and writes `video/src/data/review_song.json`.
+  - That file holds the approved score card the takes were rendered from (the last approved one: version A's edit of score 1, y 2025) and the chosen take (take 4 of `new/song/20261125-144622-render`, y 3258), both from the page's own state.
+- **Scene** (`Scenes3.jsx` `ReviewApprove`, set as S27d in `Scenes.jsx`), on the new box's clean screen, as S27a: it opens on the APPROVED stamp of version A's card and scrolls down the real page to take 4, CHOSEN, eased over the shot's 38 frames.
+  - It shows the right part of the page's column (from x 560, 60 px clear of the screen's rounded corners), where both stamps are, so they read on the small screen. A first framing of the whole column left them too small and in the corners.
+  - Nothing on it is re-typeset.
+
+## 133. 2026-11-27 — S30 rendered: the new box's RGB through a blackout curtain, a warden's flashlight; the RGB round the whole wheel (S28 again); animatic v32
+
+- User: "S30: this is turning out too dark to shoot well; render something here too now that you have the case model". Then, while it was being made: "check the brick texture, it's not aligned below the window", and "also the RAM RGB cycles through all of the colors (I never figured out how to turn it off or change it from the default...)".
+- **S30** (`scenes/blender/shots/s30.py`, 49 frames, colour):
+  - **Outside:** a brick wall and a sash window, its panes taped in X's against blast.
+  - **Inside:** a blackout curtain in two folded panels, and behind it the new box (`ryr_box.pc_case`) on a desk at window height. Its RGB lights the room, leaks round the curtain's edges and top, and shows through a gap between the panels, the box visible in it.
+  - **The beat:** over frames 10–22 the right panel is drawn across. It is bunched past the window's edge, so it still covers when drawn. Then a warden's flashlight comes along the wall from the street (out of frame, in a night haze that shows its beam) and passes over the dark window around frame 30.
+  - **Light:** night from a cool moon, a street-side fill and a dark blue sky.
+  - **Tests and fixes:**
+    - The first tests were too dark to read and the glow too faint. Fixed with more moonlight and fill, a stronger RGB wash and spill, the camera moved in, and the gap widened.
+    - The first full render (`renders/S30/20261127-130104`, superseded) had each piece of wall round the window start its own brick pattern. The pattern now uses world position, one bond across all four.
+- **The RGB** (`ryr_box.rgb_hues`, `key_rgb`): the memory's light bars, the case's glow light, and in S30 the room's wash and the spill, now go round the whole colour wheel.
+  - The cycle runs on the song's clock (4 s a cycle), so it carries on from S28 into S30.
+  - The user's video holds blue-violet for its 9 s (hue 230–260° measured on the glow, 10 frames a second), so the real cycle is slower or that light was another source. 4 s was chosen so the cycle reads in shots of 2–4 s.
+  - Before, it swung between purple and blue.
+- **Renders:**
+  - S30 `renders/S30/20261127-130304` (`runs_aux/render-S30/20261127-130259`): wall 25.07 s; GPU (new) 2.033 Wh, peak 357.73 W; UPS 3.067 Wh, peak 522 W.
+  - S28 again, `renders/S28/20261127-130339` (`runs_aux/render-S28/20261127-130331`): wall 58.42 s; GPU (new) 5.118 Wh, peak 392.59 W; UPS 7.549 Wh, peak 540 W. Entry 125's run is listed as superseded.
+  - S17, S28 and S30 are encoded and in `config/renders.json`; timeline rebuilt.
+- Rendered `video/out/animatic_v32_540p.mp4` (180.10 s, 15.2 MB, 65 s on the CPU). Against v31 these frames differ: S17 (1396–1580), S27d (2499–2536) and S30 (2750–2799); S28's colour change stays under the 35 dB threshold at half size.
+- Not changed: the brief.
+  - Its S17 row still has "Close on the old box's dusty CPU cooler or a BIOS date screen" (C), and S30's "Exterior at night … air-raid warden's flashlight sweeps past" (C).
+  - S30's picture now matches its row, apart from the source.
+- Entries 131–133 are one commit: their files overlap (the renders list, the timeline).

@@ -7,6 +7,7 @@ import timeline from '../data/timeline.json';
 import castS10 from '../data/cast_s10.json';
 import castTake from '../data/cast_take.json';
 import review from '../data/review_act2a.json';
+import reviewSong from '../data/review_song.json';
 import {Thermometer, TimeCard} from './Scenes2.jsx';
 
 // S shots built from real recordings and captures (S10, S27a; S24, cut Nov 27, below unused), the end card, and the
@@ -77,6 +78,31 @@ export const BatchThenTime = () => {
       </Sequence>
       <Sequence from={cut} durationInFrames={d - cut} name="time card">
         <ShotDuration.Provider value={d - cut}><TimeCard /></ShotDuration.Provider></Sequence>
+    </AbsoluteFill>
+  );
+};
+
+// ---- S27d: the real review page again (user, Nov 27: "S27d: script something using the actual review page
+// (read-only)"): the song's section as captured (scripts/review_capture.mjs, scripts/build_review_song.py), on the new box's
+// clean screen. It opens on the score the takes came from, version A's edit of score 1 with its APPROVED stamp, then
+// scrolls down the real page to the take stage it rendered, ending on take 4, CHOSEN. Nothing on it is re-typeset.
+export const ReviewApprove = () => {
+  const f = useCurrentFrame();
+  const d = useShotDuration();
+  const H = 930, k = H / 985;
+  // The right part of the page (from x 600), where both stamps are, so they can be read on the small screen.
+  const X0 = 560, sw = 572 * k, sh = 483 * k, scale = sw / (reviewSong.width + 60 - X0);   // 60 px clear of the corners
+  const viewH = sh / scale;                                          // page pixels on the screen at once
+  const y0 = reviewSong.approved.y - 70;                             // the approved card's top, its stamp
+  const y1 = reviewSong.chosen.y + reviewSong.chosen.h + 60 - viewH; // down to the chosen take's foot
+  const y = (y0 + (y1 - y0) * smooth(ease(f, 9, d - 9))) * scale;
+  return (
+    <AbsoluteFill style={{background: '#1b1812', alignItems: 'center', justifyContent: 'center', filter: 'grayscale(1) contrast(1.05)'}}>
+      <CabinetMonitor asset={CABINETS.new_box} height={H}>
+        <Img src={staticFile('gen/review_song.png')} style={{position: 'absolute', left: -X0 * scale, top: -y,
+          width: reviewSong.width * scale, height: reviewSong.height * scale, maxWidth: 'none'}} />
+      </CabinetMonitor>
+      <Label>S27d · the real review page · the approved score, then the take chosen from its render</Label>
     </AbsoluteFill>
   );
 };

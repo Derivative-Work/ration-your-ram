@@ -1,0 +1,99 @@
+{
+ "url": "http://192.168.122.107:8770/",
+ "captured_at": "2026-11-27T17:51:07.595Z",
+ "viewport_width": 1280,
+ "sections": {
+  "song": {
+   "x": 24,
+   "y": 15431.671875,
+   "w": 1232,
+   "h": 3549.9375,
+   "takes": [
+    {
+     "id": "new/song/20261125-132337-render/take-1_seed-1305770635.flac",
+     "x": 325,
+     "y": 1417.78125,
+     "w": 439.5,
+     "h": 241.921875,
+     "note": "",
+     "rejected": false,
+     "chosen": false
+    },
+    {
+     "id": "new/song/20261125-132337-render/take-2_seed-1975443700.flac",
+     "x": 776.5,
+     "y": 1417.78125,
+     "w": 439.5,
+     "h": 241.921875,
+     "note": "",
+     "rejected": false,
+     "chosen": false
+    },
+    {
+     "id": "new/song/20261125-132337-render/take-3_seed-1532477094.flac",
+     "x": 325,
+     "y": 1671.703125,
+     "w": 439.5,
+     "h": 241.921875,
+     "note": "",
+     "rejected": false,
+     "chosen": false
+    },
+    {
+     "id": "new/song/20261125-132337-render/take-4_seed-963161922.flac",
+     "x": 776.5,
+     "y": 1671.703125,
+     "w": 439.5,
+     "h": 241.921875,
+     "note": "",
+     "rejected": false,
+     "chosen": false
+    },
+    {
+     "id": "new/song/20261125-144622-render/take-1_seed-963161922.flac",
+     "x": 325,
+     "y": 3004.09375,
+     "w": 439.5,
+     "h": 241.921875,
+     "note": "",
+     "rejected": false,
+     "chosen": false
+    },
+    {
+     "id": "new/song/20261125-144622-render/take-2_seed-2032389786.flac",
+     "x": 776.5,
+     "y": 3004.09375,
+     "w": 439.5,
+     "h": 241.921875,
+     "note": "",
+     "rejected": false,
+     "chosen": false
+    },
+    {
+     "id": "new/song/20261125-144622-render/take-3_seed-1288611585.flac",
+     "x": 325,
+     "y": 3258.015625,
+     "w": 439.5,
+     "h": 241.921875,
+     "note": "",
+     "rejected": false,
+     "chosen": false
+    },
+    {
+     "id": "new/song/20261125-144622-render/take-4_seed-1073551200.flac",
+     "x": 776.5,
+     "y": 3258.015625,
+     "w": 439.5,
+     "h": 241.921875,
+     "note": "",
+     "rejected": false,
+     "chosen": true
+    }
+   ],
+   "png": "song.png"
+  }
+ },
+ "blocked_requests": [
+  "GET https://cdn.jsdelivr.net/npm/abcjs@6.4.4/dist/abcjs-basic-min.js"
+ ]
+}

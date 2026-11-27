@@ -471,3 +471,34 @@ def key_lcd(u, readings):
     key_row(u["watts"], [r[0] for r in readings])
     key_row(u["volts"], [r[1] for r in readings])
     return len(readings)
+
+
+# ---------------------------------------------------------------- the memory's RGB: the default rainbow cycle
+
+RGB_CYCLE_S = 4.0     # one trip round the colour wheel. The user, Nov 27: "the RAM RGB cycles through all of the colors (I
+                      # never figured out how to turn it off or change it from the default...)". Their video's 9 s of the
+                      # glow stays blue-violet, so the real cycle is slower; 4 s lets it read in shots of 2-4 s.
+
+
+def rgb_hues(n, t0, fps=24, cycle_s=RGB_CYCLE_S):
+    """The memory's hue (0-1) on each of n frames of a shot starting at song time t0: one clock for the whole song, so
+    the colour carries on from shot to shot."""
+    return [((t0 + f / fps) / cycle_s) % 1.0 for f in range(n)]
+
+
+def hue_rgb(h, s=0.75, v=1.0):
+    import colorsys
+    return colorsys.hsv_to_rgb(h, s, v)
+
+
+def key_rgb(box, hues, strength, glow_w):
+    """Key the memory's light bars round the wheel, and the case's glow light with them."""
+    hsv, em = box["rgb"]
+    nt = hsv.id_data
+    B.key_array(nt, f'nodes["{hsv.name}"].inputs[0].default_value', hues)
+    B.key_array(nt, f'nodes["{em.name}"].inputs[1].default_value', strength)
+    g = box["glow"]
+    for f, h in enumerate(hues):
+        g.color = hue_rgb(h)
+        g.keyframe_insert("color", frame=f)
+    B.key_array(g, "energy", glow_w)

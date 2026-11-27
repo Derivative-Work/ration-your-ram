@@ -1,0 +1,27 @@
+{
+ "host": "kepler",
+ "read_at": "2026-11-27T12:54:26-05:00",
+ "commands": {
+  "dmi": {
+   "command": "for f in bios_vendor bios_version bios_date board_vendor board_name; do printf '%s=' $f; cat /sys/class/dmi/id/$f; done",
+   "output": "bios_vendor=American Megatrends Inc.\nbios_version=P3.10\nbios_date=06/17/2016\nboard_vendor=ASRock\nboard_name=X99 OC Formula\n"
+  },
+  "lscpu": {
+   "command": "lscpu | grep -E '^(Model name|CPU\\(s\\)|Core\\(s\\) per socket|Thread\\(s\\) per core|Socket\\(s\\)|CPU max MHz):'",
+   "output": "CPU(s):                                  12\nModel name:                              Intel(R) Core(TM) i7-5820K CPU @ 3.30GHz\nThread(s) per core:                      2\nCore(s) per socket:                      6\nSocket(s):                               1\nCPU max MHz:                             3600.0000\n"
+  }
+ },
+ "fields": {
+  "bios_version": "P3.10",
+  "bios_date": "06/17/2016",
+  "cpu": "i7-5820K CPU @ 3.30GHz",
+  "cpu_max_ghz": "3.60",
+  "cores": 6,
+  "threads": 12
+ },
+ "as_read": {
+  "bios_vendor": "American Megatrends Inc.",
+  "board": "ASRock X99 OC Formula",
+  "cpu": "Intel(R) Core(TM) i7-5820K CPU @ 3.30GHz"
+ }
+}

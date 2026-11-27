@@ -1,0 +1,8 @@
+/home/antiai-aiclub/Projects/ration-your-ram/scenes/blender/shots/s30.py:192: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  hm.use_nodes = True
+00:02.889  render           | Saved: '/home/antiai-aiclub/Projects/ration-your-ram/renders/S30/20261127-130148-stills/frames/0000.png'
+Info: Saved as "scene.blend"
+RENDERED renders/S30/20261127-130148-stills
+Blender 5.2.5 LTS (hash 5f2fd03c4701 built 2026-11-24 02:15:05)
+
+Blender quit

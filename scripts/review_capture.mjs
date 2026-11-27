@@ -1,5 +1,4 @@
-// A capture of the real take-review page (scripts/review_server.py) for the S shots that show it (S27a; S24 and S27d
-// if the user wants them headless). Read-only: every request that isn't a GET to the review server or to the page's
+// A capture of the real take-review page (scripts/review_server.py) for the S shots that show it (S27a, S27d). Read-only: every request that isn't a GET to the review server or to the page's
 // own web fonts (Google Fonts) is aborted, and nothing on the page is clicked or focused, so takes.json can't change.
 // The page is shown as it is, never re-created.
 //
@@ -39,7 +38,13 @@ for (const sec of sections) {
       return {id: t.dataset.take, x: b.x - r.x, y: b.y - r.y, w: b.width, h: b.height, note: n ? n.value : null,
         rejected: t.classList.contains('rejected'), chosen: t.classList.contains('chosen')};
     });
-    return {x: r.x + window.scrollX, y: r.y + window.scrollY, w: r.width, h: r.height, takes};
+    // YuE2's score stage: each score card's box, and whether the user approved or rejected it (S27d)
+    const scores = [...el.querySelectorAll('.scorecard')].map((c) => {
+      const b = c.getBoundingClientRect();
+      return {x: b.x - r.x, y: b.y - r.y, w: b.width, h: b.height, approved: c.classList.contains('approved'),
+        rejected: c.classList.contains('rejected'), text: (c.querySelector('.score') || c).textContent.trim().slice(0, 80)};
+    });
+    return {x: r.x + window.scrollX, y: r.y + window.scrollY, w: r.width, h: r.height, takes, scores};
   });
   // Viewport sized to the section, scrolled to it (no tiling, GPU raster off); the clip is in page coordinates.
   await page.setViewport({width: 1280, height: Math.ceil(box.h), deviceScaleFactor: 1});

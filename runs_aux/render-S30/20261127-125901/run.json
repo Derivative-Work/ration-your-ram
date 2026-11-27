@@ -1,0 +1,40 @@
+{
+  "label": "render-S30",
+  "box": "new",
+  "command": "cd /home/antiai-aiclub/Projects/ration-your-ram && blender -b --factory-startup --python scenes/blender/shots/s30.py -- --frames 0,16,30,46 --samples 16",
+  "note": "S30 test stills 2 (lighter night, the glow stronger)",
+  "created_at": "2026-11-27T12:59:01.511-05:00",
+  "started_at": "2026-11-27T12:59:04.513-05:00",
+  "ended_at": "2026-11-27T12:59:08.362-05:00",
+  "exit_code": 0,
+  "wall_s": 3.85,
+  "energy": {
+    "window": [
+      "2026-11-27T12:59:04.513-05:00",
+      "2026-11-27T12:59:08.362-05:00"
+    ],
+    "gpu_old": {
+      "energy_wh": 0.012,
+      "samples": 4,
+      "peak_power_w": 14.8,
+      "peak_mem_mib": 150.0,
+      "peak_util_pct": 0.0
+    },
+    "gpu_new": {
+      "energy_wh": 0.02,
+      "samples": 4,
+      "peak_power_w": 69.49,
+      "peak_mem_mib": 2638.0,
+      "peak_util_pct": 69.0
+    },
+    "ups": {
+      "energy_wh": 0.139,
+      "samples": 4,
+      "failed_samples": 0,
+      "peak_power_w": 261.0,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  }
+}

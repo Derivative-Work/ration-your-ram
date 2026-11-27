@@ -1,6 +1,7 @@
 import {AbsoluteFill, useCurrentFrame} from 'remotion';
 import {C, HEAD, Halftone, TYPE, money} from '../theme.js';
 import facts from '../data/facts.json';
+import kepler from '../data/kepler.json';
 
 // Printable props for the camera shots (user: "also make the props"), US Letter at 300 dpi, in the brief's poster
 // style (cream, black, ration-book buff, one red; condensed sans and typewriter; halftone and strong diagonals).
@@ -371,6 +372,28 @@ export const DimmLabel = ({gen = 'DDR4'}) => (
   </AbsoluteFill>
 );
 
+// ---- S17: the old box's power-on screen, typed from the old box's own readings (scripts/kepler_facts.py; user, Nov 27:
+// "Check kepler directly for something compelling"), since it couldn't be captured. Its firmware has been dated
+// 06/17/2016 ever since; the CPU is the one the song calls twelve winters old. The maker's and the CPU maker's names
+// are left off (the brief keeps them to the end card). A depiction for the render, not a capture.
+export const PostScreen = () => {
+  const k = kepler.fields;
+  const line = {fontFamily: TYPE, fontWeight: 700, fontSize: 58, lineHeight: 1.45, color: '#c9c9c9', whiteSpace: 'pre'};
+  return (
+    <AbsoluteFill style={{background: '#050505', padding: '110px 120px'}}>
+      <div style={line}>{`Version ${k.bios_version}`}</div>
+      <div style={{...line, color: '#ececec'}}>{`BIOS Date : ${k.bios_date}`}</div>
+      <div style={line}>{' '}</div>
+      <div style={line}>{`CPU Type  : ${k.cpu}`}</div>
+      <div style={line}>{`CPU Speed : ${k.cpu_max_ghz} GHz max`}</div>
+      <div style={line}>{`Cores     : ${k.cores}   Threads : ${k.threads}`}</div>
+      <div style={line}>{' '}</div>
+      <div style={line}>{' '}</div>
+      <div style={{...line, color: '#9a9a9a'}}>{'Press DEL to run Setup'}</div>
+    </AbsoluteFill>
+  );
+};
+
 export const PROPS = [
   {id: 'PropPosterTabs', component: PosterTabs, ...LETTER, file: 'poster_loose-tabs-sink-ships', shots: 'S01, S02 (S16 insert)'},
   {id: 'PropPosterFront', component: PosterFront, ...LETTER, file: 'poster_your-memory-is-needed', shots: 'S01'},
@@ -381,6 +404,7 @@ export const PROPS = [
   {id: 'PropHoardOutside', component: HoardBookOutside, ...LETTER_LAND, file: 'hoard-book_1-outside', shots: 'S38', frames: nb.books},
   {id: 'PropHoardInside', component: HoardBookInside, ...LETTER_LAND, file: 'hoard-book_2-inside', shots: 'S38'},
   // textures for the renders (scripts/render_textures.sh -> assets/render/textures/), not for printing
+  {id: 'TexPostScreen', component: PostScreen, width: 1600, height: 1200, file: 'post-screen', shots: 'S17', texture: true},
   {id: 'TexCheck', component: SettlementCheck, width: 2550, height: 1050, file: 'check', shots: 'S02', texture: true},
   {id: 'TexBoxFront', component: GpuBoxFront, width: BOX.w, height: BOX.h, file: 'gpu-box_front', shots: 'S15', texture: true},
   {id: 'TexBoxSide', component: GpuBoxSide, width: BOX.w, height: BOX.d, file: 'gpu-box_side', shots: 'S15', texture: true},

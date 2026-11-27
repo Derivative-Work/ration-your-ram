@@ -4,7 +4,7 @@ import {C, HEAD, Halftone, T, TYPE, money} from '../theme.js';
 import facts from '../data/facts.json';
 import receipt from '../data/receipt.json';
 import {Calendar, KeyBoard, PriceChart, Question, SheetMusic, Skyscraper, TagCards} from './Scenes2.jsx';
-import {BatchThenTime, EndCard, ReviewScroll, TerminalThermo} from './Scenes3.jsx';
+import {BatchThenTime, EndCard, ReviewApprove, ReviewScroll, TerminalThermo} from './Scenes3.jsx';
 
 // G scenes, each filling the 4:3 picture (1440 x 1080). Every number comes from facts.json (scripts/build_facts.py) or
 // receipt.json (scripts/receipt_render.mjs); nothing is typed in here. Production log 71.
@@ -180,6 +180,7 @@ export const SCENES = {
   S13: Question,
   // S24: BatchThenTime, superseded Nov 27 by the terminal alone (Animatic.jsx TERMINAL_SHOTS)
   S27a: ReviewScroll,
+  S27d: ReviewApprove,   // the real review page: the approved score, then the chosen take (user, Nov 27)
   END: EndCard,
   S26: PriceChart,
   S27: Calendar,

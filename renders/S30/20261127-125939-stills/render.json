@@ -1,0 +1,34 @@
+{
+ "shot": "S30",
+ "note": "at night, the new box's RGB through a blackout curtain; the gap pulled shut as a warden's flashlight sweeps the wall",
+ "frames": [
+  0,
+  16,
+  30,
+  46
+ ],
+ "frame_count": 49,
+ "fps": 24,
+ "timeline": {
+  "start": 114.64,
+  "end": 116.66,
+  "from_frame": 2751,
+  "to_frame": 2800
+ },
+ "size": [
+  1440,
+  1080
+ ],
+ "engine": "BLENDER_EEVEE",
+ "samples": 16,
+ "view": [
+  "AgX",
+  "AgX - Medium High Contrast"
+ ],
+ "blender": "5.2.5 LTS",
+ "git": "85b970f",
+ "script": "scenes/blender/shots/s30.py",
+ "textures": {},
+ "started_at": "2026-11-27T12:59:39",
+ "ended_at": "2026-11-27T12:59:41"
+}

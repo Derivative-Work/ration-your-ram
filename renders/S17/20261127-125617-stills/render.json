@@ -1,0 +1,35 @@
+{
+ "shot": "S17",
+ "note": "the old box's set, its power-on screen typed from kepler's readings (firmware P3.10, 06/17/2016; the i7-5820K), the camera pushing in on the date",
+ "frames": [
+  0,
+  90,
+  170
+ ],
+ "frame_count": 185,
+ "fps": 24,
+ "timeline": {
+  "start": 58.16,
+  "end": 65.88,
+  "from_frame": 1396,
+  "to_frame": 1581
+ },
+ "size": [
+  1440,
+  1080
+ ],
+ "engine": "BLENDER_EEVEE",
+ "samples": 16,
+ "view": [
+  "AgX",
+  "AgX - Medium High Contrast"
+ ],
+ "blender": "5.2.5 LTS",
+ "git": "85b970f",
+ "script": "scenes/blender/shots/s17.py",
+ "textures": {
+  "assets/render/textures/post-screen.png": "0cace92767d4197118b2a6cb3a19370c89d4a053855ad72e8fe14e9a977492bf"
+ },
+ "started_at": "2026-11-27T12:56:17",
+ "ended_at": "2026-11-27T12:56:19"
+}

@@ -403,6 +403,10 @@
    "mix_start": 58.16,
    "from_frame": 1396,
    "to_frame": 1581,
+   "render": {
+    "src": "renders/S17.mp4",
+    "run": "renders/S17/20261127-130002"
+   },
    "grade": "bw"
   },
   {
@@ -565,7 +569,7 @@
    "to_frame": 2635,
    "render": {
     "src": "renders/S28.mp4",
-    "run": "renders/S28/20261127-110609"
+    "run": "renders/S28/20261127-130339"
    },
    "grade": "technicolor"
   },
@@ -595,6 +599,10 @@
    "mix_start": 114.64,
    "from_frame": 2751,
    "to_frame": 2800,
+   "render": {
+    "src": "renders/S30.mp4",
+    "run": "renders/S30/20261127-130304"
+   },
    "grade": "technicolor"
   },
   {

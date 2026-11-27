@@ -58,12 +58,8 @@ for rot in box["fans"]:
     X.spin(rot, 0.012 + 0.40 * power)                # the cooler and rear fans: idling, then flat out
 for rot in box["gpu_fans"]:
     X.spin(rot, 0.36 * power)                        # the card's fans stop at idle and start with the load
-hsv, em = box["rgb"]
-nt = bpy.data.materials["box.rgb"].node_tree      # the memory's light bars: purple to blue, as in the video
-B.key_array(nt, f'nodes["{hsv.name}"].inputs[0].default_value', [0.74 + 0.07 * math.sin(2 * math.pi * f / 40) for f in range(n)])
-B.key_array(nt, f'nodes["{em.name}"].inputs[1].default_value', 0.2 + 5.0 * power)
-box["glow"].color = R.lin("#7a5cff")[:3]
-B.key_array(box["glow"], "energy", 0.05 + 3.2 * power)
+# the memory's RGB: its default rainbow cycle, on the song's clock (ryr_box.rgb_hues), the glow light with it
+X.key_rgb(box, X.rgb_hues(n, T0), 0.2 + 5.0 * power, 0.05 + 3.2 * power)
 B.key_array(box["inner"], "energy", 0.15 + 2.6 * power)
 R.area("boxkey", (1.05, -0.65, 0.60), (0.66, 0.04, 0.15), 14, 0.6, "#fff1dc")
 R.area("upskey", (0.25, -0.80, 0.40), (0.50, -0.35, 0.10), 4, 0.4, "#fff1dc")

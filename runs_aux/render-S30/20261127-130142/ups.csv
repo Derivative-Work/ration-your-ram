@@ -1,0 +1,4 @@
+timestamp,status,load_pct,power_w,nominal_power_w,line_v,output_v,battery_pct,runtime_min,alarm,error
+2026-11-27T13:01:46.418-05:00,ONLINE,12.0,108.0,900.0,119.0,,100.0,57.4,,
+2026-11-27T13:01:47.904-05:00,ONLINE,15.0,135.0,900.0,119.0,,100.0,24.4,,
+2026-11-27T13:01:50.385-05:00,ONLINE,23.0,207.0,900.0,119.0,,100.0,28.9,,

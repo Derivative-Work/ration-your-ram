@@ -1,0 +1,155 @@
+{
+ "url": "http://192.168.122.107:8770/",
+ "captured_at": "2026-11-27T17:51:55.799Z",
+ "viewport_width": 1280,
+ "sections": {
+  "song": {
+   "x": 24,
+   "y": 15431.671875,
+   "w": 1232,
+   "h": 3549.9375,
+   "takes": [
+    {
+     "id": "new/song/20261125-132337-render/take-1_seed-1305770635.flac",
+     "x": 325,
+     "y": 1417.78125,
+     "w": 439.5,
+     "h": 241.921875,
+     "note": "",
+     "rejected": false,
+     "chosen": false
+    },
+    {
+     "id": "new/song/20261125-132337-render/take-2_seed-1975443700.flac",
+     "x": 776.5,
+     "y": 1417.78125,
+     "w": 439.5,
+     "h": 241.921875,
+     "note": "",
+     "rejected": false,
+     "chosen": false
+    },
+    {
+     "id": "new/song/20261125-132337-render/take-3_seed-1532477094.flac",
+     "x": 325,
+     "y": 1671.703125,
+     "w": 439.5,
+     "h": 241.921875,
+     "note": "",
+     "rejected": false,
+     "chosen": false
+    },
+    {
+     "id": "new/song/20261125-132337-render/take-4_seed-963161922.flac",
+     "x": 776.5,
+     "y": 1671.703125,
+     "w": 439.5,
+     "h": 241.921875,
+     "note": "",
+     "rejected": false,
+     "chosen": false
+    },
+    {
+     "id": "new/song/20261125-144622-render/take-1_seed-963161922.flac",
+     "x": 325,
+     "y": 3004.09375,
+     "w": 439.5,
+     "h": 241.921875,
+     "note": "",
+     "rejected": false,
+     "chosen": false
+    },
+    {
+     "id": "new/song/20261125-144622-render/take-2_seed-2032389786.flac",
+     "x": 776.5,
+     "y": 3004.09375,
+     "w": 439.5,
+     "h": 241.921875,
+     "note": "",
+     "rejected": false,
+     "chosen": false
+    },
+    {
+     "id": "new/song/20261125-144622-render/take-3_seed-1288611585.flac",
+     "x": 325,
+     "y": 3258.015625,
+     "w": 439.5,
+     "h": 241.921875,
+     "note": "",
+     "rejected": false,
+     "chosen": false
+    },
+    {
+     "id": "new/song/20261125-144622-render/take-4_seed-1073551200.flac",
+     "x": 776.5,
+     "y": 3258.015625,
+     "w": 439.5,
+     "h": 241.921875,
+     "note": "",
+     "rejected": false,
+     "chosen": true
+    }
+   ],
+   "scores": [
+    {
+     "x": 325,
+     "y": 206.1875,
+     "w": 891,
+     "h": 288.515625,
+     "approved": true,
+     "rejected": false,
+     "text": "key C\n      · tempo 1/4=102 · 2/4 · 217 bars · 255.29 s as written\n      · 2942 "
+    },
+    {
+     "x": 325,
+     "y": 506.703125,
+     "w": 891,
+     "h": 258.515625,
+     "approved": false,
+     "rejected": true,
+     "text": "key C\n      · tempo 1/4=133 · 2/4 · 294 bars · 265.26 s as written\n      · 4000 "
+    },
+    {
+     "x": 325,
+     "y": 777.21875,
+     "w": 891,
+     "h": 258.515625,
+     "approved": false,
+     "rejected": true,
+     "text": "key F\n      · tempo 1/4=106 · 2/4 · 197 bars · 223.02 s as written\n      · 3299 "
+    },
+    {
+     "x": 325,
+     "y": 1047.734375,
+     "w": 891,
+     "h": 258.515625,
+     "approved": false,
+     "rejected": false,
+     "text": "key Bb\n      · tempo 1/4=130 · 4/4 · 175 bars · 323.08 s as written\n      · 3618"
+    },
+    {
+     "x": 325,
+     "y": 2025.15625,
+     "w": 891,
+     "h": 405.265625,
+     "approved": true,
+     "rejected": false,
+     "text": "key C\n      · tempo 1/4=102 · 2/4 · 175 bars · 205.88 s as written\n      ·  toke"
+    },
+    {
+     "x": 325,
+     "y": 2541.953125,
+     "w": 891,
+     "h": 331.765625,
+     "approved": false,
+     "rejected": false,
+     "text": "key C\n      · tempo 1/4=102 · 2/4 · 194 bars · 228.24 s as written\n      ·  toke"
+    }
+   ],
+   "png": "song.png"
+  }
+ },
+ "blocked_requests": [
+  "GET https://cdn.jsdelivr.net/npm/abcjs@6.4.4/dist/abcjs-basic-min.js"
+ ]
+}
