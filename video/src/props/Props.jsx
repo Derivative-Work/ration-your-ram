@@ -82,9 +82,13 @@ export const PosterTabs = () => (
 );
 
 // ---- S01: "Your memory is needed at the front" (Verse 1): a memory stick before red rays.
+// The headline sits on a plain cream panel above the rays (user, Nov 27: ""YOUR MEMORY" is hard to read" when it was
+// set straight over them), with a heavy rule where the rays begin, as the panel below it has.
 export const PosterFront = () => (
   <AbsoluteFill style={{background: C.cream, overflow: 'hidden'}}>
     <Rays cx={1275} cy={1750} n={20} />
+    <div style={{position: 'absolute', left: 0, right: 0, top: 0, height: 1110, background: C.cream,
+      borderBottom: `26px solid ${C.ink}`}} />
     <Halftone color="rgba(0,0,0,0.10)" size={30} />
     <div style={{position: 'absolute', left: 0, right: 0, top: 190, textAlign: 'center', fontFamily: HEAD, fontWeight: 700,
       fontSize: 380, lineHeight: 0.95, color: C.ink}}>YOUR<br />MEMORY</div>

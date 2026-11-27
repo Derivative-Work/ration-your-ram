@@ -125,3 +125,4 @@ Append-only. Every action the human takes, in their words where possible.
 - **The updated mix:** "stems and master updated in place in ~/Downloads/ration-your-ram*" (the master, with the lead vocal reprocessed and two new stems, Ooohs and Sung harmonies; the timing is unchanged; production log 116).
 - **The posters' memory sticks:** "while you're at it, also look into the posters themselves: the RAM sticks don't look quite right (pins in air, etc.)" (sent while the S01 probe band was being started; production log 117).
 - **S01, a probe band:** "For the intro scene (at the countdown), use the techniques from Sandbox and All Systems Operational to animate a "band" of probes with the posters behind them" (production log 118 on).
+- **"YOUR MEMORY":** "also, "YOUR MEMORY" is hard to read" (the headline now on a plain panel above the rays; production log 119).

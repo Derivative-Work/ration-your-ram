@@ -1441,3 +1441,10 @@ On the user's instruction to get it running at all (not an Act 1 decision). Brin
   - Each event carries its level (dB re its part's loudest moment in the window).
   - Per-frame envelopes for the drums, bass and brass, and S03's beat grid (0.581 s).
   - The score's intro line (version A's `score.abc`) doesn't line up with the render (its first brass note falls at about 2.0 s, the stem's at 1.86 s), so the band plays from the stems.
+
+## 119. 2026-11-27 — "YOUR MEMORY" on a plain panel
+
+- User: "also, "YOUR MEMORY" is hard to read". The black headline of "Your memory is needed at the front" was set straight over the red and cream rays.
+- `PosterFront` (`video/src/props/Props.jsx`): the top of the poster, behind the headline, is now a plain cream panel (halftone kept) with a heavy ink rule where the rays begin. It mirrors the ink panel under "IS NEEDED AT THE FRONT". The stick and the rays below are unchanged.
+- Re-rendered with `npx remotion still src/index.jsx PropPosterFront` (CPU) → `deliverables/props_2026-11-26/poster_your-memory-is-needed.png`. `props_print_letter_300dpi.pdf` was rebuilt again with PIL.
+- The versions from entry 117 (this poster and the PDF) moved unchanged to `archive/props_2026-11-26_v2/`, which has a README.

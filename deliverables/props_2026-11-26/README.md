@@ -25,3 +25,7 @@ were redrawn as real sticks are built: the gold contacts are pads on the board a
 it), the key notch is a slot cut into that edge with the contacts stopping either side (it had been a tab, with the
 contacts running across it), and the ends have chamfered corners and clip notches. The PDF was rebuilt with them. The
 first versions are in `archive/props_2026-11-26_v1/`.
+
+**Nov 27, later:** "YOUR MEMORY" now sits on a plain cream panel above the rays, with a heavy rule where they begin
+(it had been set straight over them and was hard to read). The PDF was rebuilt again; the morning's version is in
+`archive/props_2026-11-26_v2/`.
