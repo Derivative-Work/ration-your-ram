@@ -383,7 +383,7 @@ WATTS = [
 # Was "November twenty-fifth" (brief, S31's price card "As of Nov 25"; runs/new/vo_tag/20261125-* and 20261126-155732).
 # Changed 2026-11-27 (production log 138), user: "Make me a version of the tag that says \"November 2026\" so it doesn't
 # keep having to be re-generated as we approach release date". Covers every price on screen (Nov 25 to Nov 27).
-DATE = { value = "November twenty twenty-six", source = "user, 2026-11-27: 'a version of the tag that says \"November 2026\"'; the price readings are Nov 25 (S31) and Nov 27 (S26, S40), docs/sources.md" }
+DATE = { value = "November twenty twenty-six", source = "user, 2026-11-27: 'a version of the tag that says \"November 2026\"'; the price readings are all Nov 27 (S26, S31, S40; docs/sources.md)" }
 # Production log 98. The Register, 14 Nov 2025 ("Memory boom-bust cycle booms again as Samsung reportedly jacks memory
 # prices 60%"): "Amid a shortage broadly attributed to a surge in demand for AI infrastructure, Reuters reports that
 # memory giant Samsung has hiked prices 60 percent since September". Fall 2025 covers both; needs the user's approval.

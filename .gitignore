@@ -63,3 +63,6 @@ footage/reference_*/
 
 # The figure library and its textures, vendored from All Systems Operational (large; in MANIFEST.sha256)
 assets/vendor/aso/
+
+# PCPartPicker lists the user saved as PDFs (S40's build prices): large, in MANIFEST.sha256; their text is tracked
+footage/pcpartpicker_*/*.pdf

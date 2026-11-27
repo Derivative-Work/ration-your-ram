@@ -4,7 +4,7 @@
  "height": 1080,
  "duration_s": 180.091,
  "duration_frames": 4322,
- "mix": "audio/mix/mix_2026-11-27b/ration-your-ram.wav",
+ "mix": "audio/mix/mix_2026-11-27c/ration-your-ram.wav",
  "mix_end_s": 165.091,
  "interlude": false,
  "cut_after_door_mix_s": null,
@@ -29,12 +29,12 @@
    "picture": "Newsreel leader counts 5 to 1 on the beats, then the title card under \"Attention, home builders!\": RATION YOUR RAM, subtitle \"A Public Service Message\"",
    "source": "G",
    "start": 0.0,
-   "end": 4.24,
+   "end": 4.21,
    "segment": "opening (over the fanfare)",
    "placeholder": false,
    "mix_start": 0.0,
    "from_frame": 0,
-   "to_frame": 102,
+   "to_frame": 101,
    "countdown": {
     "from": 5,
     "beat_s": 0.581,
@@ -59,12 +59,12 @@
    "cue": "\"Your memory is needed at the front\"",
    "picture": "Newsreel: a dockside crane swings a cargo net of crates full of memory sticks aboard a cargo freighter as dockworkers guide it with ropes (changed Nov 26 from chips marching into a freight car, which read Holocaust-adjacent)",
    "source": "V",
-   "start": 4.24,
+   "start": 4.21,
    "end": 10.7,
    "segment": "song",
    "placeholder": false,
-   "mix_start": 4.24,
-   "from_frame": 102,
+   "mix_start": 4.21,
+   "from_frame": 101,
    "to_frame": 257,
    "panel": {
     "id": "S05",
@@ -98,7 +98,7 @@
   {
    "id": "S08",
    "cue": "\"stacking memory to the sky for servers by the score\"",
-   "picture": "Poster graphic: memory chips stacking into a skyscraper with a server-rack crown; a caption gives the server share of DRAM demand from the sources file",
+   "picture": "Poster graphic: memory chips stacking into a skyscraper with a server-rack crown; a caption gives the server share of DRAM demand, 57% (Counterpoint Research, Memory Tracker, June 29, 2026, named in its tag)",
    "source": "G",
    "start": 15.88,
    "end": 20.48,
@@ -474,7 +474,7 @@
   {
    "id": "S26",
    "cue": "\"The price had climbed six times its low\"",
-   "picture": "Poster chart: a 32GB DDR5 kit's historical low against today's lowest price, drawn from the sources file",
+   "picture": "Poster chart: a 32GB DDR5 kit's lowest-ever price, $72, against its lowest price on Nov 27, $439 (6.1\u00d7), from Tom's Hardware's RAM price tracker, named on the chart",
    "source": "G",
    "start": 82.08,
    "end": 91.88,
@@ -488,7 +488,7 @@
   {
    "id": "S27",
    "cue": "\"Come back in twenty-thirty, son\"",
-   "picture": "A desk calendar flips year by year to 2030, with the source tagged in the corner",
+   "picture": "A desk calendar flips year by year to 2030, with the source tagged in the corner (SK Group's chairman, via The Korea Times, Mar. 17, 2026)",
    "source": "G",
    "start": 91.88,
    "end": 96.58,
@@ -608,7 +608,7 @@
   {
    "id": "S31",
    "cue": "\"It's worth more now than what I paid\"",
-   "picture": "Card: each receipt line against today's lowest price, from the sources file. As of Nov 25: RTX 5090 $2,299.99 paid, about $6,200 to $6,550 now; 64GB DDR5-6000 CL30 $223.26 paid, $1,154.99 now; 4TB 9100 Pro $389.99 paid, about $771 now. Recapture on the price-card date",
+   "picture": "Card: each receipt line against today's lowest price, from the sources file. As of Nov 27 (user: \"Use today's prices\"): RTX 5090 $2,299.99 paid, $6,499.99 now (Newegg); 64GB DDR5-6000 CL30 $223.26 paid, $1,049.99 now (pgrid.app); 4TB 9100 Pro $389.99 paid, $975 now (Tom's Hardware). The sources are named under the table",
    "source": "G",
    "start": 116.66,
    "end": 123.82,
@@ -671,12 +671,12 @@
    "picture": "Rendered: a household of four (people from the Ever Present / All Systems Operational figure library) warms their hands at the new box instead of the cold coal stove beside it, silhouetted against its RGB, which lights the room round the colour wheel",
    "source": "R",
    "start": 137.86,
-   "end": 146.4,
+   "end": 146.45,
    "segment": "song",
    "placeholder": false,
    "mix_start": 137.86,
    "from_frame": 3309,
-   "to_frame": 3514,
+   "to_frame": 3515,
    "render": {
     "src": "renders/S39.mp4",
     "run": "renders/S39/20261127-134019"
@@ -686,14 +686,14 @@
   {
    "id": "S40",
    "cue": "Tag patter (voice-over on the tag bed)",
-   "picture": "Two price cards: what each box costs to build today. The patter's numbers (828 W, the price date, the shortage date) appear as typed lines, from the logs and the sources file",
+   "picture": "Two price cards: what each box costs to build today, from PCPartPicker on Nov 27 (named on the cards): the new box $9,894, its parts list; the old box $1,002, a representative list (equivalents for parts not sold today; the motherboard has no price), which its card says. The patter's numbers (828 W, November 2026, fall 2025) appear as typed lines, from the logs and the sources file",
    "source": "G",
-   "start": 146.4,
+   "start": 146.45,
    "end": 165.091,
    "segment": "song",
    "placeholder": false,
-   "mix_start": 146.4,
-   "from_frame": 3514,
+   "mix_start": 146.45,
+   "from_frame": 3515,
    "to_frame": 3962,
    "grade": "technicolor"
   },
@@ -714,7 +714,7 @@
  ],
  "audio": [
   {
-   "src": "audio/mix_2026-11-27b.wav",
+   "src": "audio/mix_2026-11-27c.wav",
    "at": 0.0,
    "from": 0.0,
    "to": 165.091,
@@ -998,8 +998,8 @@
   },
   {
    "text": "Attention, home builders! Your memory is needed at the front.",
-   "start": 2.2,
-   "end": 6.42,
+   "start": 2.25,
+   "end": 6.41,
    "stem": "Spoken",
    "section": "vo_intro",
    "differences": [
@@ -1008,24 +1008,26 @@
   },
   {
    "text": "This message was generated locally on one well-fed machine drawing eight hundred twenty-eight watts.",
-   "start": 146.4,
-   "end": 151.68,
+   "start": 146.45,
+   "end": 151.73,
    "stem": "Spoken",
    "section": "vo_tag",
    "differences": []
   },
   {
-   "text": "Results not typical. Prices as of November twenty-fifth. Supplies limited. Supplies have been limited since the fall of twenty twenty-five.",
-   "start": 151.98,
-   "end": 159.82,
+   "text": "Results not typical. Prices as of November twenty twenty-six. Supplies limited. Supplies have been limited since the fall of twenty twenty-five.",
+   "start": 151.97,
+   "end": 159.77,
    "stem": "Spoken",
    "section": "vo_tag",
-   "differences": []
+   "differences": [
+    "replace: 'twenty twenty six' -> '2026'"
+   ]
   },
   {
    "text": "Please do not hoard. Unless you already have.",
-   "start": 160.88,
-   "end": 163.96,
+   "start": 160.85,
+   "end": 163.97,
    "stem": "Spoken",
    "section": "vo_tag",
    "differences": []
@@ -1055,6 +1057,8 @@
   "old_box": "monitor_cabinet_s1103",
   "new_box": "monitor_cabinet_s1101"
  },
+ "transcript": "timing/mix_2026-11-26",
+ "spoken_transcript": "timing/mix_2026-11-27c",
  "notes": [
   "Shots marked placeholder have no footage yet; their lengths are guesses to be replaced.",
   "Technicolor from S28 to the end (brief rev 86: Act 3 and its return to black-and-white were cut)."

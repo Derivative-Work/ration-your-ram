@@ -120,10 +120,19 @@ entry with where it came from. Entries marked **needs link** have no URL in the 
   (`runs/new/song/20261125-135443-edit/score-1_seed-435847401/score.abc`, first verse), drawn by
   `video/src/scenes/Sheet.jsx`; the cover's "price" is that file's size (3,530 bytes); the publisher is invented.
 - **S40, the tag** (828 W, 174 W): as in "Tag numbers" above, read from the same `run.json` files; each box's build
-  price today: `config/prices.json` `builds`. **The new box: $9,894.12**, PCPartPicker's total for its parts list in
-  the user's S12 screen recording (Nov 27, 2026; named on the card as "PCPartPicker, Nov. 27, 2026"; the list is unsaved, so **needs link**: a saved list's permalink). The
-  user will send the saved list's permalink with the old box's list (Nov 27). **The old box: for the user to fill** (shown as "PRICE TO
-  COME").
+  price today: `config/prices.json` `builds`, PCPartPicker's totals for the parts lists the user made (Nov 27, 2026;
+  their PDFs, `footage/pcpartpicker_2026-11-27/`, text tracked beside them). Named on each card as "PCPartPicker, Nov.
+  27, 2026".
+  - **The new box: $9,894.12**, https://pcpartpicker.com/list/LXtZqd ("Total: $9894.12"; the same total as in the
+    user's S12 recording). User: "the new box is exact". Its graphics card is the Asus ROG Astral OC ($5,799.99, Asus);
+    the receipt's, and this machine's (PCI subsystem vendor MSI), is the MSI RTX 5090 Ventus 3X OC. Raised with the user
+    (production log 140). The other parts match the receipt.
+  - **The old box: $1,001.69**, https://pcpartpicker.com/list/tBVkbp ("Base Total: $1011.69", "Mail-in Rebates:
+    -$10.00", "Total: $1001.69"). User: "the old box is a representation only that replaces unavailable or unpriced
+    parts with viable equivalents (noting that there is no available replacement for the mobo...)". The CPU, motherboard
+    and graphics card are kepler's models (the motherboard has "No Prices Available", so it isn't in the total); the
+    memory and SSD stand in for kepler's; the cooler, case and power supply are the list's picks (kepler can't report
+    them). The card says so: "Equivalents for parts not sold today; no price for the motherboard".
 - **S10 → S11, the newspaper's quote** (user: "Oh put the Sam Altman quote on the newspaper"; production log 105):
   `config/claims.json` `altman_dram`. **Primary source: the video**, Cheeky Pint (John Collison with Sam Altman), "Why
   Sam Altman is against a single superintelligence", Oct 29, 2026, https://youtu.be/iMsUcCYNKqY?t=1762 (approved by the

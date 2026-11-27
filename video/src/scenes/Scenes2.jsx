@@ -337,12 +337,14 @@ export const TagCards = ({shot}) => {
     [caps[2], 'PLEASE DO NOT HOARD.'],
   ];
   const Card = ({c, at}) => (
-    <div style={{width: 560, height: 390, background: T.paper, border: `6px solid ${T.ink}`, padding: '26px 30px', opacity: ease(f, at, at + 8),
+    <div style={{width: 560, height: 460, background: T.paper, border: `6px solid ${T.ink}`, padding: '26px 30px', opacity: ease(f, at, at + 8),
       position: 'relative'}}>
       <div style={{fontFamily: TYPE, fontSize: 26, color: T.teal}}>TO BUILD TODAY</div>
       <div style={{fontFamily: HEAD, fontWeight: 700, fontSize: 70, color: T.ink}}>{c.label}</div>
       <div style={{fontFamily: HEAD, fontWeight: 700, fontSize: c.total != null ? 110 : 64, color: T.red, marginTop: 12}}>
         {c.total != null ? money(c.total, 0) : 'PRICE TO COME'}</div>
+      {/* a list that isn't the box's own parts says so (the old box: user, Nov 27, "a representation only"; production log 140) */}
+      {c.total != null && c.screen_note && <div style={{position: 'absolute', left: 30, right: 30, bottom: 52, fontFamily: TYPE, fontSize: 20, lineHeight: 1.25, color: T.ink}}>{c.screen_note.toUpperCase()}.</div>}
       {c.total != null && c.cite && <div style={{position: 'absolute', left: 30, bottom: 18, fontFamily: TYPE, fontSize: 22, color: T.ink}}>SOURCE: {c.cite.toUpperCase()}</div>}
     </div>
   );
@@ -352,7 +354,7 @@ export const TagCards = ({shot}) => {
       <div style={{position: 'absolute', left: 80, top: 70, display: 'flex', gap: 60}}>
         <Card c={b.new} at={0} /><Card c={b.old} at={6} />
       </div>
-      <div style={{position: 'absolute', left: 80, top: 500, fontFamily: TYPE, fontSize: 40, color: T.ink, lineHeight: 1.6}}>
+      <div style={{position: 'absolute', left: 80, top: 570, fontFamily: TYPE, fontSize: 40, color: T.ink, lineHeight: 1.6}}>
         {lines.map(([cap, text], i) => {
           if (!cap || now < cap.start) return null;
           const n = Math.floor(interpolate(now, [cap.start, Math.min(cap.end, cap.start + 1.6)], [0, text.length], {extrapolateRight: 'clamp'}));

@@ -236,7 +236,7 @@ export const EndCard = () => {
         <H1>SOURCES</H1>
         <div style={{columnCount: 2, columnGap: 50, fontFamily: TYPE, fontSize: 22, lineHeight: 1.5}}>
           {e.claims.map((c, i) => <div key={i} style={{breakInside: 'avoid'}}>{c.what}: {c.status === 'sourced' ? 'in the sources file' : 'LINK TO COME'}</div>)}
-          <div>Every price, date and claim, with links: the sources file (links to come).</div>
+          <div>Every price, date and claim, with links: the sources file{e.claims.some((c) => c.status !== 'sourced') ? ' (links to come)' : ''}.</div>
         </div></>)}
       {part[0] === 'title' && (
         <AbsoluteFill style={{alignItems: 'center', justifyContent: 'center'}}>

@@ -1912,3 +1912,51 @@ On the user's instruction to get it running at all (not an Act 1 decision). Brin
 - `docs/sources.md`: the tag's date entry is now November 2026 (entry 138); S40's Nov 25 / Nov 27 conflict note removed.
 - Checked with stills (frames 2950, 4262, 4310). No animatic: the next one waits for the user's mix with the new tag. Until then S40's typed line would read "PRICES AS OF NOV 27" against the old take's "November twenty-fifth"; with the new take it reads "PRICES AS OF NOVEMBER 2026" (entry 138).
 - Not changed: the brief.
+
+## 140. 2026-11-27 — The user's mix with the November 2026 tag; both boxes' PCPartPicker lists on S40; the brief updated (rev 148); animatic v36
+
+- User: "Yes, update the brief. Master and stems updated in ~/Downloads for you to import. I've attached the PCPartPicker output for both boxes -- note that while the new box is exact, the old box is a representation only that replaces unavailable or unpriced parts with viable equivalents (noting that there is no available replacement for the mobo...)"
+- **The mix:** copied unchanged (sha256 checked) into `audio/mix/mix_2026-11-27c/`; `.DS_Store` not copied, and the Nov 27b mix stays.
+  - `ration-your-ram.wav` `85633bc3…`: 48 kHz 32-bit float stereo, 165.691 s of file. RMS −16.6 dBFS, peak −1.05 dBFS.
+  - Stems, 16-bit: `Instrumental.aif` `dddfaf89…`, `Sung.aif` `00092a98…`, `Spoken.aif` `98b00664…`, `Sung harmonies.aif` `faa8af50…`, `Ooohs.aif` `20b92c36…`. All five changed.
+- **Measured against the Nov 27b stems** (CPU, numpy; lag by cross-correlation, then gain-matched):
+  - Instrumental and Sung: the same audio at 0 ms lag, 2.86 dB quieter (residual −73 to −79 dB).
+  - Spoken: the intro (2.5–6.7 s) is at 0 ms lag, 1.2–1.3 dB quieter, processed differently (residual −8 dB). The tag is take 2 (entry 139): the file starts at 146.28 s, speech 146.765–164.165 s (the old take's was 146.725–164.170 s), so its speech starts 40 ms later than before.
+  - Sung harmonies and Ooohs: remixed over the same spans (gain −1.2 to −7.9 dB, residual −1.4 to −25 dB; one Ooohs window, 59–63 s, lines up best at −44 ms).
+- **Transcription:** `scripts/transcribe_master.py` → `timing/mix_2026-11-27c/` (CPU, 1 min 20 s).
+  - The tag: 16/16, 20/23 and 8/8 words. Whisper heard "twenty twenty six" as "2026". The intro: 8/10 ("homebuilders").
+  - On the Sung stem, which only got quieter, Whisper's line starts moved by up to 0.94 s (the first chorus line, 29.06 → 30.00 s, now heard as "RAM", not "am"). That is Whisper's drift from the level change, not the singer.
+- **Timing map:** `scripts/build_timeline.py` gained `--spoken-transcript`: the Spoken stem's words and lines come from that transcript, the Sung stem's from `--transcript`. Without it the output is byte-identical to v35's `timeline.json` (checked).
+  - Run: `--mix audio/mix/mix_2026-11-27c/ration-your-ram.wav --transcript timing/mix_2026-11-26 --spoken-transcript timing/mix_2026-11-27c --opening panel`; hard link `video/public/audio/mix_2026-11-27c.wav`.
+  - Still 4,322 frames. Two cuts move one frame:
+    - S03 → S06 is a frame earlier (4.24 → 4.21 s; Whisper's "Your" in the reprocessed intro).
+    - S39 → S40 is a frame later (146.40 → 146.45 s; the new tag starts later). S39 now runs 206 frames against its 205-frame render; Remotion holds the render's last frame (still at frame 3514).
+  - S01's music map (entry 118) is not rerun: the Instrumental is the same audio, only quieter.
+- **S40, both boxes' build prices** (`config/prices.json` `builds`; `docs/sources.md`). The user's PDFs (Firefox, Nov 27, 17:19–17:20 EST) are in `footage/pcpartpicker_2026-11-27/`; the PDFs are git-ignored and in the manifest, and their text (`pdftotext -layout`) is tracked beside them. Not logged in; no personal data in them.
+  - **New box: $9,894.12**, https://pcpartpicker.com/list/LXtZqd, the same total as in the S12 recording. Its link is now in the sources file.
+  - **Old box: $1,001.69**, https://pcpartpicker.com/list/tBVkbp (base $1,011.69 less a $10.00 mail-in rebate on the case; PCPartPicker's "Total"). The motherboard (ASRock X99 OC Formula) has "No Prices Available" and isn't in it.
+    - Against kepler's read (entry 137): the CPU, motherboard and graphics card are kepler's models. The memory (G.Skill Aegis 4 × 8 GB DDR4-3200 CL16 for Crucial Ballistix Sport DDR4-2400) and the SSD (Samsung 980 500 GB for a 256 GB Silicon Power) stand in. The cooler, case and power supply are the list's picks.
+    - Its card says so under the price: "EQUIVALENTS FOR PARTS NOT SOLD TODAY; NO PRICE FOR THE MOTHERBOARD." (`screen_note`).
+    - Both cards are 70 px taller to fit the note, and the typed lines are 70 px lower.
+  - Every end-card claim now reads "in the sources file". The line "…the sources file (links to come)" keeps its "(links to come)" only while a claim is pending (`Scenes3.jsx`).
+  - **Raised with the user, not changed:**
+    - The new box's list has an Asus ROG Astral OC RTX 5090 ($5,799.99, Asus). The receipt's card, and this machine's (PCI subsystem vendor MSI, 1462), is the MSI RTX 5090 Ventus 3X OC. The list's other parts match the receipt.
+    - That Astral price is below S31's "lowest" RTX 5090 today ($6,499.99, Newegg; Tom's Hardware $6,499).
+- `config/song.toml`: DATE's source note now says the price readings are all Nov 27; the value is unchanged. `git pull` on kepler.
+- **The brief** (Claude Doc, rev 134 → 148; `docs/brief.md` synced; the user: "Yes, update the brief"):
+  - Content guardrails and acceptance criteria: sources may be named on the shots that cite them.
+  - Inputs: the five stems; harmonies and oohs added Nov 27, with Demucs's output as the harmonies' input; the tag re-voiced.
+  - Open lines:
+    - "Six times its low" is Tom's Hardware's tracker, rechecked Nov 27.
+    - "Twenty-thirty" is SK Group's chairman via The Korea Times.
+    - DDR4's spot price is still about 55% above January's (TrendForce via XenoSpectrum); the unsupported "tracker high on Nov 16" is gone.
+    - "[DATE]" is "November twenty twenty-six".
+  - Shot rows:
+    - S08 gives the 57% and its source.
+    - S26 gives $72 against $439 (6.1×) and its tracker.
+    - S27 names its source.
+    - S31 has the Nov 27 prices.
+    - S40 has the PCPartPicker totals and the old box's caveat.
+  - End card item 6: "The series title: Derivative Work."
+- **Animatic:** `video/out/animatic_v36_540p.mp4` (180.10 s, 15.8 MB, 68 s on the CPU; the GPU was not used).
+  - Checked with stills: S40 reads "PRICES AS OF NOVEMBER 2026", and the old box's note sits clear of its price (frames 3800 and 3950). The end card's sources are all sourced (frame 4262).

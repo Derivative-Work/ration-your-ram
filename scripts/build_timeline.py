@@ -2,7 +2,7 @@
 """Pipeline step 5 (brief): the timing map. Every shot in the brief's shot list gets a frame range on the master.
 
     .venv/bin/python -I scripts/build_timeline.py --mix audio/mix/<mix>/ration-your-ram.wav \
-        --transcript timing/<mix> --out video/src/data/timeline.json [--fps 24]
+        --transcript timing/<mix> --out video/src/data/timeline.json [--fps 24] [--spoken-transcript timing/<mix2>]
 
 Inputs: the shot tables in docs/brief.md (ID, cue, picture, source; no Verse 4 since Act 3 was cut), Whisper's word timings
 of the user's Sung and Spoken stems (scripts/transcribe_master.py), and the Sung stem itself (to find where a sung
@@ -112,6 +112,10 @@ def main():
     ap.add_argument("--out", required=True)
     ap.add_argument("--fps", type=int, default=24)
     ap.add_argument("--opening", choices=["panel", "preroll"], default="panel")
+    ap.add_argument("--spoken-transcript",
+                    help="take the Spoken stem's words and lines from this transcript instead: for a mix whose voice-overs "
+                         "changed while the sung stem kept its timing, so Whisper's run-to-run drift on the unchanged "
+                         "vocal doesn't move the shots (production log 140)")
     ap.add_argument("--cast", default="runs/new/song/20261125-144622-render/terminal.cast",
                     help="the terminal recording shown in S05's panel (the run that made the take)")
     ap.add_argument("--with-interlude", action="store_true",
@@ -124,7 +128,8 @@ def main():
     fps = args.fps
     rows = {r["id"]: r for r in shot_rows((REPO / "docs/brief.md").read_text())}
     tr = REPO / args.transcript
-    sung_w, spoken_w = words_of(tr / "whisper_Sung.json"), words_of(tr / "whisper_Spoken.json")
+    trs = REPO / (args.spoken_transcript or args.transcript)
+    sung_w, spoken_w = words_of(tr / "whisper_Sung.json"), words_of(trs / "whisper_Spoken.json")
     mix_path = REPO / args.mix
     # the mix as video/public serves it: a hard link named after its folder (Remotion's bundle copy breaks symlinks)
     audio_src = f"audio/{Path(args.mix).parent.name}.wav"
@@ -268,7 +273,8 @@ def main():
     total = now + PLACEHOLDER["END"]
 
     # Captions: the lyric lines as written, at their heard times (scripts/transcribe_master.py lines.json).
-    lines = json.loads((tr / "lines.json").read_text())
+    lines = ([ln for ln in json.loads((tr / "lines.json").read_text()) if ln["stem"] != "Spoken"]
+             + [ln for ln in json.loads((trs / "lines.json").read_text()) if ln["stem"] == "Spoken"])
     captions = []
     for ln in lines:
         if "start" not in ln:
@@ -338,6 +344,7 @@ def main():
            "segments": [s | {"start": round(s["start"], 3), "end": round(s["end"], 3)} for s in segments],
            "shots": [s | {"grade": grade[s["id"]]} for s in shots], "audio": audio, "captions": captions,
            "placeholders_s": PLACEHOLDER, "opening": args.opening, "merged_shots": merged, "cabinets": cabinets,
+           **({"transcript": args.transcript, "spoken_transcript": args.spoken_transcript} if args.spoken_transcript else {}),
            "notes": ["Shots marked placeholder have no footage yet; their lengths are guesses to be replaced.",
                      "Technicolor from S28 to the end (brief rev 86: Act 3 and its return to black-and-white were cut)."]}
     Path(REPO / args.out).parent.mkdir(parents=True, exist_ok=True)

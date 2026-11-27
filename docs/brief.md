@@ -36,7 +36,7 @@ The old box's struggle is the honesty of the piece, so nothing about it may be s
 
 **Content guardrails**
 
-- No real company logos, retailer pages or product renders in generated footage. Real company names appear only in the end card with sources. The one real quote, Sam Altman's, appears verbatim on the S10 → S11 newspaper with his name, the show and the date, and its source is in the end card. The exception is S12, the user's own screen recording of the video's real sources, shown as they were: the new box's build and its price, the retailers' listings, a RAM price history, and the interview the Altman quote comes from, playing with its captions. A pointer is drawn on the tabs' close buttons (they were closed from the keyboard).
+- No real company logos, retailer pages or product renders in generated footage. Real company names appear in the end card with sources, and as source names on the shots that cite them (user, Nov 27: "You can put the names of the sources mid-video"). The one real quote, Sam Altman's, appears verbatim on the S10 → S11 newspaper with his name, the show and the date, and its source is in the end card. The exception is S12, the user's own screen recording of the video's real sources, shown as they were: the new box's build and its price, the retailers' listings, a RAM price history, and the interview the Altman quote comes from, playing with its captions. A pointer is drawn on the tabs' close buttons (they were closed from the keyboard).
 - Generated shots carry the "GENERATED LOCALLY" censor stamp. Rendered shots carry its twin, "RENDERED LOCALLY". Real footage carries neither.
 - Every on-screen number (price, wattage, days, percentage) comes from a log or a cited source. No estimates.
 - The 5090's build date is shown on screen; the bridge owns the hardware rather than hiding it.
@@ -65,7 +65,7 @@ The old box's struggle is the honesty of the piece, so nothing about it may be s
 | Input | From | Used for |
 | --- | --- | --- |
 | Chosen takes and `takes.json` | Claude Code, with the user's choices | The master |
-| The mix and its stems (Instrumental, Sung, Spoken) | The user, from the chosen take's stems and the chosen voice-overs | The master's audio; timing frozen Nov 25 (203.4 s); Verse 4A cut Nov 26 (165.1 s) |
+| The mix and its stems (Instrumental, Sung, Sung harmonies, Ooohs, Spoken) | The user, from the chosen take's stems and the chosen voice-overs | The master's audio; timing frozen Nov 25 (203.4 s); Verse 4A cut Nov 26 (165.1 s); harmonies and oohs added Nov 27 (Demucs's output is the harmonies' input); the tag re-voiced Nov 27 to say "November twenty twenty-six" |
 | Voice-overs for the intro and tag (Qwen3-TTS) | Claude Code, chosen by the user | The announcer |
 | Old-box output, exactly as generated | Claude Code | Not in the video since the Act 1 interlude was cut (Nov 25); kept in the run folders |
 | Run folders and `nvidia-smi` CSVs | Claude Code | Gauges, counters and end-card totals |
@@ -159,7 +159,7 @@ Results not typical. Prices as of [DATE]. Supplies limited. Supplies have been l
 Please do not hoard. Unless you already have.
 ```
 
-**Open lines.** "Six times its low" is from a Nov 23 tracker: 32GB DDR5-6000 at $439 against a historical low of $72. Recheck it before release. "Twenty-thirty" still waits on the sources file. "Seventy times" in Verse 3b is sung loosely (Act 2a made 73 takes, production log 23–47). DDR4 is in demand, not scrap: its chip spot price hit a tracker high on Nov 16, so in S18 two probes carry the sticks off. The tag's "\[WATTS\]" is 828 (the new box's highest complete UPS reading), "\[DATE\]" is the price cards' date, November 25, and "\[SINCE\]" is "the fall of twenty twenty-five": The Register reported a shortage under way on Nov 14, 2025, with Samsung's prices up 60% since September; it waits on the user's approval (`docs/sources.md`).
+**Open lines.** "Six times its low" is from Tom's Hardware's RAM price tracker, rechecked Nov 27: 32GB DDR5-6000 at $439 against a lowest-ever $72 (6.1×). Recheck it before release. "Twenty-thirty" is SK Group's chairman's forecast, via The Korea Times, Mar 17, 2026. "Seventy times" in Verse 3b is sung loosely (Act 2a made 73 takes, production log 23–47). DDR4 is in demand, not scrap: its chip spot price is still about 55% above January's (TrendForce, via XenoSpectrum, Nov 25, 2026), so in S18 two probes carry the sticks off. The tag's "\[WATTS\]" is 828 (the new box's highest complete UPS reading), "\[DATE\]" is "November twenty twenty-six", so the tag needn't be re-voiced as release nears (user, Nov 27; every price reading on screen is from Nov 27), and "\[SINCE\]" is "the fall of twenty twenty-five": The Register reported a shortage under way on Nov 14, 2025, with Samsung's prices up 60% since September; it waits on the user's approval (`docs/sources.md`).
 
 ## Shot list: Act 1, the old box
 
@@ -181,7 +181,7 @@ Cues are lyric lines or real events; the timing map resolves them to frames. Bla
 | S05 | Beside S06 (4.2–10.7 s) | A period monitor beside the newsreel, inside the film: the real terminal of the run that made the song's take, typeset from its `terminal.cast` and played fast. It slides out over 12 frames as Verse 1 starts. The monitor is a generated still of a late-1940s cabinet set (FLUX.2 [dev], the user's pick for the new box's screens), cut out, with the real text composited onto its blank screen in Remotion and graded with the film | S |
 | S06 | "Your memory is needed at the front" | Newsreel: a dockside crane swings a cargo net of crates full of memory sticks aboard a cargo freighter as dockworkers guide it with ropes (changed Nov 26 from chips marching into a freight car, which read Holocaust-adjacent) | V |
 | S07 | "The foundries work the whole night through" | Newsreel: a generic fab at night, no logos | V |
-| S08 | "stacking memory to the sky for servers by the score" | Poster graphic: memory chips stacking into a skyscraper with a server-rack crown; a caption gives the server share of DRAM demand from the sources file | G |
+| S08 | "stacking memory to the sky for servers by the score" | Poster graphic: memory chips stacking into a skyscraper with a server-rack crown; a caption gives the server share of DRAM demand, 57% (Counterpoint Research, Memory Tracker, June 29, 2026, named in its tag) | G |
 | S09 | "Mother's patching up the case and Father's dusting fans" | Hands dust the old box with compressed air; a strip of tape patches a case panel | C |
 | S10 | "it's part of someone's plans" | The real progress bar crawling; a period thermometer graphic of memory use, needle pinned at the top, fed from the CSV | S + G |
 
@@ -223,8 +223,8 @@ Act 2 switches to faded Technicolor when the full band arrives (S28) and holds i
 | ID | Cue | Picture | Source |
 | --- | --- | --- | --- |
 | S25 | "I went down to the corner shop to buy a single stick" | Newsreel: a queue outside a generic shop with a hand-lettered SOLD OUT sign | V |
-| S26 | "The price had climbed six times its low" | Poster chart: a 32GB DDR5 kit's historical low against today's lowest price, drawn from the sources file | G |
-| S27 | "Come back in twenty-thirty, son" | A desk calendar flips year by year to 2030, with the source tagged in the corner | G |
+| S26 | "The price had climbed six times its low" | Poster chart: a 32GB DDR5 kit's lowest-ever price, $72, against its lowest price on Nov 27, $439 (6.1×), from Tom's Hardware's RAM price tracker, named on the chart | G |
+| S27 | "Come back in twenty-thirty, son" | A desk calendar flips year by year to 2030, with the source tagged in the corner (SK Group's chairman, via The Korea Times, Mar. 17, 2026) | G |
 
 ### Verse 3b (the sheet music): Acts 2a and 2b
 
@@ -242,7 +242,7 @@ Act 2 switches to faded Technicolor when the full band arrives (S28) and holds i
 | S28 | Full band arrives | The grade blooms into faded Technicolor. Rendered: the new box, at real size beside the probe band, powers up as the band comes in (its fans spin up, the RGB memory comes on), and its UPS's display plays the UPS log of take 4's run, time-lapsed: the load climbing to its peak, with the mains voltage sagging on a line below it (a line the real display doesn't have) | R |
 | S29 | "I stocked it 'fore the rush" | The real Micro Center receipt, redacted, with the date (Aug 20, 2025) and the 5090, RAM and SSD lines left legible. Redact the name, serial numbers, card digits, reference number, barcode, staff names and the game voucher code | G |
 | S30 | "I keep it hush-hush" | Rendered: outside at night, a taped window in a brick wall. The new box's RGB glows through a gap in the blackout curtain and round its edges; the gap is pulled shut as an air-raid warden's flashlight sweeps the wall | R |
-| S31 | "It's worth more now than what I paid" | Card: each receipt line against today's lowest price, from the sources file. As of Nov 25: RTX 5090 $2,299.99 paid, about $6,200 to $6,550 now; 64GB DDR5-6000 CL30 $223.26 paid, $1,154.99 now; 4TB 9100 Pro $389.99 paid, about $771 now. Recapture on the price-card date | G |
+| S31 | "It's worth more now than what I paid" | Card: each receipt line against today's lowest price, from the sources file. As of Nov 27 (user: "Use today's prices"): RTX 5090 $2,299.99 paid, $6,499.99 now (Newegg); 64GB DDR5-6000 CL30 $223.26 paid, $1,049.99 now (pgrid.app); 4TB 9100 Pro $389.99 paid, $975 now (Tom's Hardware). The sources are named under the table | G |
 | S32 | "from a well-stocked place" | The real UPS display climbs to overload; its alarm beep lands on the beat | C + A |
 
 ### Verse 4 (cut Nov 26)
@@ -255,7 +255,7 @@ Verse 4A (the mender: S33–S37) and Verse 4B (the reader: S33B–S37B) went wit
 | --- | --- | --- | --- |
 | S38 | "Ration your RAM, darling" (final chorus) | Rendered: the hoarder's drawer. On "Ration your RAM", S14's emptied ration book lies open on a desk, then the desk's drawer slides open, packed with full ration books: the new box's 64 GB of RAM and 32 GB graphics card, as 24 books the size of the 970's. On "I've got plenty", a 2–3 s insert: S16's memory bar for the 5090, filled to the song render's logged peak (10,292 MiB, production log 56). Under the insert, the top book of one pile opens; on "but I'm doing the best that I can", one stamp peels up, sags back, then tears free: reluctantly, with no hand. On "The server needs it more than you", the stamp flutters down into S18's scrap bin. Props: deliverables/props_hoard_2026-11-26 | R + G |
 | S39 | "And my machine is helping too" | Rendered: a household of four (people from the Ever Present / All Systems Operational figure library) warms their hands at the new box instead of the cold coal stove beside it, silhouetted against its RGB, which lights the room round the colour wheel | R |
-| S40 | Tag patter (voice-over on the tag bed) | Two price cards: what each box costs to build today. The patter's numbers (828 W, the price date, the shortage date) appear as typed lines, from the logs and the sources file | G |
+| S40 | Tag patter (voice-over on the tag bed) | Two price cards: what each box costs to build today, from PCPartPicker on Nov 27 (named on the cards): the new box $9,894, its parts list; the old box $1,002, a representative list (equivalents for parts not sold today; the motherboard has no price), which its card says. The patter's numbers (828 W, November 2026, fall 2025) appear as typed lines, from the logs and the sources file | G |
 
 ## Transitions
 
@@ -280,7 +280,7 @@ Default is a straight cut on the beat. These are the exceptions.
 3. The disclosure: "Song and newsreel generated locally; everything else is real." Add "Generation driven by Claude Code; every take chosen by hand," a still of the review page, the new box's take and score counts, the score edit made at the user's request (version A of score 1), that the announcer's voice is generated (Qwen3-TTS, a designed voice, no real person's), and the YuE2 license with its carve-out for generated content (in the sources).
 4. Sources: every price, date and claim used on screen, with links, in small type.
 5. The Altman quote's source, since the quote is on the S10 → S11 newspaper (Nov 26): Cheeky Pint, "Why Sam Altman is against a single superintelligence", John Collison with Sam Altman, Oct 29, 2026, with a link to the transcript. The paper quotes him exactly: "…from a global allocation perspective, actually, it’s quite terrible to have everybody have a bunch of the world’s limited supply of DRAM sitting in their own computer." ("But", the sentence's first word, is left out.)
-6. The series title.
+6. The series title: Derivative Work.
 
 **Vertical cut (9:16, 45–60 s).** Built from S11 and S32, a ration-book chorus and the UPS overload, plus a closer to choose: S37's before/after snare went with Act 3 on Nov 26, and S38's drawer is the candidate. S19–S21 (the real failure and the settlement check) and the hook on S19's error frame went with the Act 1 interlude on Nov 25, so the hook needs choosing again; the UPS overload (S32) and the ration-book chorus (S11) are the candidates. Crop to the center of the 4:3 frame; captions move above the bottom safe area.
 
@@ -309,7 +309,7 @@ The user reviews at each gate before work continues.
 - Every run folder and `takes.json` are kept, including rejected scores and takes.
 - Anything shown of the old box is shown as recorded, and no YuE2 run is forced on the old box.
 - Every **V** shot carries the GENERATED LOCALLY stamp and every **R** shot the RENDERED LOCALLY stamp; no **C** or **S** shot carries either.
-- No real logos or retailer pages in the song or the newsreel, and no real people apart from Sam Altman's attributed quote on the S10 → S11 newspaper, except in S12, the user's screen recording of the real sources, shown as-is.
+- No real logos or retailer pages in the song or the newsreel, and no real people apart from Sam Altman's attributed quote on the S10 → S11 newspaper, except in S12, the user's screen recording of the real sources, shown as-is. Sources may be named on the shots that cite them.
 - Captions match the master as sung.
 - The disclosure line, the review-page still, the take and score counts, the generated announcer and the YuE2 license appear in the end card or sources.
 - Loudness around −14 LUFS integrated, with true peak below −1 dBTP.

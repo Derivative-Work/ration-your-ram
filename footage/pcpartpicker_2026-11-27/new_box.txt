@@ -1,0 +1,346 @@
+                                                             Choose Your Parts
+                                                         Overview          Prices By Merchant
+
+          https://pcpartpicker.com/list/LXtZqd
+                                                     Markup:
+
+                                                         History          Save As        Start New
+      Compatibility: See details below.
+      Estimated Wattage: 907W
+
+Component           Selection                     Base             Promo Shipping Tax   Availability   Price      Where
+
+                                AMD Ryzen                                                                                       Configure
+                                9 9950X3D                                               In
+CPU                             4.3 GHz 16-       $583.54                FREE           stock          $583.54            Buy
+                                Core
+                                Processor                                                                                       Remove
+
+
+                                Noctua NH-                                                                                      Configure
+CPU Cooler                      D15 82.5          $109.95                               In             $109.95            Buy
+                                CFM CPU                                                 stock
+                                Cooler
+                                                                                                                                Remove
+
+
+                                MSI PRO                                                                                         Configure
+                                X870E-P                                                 In
+Motherboard                     WIFI ATX    $239.00                                     stock          $239.00            Buy
+                                AM5
+                                Motherboard                                                                                     Remove
+
+                                Corsair                                                                                         Configure
+                                Vengeance
+                                RGB 64 GB                                               In
+Memory                          (2 x 32 GB)       $1313.99               FREE           stock          $1313.99           Buy
+                                DDR5-6000
+                                CL30                                                                                            Remove
+                                Memory
+
+                          Add Additional Memory
+
+                                Samsung                                                                                         Configure
+                                990 Pro 1 TB
+Storage                         M.2-2280                                                In             $248.00            Buy
+                                PCIe 4.0 X4 $248.00                      FREE           stock
+                                NVME Solid
+                                State Drive                                                                                     Remove
+Component     Selection                       Base        Promo Shipping Tax    Availability    Price            Where
+
+                           Samsung                                                                                                      Configure
+                           9100 PRO 4
+                           TB                                                   In
+Storage                    M.2-2280           $999.67                           stock           $999.67                          Buy
+                           PCIe 5.0 X4
+                           NVME Solid                                                                                                    Remove
+                           State Drive
+
+                    Add Additional Storage
+
+
+                           Asus ROG                                                                                                     Configure
+                           Astral OC                                            In
+Video Card                 GeForce RTX $5799.99                  FREE           stock           $5799.99                         Buy
+                           5090 32 GB
+                           Video Card                                                                                                    Remove
+
+                    Add Another Video Card
+
+
+                           Lian Li                                                                                                      Configure
+Case                       LANCOOL                                              In              $119.99                          Buy
+                           217 ATX Mid $119.99                   FREE           stock
+                           Tower Case
+                                                                                                                                         Remove
+                           SeaSonic
+                           PRIME                                                                                                        Configure
+                           TX-1300
+                           ATX 3.1
+Power                      1300 W 80+                                           In
+Supply                     Titanium    $479.99                   FREE           stock           $479.99                          Buy
+                           Certified
+                           Fully                                                                                                         Remove
+                           Modular ATX
+                           Power
+                           Supply
+Operating           Choose An Operating System
+System
+
+
+Monitor             Choose A Monitor
+
+Expansion
+Cards /       Sound Cards, Wired Network Adapters, Wireless Network Adapters
+Networking
+
+Peripherals   Headphones, Keyboards, Mice, Speakers, Webcams
+
+
+Accessories   Case Accessories, Case Fans, Fan Controllers, Thermal Compound, External Storage, Optical Drives, UPS Systems
+/ Other
+
+                                                                                     Total: $9894.12
+                                                                                                                              Buy From Amazon
+* PCPartPicker may receive compensation for purchases made at participating retailers linked on this site. This compensation does not affect what
+products or prices are displayed, or the order of prices listed. Learn more here.
+
+Compatibility Notes
+ A    Note: The Noctua NH-D15 82.5 CFM CPU Cooler may require a separately available mounting adapter to fit the MSI PRO X870E-P WIFI
+      ATX AM5 Motherboard.
+ B    Note: The SeaSonic PRIME TX-1300 ATX 3.1 1300 W 80+ Titanium Certified Fully Modular ATX Power Supply length of 210 mm is within
+      the Lian Li LANCOOL 217 ATX Mid Tower Case maximum of 220 mm, but exceeds the recommended length of 180 mm.
+ C    Disclaimer: Some physical constraints are not checked, such as RAM clearance with CPU Coolers.
+
+Motherboard Usage
+           MSI PRO X870E-P WIFI ATX AM5
+        CPU Sockets
+        CPU_SCKT (AM5)                    AMD Ryzen 9 9950X3D 4.3 GHz 16-Core (CPU)
+
+
+
+     CPU Cooler Mounts
+        CLR_MNT (AM5)        A            Noctua NH-D15 82.5 CFM (CPU Cooler)
+
+
+
+       Memory Slots
+        RAM_1 (288-pin                    Corsair Vengeance RGB 64 GB (2 x 32 GB) DDR5-6000 CL30 1/2 (RAM)
+        DIMM)
+        RAM_2 (288-pin                    Corsair Vengeance RGB 64 GB (2 x 32 GB) DDR5-6000 CL30 2/2 (RAM)
+        DIMM)
+        RAM_3 (288-pin
+        DIMM)
+        RAM_4 (288-pin
+        DIMM)
+
+* Refer to the motherboard manual to determine which specific memory slots to use.
+
+
+         M.2 Slots
+        M2_1 (M)                          Samsung 990 Pro 1 TB M.2-2280 PCIe 4.0 X4 NVME SSD (M.2 (M))
+
+        M2_2 (M)                          Samsung 9100 PRO 4 TB M.2-2280 PCIe 5.0 X4 NVME SSD (M.2 (M))
+
+        M2_3 (M)
+
+
+
+      Expansion Slots
+
+
+
+        PCIE_1 (x16)                      Asus ROG Astral OC GeForce RTX 5090 32 GB (PCIe x16)
+
+        Covered
+       PCIE_2 (x1)
+       Covered
+       PCIE_3 (x16 @x4)
+       Covered
+
+
+
+       PCIE_4 (x16 @x1)
+
+
+
+        SATA Ports
+       SATA_1 (6.0 Gb/s)
+
+       SATA_2 (6.0 Gb/s)
+
+       SATA_3 (6.0 Gb/s)
+
+       SATA_4 (6.0 Gb/s)
+
+
+
+       USB Headers
+       USB_1 (2.0)
+
+       USB_2 (2.0)
+
+       USB_3 (2.0)
+
+       USB_4 (3.2 Gen 1)       Lian Li LANCOOL 217 ATX Mid Tower (USB 3.2 Gen 1 Header Plug)
+
+       USB_5 (3.2 Gen 1)
+
+       USB_6 (3.2 Gen 2)       Lian Li LANCOOL 217 ATX Mid Tower (USB 3.2 Gen 2 Header Plug)
+
+
+
+
+Power Supply Connector Usage
+          SeaSonic PRIME TX-1300 ATX 3.1 1300 W 80+ Titanium Certified Fully Modular ATX
+ ATX/EPS Power Connectors
+       ATX24 (24-Pin)                MSI PRO X870E-P WIFI ATX AM5 (ATX 24-pin)
+
+       EPS_1 (8-Pin)                 MSI PRO X870E-P WIFI ATX AM5 (EPS 8-pin)
+
+       EPS_2 (8-Pin)                 MSI PRO X870E-P WIFI ATX AM5 (EPS 8-pin)
+
+       EPS_3 (8-Pin)
+
+
+
+  PCIe Power Connectors
+       PCIE_1 (6+2-Pin)              MSI PRO X870E-P WIFI ATX AM5 (PCIe 8-pin)
+     PCIE_2 (6+2-Pin)
+
+     PCIE_3 (6+2-Pin)
+
+     PCIE_4 (6+2-Pin)
+
+     PCIE_5 (6+2-Pin)
+
+     PCIE_6 (6+2-Pin)
+
+     PCIE_7              Asus ROG Astral OC GeForce RTX 5090 32 GB (PCIe 16-pin 12V-2x6)
+     (12VHPWR)
+
+
+SATA Power Connectors
+     SATA_PWR_1
+
+     SATA_PWR_2
+
+     SATA_PWR_3
+
+     SATA_PWR_4
+
+     SATA_PWR_5
+
+     SATA_PWR_6
+
+     SATA_PWR_7
+
+     SATA_PWR_8
+
+     SATA_PWR_9
+
+     SATA_PWR_10
+
+     SATA_PWR_11
+
+     SATA_PWR_12
+
+     SATA_PWR_13
+
+     SATA_PWR_14
+
+     SATA_PWR_15
+
+     SATA_PWR_16
+
+     SATA_PWR_17
+
+     SATA_PWR_18
+
+
+
+Molex Power Connectors
+     MOLEX_1
+       MOLEX_2
+
+       MOLEX_3
+
+
+
+
+Case Usage
+          Lian Li LANCOOL 217 ATX Mid Tower
+    Motherboard Mount
+       MOBO_MNT                          MSI PRO X870E-P WIFI ATX AM5 (Motherboard)
+
+
+
+        Drive Bays
+       INT_1 (3.5")
+
+       INT_2 (2.5")
+
+       INT_3 (2.5")
+
+       INT_4 (2.5")
+
+
+
+    Power Supply Mounts
+       PSU_MNT (ATX)                     SeaSonic PRIME TX-1300 ATX 3.1 1300 W 80+ Titanium Certified Fully Modular ATX (Power Supply)
+
+
+
+
+Part List Price History
+AMD Ryzen 9 9950X3D 4.3 GHz 16-Core Processor
+Noctua NH-D15 82.5 CFM CPU Cooler
+MSI PRO X870E-P WIFI ATX AM5 Motherboard
+Samsung 990 Pro 1 TB M.2-2280 PCIe 4.0 X4 NVME Solid State Drive
+
+Samsung 9100 PRO 4 TB M.2-2280 PCIe 5.0 X4 NVME Solid State Drive
+Asus ROG Astral OC GeForce RTX 5090 32 GB Video Card
+Lian Li LANCOOL 217 ATX Mid Tower Case
+
+Corsair Vengeance RGB 64 GB (2 x 32 GB) DDR5-6000 CL30 Memory
+SeaSonic PRIME TX-1300 ATX 3.1 1300 W 80+ Titanium Certified Fully Modular ATX
+Power Supply
+$12000 00
+$12000.00
+$10000.00
+ $8000.00
+ $6000.00
+ $4000.00
+ $2000.00
+    $0.00
+                Sep 05 Sep 12 Sep 19 Sep 26 Oct 03 Oct 10 Oct 17 Oct 24 Oct 31 Nov 07 Nov 14 Nov 21
+
+
+
+
+PCPP
+Builder
+Products
+Guides
+Completed Builds
+Trends
+Forums
+
+Account
+Log In
+Register
+
+Company
+About
+Affiliate Disclosure
+Contact & Import
+Do Not Sell My Personal Information
+Privacy Policy
+Terms of Service
+
+Information
+Downloads
+Industry Code of Conduct
+User Code of Conduct
+©2026 PCPartPicker, LLC. All rights reserved.
+

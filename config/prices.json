@@ -34,20 +34,134 @@
   "cite": "Tom's Hardware's RAM price tracker"
  },
  "builds": {
-  "_doc": "S40: what each box costs to build today (the tag's two price cards). Totals, filled in by the user.",
+  "_doc": "S40: what each box costs to build today (the tag's two price cards). PCPartPicker totals for the lists the user made (Nov 27, 2026; PDFs in footage/pcpartpicker_2026-11-27/, their text tracked beside them). Production log 140.",
   "new": {
    "label": "THE NEW BOX",
    "total": 9894.12,
-   "source": "PCPartPicker, the new box's parts list (user: 'PCPartPicker populated with the new box build, showing its current price'), Total: $9894.12, in the user's S12 screen recording (footage/s12_2026-11-27/Screen Recording 2026-11-27 at 11.46.06.mov, 13.48-14.00 s). An unsaved list (pcpartpicker.com/list/): no permalink yet.",
+   "source": "PCPartPicker, the new box's parts list, https://pcpartpicker.com/list/LXtZqd : \"Total: $9894.12\" (user: 'PCPartPicker populated with the new box build, showing its current price'; Nov 27: 'I've attached the PCPartPicker output for both boxes'). The user's PDF of the list, Nov 27, 2026 17:20 EST (footage/pcpartpicker_2026-11-27/new_box.pdf). The same total as in the user's S12 screen recording (footage/s12_2026-11-27/Screen Recording 2026-11-27 at 11.46.06.mov, 13.48-14.00 s).",
+   "parts": [
+    [
+     "CPU",
+     "AMD Ryzen 9 9950X3D",
+     583.54,
+     "Amazon"
+    ],
+    [
+     "CPU cooler",
+     "Noctua NH-D15",
+     109.95,
+     "Amazon"
+    ],
+    [
+     "Motherboard",
+     "MSI PRO X870E-P WIFI",
+     239.0,
+     "Amazon"
+    ],
+    [
+     "Memory",
+     "Corsair Vengeance RGB 64 GB (2 x 32 GB) DDR5-6000 CL30",
+     1313.99,
+     "Corsair"
+    ],
+    [
+     "Storage",
+     "Samsung 990 Pro 1 TB",
+     248.0,
+     "Amazon"
+    ],
+    [
+     "Storage",
+     "Samsung 9100 PRO 4 TB",
+     999.67,
+     "Amazon"
+    ],
+    [
+     "Video card",
+     "Asus ROG Astral OC GeForce RTX 5090 32 GB",
+     5799.99,
+     "Asus"
+    ],
+    [
+     "Case",
+     "Lian Li LANCOOL 217",
+     119.99,
+     "Amazon"
+    ],
+    [
+     "Power supply",
+     "SeaSonic PRIME TX-1300",
+     479.99,
+     "Amazon"
+    ]
+   ],
+   "parts_note": "Prices and retailers as the user's PDF shows them (retailers are logos in it, read by eye).",
    "as_of": "2026-11-27",
-   "note": "Dated Nov 27; the tag's price date (voice-over and the card's typed line) says Nov 25. Production log 136.",
+   "note": "User, Nov 27: \"the new box is exact\". One part differs from the receipt: the list's graphics card is the Asus ROG Astral OC; the receipt's is the MSI RTX 5090 Ventus 3X OC, and so is this machine's (PCI subsystem vendor MSI, 1462). The receipt's other parts all match. Raised with the user (production log 140); the total stands until they answer.",
    "cite": "PCPartPicker, Nov. 27, 2026"
   },
   "old": {
    "label": "THE OLD BOX",
-   "total": null,
-   "source": null,
-   "note": "Total for the user to price. The parts, read from kepler Nov 27: docs/setup.md (Old box parts); the full read runs_aux/kepler-hardware/20261127-154114/hardware.txt. Production log 137."
+   "total": 1001.69,
+   "base_total": 1011.69,
+   "mail_in_rebates": -10.0,
+   "source": "PCPartPicker, the old box's parts list, https://pcpartpicker.com/list/tBVkbp : \"Base Total: $1011.69\", \"Mail-in Rebates: -$10.00\", \"Total: $1001.69\" (the rebate is $10 on the case). The user's PDF of the list, Nov 27, 2026 17:19 EST (footage/pcpartpicker_2026-11-27/old_box.pdf).",
+   "parts": [
+    [
+     "CPU",
+     "Intel Core i7-5820K",
+     139.99,
+     "Amazon"
+    ],
+    [
+     "CPU cooler",
+     "Thermalright Phantom Spirit EVO",
+     47.92,
+     "Amazon"
+    ],
+    [
+     "Motherboard",
+     "ASRock X99 OC Formula",
+     null,
+     "No Prices Available"
+    ],
+    [
+     "Memory",
+     "G.Skill Aegis 32 GB (4 x 8 GB) DDR4-3200 CL16",
+     239.99,
+     "Newegg"
+    ],
+    [
+     "Storage",
+     "Samsung 980 500 GB",
+     79.99,
+     "Samsung"
+    ],
+    [
+     "Video card",
+     "EVGA ACX 2.0 GeForce GTX 970 4 GB",
+     359.0,
+     "Amazon"
+    ],
+    [
+     "Case",
+     "Phanteks XT PRO (after a $10.00 mail-in rebate)",
+     49.99,
+     "Newegg"
+    ],
+    [
+     "Power supply",
+     "MSI MAG A750GL PCIE5",
+     84.81,
+     "Amazon"
+    ]
+   ],
+   "parts_note": "Prices and retailers as the user's PDF shows them (retailers are logos in it, read by eye).",
+   "representative": true,
+   "screen_note": "Equivalents for parts not sold today; no price for the motherboard",
+   "as_of": "2026-11-27",
+   "note": "User, Nov 27: \"note that while the new box is exact, the old box is a representation only that replaces unavailable or unpriced parts with viable equivalents (noting that there is no available replacement for the mobo...)\". Against kepler's read (production log 137): the CPU, motherboard and graphics card are kepler's own models (the motherboard unpriced, so not in the total); the memory (DDR4-3200 CL16 for Crucial Ballistix Sport DDR4-2400) and the SSD (Samsung 980 500 GB for a 256 GB Silicon Power) stand in for kepler's; the cooler, case and power supply can't be read from software, so they're the list's picks. Kepler's Wi-Fi card isn't in the list.",
+   "cite": "PCPartPicker, Nov. 27, 2026"
   }
  }
 }
