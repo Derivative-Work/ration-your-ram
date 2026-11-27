@@ -1416,3 +1416,28 @@ On the user's instruction to get it running at all (not an Act 1 decision). Brin
   - The six-page `props_print_letter_300dpi.pdf` was rebuilt with PIL in the same page order. The other four pages are unchanged.
   - The first versions (both posters and the PDF) moved unchanged to `archive/props_2026-11-26_v1/`, which has a README. `.gitignore` keeps them out of git like the deliverables; they are listed in `MANIFEST.sha256`.
 - No rendered shot used these two posters yet: S02 has only "Loose tabs sink ships". They are for S01.
+
+## 118. 2026-11-27 — The fanfare split for the S01 probe band; its music map
+
+- User: "For the intro scene (at the countdown), use the techniques from Sandbox and All Systems Operational to animate a "band" of probes with the posters behind them". The intro scene is S01, under S03's countdown (0–4.24 s).
+  - Both films drove each player from its own part: Sandbox Rhapsody from MIDI and stems (`sr_anim.py`), All Systems Operational from a music map of its stems (`scripts/music_map.py`, entry 16 there).
+  - This mix has only one Instrumental stem, so it is split here first.
+- **Split** (`scripts/logged.py` → `runs_aux/stems-instrumental-6s/20261127-095115`): python-audio-separator 0.48.0, Demucs v4 `htdemucs_6s` (weights `5c90dfd2-34c22ccb.th`, sha256 `34c22ccb381c…`, downloaded on first use; their licence is still to record in `docs/sources.md`, as for the RoFormer model).
+  - Input: `audio/mix/mix_2026-11-27/stems/Instrumental.aif`. Output: `audio/stems/mix_2026-11-27/instrumental_htdemucs_6s/` (bass, drums, guitar, other, piano, vocals; FLAC, 16-bit, 48 kHz).
+  - Separation 7 s; wall 10.55 s; GPU (new) peak 234.97 W / 1,839 MiB, 0.265 Wh; UPS peak 414 W, 0.677 Wh (10 samples, 0 failed).
+  - Levels over the song (RMS, dBFS): bass −25.1, drums −25.0, other −30.3, guitar −37.9, piano −43.9, vocals −72.5. The six sum back to the Instrumental within −20.7 dB.
+- **What plays under the countdown:**
+  - 0–1.75 s: the drums alone.
+  - From 1.76 s: the bass and "other" (the brass) come in, and the drums drop to about −40 dB.
+  - The piano and guitar stay at −74 to −92 dB, so they're not in the band.
+- **Music map** (new `scripts/music_map.py`, CPU, no random process; `.venv/bin/python -I scripts/music_map.py` → `timing/mix_2026-11-27/music_map.json`, window 0–4.8 s, 1.5 s):
+  - Drum hits in three bands:
+    - kick (under 120 Hz): 6 hits, 0.34–2.07 s;
+    - snare (2–5 kHz): 11, 0.34–4.77 s;
+    - cymbal (over 7 kHz): 7, 0.63–4.40 s.
+  - Notes from pYIN:
+    - bass: G2 at 1.74 s, F2 at 2.16, C2 at 2.76, F2 at 3.34, C2 at 3.92, plus quieter repeats;
+    - brass, the line the tracker follows: E3 at 1.86 s, F3 at 2.16, A3 at 2.42, A3 at 3.00, 3.58 and 4.16, and so on.
+  - Each event carries its level (dB re its part's loudest moment in the window).
+  - Per-frame envelopes for the drums, bass and brass, and S03's beat grid (0.581 s).
+  - The score's intro line (version A's `score.abc`) doesn't line up with the render (its first brass note falls at about 2.0 s, the stem's at 1.86 s), so the band plays from the stems.

@@ -1,0 +1,40 @@
+{
+  "label": "stems-instrumental-6s",
+  "box": "new",
+  "command": "cd ~/Code/audio-separator && .venv/bin/audio-separator \"/home/antiai-aiclub/Projects/ration-your-ram/audio/mix/mix_2026-11-27/stems/Instrumental.aif\" -m htdemucs_6s.yaml --model_file_dir ~/Code/audio-separator/models --output_dir /home/antiai-aiclub/Projects/ration-your-ram/audio/stems/mix_2026-11-27/instrumental_htdemucs_6s --output_format FLAC --sample_rate 48000",
+  "note": "S01 probe band (user, Nov 27): split the mix's Instrumental stem into drums, bass, piano, guitar and other so each probe plays its own part",
+  "created_at": "2026-11-27T09:51:15.853-05:00",
+  "started_at": "2026-11-27T09:51:18.856-05:00",
+  "ended_at": "2026-11-27T09:51:29.409-05:00",
+  "exit_code": 0,
+  "wall_s": 10.55,
+  "energy": {
+    "window": [
+      "2026-11-27T09:51:18.856-05:00",
+      "2026-11-27T09:51:29.409-05:00"
+    ],
+    "gpu_old": {
+      "energy_wh": 0.0,
+      "samples": 0,
+      "peak_power_w": null,
+      "peak_mem_mib": null,
+      "peak_util_pct": null
+    },
+    "gpu_new": {
+      "energy_wh": 0.265,
+      "samples": 11,
+      "peak_power_w": 234.97,
+      "peak_mem_mib": 1839.0,
+      "peak_util_pct": 92.0
+    },
+    "ups": {
+      "energy_wh": 0.677,
+      "samples": 10,
+      "failed_samples": 0,
+      "peak_power_w": 414.0,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  }
+}

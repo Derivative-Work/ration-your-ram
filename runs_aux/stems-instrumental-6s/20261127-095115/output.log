@@ -1,0 +1,47 @@
+2026-11-27 09:51:18.895 - INFO - cli - Separator version 0.48.0 beginning with input path(s): /home/antiai-aiclub/Projects/ration-your-ram/audio/mix/mix_2026-11-27/stems/Instrumental.aif
+2026-11-27 09:51:19.915 - INFO - separator - Separator version 0.48.0 instantiating with output_dir: /home/antiai-aiclub/Projects/ration-your-ram/audio/stems/mix_2026-11-27/instrumental_htdemucs_6s, output_format: FLAC
+2026-11-27 09:51:19.915 - INFO - separator - Using model directory from model_file_dir parameter: /home/antiai-aiclub/Code/audio-separator/models
+2026-11-27 09:51:19.915 - INFO - separator - Operating System: Linux #42-Ubuntu SMP PREEMPT_DYNAMIC Thu Oct 15 08:06:44 UTC 2026
+2026-11-27 09:51:19.915 - INFO - separator - System: Linux Node: antiai-aiclub Release: 7.0.0-42-generic Machine: x86_64 Proc: 
+2026-11-27 09:51:19.915 - INFO - separator - Python Version: 3.12.15
+2026-11-27 09:51:19.915 - INFO - separator - PyTorch Version: 2.10.0+cu128
+2026-11-27 09:51:19.934 - INFO - separator - FFmpeg installed: ffmpeg version 8.0.1-3ubuntu2 Copyright (c) 2000-2025 the FFmpeg developers
+2026-11-27 09:51:19.935 - INFO - separator - ONNX Runtime GPU package installed with version: 1.32.0
+2026-11-27 09:51:20.085 - INFO - separator - CUDA is available in Torch, setting Torch device to CUDA
+2026-11-27 09:51:20.085 - INFO - separator - ONNXruntime has CUDAExecutionProvider available, enabling acceleration
+2026-11-27 09:51:20.085 - INFO - separator - Loading model htdemucs_6s.yaml...
+Failed to load libcublasLt.so.13: libcublasLt.so.13: cannot open shared object file: No such file or directory
+Failed to load libcublas.so.13: libcublas.so.13: cannot open shared object file: No such file or directory
+Failed to load libcudart.so.13: libcudart.so.13: cannot open shared object file: No such file or directory
+Please follow https://onnxruntime.ai/docs/install/#cuda-and-cudnn to install CUDA.
+  0%|          | 0.00/55.0M [00:00<?, ?iB/s]  8%|▊         | 4.26M/55.0M [00:00<00:01, 42.5MiB/s] 22%|██▏       | 12.1M/55.0M [00:00<00:00, 62.8MiB/s] 33%|███▎      | 18.3M/55.0M [00:00<00:00, 48.5MiB/s] 45%|████▍     | 24.6M/55.0M [00:00<00:00, 50.8MiB/s] 67%|██████▋   | 36.9M/55.0M [00:00<00:00, 73.3MiB/s] 83%|████████▎ | 45.4M/55.0M [00:00<00:00, 77.0MiB/s]100%|██████████| 55.0M/55.0M [00:00<00:00, 72.0MiB/s]
+  0%|          | 0.00/21.0 [00:00<?, ?iB/s]100%|██████████| 21.0/21.0 [00:00<00:00, 70.2kiB/s]
+2026-11-27 09:51:21.420 - INFO - demucs_separator - Demucs Separator initialisation complete
+2026-11-27 09:51:21.420 - INFO - separator - Load model duration: 00:00:01
+2026-11-27 09:51:21.420 - INFO - separator - Processing file: /home/antiai-aiclub/Projects/ration-your-ram/audio/mix/mix_2026-11-27/stems/Instrumental.aif
+2026-11-27 09:51:21.420 - INFO - separator - Starting separation process for audio_file_path: /home/antiai-aiclub/Projects/ration-your-ram/audio/mix/mix_2026-11-27/stems/Instrumental.aif
+2026-11-27 09:51:21.420 - INFO - common_separator - Input audio subtype: PCM_16
+2026-11-27 09:51:21.420 - INFO - common_separator - Detected input bit depth: 16-bit
+  0%|          | 0/31 [00:00<?, ?it/s]  3%|▎         | 1/31 [00:00<00:08,  3.35it/s] 13%|█▎        | 4/31 [00:00<00:02, 10.74it/s] 23%|██▎       | 7/31 [00:00<00:01, 15.03it/s] 32%|███▏      | 10/31 [00:00<00:01, 17.64it/s] 42%|████▏     | 13/31 [00:00<00:00, 19.43it/s] 52%|█████▏    | 16/31 [00:00<00:00, 20.70it/s] 61%|██████▏   | 19/31 [00:01<00:00, 21.56it/s] 71%|███████   | 22/31 [00:01<00:00, 22.11it/s] 81%|████████  | 25/31 [00:01<00:00, 22.52it/s] 90%|█████████ | 28/31 [00:01<00:00, 22.82it/s]100%|██████████| 31/31 [00:01<00:00, 23.03it/s]100%|██████████| 31/31 [00:01<00:00, 19.46it/s]
+  0%|          | 0/31 [00:00<?, ?it/s] 10%|▉         | 3/31 [00:00<00:01, 23.28it/s] 19%|█▉        | 6/31 [00:00<00:01, 23.40it/s] 29%|██▉       | 9/31 [00:00<00:00, 23.45it/s] 39%|███▊      | 12/31 [00:00<00:00, 23.47it/s] 48%|████▊     | 15/31 [00:00<00:00, 23.48it/s] 58%|█████▊    | 18/31 [00:00<00:00, 23.49it/s] 68%|██████▊   | 21/31 [00:00<00:00, 23.45it/s] 77%|███████▋  | 24/31 [00:01<00:00, 23.32it/s] 87%|████████▋ | 27/31 [00:01<00:00, 23.37it/s] 97%|█████████▋| 30/31 [00:01<00:00, 23.41it/s]100%|██████████| 31/31 [00:01<00:00, 23.43it/s]
+2026-11-27 09:51:26.997 - INFO - common_separator - Audio duration is 0.05 hours (165.21 seconds).
+2026-11-27 09:51:26.997 - INFO - common_separator - Using pydub for writing.
+2026-11-27 09:51:27.105 - INFO - common_separator - Writing output with 16-bit depth
+2026-11-27 09:51:27.446 - INFO - common_separator - Audio duration is 0.05 hours (165.21 seconds).
+2026-11-27 09:51:27.446 - INFO - common_separator - Using pydub for writing.
+2026-11-27 09:51:27.491 - INFO - common_separator - Writing output with 16-bit depth
+2026-11-27 09:51:27.739 - INFO - common_separator - Audio duration is 0.05 hours (165.21 seconds).
+2026-11-27 09:51:27.739 - INFO - common_separator - Using pydub for writing.
+2026-11-27 09:51:27.746 - INFO - common_separator - Writing output with 16-bit depth
+2026-11-27 09:51:28.006 - INFO - common_separator - Audio duration is 0.05 hours (165.21 seconds).
+2026-11-27 09:51:28.006 - INFO - common_separator - Using pydub for writing.
+2026-11-27 09:51:28.012 - INFO - common_separator - Writing output with 16-bit depth
+2026-11-27 09:51:28.265 - INFO - common_separator - Audio duration is 0.05 hours (165.21 seconds).
+2026-11-27 09:51:28.265 - INFO - common_separator - Using pydub for writing.
+2026-11-27 09:51:28.271 - INFO - common_separator - Writing output with 16-bit depth
+2026-11-27 09:51:28.536 - INFO - common_separator - Audio duration is 0.05 hours (165.21 seconds).
+2026-11-27 09:51:28.536 - INFO - common_separator - Using pydub for writing.
+2026-11-27 09:51:28.546 - INFO - common_separator - Writing output with 16-bit depth
+2026-11-27 09:51:28.892 - INFO - common_separator - Clearing input audio file paths, sources and stems...
+2026-11-27 09:51:28.892 - INFO - separator - Separation duration: 00:00:07
+2026-11-27 09:51:28.892 - INFO - cli - Separation complete! Output file(s): Instrumental_(Bass)_htdemucs_6s.flac Instrumental_(Drums)_htdemucs_6s.flac Instrumental_(Other)_htdemucs_6s.flac Instrumental_(Vocals)_htdemucs_6s.flac Instrumental_(Guitar)_htdemucs_6s.flac Instrumental_(Piano)_htdemucs_6s.flac
