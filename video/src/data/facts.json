@@ -766,7 +766,8 @@
    "140. 2026-11-27 \u2014 The user's mix with the November 2026 tag; both boxes' PCPartPicker lists on S40; the brief updated (rev 148); animatic v36",
    "141. 2026-11-27 \u2014 S12: a censor bar over the YouTube suggestion; animatic v37",
    "142. 2026-11-27 \u2014 S40: the new box's card notes its Asus card, the old box without the rebate; S31's 5090 at PCPartPicker's $5,799.99; animatic v38",
-   "143. 2026-11-27 \u2014 16:9 to the frame's edges, every render again at 1920 \u00d7 1080; the end card rebuilt (no logs, a power slide with a full total, an honest disclosure, plain sources, credits with the repository); animatic v39 at full resolution"
+   "143. 2026-11-27 \u2014 16:9 to the frame's edges, every render again at 1920 \u00d7 1080; the end card rebuilt (no logs, a power slide with a full total, an honest disclosure, plain sources, credits with the repository); animatic v39 at full resolution",
+   "144. 2026-11-27 \u2014 4:3, not 16:9: the video is the 1440 \u00d7 1080 picture with no pillarbox; the 4:3 renders back; the credits' mix line; animatic v40"
   ],
   "old_box": {
    "runs": 3,
@@ -1160,11 +1161,11 @@
       ],
       [
        "Music",
-       "YuE2 (M-A-P), on the RTX 5090: score 1, version A, take 4"
+       "YuE2 (M-A-P) on the RTX 5090: score 1, version A, take 4"
       ],
       [
        "Mix, harmonies and oohs",
-       "the creator"
+       "the creator, using Apple Logic Pro and Tuna Fish, a harmonizer vibe-coded with Claude"
       ],
       [
        "Announcer",
@@ -1200,7 +1201,7 @@
       ],
       [
        "Human interventions",
-       "138, each logged"
+       "139, each logged"
       ],
       [
        "Full production log",
@@ -1211,8 +1212,8 @@
        "video and assets CC BY-NC-SA 4.0 \u00b7 code MIT"
       ]
      ],
-     "words": 117,
-     "s": 29.0,
+     "words": 129,
+     "s": 31.8,
      "at_s": 130.3
     },
     {
@@ -1220,10 +1221,10 @@
      "title": "DERIVATIVE WORK",
      "words": 2,
      "s": 4,
-     "at_s": 159.3
+     "at_s": 162.1
     }
    ],
-   "total_s": 163.3,
+   "total_s": 166.1,
    "pace": {
     "_doc": "The siblings' rule (All Systems Operational, decisions 44 and 53; carried to Sugar Push): a card holds for its words at 160 a minute (the usual pace for broadcast subtitles), plus 2 s to find the start, never under 4 s; a list that is scanned rather than read (the credits, the sources, the power table) at 260 a minute. Numbers count as words.",
     "prose_wpm": 160,
@@ -1233,7 +1234,7 @@
    },
    "fill": {
     "repo": "github.com/Derivative-Work/ration-your-ram",
-    "interventions": 138,
+    "interventions": 139,
     "act2a_takes": 73,
     "kwh": "5.8",
     "btu": "19,800",

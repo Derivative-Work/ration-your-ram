@@ -2030,3 +2030,22 @@ On the user's instruction to get it running at all (not an Act 1 decision). Brin
   - **M6:** the source review, The Register's date for "[SINCE]", and licence files in this repo (it has none yet).
   - **M7:** not started (the master, the 9:16 cut, the captions file).
 - Not changed: the brief (its visual system still says 4:3, and its end card still lists the logs).
+
+## 144. 2026-11-27 — 4:3, not 16:9: the video is the 1440 × 1080 picture with no pillarbox; the 4:3 renders back; the credits' mix line; animatic v40
+
+- User: "I think you misunderstood: I want a 4:3 1080p video". Entry 143 had read "drop the letterboxing" as widening the picture to 16:9. What was meant: the video itself is 4:3, 1440 × 1080, so it has no pillarbox, and a 4:3 screen shows it with no bars at all.
+- **The frame:** `build_timeline.py` writes `width` 1440 (was 1920), and the composition follows it.
+  - `theme.js` `W` is 1440, so the Stage is the whole frame (`SX` 0) and every card is back where it was.
+  - S08's title and caption box, and S13's building and beams, are back at their 4:3 positions (S13's now offset by `SX`).
+  - The grain, whip pan and countdown follow `W`. The picture fills the frame inside the thin rounded gate, with no offset.
+- **S12:** the 4:3 crop keys again (`[1062, 60, 2768]`, then `[1400, 1112, 1634]`). The censor bar is unchanged.
+- **Blender:** `ryr_kit.py` is exactly as before entry 143 (1440 × 1080, the camera's default sensor fit).
+  - `config/renders.json` points at the 4:3 runs again, and the eleven 1920 × 1080 runs (`runs_aux/render-16x9/`) are listed under superseded. Their files are kept, and their energy stays on the power slide, since it was used.
+  - The 4:3 files are hard-linked again in `video/public/renders/`. S01's render has 102 frames for a 101-frame shot; S39's has 205 for 206, and its last frame holds (entry 140).
+- **The three generated clips** fill the frame uncropped, as before.
+- **The end card**, laid out again for 1440. The power table's columns narrowed and its type went down to 24 px; the disclosure's title is set at 48 px on one line, with a smaller review-page still; the sources at 22 px; the credits' grid is 440 px plus the rest at 22 px.
+- **Credits:** "Mix, harmonies and oohs: the creator, using Apple Logic Pro and Tuna Fish, a harmonizer vibe-coded with Claude" (user: ""mix harmonies and oohs" are "the creator, using Apple Logic Pro and Tuna Fish, a harmonizer vibe-coded with Claude""). "Music" now reads "YuE2 (M-A-P) on the RTX 5090: score 1, version A, take 4", which fits on one line. The interventions count is 139.
+- **Timings:** power 37.3 s, disclosure 53.8 s, sources 39.2 s, credits 31.8 s, title 4 s. That's 166.1 s in all, and the video runs 5:31. The power total is unchanged at 5.8 kWh = 19,800 BTU.
+- Checked with stills: the four text cards at full size, plus S08, S13, S12 before and after the pan, S40 and S39 at half size.
+- `video/out/animatic_v40_1440x1080.mp4` (1440 × 1080, CRF 23): 331.2 s, 115.9 MB, 4 min 24 s on the CPU. Its audio is the Nov 27c mix (residual −38 to −40 dB).
+- Not changed: the brief. Its M7 row still says "Final 16:9 master", and its end card still lists the logs.

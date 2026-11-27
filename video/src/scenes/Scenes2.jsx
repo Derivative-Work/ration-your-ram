@@ -1,11 +1,11 @@
 import {AbsoluteFill, interpolate, random, spring, useCurrentFrame, useVideoConfig} from 'remotion';
 import {ShotDuration, useShotDuration} from '../shot.js';
-import {C, HEAD, Halftone, Stage, T, TYPE, W, money} from '../theme.js';
+import {C, HEAD, Halftone, SX, Stage, T, TYPE, W, money} from '../theme.js';
 import facts from '../data/facts.json';
 import timeline from '../data/timeline.json';
 import {header, Staff, voiceBars} from './Sheet.jsx';
 
-// More G scenes (production log 72), each filling the 16:9 picture (1920 x 1080; the centred Stage, theme.js), graded black-and-white like their acts.
+// More G scenes (production log 72), each filling the 4:3 picture (1440 x 1080; the Stage, theme.js), graded black-and-white like their acts.
 // Numbers come only from facts.json (scripts/build_facts.py: run folders, logs, config/prices.json, config/claims.json).
 // A value still waiting on a source or on the user shows as "TO COME" rather than a guess.
 
@@ -148,9 +148,9 @@ export const Skyscraper = () => {
             </g>);
         })()}
       </svg>
-      <div style={{position: 'absolute', left: 160, top: 90, fontFamily: HEAD, fontWeight: 700, fontSize: 96, color: C.ink, lineHeight: 1}}>
+      <div style={{position: 'absolute', left: 70, top: 70, fontFamily: HEAD, fontWeight: 700, fontSize: 84, color: C.ink, lineHeight: 1}}>
         MEMORY<br />TO THE SKY</div>
-      <div style={{position: 'absolute', right: 160, top: 320, width: 420, fontFamily: TYPE, fontSize: 30, color: C.ink, background: C.paper,
+      <div style={{position: 'absolute', right: 70, top: 300, width: 380, fontFamily: TYPE, fontSize: 30, color: C.ink, background: C.paper,
         border: `4px solid ${C.ink}`, padding: '14px 18px', opacity: ease(f, durationInFrames * 0.35, durationInFrames * 0.45)}}>
         {c.value != null ? <><b style={{fontSize: 56}}>{c.value}%</b><br />{c.label}</> : <>Server share of DRAM demand:<br /><b>SOURCE TO COME</b></>}
       </div>
@@ -169,15 +169,15 @@ export const Question = () => {
     <AbsoluteFill style={{background: '#26231c', ...BW}}>
       <svg style={{position: 'absolute', inset: 0}} width={W} height={1080}>
         {[0, 1].map((i) => {
-          const a = -Math.PI / 2 + sweep * (i ? -1 : 1) + (i ? 0.5 : -0.5), sx = i ? 1390 : 530, sy = 1080;
+          const a = -Math.PI / 2 + sweep * (i ? -1 : 1) + (i ? 0.5 : -0.5), sx = SX + (i ? 1150 : 290), sy = 1080;
           return <path key={i} d={`M ${sx} ${sy} L ${sx + 1600 * Math.cos(a - 0.05)} ${sy + 1600 * Math.sin(a - 0.05)} L ${sx + 1600 * Math.cos(a + 0.05)} ${sy + 1600 * Math.sin(a + 0.05)} Z`} fill="rgba(243,234,211,0.13)" />;
         })}
         <rect x={0} y={900} width={W} height={180} fill={C.ink} />
-        <rect x={490} y={600} width={940} height={300} fill={C.ink} stroke={C.buff} strokeWidth={4} />
-        <rect x={490} y={570} width={940} height={36} fill={C.ink} stroke={C.buff} strokeWidth={4} />
-        {Array.from({length: 9}, (_, i) => <rect key={i} x={540 + i * 100} y={540} width={50} height={30} fill={C.ink} stroke={C.buff} strokeWidth={3} />)}
-        <rect x={910} y={820} width={100} height={80} fill="#111" stroke={C.buff} strokeWidth={3} />
-        {Array.from({length: 53}, (_, i) => <circle key={`s${i}`} cx={random(`x${i}`) * W} cy={random(`y${i}`) * 480} r={random(`r${i}`) * 2 + 1} fill={C.cream} opacity={0.6} />)}
+        <rect x={SX + 250} y={600} width={940} height={300} fill={C.ink} stroke={C.buff} strokeWidth={4} />
+        <rect x={SX + 250} y={570} width={940} height={36} fill={C.ink} stroke={C.buff} strokeWidth={4} />
+        {Array.from({length: 9}, (_, i) => <rect key={i} x={SX + 300 + i * 100} y={540} width={50} height={30} fill={C.ink} stroke={C.buff} strokeWidth={3} />)}
+        <rect x={SX + 670} y={820} width={100} height={80} fill="#111" stroke={C.buff} strokeWidth={3} />
+        {Array.from({length: 40}, (_, i) => <circle key={`s${i}`} cx={random(`x${i}`) * W} cy={random(`y${i}`) * 480} r={random(`r${i}`) * 2 + 1} fill={C.cream} opacity={0.6} />)}
       </svg>
       <div style={{position: 'absolute', left: 0, right: 0, top: -40 + (1 - drop) * -700, textAlign: 'center', fontFamily: HEAD, fontWeight: 700,
         fontSize: 640, lineHeight: 1, color: C.cream, textShadow: `12px 12px 0 ${C.red}`}}>?</div>

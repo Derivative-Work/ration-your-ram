@@ -7,7 +7,7 @@ compositions) and the kit maps it onto paper, card and boxes. Numbers on them co
 artwork, never from here. The probes are the series' probe, built by Sandbox Rhapsody's kit unchanged
 (scenes/blender/vendor/README.md); the LED colours are Sandbox Rhapsody's amber and Not Yet's standby green.
 
-Units are metres; the picture is 16:9, 1920 x 1080 at the timeline's 24 fps (was the 4:3 frame, 1440 x 1080, until Nov 27). Shots live in
+Units are metres; the picture is the brief's 4:3 frame, 1440 x 1080 at the timeline's 24 fps. Shots live in
 scenes/blender/shots/ and render with
 
     blender -b --factory-startup --python scenes/blender/shots/<shot>.py -- [--frames 1,40] [--samples 64]
@@ -48,7 +48,7 @@ CARD = 0.0004          # card stock, one leaf
 
 def args():
     a = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
-    out = {"frames": None, "samples": 64, "size": (1920, 1080)}
+    out = {"frames": None, "samples": 64, "size": (1440, 1080)}
     i = 0
     while i < len(a):
         if a[i] == "--frames":
@@ -676,11 +676,6 @@ def camera(name, loc, target, lens=50.0, fstop=None, focus=None):
     cd = bpy.data.cameras.new(name)
     cd.lens = lens
     cd.sensor_width = 36.0
-    # 16:9 without pillarboxing (user, Nov 27: "Let's drop the letterboxing"; production log 144): the sensor is fitted
-    # to the height, 27 mm, which was the 4:3 frame's (36 x 1080/1440), so every shot keeps its vertical framing and
-    # its lens, and gains width at the sides.
-    cd.sensor_fit = "VERTICAL"
-    cd.sensor_height = 27.0
     o = bpy.data.objects.new(name, cd)
     link(o)
     o.location = loc

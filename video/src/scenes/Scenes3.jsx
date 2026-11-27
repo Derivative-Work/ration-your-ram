@@ -198,49 +198,49 @@ export const EndCard = () => {
   const c = cards.find((x) => f >= Math.round(x.at_s * fps) && f < Math.round((x.at_s + x.s) * fps)) || cards[cards.length - 1];
   const local = f - Math.round(c.at_s * fps);
   const inAt = (i, step = 4) => ease(local, 6 + i * step, 14 + i * step);   // lines settle in one after another
-  const H1 = ({children}) => <div style={{fontFamily: HEAD, fontWeight: 700, fontSize: 68, letterSpacing: '0.05em', marginBottom: 26}}>{children}</div>;
+  const H1 = ({children, size = 60}) => <div style={{fontFamily: HEAD, fontWeight: 700, fontSize: size, letterSpacing: '0.04em', marginBottom: 22, whiteSpace: 'nowrap'}}>{children}</div>;
   return (
-    <AbsoluteFill style={{background: C.ink, color: C.cream, padding: '72px 150px', filter: 'grayscale(1)'}}>
+    <AbsoluteFill style={{background: C.ink, color: C.cream, padding: '64px 100px', filter: 'grayscale(1)'}}>
       {c.part === 'power' && (<>
         <H1>{c.title}</H1>
-        <div style={{display: 'flex', fontFamily: TYPE, fontSize: 24, color: C.buff, paddingBottom: 8, borderBottom: `3px solid ${C.cream}`}}>
-          <div style={{width: 1040}}>{c.columns[0]}</div><div style={{width: 160, textAlign: 'right'}}>{c.columns[1]}</div>
-          <div style={{width: 180, textAlign: 'right'}}>{c.columns[2]}</div><div style={{width: 240, textAlign: 'right'}}>{c.columns[3]}</div></div>
+        <div style={{display: 'flex', fontFamily: TYPE, fontSize: 20, color: C.buff, paddingBottom: 8, borderBottom: `3px solid ${C.cream}`}}>
+          <div style={{width: 830}}>{c.columns[0]}</div><div style={{width: 90, textAlign: 'right'}}>{c.columns[1]}</div>
+          <div style={{width: 120, textAlign: 'right'}}>{c.columns[2]}</div><div style={{width: 200, textAlign: 'right'}}>{c.columns[3]}</div></div>
         {c.rows.map((r, i) => { const v = pw.rows[r.key]; return (
-          <div key={r.key} style={{display: 'flex', fontFamily: TYPE, fontSize: 30, padding: '9px 0', borderBottom: `2px dashed ${C.muted}`, opacity: inAt(i, 3)}}>
-            <div style={{width: 1040}}>{r.what}</div><div style={{width: 160, textAlign: 'right'}}>{v.runs}</div>
-            <div style={{width: 180, textAlign: 'right'}}>{hm(v.wall_s)}</div><div style={{width: 240, textAlign: 'right'}}>{kwh(v.wh)}</div></div>); })}
-        <div style={{display: 'flex', fontFamily: TYPE, fontWeight: 700, fontSize: 32, padding: '12px 0', borderBottom: `4px double ${C.cream}`,
+          <div key={r.key} style={{display: 'flex', fontFamily: TYPE, fontSize: 24, padding: '9px 0', borderBottom: `2px dashed ${C.muted}`, opacity: inAt(i, 3)}}>
+            <div style={{width: 830}}>{r.what}</div><div style={{width: 90, textAlign: 'right'}}>{v.runs}</div>
+            <div style={{width: 120, textAlign: 'right'}}>{hm(v.wall_s)}</div><div style={{width: 200, textAlign: 'right'}}>{kwh(v.wh)}</div></div>); })}
+        <div style={{display: 'flex', fontFamily: TYPE, fontWeight: 700, fontSize: 26, padding: '12px 0', borderBottom: `4px double ${C.cream}`,
           opacity: inAt(c.rows.length, 3)}}>
-          <div style={{width: 1040}}>{c.total_label}</div><div style={{width: 160, textAlign: 'right'}}>{pw.total.runs}</div>
-          <div style={{width: 180, textAlign: 'right'}}>{hm(pw.total.wall_s)}</div><div style={{width: 240, textAlign: 'right'}}>{kwh(pw.total.wh)}</div></div>
-        <div style={{fontFamily: HEAD, fontWeight: 700, fontSize: 64, lineHeight: 1.1, marginTop: 34, color: C.cream,
+          <div style={{width: 830}}>{c.total_label}</div><div style={{width: 90, textAlign: 'right'}}>{pw.total.runs}</div>
+          <div style={{width: 120, textAlign: 'right'}}>{hm(pw.total.wall_s)}</div><div style={{width: 200, textAlign: 'right'}}>{kwh(pw.total.wh)}</div></div>
+        <div style={{fontFamily: HEAD, fontWeight: 700, fontSize: 56, lineHeight: 1.1, marginTop: 30, color: C.cream,
           opacity: ease(local, 30, 44)}}>{c.headline}</div>
-        <div style={{fontFamily: TYPE, fontSize: 22, color: C.buff, marginTop: 18}}>{c.note}</div>
+        <div style={{fontFamily: TYPE, fontSize: 19, lineHeight: 1.35, color: C.buff, marginTop: 16}}>{c.note}</div>
       </>)}
       {c.part === 'disclosure' && (<>
-        <H1>{c.title}</H1>
-        <div style={{display: 'flex', gap: 60}}>
-          <div style={{fontFamily: TYPE, fontSize: 31, lineHeight: 1.42, width: 1120}}>
-            {c.lines.map((l, i) => <div key={i} style={{marginTop: i ? 18 : 0, opacity: inAt(i, 8)}}>{l}</div>)}
+        <H1 size={48}>{c.title}</H1>
+        <div style={{display: 'flex', gap: 40}}>
+          <div style={{fontFamily: TYPE, fontSize: 25, lineHeight: 1.4, width: 880}}>
+            {c.lines.map((l, i) => <div key={i} style={{marginTop: i ? 16 : 0, opacity: inAt(i, 8)}}>{l}</div>)}
           </div>
-          <div style={{width: 420, height: 640, overflow: 'hidden', border: `3px solid ${C.cream}`, flexShrink: 0}}>
-            <Img src={staticFile('gen/review_act2a.png')} style={{width: review.width * 0.45, maxWidth: 'none', marginLeft: -COL_X * 0.45}} />
+          <div style={{width: 320, height: 620, overflow: 'hidden', border: `3px solid ${C.cream}`, flexShrink: 0}}>
+            <Img src={staticFile('gen/review_act2a.png')} style={{width: review.width * 0.36, maxWidth: 'none', marginLeft: -COL_X * 0.36}} />
           </div>
         </div></>)}
       {c.part === 'sources' && (<>
         <H1>{c.title}</H1>
-        <div style={{columnCount: 2, columnGap: 70, fontFamily: TYPE, fontSize: 25, lineHeight: 1.4}}>
+        <div style={{columnCount: 2, columnGap: 50, fontFamily: TYPE, fontSize: 22, lineHeight: 1.38}}>
           {c.lines.map((l, i) => (
-            <div key={i} style={{breakInside: 'avoid', marginBottom: 14, opacity: inAt(i, 2)}}>
+            <div key={i} style={{breakInside: 'avoid', marginBottom: 12, opacity: inAt(i, 2)}}>
               <span style={{fontWeight: 700}}>{l.claim}:</span> {l.source}{l.status === 'sourced' ? '' : ' (LINK TO COME)'}</div>))}
         </div>
-        <div style={{position: 'absolute', left: 150, bottom: 72, fontFamily: TYPE, fontSize: 28, color: C.buff}}>{c.footer}</div>
+        <div style={{position: 'absolute', left: 100, right: 100, bottom: 64, fontFamily: TYPE, fontSize: 22, lineHeight: 1.4, color: C.buff}}>{c.footer}</div>
       </>)}
       {c.part === 'credits' && (<>
         <div style={{fontFamily: TYPE, fontSize: 26, color: C.buff, letterSpacing: '0.08em'}}>{c.label.toUpperCase()}</div>
-        <div style={{fontFamily: HEAD, fontWeight: 700, fontSize: 84, letterSpacing: '0.04em', marginBottom: 24}}>{c.title.toUpperCase()}</div>
-        <div style={{display: 'grid', gridTemplateColumns: '520px 1fr', columnGap: 40, rowGap: 9, fontFamily: TYPE, fontSize: 28, lineHeight: 1.3}}>
+        <div style={{fontFamily: HEAD, fontWeight: 700, fontSize: 76, letterSpacing: '0.04em', marginBottom: 20}}>{c.title.toUpperCase()}</div>
+        <div style={{display: 'grid', gridTemplateColumns: '440px 1fr', columnGap: 30, rowGap: 9, fontFamily: TYPE, fontSize: 22, lineHeight: 1.3}}>
           {c.lines.flatMap(([a, b], i) => [
             <div key={`a${i}`} style={{textAlign: 'right', color: C.buff, opacity: inAt(i, 2)}}>{a}</div>,
             <div key={`b${i}`} style={{opacity: inAt(i, 2)}}>{b}</div>])}
@@ -248,7 +248,7 @@ export const EndCard = () => {
       </>)}
       {c.part === 'title' && (
         <AbsoluteFill style={{alignItems: 'center', justifyContent: 'center'}}>
-          <div style={{fontFamily: HEAD, fontWeight: 700, fontSize: 120, letterSpacing: '0.06em', opacity: ease(local, 0, 10)}}>{c.title}</div>
+          <div style={{fontFamily: HEAD, fontWeight: 700, fontSize: 110, letterSpacing: '0.06em', opacity: ease(local, 0, 10)}}>{c.title}</div>
         </AbsoluteFill>)}
     </AbsoluteFill>
   );

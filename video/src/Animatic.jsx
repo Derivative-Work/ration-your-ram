@@ -12,8 +12,8 @@ import {W} from './theme.js';
 import {loadFont as loadOswald} from '@remotion/google-fonts/Oswald';
 import {loadFont as loadCourier} from '@remotion/google-fonts/CourierPrime';
 
-// The brief's visual system: the picture fills the 16:9 frame (it was 4:3, pillarboxed, until Nov 27: "Let's drop the
-// letterboxing"; production log 144) inside a thin rounded gate; cream, black, ration-book buff and one red; a condensed poster sans for headlines and a typewriter face for data and captions.
+// The brief's visual system: the 4:3 picture is the whole frame, 1440 x 1080 (it was pillarboxed in 16:9 until Nov 27:
+// "I want a 4:3 1080p video"; production log 144), inside a thin rounded gate; cream, black, ration-book buff and one red; a condensed poster sans for headlines and a typewriter face for data and captions.
 const {fontFamily: HEAD} = loadOswald('normal', {weights: ['500', '700'], subsets: ['latin']});
 const {fontFamily: TYPE} = loadCourier('normal', {weights: ['400', '700'], subsets: ['latin']});
 const C = {cream: '#f3ead3', paper: '#fbf6e8', ink: '#1d1a14', buff: '#d8c39a', red: '#b3261e', muted: '#6b6250'};
@@ -211,7 +211,7 @@ const along = (path, f) => {
 };
 
 // A real screen capture the user recorded (timeline "capture", from config/captures.json): the encode at full size, in
-// segments (each from its own point in the recording), cropped to the 16:9 picture by eased keyframed boxes in the
+// segments (each from its own point in the recording), cropped to the 4:3 picture by eased keyframed boxes in the
 // recording's pixels, with any drawn pointer and censor bars. Graded with its act like any footage. S12: the user's Mac.
 const CaptureShot = ({shot, cap}) => {
   const f = useCurrentFrame();
@@ -294,8 +294,7 @@ const SceneTag = ({shot}) => {
 };
 
 // A V shot's generated clip, once the user has picked it (timeline "clip", from config/picks.json): the LTX-2.3 take,
-// hard-linked into public/gen/clips/, filling the 16:9 picture from its first frame (a 4:3 clip is cropped top and
-// bottom: production log 144), muted, black-and-white with its act.
+// hard-linked into public/gen/clips/, filling the 4:3 picture from its first frame, muted, black-and-white with its act.
 // A shot longer than its clip plays the clip slowed to fill it (timeline "clip_frames"): S25, 3.04 s of clip in 3.68 s
 // of shot since S24 was cut (0.83x), rather than freezing on its last frame.
 const Clip = ({shot}) => {
@@ -310,7 +309,7 @@ const Clip = ({shot}) => {
 };
 // A rendered shot (user 2026-11-26: "Let's do some of these are as renders": S02, S14, S15, S18, S38): its Blender render
 // (timeline "render", from config/renders.json; scenes/blender/shots/), encoded by scripts/encode_render.sh and
-// hard-linked into public/renders/, filling the 16:9 picture (rendered 1920 x 1080 since Nov 27), graded with its act.
+// hard-linked into public/renders/, filling the 4:3 picture, graded with its act like any footage.
 const RenderClip = ({render}) => (
   <AbsoluteFill style={{background: '#000'}}>
     <OffthreadVideo src={staticFile(render.src)} muted style={{width: '100%', height: '100%', objectFit: 'cover'}} />
@@ -527,7 +526,7 @@ export const Animatic = ({timeline, monitorAsset}) => {
         <Sequence from={panelShot.from_frame} durationInFrames={panelShot.to_frame - panelShot.from_frame} name="S05 panel">
           <Panel shot={panelShot} fps={fps} />
         </Sequence>)}
-      {/* the picture, 16:9 to the frame's edges, in a thin rounded gate */}
+      {/* the 4:3 picture, the whole frame, in a thin rounded gate */}
       <div style={{position: 'absolute', left: 0, top: 0, width: W, height: 1080, overflow: 'hidden', borderRadius: 26,
         boxShadow: `inset 0 0 0 3px ${C.cream}`, transformOrigin: '0 0',
         transform: `translate(${(W - 0.75 * W) * d}px, ${135 * d}px) scale(${1 - 0.25 * d})`}}>

@@ -342,7 +342,9 @@ def main():
                             "mask": c.get("mask"),
                             "redact": [{"from": round((r["from_s"] - r0) * fps), "to": round((r["to_s"] - r0) * fps),
                                         "box": r["box"]} for r in c["redact"]]}
-    out = {"fps": fps, "width": 1920, "height": 1080, "duration_s": round(total, 3),
+    # the video is the 4:3 picture itself, 1440 x 1080, no pillarbox (user, Nov 27: "I want a 4:3 1080p video";
+    # production log 144); it was 1920 x 1080 with the picture pillarboxed
+    out = {"fps": fps, "width": 1440, "height": 1080, "duration_s": round(total, 3),
            "duration_frames": round(total * fps), "mix": args.mix, "mix_end_s": round(mix_end, 3),
            "interlude": args.with_interlude, "cut_after_door_mix_s": round(cut1, 3) if args.with_interlude else None,
            "resume_mix_s": round(resume, 3) if args.with_interlude else None, "bar_s": round(BAR_S, 4),

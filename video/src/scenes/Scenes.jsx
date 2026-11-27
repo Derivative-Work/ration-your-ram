@@ -6,7 +6,7 @@ import receipt from '../data/receipt.json';
 import {Calendar, KeyBoard, PriceChart, Question, SheetMusic, Skyscraper, TagCards} from './Scenes2.jsx';
 import {BatchThenTime, EndCard, ReviewApprove, ReviewScroll, TerminalThermo} from './Scenes3.jsx';
 
-// G scenes, each filling the 16:9 picture (1920 x 1080; laid out on the centred Stage, theme.js). Every number comes from facts.json (scripts/build_facts.py) or
+// G scenes, each filling the 4:3 picture (1440 x 1080; the Stage, theme.js). Every number comes from facts.json (scripts/build_facts.py) or
 // receipt.json (scripts/receipt_render.mjs); nothing is typed in here. Production log 71.
 
 const ease = (f, a, b) => interpolate(f, [a, b], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
