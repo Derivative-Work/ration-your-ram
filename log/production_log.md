@@ -1960,3 +1960,11 @@ On the user's instruction to get it running at all (not an Act 1 decision). Brin
   - End card item 6: "The series title: Derivative Work."
 - **Animatic:** `video/out/animatic_v36_540p.mp4` (180.10 s, 15.8 MB, 68 s on the CPU; the GPU was not used).
   - Checked with stills: S40 reads "PRICES AS OF NOVEMBER 2026", and the old box's note sits clear of its price (frames 3800 and 3950). The end card's sources are all sourced (frame 4262).
+
+## 141. 2026-11-27 — S12: a censor bar over the YouTube suggestion; animatic v37
+
+- User (mid-task): "oh there is *one* censor bar needed on the screen recording: the unrelated creators' videos in the YouTube suggestions".
+- One suggested video shows: another creator's music video (thumbnail, title, channel, views), under the All / From the series / Related chips at the YouTube page's lower right. It appears when the last tab before it closes (15.70 s of the recording, shot frame 106; found by frame difference) and stays to S12's end, before and after the pan.
+- `config/captures.json` `S12.redact`: box `[2800, 1688, 680, 158]` (recording pixels, to the Firefox window's bottom edge), 15.70 s to the recording's end. The bar's times map onto shot frames as before the jump (frame 125), so it holds through the jump to S12's last frame (timeline: frames 106–229). The chips stay. `not_redacted` now names this bar and keeps the three things the user cleared.
+- Checked with stills: frame 918 (the camelcamelcamel tab, no bar), 919 and 982 (barred, before and after the pan).
+- `video/out/animatic_v37_540p.mp4` (180.10 s, 15.8 MB, 68 s on the CPU; the GPU was not used). Its audio is the Nov 27c mix at 0 ms lag; residual −38 to −40 dB at 60, 150 and 158 s, against −0.7 dB for the Nov 27b mix in the tag.

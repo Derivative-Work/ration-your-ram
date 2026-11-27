@@ -43,8 +43,20 @@
      "what": "eased in over frames 112-136 (a pan, not a cut: user, Nov 27): the video's captions over Activity Monitor's memory panel (Memory Used 14.12-14.22 GB here; 14.28 GB before the closes, 13.71 GB after; swap 11.10 GB of 16 GB), low enough that the panel clears the lyric caption"
     }
    ],
-   "redact": [],
-   "not_redacted": "Nothing is barred; the user, Nov 27, on each of the three things first barred: the Micro Center page's store, \"7 items in-stock in Westbury\" (\"you can leave Westbury alone, it's also left uncensored in the receipt\"); the YouTube account photo (\"also the YouTube avatar is fine too; it's one of the profile photos associated with the GitHub account I upload the source code as\"); the other sessions in the Claude Code sidebar (\"the Claude Code sidebar is fine too; they're all either open source projects or other videos in the series\"). \"Albert · Max\" at the foot of that sidebar (y 1790-1825) is below the crop.",
+   "redact": [
+    {
+     "from_s": 15.7,
+     "to_s": 20.84,
+     "box": [
+      2800,
+      1688,
+      680,
+      158
+     ],
+     "what": "the YouTube page's suggested video, another creator's (thumbnail, title, channel, views), under the All / From the series / Related chips; on screen from the last tab's close (15.70 s of the recording, shot frame 106) to S12's end, before and after the pan (user, Nov 27: \"oh there is *one* censor bar needed on the screen recording: the unrelated creators' videos in the YouTube suggestions\"). The chips stay. to_s is the recording's end: the bar's times map onto shot frames before the jump (frame 125), so it holds through the jump to the shot's last frame."
+    }
+   ],
+   "not_redacted": "One bar (redact): the YouTube suggestions (user, Nov 27). Not barred, at the user's word, the three things first barred: the Micro Center page's store, \"7 items in-stock in Westbury\" (\"you can leave Westbury alone, it's also left uncensored in the receipt\"); the YouTube account photo (\"also the YouTube avatar is fine too; it's one of the profile photos associated with the GitHub account I upload the source code as\"); the other sessions in the Claude Code sidebar (\"the Claude Code sidebar is fine too; they're all either open source projects or other videos in the series\"). \"Albert · Max\" at the foot of that sidebar (y 1790-1825) is below the crop.",
    "superseded_encodes": [
     "footage/s12_2026-11-27/S12_from-11.30s_24fps.mp4"
    ],
