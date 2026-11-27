@@ -1678,3 +1678,15 @@ On the user's instruction to get it running at all (not an Act 1 decision). Brin
   - Acceptance: "… no real people apart from Sam Altman's attributed quote on the S10 → S11 newspaper, except in S12, the user's screen recording of the real sources, shown as-is."
 - **Checked** (stills at half size): the pointer on each tab's close button, pressed on frames 864, 877, 904 and 918 of the master; the cut; the quote above the lyric caption.
 - Rendered `video/out/animatic_v29_540p.mp4` (180.10 s, 14.9 MB, 61.7 s on the CPU). Against v28 only frames 815–982 (S12) differ.
+
+## 129. 2026-11-27 — S12: the pan to the Altman quote back, the jump forward made mid-pan; animatic v30
+
+- User: "Bring back the pan on the Altman quote; don't cut directly".
+- **The pan:** S12 eases from the wide Firefox framing to the captions over Activity Monitor over frames 112–136 again (`config/captures.json` keys), as in entry 127.
+- **The jump forward** in the recording, still needed to reach the quote, is now made mid-pan, at frame 125, so the camera's move carries it.
+  - The first segment runs to 16.47 s of the recording (frame 124). The play icon starts fading in over the video at 16.52 s (measured in its own spot this time; entry 128's 16.5 s was by eye).
+  - The second segment starts at 18.967 s, so it ends on the recording's last frame (encode frame 228).
+  - The "data center" caption shows frames 125–133, then the quote from frame 134 to S12's end, as before.
+- **The drawn pointer** stays on the last tab's close button and leaves the frame with the pan (until frame 136).
+- **Checked** (stills at half size, master frames 925–960): the wide framing, the pan with the jump at 938 (frame 125), and the quote above the lyric caption.
+- Rendered `video/out/animatic_v30_540p.mp4` (180.10 s, 14.9 MB, CPU). Against v29 only S12's frames differ.

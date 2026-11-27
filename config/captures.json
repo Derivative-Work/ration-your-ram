@@ -26,7 +26,7 @@
      "what": "the whole Firefox window: the tab strip, and each tab's page as the tab before it closes (closes at 13.48, 14.00, 14.54, 15.15 and 15.72 s of the recording, master 36.06-38.30 s, on the beat); from y 40, so the tab strip clears the gate's rounded corners (a sliver of the menu bar shows above the window)"
     },
     {
-     "f": 111,
+     "f": 112,
      "box": [
       1380,
       40,
@@ -34,13 +34,13 @@
      ]
     },
     {
-     "f": 112,
+     "f": 136,
      "box": [
       1400,
       1112,
       1634
      ],
-     "what": "cut in with the cut forward: the video's captions over Activity Monitor's memory panel (Memory Used 14.12 to 14.22 GB here; 14.28 GB before the closes, 13.71 GB after; swap 11.10 GB of 16 GB), low enough that the panel clears the lyric caption"
+     "what": "eased in over frames 112-136 (a pan, not a cut: user, Nov 27): the video's captions over Activity Monitor's memory panel (Memory Used 14.12-14.22 GB here; 14.28 GB before the closes, 13.71 GB after; swap 11.10 GB of 16 GB), low enough that the panel clears the lyric caption"
     }
    ],
    "redact": [],
@@ -53,16 +53,16 @@
     {
      "f": 0,
      "recording_s": 11.3,
-     "what": "in sync with the animatic: the tabs closing on the beat"
+     "what": "in sync with the animatic: the tabs closing on the beat, to 16.47 s (frame 124), before the play icon fades in over the video at 16.52 s"
     },
     {
-     "f": 112,
-     "recording_s": 18.41,
-     "what": "a cut forward (user, Nov 27: \"Move the Sam Altman cut so that it actually shows the quote (it's okay and preferred that it doesn't show the \"play\" go over it)\"): past the play icon (16.5-17.0 s), to the end of the \"data center\" caption; the quote, \"But from a global allocation perspective, actually, it's quite terrible to have\", shows from 19.31 s of the recording (frame 134) to its end at 20.83 s, S12's last frame"
+     "f": 125,
+     "recording_s": 18.967,
+     "what": "a jump forward in the recording (user, Nov 27: \"Move the Sam Altman cut so that it actually shows the quote (it's okay and preferred that it doesn't show the \"play\" go over it)\", then \"Bring back the pan on the Altman quote; don't cut directly\"), made mid-pan so the camera's move carries it: past the play icon (16.52-17.27 s), to the end of the \"data center\" caption; the quote, \"But from a global allocation perspective, actually, it's quite terrible to have\", shows from 19.31 s of the recording (frame 134) to its end at 20.83 s, S12's last frame"
     }
    ],
    "pointer": {
-    "what": "Drawn on, not in the recording (user, Nov 27: \"I used the keyboard shortcut so I could get the timing exact while closing tabs -- add a mouse pointer on the tabs' \"x\" button\"): a pointer that moves to each tab's close button and presses it one frame before the tab goes. Positions are the close buttons as measured in the recording just before each close (y 131). [frame, x, y], eased between.",
+    "what": "Drawn on, not in the recording (user, Nov 27: \"I used the keyboard shortcut so I could get the timing exact while closing tabs -- add a mouse pointer on the tabs' \"x\" button\"): a pointer that moves to each tab's close button and presses it one frame before the tab goes. Positions are the close buttons as measured in the recording just before each close (y 131). [frame, x, y], eased between. It stays on the last tab's button and leaves the frame with the pan.",
     "path": [
      [
       0,
@@ -122,7 +122,7 @@
      91,
      105
     ],
-    "until": 112
+    "until": 136
    }
   }
  }
