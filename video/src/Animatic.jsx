@@ -1,7 +1,8 @@
-import {AbsoluteFill, Audio, OffthreadVideo, Sequence, interpolate, random, staticFile, useCurrentFrame} from 'remotion';
+import {AbsoluteFill, Audio, Easing, OffthreadVideo, Sequence, interpolate, random, staticFile, useCurrentFrame} from 'remotion';
 import cast from './data/cast_take.json';
 import castS18b from './data/cast_s18b.json';
 import defaultCube from './data/default_cube.json';
+import cutouts from './data/monitor_cutouts.json';
 import {SCENES} from './scenes/Scenes.jsx';
 import {Newspaper} from './scenes/Scenes3.jsx';
 import {CabinetMonitor} from './Monitor.jsx';
@@ -165,6 +166,10 @@ const MonitorSplit = ({shot, fps, asset, children}) => {
 // with the act. The recording plays through by 60% of the shot, then its last screen holds so it can be read.
 const TERMINAL_SHOTS = {S18b: castS18b};
 const cabinetOf = (timeline) => timeline.shots.find((x) => x.panel && x.panel.cabinet)?.panel.cabinet;
+// The camera pushes in from the whole cabinet until the screen's text fills the picture, so the real text can be read
+// (user, Nov 26, of S18b on animatic v16: "this appears to show a YuE2 run in error"; at the cabinet's full size the
+// text was too small to read, so its "NOT MET" and "No YuE2 run attempted" didn't come across). Nothing is re-typeset.
+const TERMINAL_PUSH = [6, 0.45];   // the push: from frame 6 to 45% of the shot, eased; it holds from there
 const TerminalShot = ({shot, rec, asset}) => {
   const frame = useCurrentFrame();
   const dur = shot.to_frame - shot.from_frame;
@@ -172,9 +177,15 @@ const TerminalShot = ({shot, rec, asset}) => {
   let s = '';
   for (const e of rec.events) { if (e.t > p * rec.duration_s) break; s += e.text; }
   const text = s.replace(/\r\n?/g, '\n').split('\n').slice(-22).join('\n');
+  const H = 930, c = cutouts[asset], k = H / c.height, b = c.screen;
+  const ox = (b.x + b.w / 2) * k - (c.width * k) / 2, oy = (b.y + b.h / 2) * k - H / 2;   // screen centre from the cabinet's
+  const S = Math.min(1380 / (b.w * 0.86 * k), 1040 / (b.h * 0.84 * k));                     // the text area fills the picture
+  const push = interpolate(frame, [TERMINAL_PUSH[0], dur * TERMINAL_PUSH[1]], [0, 1], {...clamp, easing: Easing.inOut(Easing.cubic)});
+  const sc = 1 + (S - 1) * push;
   return (
     <AbsoluteFill style={{background: '#1b1812', alignItems: 'center', justifyContent: 'center', filter: 'grayscale(1) contrast(1.08)'}}>
-      <CabinetMonitor asset={asset} text={text} height={930} cols={rec.cols || 66} />
+      <div style={{transform: `translate(${-ox * sc * push}px, ${-oy * sc * push}px) scale(${sc})`}}>
+        <CabinetMonitor asset={asset} text={text} height={H} cols={rec.cols || 66} /></div>
       <div style={{position: 'absolute', left: 30, top: 20, fontFamily: TYPE, fontSize: 20, color: C.cream}}>
         {shot.id} · real terminal · {rec.source.split('/').slice(1, 3).join('/')}</div>
     </AbsoluteFill>
@@ -292,7 +303,8 @@ const StampLayer = ({shot}) => {
 const RenderStamp = () => <Stamp top="RENDERED" bottom="LOCALLY" seal="cube" rotate={8} id="ren" />;
 const RenderStampLayer = ({shot}) => {
   const f = useCurrentFrame();
-  const covered = (shot.insert_windows || []).some((w) => !w.render && f >= w.from && f < w.from + w.frames);
+  const covered = (shot.insert_windows || []).some((w) => !w.render && f >= w.from && f < w.from + w.frames)
+    || ((TRANSITIONS[shot.id] || {}).in === 'newspaper' && f < PAPER_HOLD);   // S11: not over the S10 newspaper
   return covered ? null : <AbsoluteFill><RenderStamp /></AbsoluteFill>;
 };
 

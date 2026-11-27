@@ -1272,3 +1272,27 @@ On the user's instruction to get it running at all (not an Act 1 decision). Brin
 - All six were encoded (`scripts/encode_render.sh`) and linked into `video/public/renders/`.
 - `config/renders.json` now names these runs and adds S11. The runs they replace stay in `renders/` and are listed under `superseded`: S02 (`192237`, `204015`), S15 (`192335`), S18 (`192417`), S38 (`192437`). S14 is unchanged.
 - Timeline rebuilt: S11 gets its render. Nothing else changed; still 33 shots, 180.1 s.
+
+## 112. 2026-11-26 — S18b pushes in until its real terminal can be read; animatic v17
+
+- User, of S18b on v16: ""stopped him at the door": this appears to show a YuE2 run in error, potentially the one new box".
+- **What S18b shows** (entry 76): the old box's logged requirement check, `runs_aux/s18b-requirement-check/20261126-002610`, recorded on kepler.
+  - The header reads "LOGGED RUN OLD BOX". The card is "NVIDIA GeForce GTX 970, 4096 MiB, 5.2".
+  - Both requirements are "NOT MET", and it ends "No YuE2 run attempted" with "GPU (old) 0.045 Wh".
+  - No YuE2 run, on either box, is in it.
+- **Why it read as an error.** On the full cabinet the 66-column text was about 6 px high at 540p: too small to read. Only "YuE2" and the NOT MET table's shape came across.
+- **The change** (`video/src/Animatic.jsx` `TerminalShot`):
+  - From frame 6 to 45% of the shot (eased), the camera pushes in until the screen's text area fills the picture: ×2.7, about 32 px text at 1080p, 16 px at 540p. It then holds.
+  - The recording still plays through by 60% of the shot. The text is the same events, typeset as before; nothing is re-typeset or added.
+  - Checked in v17: "OLD BOX" reads mid-push. The hold shows "YuE2 asks for…", the GTX 970 line, both NOT MET lines, the verdict and the footer's "GPU (old)".
+- **The RENDERED stamp over S11** is held back until the S10 newspaper clears (`PAPER_HOLD`, 48 frames). In the first v17 it showed through at the paper's edge.
+- Rendered `video/out/animatic_v17_540p.mp4` (180.10 s, 14.3 MB, CPU), then rendered it again after S02's second render (entry 111). Checked:
+  - 29.8 s and 30.9 s: the paper, with no stamp.
+  - 31.2 s: S11's full book.
+  - 32.9 s and 33.7 s: the tear and the hole.
+  - 52 s: S15 at f/22.
+  - 56.6 s and 58.0 s: S02's poster and check, both above the caption.
+  - 66.4 s: S18's packed crate.
+  - 77.8 s: S18b's hold.
+  - 136 s: S38's bin.
+- **The brief** still lists S02, S11, S14, S15, S18 and S38 as camera (C) shots and has no RENDERED stamp. It hasn't been changed: that waits for the user.
