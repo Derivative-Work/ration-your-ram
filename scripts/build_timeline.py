@@ -313,6 +313,18 @@ def main():
         if u and u["id"] in renders:
             note = json.loads((REPO / renders[u["id"]] / "render.json").read_text()).get("note", "")
             u["render"] = {"src": f"renders/{u['id']}.mp4", "run": renders[u["id"]], "note": note}
+    # Real screen captures (config/captures.json; user, Nov 27: "Screen recording for S12 is in. You'll need to crop and
+    # maybe pan it appropriately"): the synced encode, the crop keys and the censor bars, the bars' times as shot frames.
+    cpath = REPO / "config/captures.json"
+    captures = json.loads(cpath.read_text())["shots"] if cpath.exists() else {}
+    for s in shots:
+        c = captures.get(s["id"])
+        if c:
+            r0 = c["sync"]["recording_s"]
+            s["capture"] = {"src": c["src"], "size": c["size"], "recording": c["recording"], "keys": c["keys"],
+                            "sync": {k: c["sync"][k] for k in ("recording_s", "master_s", "offset_s")},
+                            "redact": [{"from": round((r["from_s"] - r0) * fps), "to": round((r["to_s"] - r0) * fps),
+                                        "box": r["box"]} for r in c["redact"]]}
     out = {"fps": fps, "width": 1920, "height": 1080, "duration_s": round(total, 3),
            "duration_frames": round(total * fps), "mix": args.mix, "mix_end_s": round(mix_end, 3),
            "interlude": args.with_interlude, "cut_after_door_mix_s": round(cut1, 3) if args.with_interlude else None,

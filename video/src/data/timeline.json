@@ -167,6 +167,48 @@
    "mix_start": 33.88,
    "from_frame": 813,
    "to_frame": 983,
+   "capture": {
+    "src": "captures/S12.mp4",
+    "size": [
+     3600,
+     2338
+    ],
+    "recording": "footage/s12_2026-11-27/Screen Recording 2026-11-27 at 11.46.06.mov",
+    "keys": [
+     {
+      "f": 0,
+      "box": [
+       1380,
+       40,
+       2136
+      ],
+      "what": "the whole Firefox window: the tab strip, and each tab's page as the tab before it closes (closes at 13.48, 14.00, 14.54, 15.15 and 15.72 s of the recording, master 36.06-38.30 s, on the beat); from y 40, so the tab strip clears the gate's rounded corners (a sliver of the menu bar shows above the window)"
+     },
+     {
+      "f": 112,
+      "box": [
+       1380,
+       40,
+       2136
+      ]
+     },
+     {
+      "f": 136,
+      "box": [
+       1400,
+       1112,
+       1634
+      ],
+      "what": "in on the last tab, the source of the Altman quote, as it plays with captions, over Activity Monitor's memory panel (Memory Used 14.28 GB before the closes, 13.71 GB after, climbing back to 14.12 GB as the video plays; swap 11.10 GB of 16 GB). Low enough that the panel clears the lyric caption"
+     }
+    ],
+    "sync": {
+     "recording_s": 11.3,
+     "master_s": 33.88,
+     "offset_s": 22.58
+    },
+    "redact": []
+   },
    "grade": "bw"
   },
   {

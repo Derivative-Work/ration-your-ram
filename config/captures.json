@@ -1,0 +1,50 @@
+{
+ "_doc": "Real screen captures the user recorded for a shot, synced, cropped and panned (user, Nov 27: \"Screen recording for S12 is in. You'll need to crop and maybe pan it appropriately\"). Each names the recording (footage/), the synced 24 fps encode the animatic plays (video/public/captures/<id>.mp4, a hard link), how it was synced, the crop over time and the censor bars. Boxes are in the recording's pixels [x, y, width] (height = width * 3/4, the 4:3 picture); keys are shot frames, eased between; bars are [x, y, width, height] over recording seconds. scripts/build_timeline.py attaches them to the shot; Animatic.jsx CaptureShot plays them. Production log 127.",
+ "shots": {
+  "S12": {
+   "recording": "footage/s12_2026-11-27/Screen Recording 2026-11-27 at 11.46.06.mov",
+   "encode": "footage/s12_2026-11-27/S12_from-11.30s_24fps.mp4",
+   "src": "captures/S12.mp4",
+   "size": [
+    3600,
+    2338
+   ],
+   "sync": {
+    "recording_s": 11.3,
+    "master_s": 33.88,
+    "offset_s": 22.58,
+    "how": "The recording shows QuickTime playing animatic v27. At 12.00 s its S12 card reads master 00:34:14 (mix 34.59 s); the animatic's cuts into S10, S12, S13 and S14 appear at 4.39, 11.31, 18.39 and 20.77 s. Master = recording + 22.58 s. The encode's first frame shows master 00:33:21 (33.88 s), S12's first frame."
+   },
+   "keys": [
+    {
+     "f": 0,
+     "box": [
+      1380,
+      40,
+      2136
+     ],
+     "what": "the whole Firefox window: the tab strip, and each tab's page as the tab before it closes (closes at 13.48, 14.00, 14.54, 15.15 and 15.72 s of the recording, master 36.06-38.30 s, on the beat); from y 40, so the tab strip clears the gate's rounded corners (a sliver of the menu bar shows above the window)"
+    },
+    {
+     "f": 112,
+     "box": [
+      1380,
+      40,
+      2136
+     ]
+    },
+    {
+     "f": 136,
+     "box": [
+      1400,
+      1112,
+      1634
+     ],
+     "what": "in on the last tab, the source of the Altman quote, as it plays with captions, over Activity Monitor's memory panel (Memory Used 14.28 GB before the closes, 13.71 GB after, climbing back to 14.12 GB as the video plays; swap 11.10 GB of 16 GB). Low enough that the panel clears the lyric caption"
+    }
+   ],
+   "redact": [],
+   "not_redacted": "Nothing is barred; the user, Nov 27, on each of the three things first barred: the Micro Center page's store, \"7 items in-stock in Westbury\" (\"you can leave Westbury alone, it's also left uncensored in the receipt\"); the YouTube account photo (\"also the YouTube avatar is fine too; it's one of the profile photos associated with the GitHub account I upload the source code as\"); the other sessions in the Claude Code sidebar (\"the Claude Code sidebar is fine too; they're all either open source projects or other videos in the series\"). \"Albert · Max\" at the foot of that sidebar (y 1790-1825) is below the crop."
+  }
+ }
+}

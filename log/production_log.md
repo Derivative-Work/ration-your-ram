@@ -1626,3 +1626,34 @@ On the user's instruction to get it running at all (not an Act 1 decision). Brin
 - Rendered `video/out/animatic_v27_540p.mp4` (180.10 s, 14.5 MB, 50.7 s on the CPU).
   - Against v26, these frames differ: 32–256 (the intro's caption gone), 1851–1969 (S18b's end into S25), and 3514–3959 (the tag's captions gone).
   - Plus scattered frames in S08 and S26 at 38–40 dB, which look identical side by side (compression noise on fine halftone).
+
+## 127. 2026-11-27 — S12 from the user's screen recording: synced, cropped and panned; animatic v28
+
+- User: "Screen recording for S12 is in. You'll need to crop and maybe pan it appropriately. It's of my Mac with the following windows: QuickTime with the animatic from above for syncing (there's a timestamp visible in the player to sync to in addition to the actual video itself), Firefox with the tabs I'm closing, and Activity Monitor showing RAM usage." The tabs, in order: this Claude Code session; PCPartPicker with the new box's build and its current price; Newegg's Black Friday listings for 5090s; Micro Center's 32 GB+ Blackwell cards (only PRO 6000s, the 5090s out of stock); camelcamelcamel's price history of a 64 GB DDR5 laptop kit; the source of the Altman quote, playing silently with captions.
+- **The recording:** `~/Downloads/Screen Recording 2026-11-27 at 11.46.06.mov`, copied unchanged to `footage/s12_2026-11-27/` (3600×2338, H.264, 20.83 s, 813 frames at a variable rate).
+- **Sync:** QuickTime in the recording plays animatic v27.
+  - At 12.00 s its S12 card reads "master 00:34:14 · mix 34.59 s".
+  - The animatic's cuts into S10, S12, S13 and S14 show at 4.39, 11.31, 18.39 and 20.77 s.
+  - So master = recording + 22.58 s, and S12 (33.88–40.94 s) is 11.30–18.36 s of the recording.
+  - Encoded from 11.30 s, 7.125 s at a constant 24 fps, full size (libx264 CRF 14, CPU, 7.4 s) → `footage/s12_2026-11-27/S12_from-11.30s_24fps.mp4` (6.1 MB), hard-linked as `video/public/captures/S12.mp4`. Its first frame reads "master 00:33:21 · mix 33.88 s", S12's first frame.
+- **What happens in it:**
+  - The five tabs close at 13.48, 14.00, 14.54, 15.15 and 15.72 s of the recording (master 36.06, 36.58, 37.12, 37.73, 38.30 s), on the beat, under "like a good citizen can". As each closes, the next tab's page shows.
+  - The video starts at 17.0 s; its captions read "And so we're not going to need all the stuff in the data center." from 17.6 s. The quoted line, "from a global allocation perspective…", comes at about 19.5 s, after S12 has cut to S13.
+  - Activity Monitor (16 GB physical memory, 11.10 GB swap throughout): Memory Used 14.28 GB before the closes, 13.71 GB after, then 13.91 and 14.12 GB as the video plays.
+- **Crop and pan** (`config/captures.json`, new; boxes in the recording's pixels, 4:3):
+  - Frames 0–112: the whole Firefox window, `[1380, 40, 2136]`, from y 40 so the tab strip clears the gate's rounded corners. A sliver of the menu bar shows.
+  - Eased in over frames 112–136.
+  - From frame 136 to the end: `[1400, 1112, 1634]`, the video's captions over Activity Monitor's memory panel, low enough that the panel clears the lyric caption. That arrives with "The server needs it more than you".
+- **Censor bars:** none. Bars were measured and set for three things, then removed at the user's word:
+  - the store, "7 items in-stock in Westbury": "you can leave Westbury alone, it's also left uncensored in the receipt";
+  - the YouTube account photo: "also the YouTube avatar is fine too; it's one of the profile photos associated with the GitHub account I upload the source code as";
+  - the other sessions in the Claude Code sidebar: "the Claude Code sidebar is fine too; they're all either open source projects or other videos in the series".
+  - "Albert · Max" at the foot of that sidebar is below the crop. The mechanism stays, with an empty list.
+- **Code:**
+  - `scripts/build_timeline.py` attaches `config/captures.json` to its shot (`capture`, with the bars' times as shot frames).
+  - `video/src/Animatic.jsx` `CaptureShot` plays the encode at full size inside the 4:3 picture, transformed by the eased keyed boxes, graded with its act (black-and-white), and tagged "S12 · real screen capture".
+- Rendered `video/out/animatic_v28_540p.mp4` (180.10 s, 15.0 MB, 59.5 s on the CPU). Against v27 only frames 813–982 (S12) differ.
+  - Checked at half size: frames 820–982, the tabs and pages through the closes, the pan, and the end framing above the caption.
+- **Against the brief, for the user** (not changed):
+  - Its guardrails say "No real logos or retailer pages in the song or the newsreel, and no real people apart from Sam Altman's attributed quote on the S10 → S11 newspaper".
+  - S12 shows four retailer pages, with makers' names (the case's maker, Amazon, the card makers) and the YouTube page of Altman, with him on screen.

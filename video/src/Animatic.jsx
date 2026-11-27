@@ -187,6 +187,32 @@ const TERMINAL_SHOTS = {
 // (user, Nov 26, of S18b on animatic v16: "this appears to show a YuE2 run in error"; at the cabinet's full size the
 // text was too small to read, so its "NOT MET" and "No YuE2 run attempted" didn't come across). Nothing is re-typeset.
 const TERMINAL_PUSH = [6, 0.45];   // the push: from frame 6 to 45% of the shot, eased; it holds from there
+// A real screen capture the user recorded (timeline "capture", from config/captures.json): the synced encode at full
+// size, cropped to the 4:3 picture by eased keyframed boxes in the recording's pixels, censor bars over anything
+// personal while it's on screen. Graded with its act like any footage. S12: the user's Mac (user, Nov 27).
+const CaptureShot = ({shot, cap}) => {
+  const f = useCurrentFrame();
+  const k = cap.keys;
+  const i = Math.max(0, k.findIndex((x, j) => j + 1 < k.length && f >= x.f && f < k[j + 1].f));
+  const a = k[Math.min(i, k.length - 1)], b = k[Math.min(i + 1, k.length - 1)];
+  const u = f >= k[k.length - 1].f ? 1 : interpolate(f, [a.f, b.f], [0, 1], {...clamp, easing: Easing.inOut(Easing.cubic)});
+  const box = f >= k[k.length - 1].f ? k[k.length - 1].box : a.box.map((v, j) => v + (b.box[j] - v) * u);
+  const [x, y, w] = box, sc = 1440 / w;
+  return (
+    <AbsoluteFill style={{background: '#000', overflow: 'hidden'}}>
+      <div style={{position: 'absolute', left: 0, top: 0, width: cap.size[0], height: cap.size[1], transformOrigin: '0 0',
+        transform: `scale(${sc}) translate(${-x}px, ${-y}px)`}}>
+        <OffthreadVideo src={staticFile(cap.src)} muted style={{width: cap.size[0], height: cap.size[1]}} />
+        {cap.redact.filter((r) => f >= r.from && f < r.to).map((r, j) => (
+          <div key={j} style={{position: 'absolute', left: r.box[0], top: r.box[1], width: r.box[2], height: r.box[3],
+            background: '#141210'}} />))}
+      </div>
+      <div style={{position: 'absolute', left: 30, top: 20, fontFamily: TYPE, fontSize: 20, color: C.cream,
+        textShadow: '0 0 6px #000'}}>{shot.id} · real screen capture · {cap.recording.split('/')[1]}</div>
+    </AbsoluteFill>
+  );
+};
+
 const TerminalShot = ({shot, term: {rec, box, play, upTo, cols, above}, asset}) => {
   const frame = useCurrentFrame();
   const dur = shot.to_frame - shot.from_frame;
@@ -470,6 +496,8 @@ export const Animatic = ({timeline, monitorAsset}) => {
                   ? <MonitorSplit shot={shot} fps={fps} asset={monitorAsset || shot.panel.cabinet}><Picture shot={shot} fps={fps} /></MonitorSplit>
                   : TERMINAL_SHOTS[shot.id] && (monitorAsset || timeline.cabinets)
                     ? <TerminalShot shot={shot} term={TERMINAL_SHOTS[shot.id]} asset={monitorAsset || timeline.cabinets[`${TERMINAL_SHOTS[shot.id].box}_box`]} />
+                  : shot.capture
+                    ? <CaptureShot shot={shot} cap={shot.capture} />
                   : shot.render
                     ? <RenderClip render={shot.render} />
                   : SCENES[shot.id]
