@@ -2097,7 +2097,7 @@ On the user's instruction to get it running at all (not an Act 1 decision). Brin
 - `scripts/gen.py cover` gained `--again`: another batch for a section that has one, on the user's words.
 - `scripts/gen.py cover credits_piano --again --user-approved "yes"` → `runs/new/credits_piano/20261127-184848-render`.
   - Seeds 1307769123, 1059721402, 560341196, 302103517. Wall 178.74 s, generate 173.43 s.
-  - Over generate: GPU (new) 18.6 Wh, peak 580 W; UPS 25.7 Wh, peak 738 W, 4 readings failed.
+  - Over the worker: GPU (new) 18.6 Wh, peak 580 W; UPS 25.7 Wh, peak 738 W, 4 readings failed (over generate alone: 18.5 and 25.5 Wh).
   - Takes: 203.72, 201.08, 204.96 and 202.32 s. None truncated; each take's score is the converted score.
 - **Measured against batch 1** (CPU, librosa 1.0.0; rough proxies, not a listen):
 
