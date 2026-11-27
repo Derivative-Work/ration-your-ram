@@ -1657,3 +1657,24 @@ On the user's instruction to get it running at all (not an Act 1 decision). Brin
 - **Against the brief, for the user** (not changed):
   - Its guardrails say "No real logos or retailer pages in the song or the newsreel, and no real people apart from Sam Altman's attributed quote on the S10 → S11 newspaper".
   - S12 shows four retailer pages, with makers' names (the case's maker, Amazon, the card makers) and the YouTube page of Altman, with him on screen.
+
+## 128. 2026-11-27 — S12: the cut forward to the Altman quote, a pointer on the close buttons; the brief's exception for S12; animatic v29
+
+- User: "Yes I'm good with the rules exception here. They're actual sources for the video, shown as-is. Move the Sam Altman cut so that it actually shows the quote (it's okay and preferred that it doesn't show the "play" go over it). I used the keyboard shortcut so I could get the timing exact while closing tabs -- add a mouse pointer on the tabs' "x" button."
+- **The quote:** in the recording the video's captions read "And so we're not going to need all the stuff in the data center." from 17.24 s. "But from a global allocation perspective, actually, it's quite terrible to have" shows from 19.31 s to the recording's end at 20.83 s (from 20.25 s lower down, as the player's controls hide). The play icon shows at 16.5–17.0 s.
+  - S12 is now two segments of the recording (`config/captures.json` `segments`):
+    - frames 0–111 in sync with the animatic, from 11.30 s, as before (the five closes, the wide Firefox framing);
+    - frames 112–169 a cut forward to 18.41 s, cut in to the captions over Activity Monitor (Memory Used 14.12 → 14.22 GB here).
+  - The play icon is skipped. The last of the "data center" caption runs to frame 133, then the quote from frame 134 to S12's end (1.5 s, all of it the recording has), under "The server needs it more than you".
+  - It can't run longer: the quote's caption starts 1.52 s before the recording ends.
+  - Re-encoded from 11.30 s to the end (9.54 s, 229 frames; `footage/s12_2026-11-27/S12_from-11.30s-to-end_24fps.mp4`, 8.4 MB), hard-linked as `video/public/captures/S12.mp4`. Entry 127's shorter encode stays, listed as superseded.
+- **The pointer**, drawn on (not in the recording; the closes were made from the keyboard): the system arrow, about 30×47 px in the recording's pixels.
+  - It starts over the page, moves to the Claude Code tab's close button by frame 48, and presses each tab's button one frame before that tab goes (frames 51, 64, 77, 91, 105; each pressed for 2 frames).
+  - It glides to the next tab's button between presses. The buttons were measured in the recording just before each close: x 1849, 1904, 1984, 2030 and 2030, y 131.
+  - It's gone at the cut. The user's real pointer, resting near the bottom of the screen, shows in the second segment as recorded.
+- **Code:** `build_timeline.py` passes the segments (start frames in the encode) and the pointer. `Animatic.jsx` `CaptureShot` plays each segment as a `Sequence` with `trimBefore`, and draws the pointer (`Pointer`, eased along its path).
+- **The brief** (Doc rev 125 → 127, edited directly; mirror patched):
+  - Content guardrails: "The exception is S12, the user's own screen recording of the video's real sources, shown as they were: the new box's build and its price, the retailers' listings, a RAM price history, and the interview the Altman quote comes from, playing with its captions. A pointer is drawn on the tabs' close buttons (they were closed from the keyboard)."
+  - Acceptance: "… no real people apart from Sam Altman's attributed quote on the S10 → S11 newspaper, except in S12, the user's screen recording of the real sources, shown as-is."
+- **Checked** (stills at half size): the pointer on each tab's close button, pressed on frames 864, 877, 904 and 918 of the master; the cut; the quote above the lyric caption.
+- Rendered `video/out/animatic_v29_540p.mp4` (180.10 s, 14.9 MB, 61.7 s on the CPU). Against v28 only frames 815–982 (S12) differ.

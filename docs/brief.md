@@ -36,7 +36,7 @@ The old box's struggle is the honesty of the piece, so nothing about it may be s
 
 **Content guardrails**
 
-- No real company logos, retailer pages or product renders in generated footage. Real company names appear only in the end card with sources. The one real quote, Sam Altman's, appears verbatim on the S10 → S11 newspaper with his name, the show and the date, and its source is in the end card.
+- No real company logos, retailer pages or product renders in generated footage. Real company names appear only in the end card with sources. The one real quote, Sam Altman's, appears verbatim on the S10 → S11 newspaper with his name, the show and the date, and its source is in the end card. The exception is S12, the user's own screen recording of the video's real sources, shown as they were: the new box's build and its price, the retailers' listings, a RAM price history, and the interview the Altman quote comes from, playing with its captions. A pointer is drawn on the tabs' close buttons (they were closed from the keyboard).
 - Generated shots carry the "GENERATED LOCALLY" censor stamp. Rendered shots carry its twin, "RENDERED LOCALLY". Real footage carries neither.
 - Every on-screen number (price, wattage, days, percentage) comes from a log or a cited source. No estimates.
 - The 5090's build date is shown on screen; the bridge owns the hardware rather than hiding it.
@@ -309,7 +309,7 @@ The user reviews at each gate before work continues.
 - Every run folder and `takes.json` are kept, including rejected scores and takes.
 - Anything shown of the old box is shown as recorded, and no YuE2 run is forced on the old box.
 - Every **V** shot carries the GENERATED LOCALLY stamp and every **R** shot the RENDERED LOCALLY stamp; no **C** or **S** shot carries either.
-- No real logos or retailer pages in the song or the newsreel, and no real people apart from Sam Altman's attributed quote on the S10 → S11 newspaper.
+- No real logos or retailer pages in the song or the newsreel, and no real people apart from Sam Altman's attributed quote on the S10 → S11 newspaper, except in S12, the user's screen recording of the real sources, shown as-is.
 - Captions match the master as sung.
 - The disclosure line, the review-page still, the take and score counts, the generated announcer and the YuE2 license appear in the end card or sources.
 - Loudness around −14 LUFS integrated, with true peak below −1 dBTP.

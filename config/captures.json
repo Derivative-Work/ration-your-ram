@@ -3,7 +3,7 @@
  "shots": {
   "S12": {
    "recording": "footage/s12_2026-11-27/Screen Recording 2026-11-27 at 11.46.06.mov",
-   "encode": "footage/s12_2026-11-27/S12_from-11.30s_24fps.mp4",
+   "encode": "footage/s12_2026-11-27/S12_from-11.30s-to-end_24fps.mp4",
    "src": "captures/S12.mp4",
    "size": [
     3600,
@@ -13,7 +13,7 @@
     "recording_s": 11.3,
     "master_s": 33.88,
     "offset_s": 22.58,
-    "how": "The recording shows QuickTime playing animatic v27. At 12.00 s its S12 card reads master 00:34:14 (mix 34.59 s); the animatic's cuts into S10, S12, S13 and S14 appear at 4.39, 11.31, 18.39 and 20.77 s. Master = recording + 22.58 s. The encode's first frame shows master 00:33:21 (33.88 s), S12's first frame."
+    "how": "The recording shows QuickTime playing animatic v27. At 12.00 s its S12 card reads master 00:34:14 (mix 34.59 s); the animatic's cuts into S10, S12, S13 and S14 appear at 4.39, 11.31, 18.39 and 20.77 s. Master = recording + 22.58 s. The encode's first frame shows master 00:33:21 (33.88 s), S12's first frame. The second segment, from frame 112, is a cut forward in the recording, out of sync with the animatic by design."
    },
    "keys": [
     {
@@ -26,7 +26,7 @@
      "what": "the whole Firefox window: the tab strip, and each tab's page as the tab before it closes (closes at 13.48, 14.00, 14.54, 15.15 and 15.72 s of the recording, master 36.06-38.30 s, on the beat); from y 40, so the tab strip clears the gate's rounded corners (a sliver of the menu bar shows above the window)"
     },
     {
-     "f": 112,
+     "f": 111,
      "box": [
       1380,
       40,
@@ -34,17 +34,96 @@
      ]
     },
     {
-     "f": 136,
+     "f": 112,
      "box": [
       1400,
       1112,
       1634
      ],
-     "what": "in on the last tab, the source of the Altman quote, as it plays with captions, over Activity Monitor's memory panel (Memory Used 14.28 GB before the closes, 13.71 GB after, climbing back to 14.12 GB as the video plays; swap 11.10 GB of 16 GB). Low enough that the panel clears the lyric caption"
+     "what": "cut in with the cut forward: the video's captions over Activity Monitor's memory panel (Memory Used 14.12 to 14.22 GB here; 14.28 GB before the closes, 13.71 GB after; swap 11.10 GB of 16 GB), low enough that the panel clears the lyric caption"
     }
    ],
    "redact": [],
-   "not_redacted": "Nothing is barred; the user, Nov 27, on each of the three things first barred: the Micro Center page's store, \"7 items in-stock in Westbury\" (\"you can leave Westbury alone, it's also left uncensored in the receipt\"); the YouTube account photo (\"also the YouTube avatar is fine too; it's one of the profile photos associated with the GitHub account I upload the source code as\"); the other sessions in the Claude Code sidebar (\"the Claude Code sidebar is fine too; they're all either open source projects or other videos in the series\"). \"Albert · Max\" at the foot of that sidebar (y 1790-1825) is below the crop."
+   "not_redacted": "Nothing is barred; the user, Nov 27, on each of the three things first barred: the Micro Center page's store, \"7 items in-stock in Westbury\" (\"you can leave Westbury alone, it's also left uncensored in the receipt\"); the YouTube account photo (\"also the YouTube avatar is fine too; it's one of the profile photos associated with the GitHub account I upload the source code as\"); the other sessions in the Claude Code sidebar (\"the Claude Code sidebar is fine too; they're all either open source projects or other videos in the series\"). \"Albert · Max\" at the foot of that sidebar (y 1790-1825) is below the crop.",
+   "superseded_encodes": [
+    "footage/s12_2026-11-27/S12_from-11.30s_24fps.mp4"
+   ],
+   "encode_start_s": 11.3,
+   "segments": [
+    {
+     "f": 0,
+     "recording_s": 11.3,
+     "what": "in sync with the animatic: the tabs closing on the beat"
+    },
+    {
+     "f": 112,
+     "recording_s": 18.41,
+     "what": "a cut forward (user, Nov 27: \"Move the Sam Altman cut so that it actually shows the quote (it's okay and preferred that it doesn't show the \"play\" go over it)\"): past the play icon (16.5-17.0 s), to the end of the \"data center\" caption; the quote, \"But from a global allocation perspective, actually, it's quite terrible to have\", shows from 19.31 s of the recording (frame 134) to its end at 20.83 s, S12's last frame"
+    }
+   ],
+   "pointer": {
+    "what": "Drawn on, not in the recording (user, Nov 27: \"I used the keyboard shortcut so I could get the timing exact while closing tabs -- add a mouse pointer on the tabs' \"x\" button\"): a pointer that moves to each tab's close button and presses it one frame before the tab goes. Positions are the close buttons as measured in the recording just before each close (y 131). [frame, x, y], eased between.",
+    "path": [
+     [
+      0,
+      2350,
+      640
+     ],
+     [
+      30,
+      2350,
+      640
+     ],
+     [
+      48,
+      1849,
+      131
+     ],
+     [
+      55,
+      1849,
+      131
+     ],
+     [
+      62,
+      1904,
+      131
+     ],
+     [
+      68,
+      1904,
+      131
+     ],
+     [
+      75,
+      1984,
+      131
+     ],
+     [
+      81,
+      1984,
+      131
+     ],
+     [
+      89,
+      2030,
+      131
+     ],
+     [
+      111,
+      2030,
+      131
+     ]
+    ],
+    "clicks": [
+     51,
+     64,
+     77,
+     91,
+     105
+    ],
+    "until": 112
+   }
   }
  }
 }

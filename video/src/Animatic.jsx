@@ -187,9 +187,31 @@ const TERMINAL_SHOTS = {
 // (user, Nov 26, of S18b on animatic v16: "this appears to show a YuE2 run in error"; at the cabinet's full size the
 // text was too small to read, so its "NOT MET" and "No YuE2 run attempted" didn't come across). Nothing is re-typeset.
 const TERMINAL_PUSH = [6, 0.45];   // the push: from frame 6 to 45% of the shot, eased; it holds from there
-// A real screen capture the user recorded (timeline "capture", from config/captures.json): the synced encode at full
-// size, cropped to the 4:3 picture by eased keyframed boxes in the recording's pixels, censor bars over anything
-// personal while it's on screen. Graded with its act like any footage. S12: the user's Mac (user, Nov 27).
+// A pointer drawn over a capture (user, Nov 27: the tabs were closed from the keyboard, "add a mouse pointer on the
+// tabs' "x" button"): the system arrow, tip at (x, y) in the recording's pixels, pressed in a little on a click.
+const Pointer = ({x, y, press}) => (
+  <svg style={{position: 'absolute', left: x, top: y, overflow: 'visible', transformOrigin: '0 0',
+    transform: `scale(${press ? 0.86 : 1})`, filter: 'drop-shadow(1px 3px 2px rgba(0,0,0,0.45))'}}
+    width={30} height={47} viewBox="0 0 12 19">
+    <path d="M0.5 0.5 L0.5 16.2 L4.1 12.8 L6.6 18.4 L8.9 17.4 L6.4 11.9 L11.4 11.9 Z" fill="#fff" stroke="#000"
+      strokeWidth="0.9" strokeLinejoin="round" />
+  </svg>
+);
+const along = (path, f) => {
+  if (f <= path[0][0]) return path[0].slice(1);
+  for (let j = 0; j + 1 < path.length; j++) {
+    const [f0, x0, y0] = path[j], [f1, x1, y1] = path[j + 1];
+    if (f <= f1) {
+      const u = interpolate(f, [f0, f1], [0, 1], {...clamp, easing: Easing.inOut(Easing.cubic)});
+      return [x0 + (x1 - x0) * u, y0 + (y1 - y0) * u];
+    }
+  }
+  return path[path.length - 1].slice(1);
+};
+
+// A real screen capture the user recorded (timeline "capture", from config/captures.json): the encode at full size, in
+// segments (each from its own point in the recording), cropped to the 4:3 picture by eased keyframed boxes in the
+// recording's pixels, with any drawn pointer and censor bars. Graded with its act like any footage. S12: the user's Mac.
 const CaptureShot = ({shot, cap}) => {
   const f = useCurrentFrame();
   const k = cap.keys;
@@ -202,7 +224,17 @@ const CaptureShot = ({shot, cap}) => {
     <AbsoluteFill style={{background: '#000', overflow: 'hidden'}}>
       <div style={{position: 'absolute', left: 0, top: 0, width: cap.size[0], height: cap.size[1], transformOrigin: '0 0',
         transform: `scale(${sc}) translate(${-x}px, ${-y}px)`}}>
-        <OffthreadVideo src={staticFile(cap.src)} muted style={{width: cap.size[0], height: cap.size[1]}} />
+        {cap.segments.map((g, j) => {
+          const next = cap.segments[j + 1];
+          return (
+            <Sequence key={j} from={g.f} durationInFrames={next ? next.f - g.f : undefined} name={`capture segment ${j + 1}`}>
+              <OffthreadVideo src={staticFile(cap.src)} muted trimBefore={g.trim} style={{width: cap.size[0], height: cap.size[1]}} />
+            </Sequence>);
+        })}
+        {cap.pointer && f < cap.pointer.until && (() => {
+          const [px, py] = along(cap.pointer.path, f);
+          return <Pointer x={px} y={py} press={cap.pointer.clicks.some((c) => f >= c && f < c + 2)} />;
+        })()}
         {cap.redact.filter((r) => f >= r.from && f < r.to).map((r, j) => (
           <div key={j} style={{position: 'absolute', left: r.box[0], top: r.box[1], width: r.box[2], height: r.box[3],
             background: '#141210'}} />))}

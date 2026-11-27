@@ -185,7 +185,7 @@
       "what": "the whole Firefox window: the tab strip, and each tab's page as the tab before it closes (closes at 13.48, 14.00, 14.54, 15.15 and 15.72 s of the recording, master 36.06-38.30 s, on the beat); from y 40, so the tab strip clears the gate's rounded corners (a sliver of the menu bar shows above the window)"
      },
      {
-      "f": 112,
+      "f": 111,
       "box": [
        1380,
        40,
@@ -193,19 +193,92 @@
       ]
      },
      {
-      "f": 136,
+      "f": 112,
       "box": [
        1400,
        1112,
        1634
       ],
-      "what": "in on the last tab, the source of the Altman quote, as it plays with captions, over Activity Monitor's memory panel (Memory Used 14.28 GB before the closes, 13.71 GB after, climbing back to 14.12 GB as the video plays; swap 11.10 GB of 16 GB). Low enough that the panel clears the lyric caption"
+      "what": "cut in with the cut forward: the video's captions over Activity Monitor's memory panel (Memory Used 14.12 to 14.22 GB here; 14.28 GB before the closes, 13.71 GB after; swap 11.10 GB of 16 GB), low enough that the panel clears the lyric caption"
      }
     ],
     "sync": {
      "recording_s": 11.3,
      "master_s": 33.88,
      "offset_s": 22.58
+    },
+    "segments": [
+     {
+      "f": 0,
+      "trim": 0
+     },
+     {
+      "f": 112,
+      "trim": 171
+     }
+    ],
+    "pointer": {
+     "what": "Drawn on, not in the recording (user, Nov 27: \"I used the keyboard shortcut so I could get the timing exact while closing tabs -- add a mouse pointer on the tabs' \"x\" button\"): a pointer that moves to each tab's close button and presses it one frame before the tab goes. Positions are the close buttons as measured in the recording just before each close (y 131). [frame, x, y], eased between.",
+     "path": [
+      [
+       0,
+       2350,
+       640
+      ],
+      [
+       30,
+       2350,
+       640
+      ],
+      [
+       48,
+       1849,
+       131
+      ],
+      [
+       55,
+       1849,
+       131
+      ],
+      [
+       62,
+       1904,
+       131
+      ],
+      [
+       68,
+       1904,
+       131
+      ],
+      [
+       75,
+       1984,
+       131
+      ],
+      [
+       81,
+       1984,
+       131
+      ],
+      [
+       89,
+       2030,
+       131
+      ],
+      [
+       111,
+       2030,
+       131
+      ]
+     ],
+     "clicks": [
+      51,
+      64,
+      77,
+      91,
+      105
+     ],
+     "until": 112
     },
     "redact": []
    },

@@ -321,8 +321,13 @@ def main():
         c = captures.get(s["id"])
         if c:
             r0 = c["sync"]["recording_s"]
+            e0 = c.get("encode_start_s", r0)
             s["capture"] = {"src": c["src"], "size": c["size"], "recording": c["recording"], "keys": c["keys"],
                             "sync": {k: c["sync"][k] for k in ("recording_s", "master_s", "offset_s")},
+                            # where each segment starts in the shot, and in the encode (frames from its start)
+                            "segments": [{"f": g["f"], "trim": round((g["recording_s"] - e0) * fps)}
+                                         for g in c.get("segments", [{"f": 0, "recording_s": r0}])],
+                            "pointer": c.get("pointer"),
                             "redact": [{"from": round((r["from_s"] - r0) * fps), "to": round((r["to_s"] - r0) * fps),
                                         "box": r["box"]} for r in c["redact"]]}
     out = {"fps": fps, "width": 1920, "height": 1080, "duration_s": round(total, 3),
