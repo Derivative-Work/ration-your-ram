@@ -9,7 +9,8 @@ import castTake from '../data/cast_take.json';
 import review from '../data/review_act2a.json';
 import {Thermometer, TimeCard} from './Scenes2.jsx';
 
-// S shots built from real recordings and captures (S10, S24, S27a), the end card, and the S10 -> S11 newspaper.
+// S shots built from real recordings and captures (S10, S27a; S24, cut Nov 27, below unused), the end card, and the
+// S10 -> S11 newspaper.
 // Every number comes from facts.json, a recording's own timestamps, or the capture's data; nothing is typed in here.
 
 const ease = (f, a, b) => interpolate(f, [a, b], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});

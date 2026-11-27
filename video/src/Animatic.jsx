@@ -178,13 +178,8 @@ const MonitorSplit = ({shot, fps, asset, children}) => {
 // the screen's text instead of its centre, ending with it at that height, above the lyric caption (two lines: y 896).
 const TERMINAL_SHOTS = {
   S18b: {rec: castS18b, box: 'old', play: 0.6, cols: 66},
-  // S24, on "I went down to the corner shop": the new box's batch (the render that made take 4, the run S05 shows),
-  // fast-forwarded through its four takes and stopped on its result line, the new box let in where S18b's old box was
-  // turned away (user, Nov 27, "Yes go ahead" to: one beat; push in on the last lines, "done: 4 take(s) in 173.45 s"
-  // and "OK", as S18b; stop before the UPS warning; drop the old-versus-new card). The recording's last lines, its GPU
-  // and UPS totals, are cut: the UPS line's "1 UPS readings failed: figures incomplete" read as an error on screen.
-  // 80 columns, so the result line and the rules around it don't wrap.
-  S24: {rec: cast, box: 'new', play: 0.4, upTo: /^OK /, cols: 80, above: 880},
+  // S24 (the new box's batch on its terminal, pushed in to "done" and "OK"; production log 113) was cut on Nov 27
+  // (user: "delete S24 entirely and give its time to the "SOLD OUT" shop instead"); S25 now starts on its cue.
 };
 // `box`: whose screen it is. Each box has its own cabinet (timeline.cabinets, the user's picks: the new box's 1101, the
 // old box's 1103; "Yes, 1101 means the new box"), and the old box's screen is worn (Monitor.jsx).
@@ -230,12 +225,18 @@ const SceneTag = ({shot}) => {
 
 // A V shot's generated clip, once the user has picked it (timeline "clip", from config/picks.json): the LTX-2.3 take,
 // hard-linked into public/gen/clips/, filling the 4:3 picture from its first frame, muted, black-and-white with its act.
-const Clip = ({shot}) => (
-  <AbsoluteFill style={{background: '#000'}}>
-    <OffthreadVideo src={staticFile(`gen/clips/${shot.clip}.mp4`)} muted
-      style={{width: '100%', height: '100%', objectFit: 'cover', filter: shot.grade === 'bw' ? 'grayscale(1)' : undefined}} />
-  </AbsoluteFill>
-);
+// A shot longer than its clip plays the clip slowed to fill it (timeline "clip_frames"): S25, 3.04 s of clip in 3.68 s
+// of shot since S24 was cut (0.83x), rather than freezing on its last frame.
+const Clip = ({shot}) => {
+  const frames = shot.to_frame - shot.from_frame;
+  const rate = shot.clip_frames && shot.clip_frames < frames ? shot.clip_frames / frames : 1;
+  return (
+    <AbsoluteFill style={{background: '#000'}}>
+      <OffthreadVideo src={staticFile(`gen/clips/${shot.clip}.mp4`)} muted playbackRate={rate}
+        style={{width: '100%', height: '100%', objectFit: 'cover', filter: shot.grade === 'bw' ? 'grayscale(1)' : undefined}} />
+    </AbsoluteFill>
+  );
+};
 // A rendered shot (user 2026-11-26: "Let's do some of these are as renders": S02, S14, S15, S18, S38): its Blender render
 // (timeline "render", from config/renders.json; scenes/blender/shots/), encoded by scripts/encode_render.sh and
 // hard-linked into public/renders/, filling the 4:3 picture, graded with its act like any footage.
@@ -496,7 +497,9 @@ export const Animatic = ({timeline, monitorAsset}) => {
             </Sequence>))}
         </AbsoluteFill>
         <FilmTexture />
-        {timeline.captions.map((c, i) => (
+        {/* burned in for the sung lines only (user, Nov 27: "remove the burned-in captions from the spoken parts"); the
+            announcer's intro and tag stay in the timeline's captions, for the captions file */}
+        {timeline.captions.map((c, i) => c.stem === 'Spoken' ? null : (
           <Sequence key={`c${i}`} from={Math.round(c.start * fps)} durationInFrames={Math.max(1, Math.round((c.end - c.start) * fps))} name={`caption ${c.section}`}>
             <Caption text={c.text} />
           </Sequence>

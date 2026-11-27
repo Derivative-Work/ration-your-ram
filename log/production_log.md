@@ -1607,3 +1607,22 @@ On the user's instruction to get it running at all (not an Act 1 decision). Brin
   - Flicker re-measured as in entry 124: 5 pixels in the case. The voltage line clears the caption.
 - **The brief** (Doc rev 120 → 121, edited directly; mirror patched): S28's display is now "the load climbing to its peak, with the mains voltage sagging on a line below it (a line the real display doesn't have)". It read "then the mains voltage sagging".
 - Timeline rebuilt; `video/out/animatic_v26_540p.mp4` (180.10 s, 14.7 MB, 50.9 s on the CPU). Against v25, only frames 2537–2750 differ.
+
+## 126. 2026-11-27 — S24 cut, its time given to S25 (the SOLD OUT shop); spoken lines no longer captioned on screen; animatic v27
+
+- User: "hm, delete S24 entirely and give its time to the "SOLD OUT" shop instead. also remove the burned-in captions from the spoken parts".
+- **S24 cut:** the new box's terminal on "I went down to the corner shop" (entries 113–115).
+  - S25, the generated newsreel of a queue outside a shop with a hand-lettered SOLD OUT sign (`S25_s1201`, the user's pick), now starts on S24's cue. It runs 78.40–82.08 s (3.68 s, 88 frames); it was 80.70–82.08 (1.38 s). Nothing else moved; still 4,322 frames, now 32 shots.
+  - The clip is 3.04 s (73 frames). Rather than freeze on its last frame, it plays slowed to fill the shot: 0.83× (73/88), Remotion's `playbackRate`. `scripts/build_timeline.py` writes each clip's frame count (`clip_frames`, from ffprobe) for this.
+  - Code: `build_timeline.py` puts S25 on "I went down to the corner shop" and drops S24 from the order. `Animatic.jsx` drops S24's terminal entry, leaving a note. The superseded S24 scene components stay, unused.
+- **Captions:** the burned-in captions now cover the sung lines only.
+  - The announcer's lines (the intro, `vo_intro`, 2.2 s; the tag, `vo_tag`, from 146.4 s; the `Spoken` stem) stay in the timeline's captions, for the captions file the brief asks for, but aren't drawn (`Animatic.jsx`).
+- **The brief** (the Claude Doc, rev 121 → 125, edited directly; mirror `docs/brief.md` patched):
+  - S24's row deleted. S25's cue is now "I went down to the corner shop to buy a single stick".
+  - "S18b into S24" → "S18b into S25". The new box's screens are now S05 and S27a.
+  - Captions: "Burned in for the sung lines only: the announcer's spoken intro and tag aren't captioned on screen, though they stay in the captions file."
+- **Checks** (stills at half size): S25 at its new start and end, with the sung caption; no caption over the intro's title card or the tag; sung captions as before.
+  - Through S25's last 20 frames the picture keeps changing (mean change 7–12 levels a frame; one near-repeat, from the slowed rate).
+- Rendered `video/out/animatic_v27_540p.mp4` (180.10 s, 14.5 MB, 50.7 s on the CPU).
+  - Against v26, these frames differ: 32–256 (the intro's caption gone), 1851–1969 (S18b's end into S25), and 3514–3959 (the tag's captions gone).
+  - Plus scattered frames in S08 and S26 at 38–40 dB, which look identical side by side (compression noise on fine halftone).

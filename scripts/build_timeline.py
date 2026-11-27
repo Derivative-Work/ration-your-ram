@@ -12,10 +12,12 @@ arrives", "Chorus end", "Tag patter", "The bring-up") use the rules below. A sho
 Master timeline, as the brief lays it out (Shot list, Transitions, M0 result):
   cold open S01-S03 and S04-S05 before the music  ->  song part 1 (S05 over the fanfare, S06-S18b)  ->
   hard cut to silence on the end of "door" (S18 -> S19)  ->  Act 1 interlude S19-S23 (S23 plays the 970's
-  first-output intro as generated)  ->  song part 2 from a one-bar lead-in to Verse 3 (S24-S40)  ->  end card.
+  first-output intro as generated)  ->  song part 2 from a one-bar lead-in to Verse 3 (S25-S40)  ->  end card.
 Since 2026-11-25 (production log 65; user: "Let's cut that whole middle section, it's also a viewer retention risk.
 The final audio doesn't use ACE Step anyway") the Act 1 interlude S19-S23 is cut by default and the song plays straight
-through, S18b running into S24; --with-interlude restores the brief's original layout.
+through, S18b running into S25; --with-interlude restores the brief's original layout. S24 was cut on Nov 27 (user:
+"delete S24 entirely and give its time to the "SOLD OUT" shop instead"): S25 starts on S24's cue, "I went down to the
+corner shop".
 Opening (production log 66; user: "The time it takes to get to the audio starting is also a retention risk. See about
 combining shots (captures, terminals, etc.) with the generated footage to reduce this. See how Effective Immediately
 did this"): by default the music starts at frame 0, as in Effective Immediately (decisions 34) and Distillation
@@ -33,6 +35,7 @@ import argparse
 import difflib
 import json
 import re
+import subprocess
 from pathlib import Path
 
 import numpy as np
@@ -115,7 +118,7 @@ def main():
                     help="the brief's original layout: hard cut at \"door\", Act 1 interlude S19-S23, then Verse 3")
     args = ap.parse_args()
     # The monitor cabinets by the box whose screen they show (config/picks.json; user, Nov 27, "Yes, 1101 means the new
-    # box"): the new box's (S05, S24, S27a) and the old box's (S10, S18b). Production log 115.
+    # box"): the new box's (S05, S27a) and the old box's (S10, S18b). Production log 115.
     picked = json.loads((REPO / "config/picks.json").read_text())["stills"]
     cabinets = {"old_box": picked.get("monitor_cabinet_old_box"), "new_box": picked.get("monitor_cabinet_new_box")}
     fps = args.fps
@@ -149,9 +152,9 @@ def main():
     cut1 = sung_stop(sung, sr, sung_w[i_door]["start"], sung_w[i_door]["end"])
     v3, _, _ = find(sung_w, "I went down to the corner shop", cut1)
     resume = max(cut1, v3 - BAR_S)
-    t["S24"] = v3
+    t["S25"] = v3       # S25, the SOLD OUT shop, from "I went down to the corner shop" (S24 cut Nov 27)
     pos = v3
-    for sid in ["S25", "S26", "S27", "S27a", "S27b", "S27c", "S27d"]:
+    for sid in ["S26", "S27", "S27a", "S27b", "S27c", "S27d"]:
         t[sid], _, _ = find(sung_w, rows[sid]["cue"], pos)
         pos = t[sid]
     _, i_me, _ = find(sung_w, "sang it back to me", t["S27d"])
@@ -199,7 +202,7 @@ def main():
                       S02="an insert in S16 (the settlement check, on \"half a gig ran slow as tar\")",
                       S04="no shot since Act 3 was cut (it had merged into S34); S17's BIOS screen could take it, the user's call")
     order1 = ["S06", "S07", "S08", "S09", "S10", "S11", "S12", "S13", "S14", "S15", "S16", "S17", "S18", "S18a", "S18b"]
-    order2 = ["S24", "S25", "S26", "S27", "S27a", "S27b", "S27c", "S27d", "S28", "S29", "S30", "S31", "S32",
+    order2 = ["S25", "S26", "S27", "S27a", "S27b", "S27c", "S27d", "S28", "S29", "S30", "S31", "S32",
               "S38", "S39", "S40"]
     if not args.with_interlude:   # the song straight through: no cut at "door", no interlude
         order = order1 + order2
@@ -251,8 +254,8 @@ def main():
     if args.with_interlude:
         segments.append({"name": "Act 1 interlude (placeholder lengths)", "start": seg, "end": now})
         song2_at = now - resume   # master time where mix 0 s would be, for part 2
-        lead = t["S24"] - resume
-        add_shot("S24", now, lead + (t["S25"] - t["S24"]), "song part 2", mix_from=resume)
+        lead = t["S25"] - resume
+        add_shot("S25", now, lead + (t["S26"] - t["S25"]), "song part 2", mix_from=resume)
         for k, sid in enumerate(order2[1:], 1):
             end = t[order2[k + 1]] if k + 1 < len(order2) else mix_end
             add_shot(sid, song2_at + t[sid], end - t[sid], "song part 2", mix_from=t[sid])
@@ -287,6 +290,12 @@ def main():
     for s in shots:
         if "V" in s["source"]:
             s["clip"] = clip_picks.get(s["id"])
+            # the clip's length, so a shot longer than its clip can play it slowed to fit (S25 since S24 was cut)
+            cp = REPO / "video/public/gen/clips" / f"{s['clip']}.mp4"
+            if s["clip"] and cp.exists():
+                s["clip_frames"] = int(subprocess.run(
+                    ["ffprobe", "-v", "error", "-select_streams", "v:0", "-count_packets", "-show_entries",
+                     "stream=nb_read_packets", "-of", "csv=p=0", str(cp)], capture_output=True, text=True).stdout.strip())
     # Rendered shots (user 2026-11-26: "Let's do some of these are as renders and/or Remotion to speed this up: S02, S14,
     # S15, S18, S38"): config/renders.json names each one's Blender render (renders/<id>/<run>/), encoded by
     # scripts/encode_render.sh to video/public/renders/<id>.mp4, played in place of the card or in the insert window.

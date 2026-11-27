@@ -76,6 +76,7 @@
     "picture": "The real terminal of the run that made the song's take, replayed from its terminal.cast (runs/new/song/20261125-144622-render/terminal.cast)"
    },
    "clip": "S06_s1201",
+   "clip_frames": 169,
    "grade": "bw"
   },
   {
@@ -91,6 +92,7 @@
    "from_frame": 257,
    "to_frame": 381,
    "clip": "S07_s1206",
+   "clip_frames": 145,
    "grade": "bw"
   },
   {
@@ -310,32 +312,19 @@
    "grade": "bw"
   },
   {
-   "id": "S24",
-   "cue": "\"I went down to the corner shop\"",
-   "picture": "The new box let in where the old one was turned away: the real terminal of the batch that made take 4, fast-forwarded through its four takes, pushes in and stops on its \"done\" and \"OK\" lines, on the new box's clean screen",
-   "source": "S",
+   "id": "S25",
+   "cue": "\"I went down to the corner shop to buy a single stick\"",
+   "picture": "Newsreel: a queue outside a generic shop with a hand-lettered SOLD OUT sign",
+   "source": "V",
    "start": 78.4,
-   "end": 80.7,
+   "end": 82.08,
    "segment": "song",
    "placeholder": false,
    "mix_start": 78.4,
    "from_frame": 1882,
-   "to_frame": 1937,
-   "grade": "bw"
-  },
-  {
-   "id": "S25",
-   "cue": "\"to buy a single stick\"",
-   "picture": "Newsreel: a queue outside a generic shop with a hand-lettered SOLD OUT sign",
-   "source": "V",
-   "start": 80.7,
-   "end": 82.08,
-   "segment": "song",
-   "placeholder": false,
-   "mix_start": 80.7,
-   "from_frame": 1937,
    "to_frame": 1970,
    "clip": "S25_s1201",
+   "clip_frames": 73,
    "grade": "bw"
   },
   {

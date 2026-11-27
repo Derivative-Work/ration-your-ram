@@ -96,8 +96,8 @@ The old box's struggle is the honesty of the piece, so nothing about it may be s
 - **Type:** a condensed poster sans for headlines (all caps) and a typewriter face for data, logs and captions. No modern UI fonts on graphics.
 - **Graphics style:** flat two-tone poster art: bold shapes, halftone dots and strong diagonals, in cream, black, ration-book buff and a single red. Gauges and counters are drawn as period instruments (dial needles, thermometers, mechanical counters), fed from the logs.
 - **Censor stamp:** a red, slightly rotated round rubber stamp after the period "Passed by Censor" stamps: "GENERATED LOCALLY" in circular lettering around a seal of a GPU chip (its die, pins and cores), in the top-right of every **V** shot, held for the whole shot. Its twin, "RENDERED LOCALLY" around a seal of Blender's default cube, triangulated, sits on every rendered (R) shot while the render is on screen.
-- **Captions:** lower third, typewriter face, cream on a black bar, as in a newsreel subtitle.
-- **Real screens:** OBS captures are shown inside a period monitor frame drawn in Remotion and graded with the rest, but never re-created: the text on them must stay the real text. Each box has its own cabinet, both the user's picks: the new box's screens (S05, S24, S27a) on one set, the old box's (S10, S18b) on another, with heavier CRT wear (a ghost image, rows slipping sideways, a rolling hum bar, flicker, snow), so the two can't be confused.
+- **Captions:** lower third, typewriter face, cream on a black bar, as in a newsreel subtitle. Burned in for the sung lines only: the announcer's spoken intro and tag aren't captioned on screen, though they stay in the captions file.
+- **Real screens:** OBS captures are shown inside a period monitor frame drawn in Remotion and graded with the rest, but never re-created: the text on them must stay the real text. Each box has its own cabinet, both the user's picks: the new box's screens (S05, S27a) on one set, the old box's (S10, S18b) on another, with heavier CRT wear (a ghost image, rows slipping sideways, a rolling hum bar, flicker, snow), so the two can't be confused.
 
 ## Lyrics with section tags
 
@@ -212,7 +212,7 @@ Cues are lyric lines or real events; the timing map resolves them to frames. Bla
 
 ### The Act 1 interlude (cut Nov 25)
 
-S19–S23 are cut: the first run's errors, the silence and the settlement-check card, the bring-up time-lapse with its overflow gauge, and the 970's first-output intro. The user cut them as a retention risk, and the final audio uses no ACE-Step. The song plays straight through, S18b into S24. The M0 bring-up stays in the production log (entries 5–19) and the run folders; none of it is in the video.
+S19–S23 are cut: the first run's errors, the silence and the settlement-check card, the bring-up time-lapse with its overflow gauge, and the 970's first-output intro. The user cut them as a retention risk, and the final audio uses no ACE-Step. The song plays straight through, S18b into S25. The M0 bring-up stays in the production log (entries 5–19) and the run folders; none of it is in the video.
 
 ## Shot list: Act 2, the new box
 
@@ -222,8 +222,7 @@ Act 2 switches to faded Technicolor when the full band arrives (S28) and holds i
 
 | ID | Cue | Picture | Source |
 | --- | --- | --- | --- |
-| S24 | "I went down to the corner shop" | The new box let in where the old one was turned away: the real terminal of the batch that made take 4, fast-forwarded through its four takes, pushes in and stops on its "done" and "OK" lines, on the new box's clean screen | S |
-| S25 | "to buy a single stick" | Newsreel: a queue outside a generic shop with a hand-lettered SOLD OUT sign | V |
+| S25 | "I went down to the corner shop to buy a single stick" | Newsreel: a queue outside a generic shop with a hand-lettered SOLD OUT sign | V |
 | S26 | "The price had climbed six times its low" | Poster chart: a 32GB DDR5 kit's historical low against today's lowest price, drawn from the sources file | G |
 | S27 | "Come back in twenty-thirty, son" | A desk calendar flips year by year to 2030, with the source tagged in the corner | G |
 
