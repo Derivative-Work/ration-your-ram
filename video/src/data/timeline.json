@@ -44,7 +44,12 @@
     "id": "S01",
     "cue": "Under S03 (0\u20134 s)",
     "picture": "Both boxes side by side, powered off, in a room dressed with period posters; the leader countdown and title play over it",
-    "source": "C"
+    "source": "C",
+    "render": {
+     "src": "renders/S01.mp4",
+     "run": "renders/S01/20261127-100909",
+     "note": "a probe band (drums, upright bass, trombone, trumpet) plays the fanfare before the three posters"
+    }
    },
    "combined": "S03 over S01",
    "grade": "bw"

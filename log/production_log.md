@@ -1457,3 +1457,43 @@ On the user's instruction to get it running at all (not an Act 1 decision). Brin
 - **Against entry 116's master:** differences only at 28–45, 52–54, 56–65, 68–76, 81–83, 86–93, 95–97 and 126–141 s. Those are the spans where the Sung harmonies and Ooohs stems play. Elsewhere it is within −81 dB, and it is identical under the countdown (0–4.3 s).
 - **Timing map** rebuilt on it (`--mix audio/mix/mix_2026-11-27b/ration-your-ram.wav --transcript timing/mix_2026-11-26 --opening panel`; hard link `video/public/audio/mix_2026-11-27b.wav`). Every shot and caption is on the same frame as before; still 4,322 frames.
 - The S01 band's music map (entry 118) stays `timing/mix_2026-11-27/music_map.json`: it comes from the Instrumental stem, which hasn't changed. `scenes/blender/lib/ryr_band.py` names it directly.
+
+## 121. 2026-11-27 — S01 rendered: a probe band before the posters, under the countdown; animatic v22
+
+- User (entry 118): "For the intro scene (at the countdown), use the techniques from Sandbox and All Systems Operational to animate a "band" of probes with the posters behind them".
+- **The shot** (`scenes/blender/shots/s01.py`, new; library `scenes/blender/lib/ryr_band.py`, new; 102 frames, 0–4.24 s, under S03):
+  - **Set:** a wooden bandstand against a plaster wall dressed with the three posters as printed (entries 117 and 119): "Loose tabs sink ships", "Ration your RAM" and "Your memory is needed at the front".
+  - **Players:** four of the series' probes, built by Sandbox Rhapsody's kit unchanged. The trumpet and bass players have its amber LED; the trombone and the drummer have Not Yet's green.
+- **How each part plays** (from the music map, entry 118):
+  - **Drums** (alone 0–1.75 s): sticks struck onto the snare and cymbal on each hit's frame. The cymbal is the right hand's; the snare figure alternates hands. On the kicks, the bass drum thumps and the drummer dips.
+  - **Upright bass** (from 1.74 s):
+    - the left hand stops each note on its string (G2 open; F2 on the D string; C2 on the A string; positions from the semitone spacing);
+    - the right hand plucks across the string on the onset;
+    - the plucked string rings.
+  - **Trumpet and trombone** (from 1.86 s): the horns are lowered while the drums play alone and come up between 1.05 and 1.55 s.
+    - The trumpet's pistons follow Bb-trumpet fingerings of the brass line.
+    - The trombone's slide moves to each note's position over the 4 frames before it.
+    - The probes' "sing" (lift, lens up, halo) breathes with the brass envelope.
+  - **Everyone:** LEDs pulse on their own notes. Each player's light comes up when their part comes in. The camera eases in and bumps on the main kicks.
+- **Techniques and where they come from** (both films are the user's, MIT):
+  - **Sandbox Rhapsody** (`sr_anim.py` @ 9ff2b2a): `write_keys`, `_merge` and the striker, key_press, bell and led_pulse rigs are copied into `ryr_band.py` with their timings. They're copied, not imported, because `sr_anim` loads that film's own config at import. Every contact lands on its event's frame.
+  - **All Systems Operational** (`blender/perf_band.py`, `perf.py` @ cf59e82):
+    - each player is driven by its own stem's map;
+    - everyone has a bob on the beat (scaled by the part's energy), breathing, a half-time weight shift and lean-ins;
+    - grips are solved every frame with a two-bone IK;
+    - the camera bumps on the main kicks.
+  - For the IK, the drivers from the probe's single arm-reach value to its shoulder and elbow are removed, and those rotations are keyed from the solve. The drumsticks are extensions of the forearms.
+- **Checks:**
+  - **Reach** (the IK reports how far each hand falls short of its target): 0 mm for the horn players and the drummer. The bassist's left hand is 4.6 mm short at frame 43, lifting off the board for the open G; the right hand is 0.7 mm short.
+  - **Hits** (on the saved scene, CPU): a stick tip is closest to the cymbal on the hit's own frame for 6 of 6 hits. For the snare it is 5 of 9 on the frame and 8 within one frame.
+- **Renders** (`scripts/logged.py` → `runs_aux/render-S01/`; Blender 5.2.5, EEVEE): six test-still runs, kept in `renders/S01/*-stills`.
+  - Between tests: reframed closer, the light down, the rim light made a spot (an area light lit the wall above it in a hard diagonal), the bass scaled 1.15 and darker, the kit scaled 1.3, and the cymbal and bassist moved within reach.
+  - The shot: `renders/S01/20261127-100909`, 1440×1080, 64 samples, 102 frames. Wall 37.34 s; GPU (new) 2.817 Wh, peak 309.89 W / 2,406 MiB; UPS 4.281 Wh, peak 450 W (38 samples, 0 failed).
+  - Encoded with `scripts/encode_render.sh` (4.4 MB) and listed in `config/renders.json` as S01.
+- **Animatic:**
+  - `scripts/build_timeline.py` attaches a render to a shot's underlay, with its render note. The brief's row for S01 still describes the boxes powered off.
+  - `video/src/Animatic.jsx` `Countdown`: S01 plays under the leader. Inside the circle there's a light scrim with a sweep on each count; the ring, cross and numbers have a dark halo; the title sits on a dark band; the label reads from the render note.
+  - The RENDERED LOCALLY stamp shows over S03 while S01 plays.
+  - Fixed during the check: the title was hidden behind the render (stacking), now drawn above it.
+  - Rendered `video/out/animatic_v22_540p.mp4` (180.10 s, 14.6 MB, 49.6 s on the CPU). Its audio is entry 120's master: at 2, 30, 60 and 130 s the residual against it is −10.7 dB (the AAC floor), while against entry 116's it is −6.3 to −8.8 dB where the harmonies changed.
+- Not changed: the brief. Its S01 row still has "Both boxes side by side, powered off, in a room dressed with period posters" as C.

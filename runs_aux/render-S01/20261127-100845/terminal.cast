@@ -1,0 +1,13 @@
+{"version": 2, "width": 120, "height": 40, "timestamp": 1795792125.7790008, "env": {"TERM": "tmux-256color", "TZ": "America/New_York"}, "title": "scripts/logged.py --box new --label render-S01 --note S01 probe band, reach check (one still) -- cd /home/antiai-aiclub/Projects/ration-your-ram && blender -b --factory-startup --python scenes/blender/shots/s01.py -- --frames 15 --samples 4"}
+[8.3e-05, "o", "==============================================================================\r\n"]
+[0.000128, "o", "LOGGED RUN   NEW BOX   render-S01\r\n"]
+[0.000154, "o", "$ cd /home/antiai-aiclub/Projects/ration-your-ram && blender -b --factory-startup --python scenes/blender/shots/s01.py -- --frames 15 --samples 4\r\n"]
+[0.000222, "o", "run dir   runs_aux/render-S01/20261127-100845\r\n"]
+[0.000248, "o", "==============================================================================\r\n"]
+[5.793611, "o", "00:02.663  render           | Saved: '/home/antiai-aiclub/Projects/ration-your-ram/renders/S01/20261127-100850-stills/frames/0015.png'\n"]
+[5.799848, "o", "IK: worst overreach per arm, mm: {'tp': {'l': (0.0, 101), 'r': (0.0, 101)}, 'tb': {'l': (0.0, 101), 'r': (0.0, 101)}, 'bs': {'l': (4.6, 43), 'r': (0.7, 94)}, 'dr': {'l': (0.0, 101), 'r': (9.6, 2)}}\nInfo: Saved as \"scene.blend\"\nRENDERED renders/S01/20261127-100850-stills\n"]
+[5.853615, "o", "Blender 5.2.5 LTS (hash 5f2fd03c4701 built 2026-11-24 02:15:05)\n"]
+[5.913881, "o", "\nBlender quit\n"]
+[9.078873, "o", "==============================================================================\r\n"]
+[9.07891, "o", "EXIT 0   wall 2.96 s   GPU (new) 0.008 Wh   peak 15.57 W   peak mem 311.0 MiB   peak util 0.0 %\r\n"]
+[9.078939, "o", "==============================================================================\r\n"]

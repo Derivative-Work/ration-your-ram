@@ -1,0 +1,9 @@
+00:02.762  render           | Saved: '/home/antiai-aiclub/Projects/ration-your-ram/renders/S01/20261127-100833-stills/frames/0015.png'
+00:02.988  render           | Saved: '/home/antiai-aiclub/Projects/ration-your-ram/renders/S01/20261127-100833-stills/frames/0031.png'
+00:03.208  render           | Saved: '/home/antiai-aiclub/Projects/ration-your-ram/renders/S01/20261127-100833-stills/frames/0070.png'
+IK: worst overreach per arm, mm: {'tp': {'l': 0.0, 'r': 0.0}, 'tb': {'l': 0.0, 'r': 0.0}, 'bs': {'l': 4.6, 'r': 0.7}, 'dr': {'l': 0.0, 'r': 9.6}}
+Info: Saved as "scene.blend"
+RENDERED renders/S01/20261127-100833-stills
+Blender 5.2.5 LTS (hash 5f2fd03c4701 built 2026-11-24 02:15:05)
+
+Blender quit

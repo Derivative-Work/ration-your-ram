@@ -84,6 +84,10 @@ def timing(sid):
         s = shot(sid)
         return {k: s[k] for k in ("start", "end", "from_frame", "to_frame")}
     except StopIteration:
+        # A shot that plays under another (S01 under S03's countdown): the other shot's span.
+        under = next((s for s in TL["shots"] if (s.get("underlay") or {}).get("id") == sid), None)
+        if under:
+            return {"under": under["id"], **{k: under[k] for k in ("start", "end", "from_frame", "to_frame")}}
         s, w = window(sid)
         return {"insert_in": s["id"], "from": w["from"], "frames": w["frames"],
                 "start": round(s["start"] + w["from"] / FPS, 3), "end": round(s["start"] + (w["from"] + w["frames"]) / FPS, 3)}

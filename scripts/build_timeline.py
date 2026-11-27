@@ -298,6 +298,12 @@ def main():
         for w in s.get("insert_windows", []):
             if w["id"] in renders:
                 w["render"] = {"src": f"renders/{w['id']}.mp4", "run": renders[w["id"]]}
+        # A shot played under another (S01, the probe band, under S03's countdown; user, Nov 27): with its render's note,
+        # since the brief's row for it may not describe the render yet.
+        u = s.get("underlay")
+        if u and u["id"] in renders:
+            note = json.loads((REPO / renders[u["id"]] / "render.json").read_text()).get("note", "")
+            u["render"] = {"src": f"renders/{u['id']}.mp4", "run": renders[u["id"]], "note": note}
     out = {"fps": fps, "width": 1920, "height": 1080, "duration_s": round(total, 3),
            "duration_frames": round(total * fps), "mix": args.mix, "mix_end_s": round(mix_end, 3),
            "interlude": args.with_interlude, "cut_after_door_mix_s": round(cut1, 3) if args.with_interlude else None,

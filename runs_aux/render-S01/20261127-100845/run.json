@@ -1,0 +1,40 @@
+{
+  "label": "render-S01",
+  "box": "new",
+  "command": "cd /home/antiai-aiclub/Projects/ration-your-ram && blender -b --factory-startup --python scenes/blender/shots/s01.py -- --frames 15 --samples 4",
+  "note": "S01 probe band, reach check (one still)",
+  "created_at": "2026-11-27T10:08:45.778-05:00",
+  "started_at": "2026-11-27T10:08:48.780-05:00",
+  "ended_at": "2026-11-27T10:08:51.740-05:00",
+  "exit_code": 0,
+  "wall_s": 2.96,
+  "energy": {
+    "window": [
+      "2026-11-27T10:08:48.780-05:00",
+      "2026-11-27T10:08:51.740-05:00"
+    ],
+    "gpu_old": {
+      "energy_wh": 0.008,
+      "samples": 3,
+      "peak_power_w": 14.8,
+      "peak_mem_mib": 155.0,
+      "peak_util_pct": 0.0
+    },
+    "gpu_new": {
+      "energy_wh": 0.008,
+      "samples": 3,
+      "peak_power_w": 15.57,
+      "peak_mem_mib": 311.0,
+      "peak_util_pct": 0.0
+    },
+    "ups": {
+      "energy_wh": 0.104,
+      "samples": 3,
+      "failed_samples": 0,
+      "peak_power_w": 261.0,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  }
+}
