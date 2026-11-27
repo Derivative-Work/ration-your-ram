@@ -1194,3 +1194,19 @@ On the user's instruction to get it running at all (not an Act 1 decision). Brin
   - the falling stamp mostly above the frame, then landing under the scrap.
 - In Act 1's black-and-white, the two probes' LEDs (amber, green) both read as a bright grey; only S38 is in colour.
 
+## 108. 2026-11-26 — The five shots rendered
+
+- One logged run, `runs_aux/render-shots/20261126-192232`: 218 s, 18.3 Wh on the 5090 (peak 385 W, 3.5 GB), the UPS 38.5 Wh. Eevee, 64 samples, every frame, motion blur:
+
+  | Shot | Run | Frames |
+  | --- | --- | --- |
+  | S02 | `renders/S02/20261126-192237` | 45 |
+  | S14 | `renders/S14/20261126-192251` | 139 |
+  | S15 | `renders/S15/20261126-192335` | 125 |
+  | S18 | `renders/S18/20261126-192417` | 43 |
+  | S38 | `renders/S38/20261126-192437` | 273 |
+
+- A path slip in `render()` wrote the frames as `frames0000.png` beside `frames/`; they were moved into `frames/` unchanged, and the kit now writes into the folder.
+- `render.json` records git f170a35, the commit before these scripts were committed. The scripts that made the renders are the ones committed here and in 107. Since then only comments changed (the user's words quoted exactly) and the frame path fix.
+- `scripts/encode_render.sh`: H.264 CRF 12 to `<run>/<SHOT>.mp4`, hard-linked to `video/public/renders/<SHOT>.mp4`.
+- `config/renders.json` names each shot's run, quoting the user. These are the renders the user asked for; nothing was chosen among takes.

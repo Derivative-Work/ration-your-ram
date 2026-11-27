@@ -1,0 +1,10 @@
+{
+ "_doc": "Shots made as Blender renders instead of camera footage (user, 2026-11-26: \"Let's do some of these are as renders and/or Remotion to speed this up: S02 (make a mockup of the check, I can't find mine), S14, S15 (I don't have the box anymore, this will have to be mocked up), S18 (instead of a hand snatching the stick, make it the probes from Sandbox and Not Yet; make prop models that suit rendering rather than printing), S38. Make a \\\"RENDERED LOCALLY\\\" censor stamp for these with a triangulated \\\"default\\\" cube in the middle\"). Each names its render run (scenes/blender/shots/<shot>.py -> renders/<shot>/<run>/, encoded by scripts/encode_render.sh); scripts/build_timeline.py attaches it to the shot or insert window. One render per shot, nothing chosen among takes.",
+ "shots": {
+  "S02": "renders/S02/20261126-192237",
+  "S14": "renders/S14/20261126-192251",
+  "S15": "renders/S15/20261126-192335",
+  "S18": "renders/S18/20261126-192417",
+  "S38": "renders/S38/20261126-192437"
+ }
+}
