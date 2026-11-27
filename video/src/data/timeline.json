@@ -67,7 +67,7 @@
     "cast": "cast_take.json",
     "slide_out_frames": 12,
     "style": "monitor",
-    "cabinet": "monitor_cabinet_s1103",
+    "cabinet": "monitor_cabinet_s1101",
     "picture": "The real terminal of the run that made the song's take, replayed from its terminal.cast (runs/new/song/20261125-144622-render/terminal.cast)"
    },
    "clip": "S06_s1201",
@@ -133,8 +133,8 @@
   {
    "id": "S11",
    "cue": "\"Ration your RAM, darling\"",
-   "picture": "A printed ration book with stamps in gigabytes; one stamp torn out",
-   "source": "C",
+   "picture": "Rendered: the printed ration book open on a table, full. Once the S10 newspaper clears, the camera eases in, and on the second \"ration your RAM\" one stamp peels up, tears free and lifts out of frame",
+   "source": "R",
    "start": 29.06,
    "end": 33.88,
    "segment": "song",
@@ -179,8 +179,8 @@
   {
    "id": "S14",
    "cue": "Chorus end",
-   "picture": "The last stamp is torn out; the book is empty",
-   "source": "C",
+   "picture": "Rendered: the same book with seven stamps gone. The last, the black slow half-gig, tears free and lifts away, and the camera settles on the empty book",
+   "source": "R",
    "start": 43.34,
    "end": 49.12,
    "segment": "song",
@@ -197,8 +197,8 @@
   {
    "id": "S15",
    "cue": "\"My card was sold with four whole gigs\"",
-   "picture": "Close on the GTX 970 retail box and its \"4GB\" label",
-   "source": "C",
+   "picture": "Rendered: a mockup of the GTX 970 retail box on a shelf (the user no longer has it; no maker's name or trade dress), at f/22 so the whole box stays sharp. The camera pushes in to its \"4GB\" label",
+   "source": "R",
    "start": 49.12,
    "end": 54.32,
    "segment": "song",
@@ -215,8 +215,8 @@
   {
    "id": "S16",
    "cue": "\"half a gig ran slow as tar\"",
-   "picture": "A memory bar: 3.5 GB in cream, the last 0.5 GB dripping black like tar. Insert (from S02): the real GTX 970 settlement check pinned to the corkboard",
-   "source": "G + C",
+   "picture": "A memory bar: 3.5 GB in cream, the last 0.5 GB dripping black like tar. Insert (from S02, rendered): the mockup GTX 970 settlement check pinned to the corkboard",
+   "source": "G + R",
    "start": 54.32,
    "end": 58.16,
    "segment": "song",
@@ -227,8 +227,8 @@
    "inserts": [
     {
      "id": "S02",
-     "source": "C",
-     "picture": "Now an insert in S16: the real GTX 970 settlement check pinned to the corkboard like a war bond, under \"Loose tabs sink ships\""
+     "source": "R",
+     "picture": "Now an insert in S16, rendered: a mockup of the GTX 970 settlement check (the user couldn't find theirs; no date, check number, bank or account numbers, and an anonymous payee) pinned to the corkboard like a war bond, under the \"Loose tabs sink ships\" poster"
     }
    ],
    "insert_windows": [
@@ -261,8 +261,8 @@
   {
    "id": "S18",
    "cue": "\"like it's 1944\"",
-   "picture": "Scrap-drive bin marked \"For the data centers\": DDR4 sticks go in, and a gloved hand snatches them straight back out and pockets them: DDR4 isn't scrap this year (see Open lines)",
-   "source": "C",
+   "picture": "Rendered: a scrap-drive bin marked \"For the data centers\", packed with scrap RAM. Two DDR4 sticks drop in; two probes, Sandbox Rhapsody's and Not Yet's, swoop in, grab one each and zip off with them: DDR4 isn't scrap this year (see Open lines)",
+   "source": "R",
    "start": 65.88,
    "end": 67.66,
    "segment": "song",
@@ -293,7 +293,7 @@
   {
    "id": "S18b",
    "cue": "\"they stopped him at the door\"",
-   "picture": "Claude Code's terminal on the old box reads the card's real memory and compute capability, then prints that YuE2's requirement isn't met. No run is attempted",
+   "picture": "Claude Code's terminal on the old box reads the card's real memory and compute capability, then prints that YuE2's requirement isn't met. No run is attempted. The camera pushes in until the text reads, on the old box's worn screen",
    "source": "S",
    "start": 75.16,
    "end": 78.4,
@@ -307,8 +307,8 @@
   {
    "id": "S24",
    "cue": "\"I went down to the corner shop\"",
-   "picture": "The new box's batch finishes almost at once; cut to the review page as the user picks a take. A side-by-side card: old box's total time against the new box's, from the logs",
-   "source": "S + G",
+   "picture": "The new box let in where the old one was turned away: the real terminal of the batch that made take 4, fast-forwarded through its four takes, pushes in and stops on its \"done\" and \"OK\" lines, on the new box's clean screen",
+   "source": "S",
    "start": 78.4,
    "end": 80.7,
    "segment": "song",
@@ -316,7 +316,6 @@
    "mix_start": 78.4,
    "from_frame": 1882,
    "to_frame": 1937,
-   "cabinet": "monitor_cabinet_s1101",
    "grade": "bw"
   },
   {
@@ -491,8 +490,8 @@
   {
    "id": "S38",
    "cue": "\"Ration your RAM, darling\" (final chorus)",
-   "picture": "The hoarder's drawer. On \"Ration your RAM\", S14's emptied ration book lies on a table, then a hand slides open a drawer packed with full ration books: the new box's 64 GB of RAM and 32 GB graphics card, as 24 books the size of the 970's. On \"I've got plenty\", a 2\u20133 s insert: S16's memory bar for the 5090, filled to the song render's logged peak (10,292 MiB, production log 56). On \"but I'm doing the best that I can\", the hand tears one stamp out of one book, reluctantly. On \"The server needs it more than you\", the stamp drops into S18's scrap bin. Props: deliverables/props_hoard_2026-11-26",
-   "source": "C + G",
+   "picture": "Rendered: the hoarder's drawer. On \"Ration your RAM\", S14's emptied ration book lies open on a desk, then the desk's drawer slides open, packed with full ration books: the new box's 64 GB of RAM and 32 GB graphics card, as 24 books the size of the 970's. On \"I've got plenty\", a 2\u20133 s insert: S16's memory bar for the 5090, filled to the song render's logged peak (10,292 MiB, production log 56). Under the insert, the top book of one pile opens; on \"but I'm doing the best that I can\", one stamp peels up, sags back, then tears free: reluctantly, with no hand. On \"The server needs it more than you\", the stamp flutters down into S18's scrap bin. Props: deliverables/props_hoard_2026-11-26",
+   "source": "R + G",
    "start": 126.48,
    "end": 137.86,
    "segment": "song",
@@ -901,6 +900,10 @@
   "S05": "a panel beside S06: the real terminal of the run that made the take",
   "S02": "an insert in S16 (the settlement check, on \"half a gig ran slow as tar\")",
   "S04": "no shot since Act 3 was cut (it had merged into S34); S17's BIOS screen could take it, the user's call"
+ },
+ "cabinets": {
+  "old_box": "monitor_cabinet_s1103",
+  "new_box": "monitor_cabinet_s1101"
  },
  "notes": [
   "Shots marked placeholder have no footage yet; their lengths are guesses to be replaced.",

@@ -15,7 +15,7 @@ import {Thermometer, TimeCard} from './Scenes2.jsx';
 const ease = (f, a, b) => interpolate(f, [a, b], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
 const smooth = (x) => x * x * (3 - 2 * x);
 const clock = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
-const CABINET = timeline.shots.find((x) => x.panel && x.panel.cabinet)?.panel.cabinet;   // the user's pick (S05)
+const CABINETS = timeline.cabinets;   // by box, the user's picks: the new box's 1101, the old box's 1103 (worn)
 const Label = ({children, dark = true}) => (
   <div style={{position: 'absolute', left: 30, top: 52, fontFamily: TYPE, fontSize: 20, color: dark ? C.cream : C.ink}}>{children}</div>
 );
@@ -44,7 +44,7 @@ export const TerminalThermo = () => {
     <AbsoluteFill style={{background: C.paper, filter: 'grayscale(1)'}}>
       <Halftone />
       <div style={{position: 'absolute', left: 36, top: 96}}>
-        <CabinetMonitor asset={CABINET} text={castAt(castS10, t, 34)} height={640} cols={72} worn />
+        <CabinetMonitor asset={CABINETS.old_box} text={castAt(castS10, t, 34)} height={640} cols={72} worn />
         <div style={{width: 590, marginTop: 12, fontFamily: TYPE, fontSize: 30, color: C.ink, background: C.cream,
           border: `4px solid ${C.ink}`, padding: '6px 14px', opacity: ease(f, d * 0.3, d * 0.34), fontVariantNumeric: 'tabular-nums'}}>
           no new output for {clock(quiet)}</div>
@@ -70,7 +70,7 @@ export const BatchThenTime = () => {
     <AbsoluteFill>
       <Sequence durationInFrames={cut} name="batch terminal">
         <AbsoluteFill style={{background: '#1b1812', alignItems: 'center', justifyContent: 'center', filter: 'grayscale(1) contrast(1.08)'}}>
-          <CabinetMonitor asset={CABINET} text={castAt(castTake, t, 22)} height={930} cols={66} />
+          <CabinetMonitor asset={CABINETS.new_box} text={castAt(castTake, t, 22)} height={930} cols={66} />
           <Label>S24 · real terminal · {castTake.source.split('/').slice(1, 4).join('/')}</Label>
         </AbsoluteFill>
       </Sequence>
@@ -105,7 +105,7 @@ export const ReviewScroll = () => {
   const step = Math.floor(d / SNATCHES);
   return (
     <AbsoluteFill style={{background: '#1b1812', alignItems: 'center', justifyContent: 'center', filter: 'grayscale(1) contrast(1.05)'}}>
-      <CabinetMonitor asset={CABINET} height={H}>
+      <CabinetMonitor asset={CABINETS.new_box} height={H}>
         <Img src={staticFile('gen/review_act2a.png')} style={{position: 'absolute', left: -COL_X * scale, top: -yAt(f),
           width: review.width * scale, height: review.height * scale, maxWidth: 'none'}} />
       </CabinetMonitor>

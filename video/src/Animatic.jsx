@@ -16,7 +16,7 @@ import {loadFont as loadCourier} from '@remotion/google-fonts/CourierPrime';
 const {fontFamily: HEAD} = loadOswald('normal', {weights: ['500', '700'], subsets: ['latin']});
 const {fontFamily: TYPE} = loadCourier('normal', {weights: ['400', '700'], subsets: ['latin']});
 const C = {cream: '#f3ead3', paper: '#fbf6e8', ink: '#1d1a14', buff: '#d8c39a', red: '#b3261e', muted: '#6b6250'};
-const SOURCE = {G: 'Remotion graphic', S: 'screen capture', C: 'camera', V: 'generated video', A: 'audio event'};
+const SOURCE = {G: 'Remotion graphic', S: 'screen capture', C: 'camera', V: 'generated video', R: 'Blender render', A: 'audio event'};
 
 const tc = (s, fps) => {
   const f = Math.round(s * fps);
@@ -167,21 +167,22 @@ const MonitorSplit = ({shot, fps, asset, children}) => {
 // its last screen holds so it can be read. `cols`: the columns across the screen. `above`: push in on the bottom of
 // the screen's text instead of its centre, ending with it at that height, above the lyric caption (two lines: y 896).
 const TERMINAL_SHOTS = {
-  S18b: {rec: castS18b, play: 0.6, cols: 66, worn: true},   // the old box's screen, worn (Monitor.jsx)
+  S18b: {rec: castS18b, box: 'old', play: 0.6, cols: 66},
   // S24, on "I went down to the corner shop": the new box's batch (the render that made take 4, the run S05 shows),
   // fast-forwarded through its four takes and stopped on its result line, the new box let in where S18b's old box was
   // turned away (user, Nov 27, "Yes go ahead" to: one beat; push in on the last lines, "done: 4 take(s) in 173.45 s"
   // and "OK", as S18b; stop before the UPS warning; drop the old-versus-new card). The recording's last lines, its GPU
   // and UPS totals, are cut: the UPS line's "1 UPS readings failed: figures incomplete" read as an error on screen.
   // 80 columns, so the result line and the rules around it don't wrap.
-  S24: {rec: cast, play: 0.4, upTo: /^OK /, cols: 80, above: 880},
+  S24: {rec: cast, box: 'new', play: 0.4, upTo: /^OK /, cols: 80, above: 880},
 };
-const cabinetOf = (timeline) => timeline.shots.find((x) => x.panel && x.panel.cabinet)?.panel.cabinet;
+// `box`: whose screen it is. Each box has its own cabinet (timeline.cabinets, the user's picks: the new box's 1101, the
+// old box's 1103; "Yes, 1101 means the new box"), and the old box's screen is worn (Monitor.jsx).
 // The camera pushes in from the whole cabinet until the screen's text fills the picture, so the real text can be read
 // (user, Nov 26, of S18b on animatic v16: "this appears to show a YuE2 run in error"; at the cabinet's full size the
 // text was too small to read, so its "NOT MET" and "No YuE2 run attempted" didn't come across). Nothing is re-typeset.
 const TERMINAL_PUSH = [6, 0.45];   // the push: from frame 6 to 45% of the shot, eased; it holds from there
-const TerminalShot = ({shot, term: {rec, play, upTo, cols, above, worn}, asset}) => {
+const TerminalShot = ({shot, term: {rec, box, play, upTo, cols, above}, asset}) => {
   const frame = useCurrentFrame();
   const dur = shot.to_frame - shot.from_frame;
   const last = upTo ? rec.events.findIndex((e) => upTo.test(e.text)) : -1;
@@ -201,7 +202,7 @@ const TerminalShot = ({shot, term: {rec, play, upTo, cols, above, worn}, asset})
   return (
     <AbsoluteFill style={{background: '#1b1812', alignItems: 'center', justifyContent: 'center', filter: 'grayscale(1) contrast(1.08)'}}>
       <div style={{transform: `translate(${-ox * sc * push}px, ${(ty - oy * sc) * push}px) scale(${sc})`}}>
-        <CabinetMonitor asset={asset} text={text} height={H} cols={cols} worn={worn} /></div>
+        <CabinetMonitor asset={asset} text={text} height={H} cols={cols} worn={box === 'old'} /></div>
       <div style={{position: 'absolute', left: 30, top: 20, fontFamily: TYPE, fontSize: 20, color: C.cream}}>
         {shot.id} · real terminal · {rec.source.split('/').slice(1, -1).join('/')}</div>
     </AbsoluteFill>
@@ -456,8 +457,8 @@ export const Animatic = ({timeline, monitorAsset}) => {
               <Graded shot={shot}><Iris shot={shot} which="out">
                 {shot.panel && shot.panel.style === 'monitor'
                   ? <MonitorSplit shot={shot} fps={fps} asset={monitorAsset || shot.panel.cabinet}><Picture shot={shot} fps={fps} /></MonitorSplit>
-                  : TERMINAL_SHOTS[shot.id] && (monitorAsset || cabinetOf(timeline))
-                    ? <TerminalShot shot={shot} term={TERMINAL_SHOTS[shot.id]} asset={monitorAsset || shot.cabinet || cabinetOf(timeline)} />
+                  : TERMINAL_SHOTS[shot.id] && (monitorAsset || timeline.cabinets)
+                    ? <TerminalShot shot={shot} term={TERMINAL_SHOTS[shot.id]} asset={monitorAsset || timeline.cabinets[`${TERMINAL_SHOTS[shot.id].box}_box`]} />
                   : shot.render
                     ? <RenderClip render={shot.render} />
                   : SCENES[shot.id]

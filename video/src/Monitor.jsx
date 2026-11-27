@@ -8,10 +8,10 @@ const Screen = ({text, pre, tw, th}) => (<>
   <pre style={{...pre, left: 0, top: 0, width: tw, height: th}}>{text}</pre>
 </>);
 
-// The cabinet monitor: a generated still (FLUX.2 [dev], the user's pick, cut out by scripts/cutouts.py) with a real
-// screen composited onto its blank screen through the screen's own mask (production log 69). The screen shows either
-// a real terminal's text, typeset from its terminal.cast, or `children` (a capture of a real page). Every word on it
-// is Remotion's or the capture's; nothing on a screen is re-created.
+// The cabinet monitor: a generated still (FLUX.2 [dev], the user's picks: one per box, timeline.cabinets; cut out by
+// scripts/cutouts.py) with a real screen composited onto its blank screen through the screen's own mask (log 69).
+// The screen shows either a real terminal's text, typeset from its terminal.cast, or `children` (a capture of a real
+// page). Every word on it is Remotion's or the capture's; nothing on a screen is re-created.
 //
 // `worn`: the old box's screen (S10, S18b; user, Nov 27, "modify the CRT effect on the older one to have more CRT
 // artifacts"), so it can't be taken for the new box's. Over the same text: a ghost (a faint echo to the right, as from a

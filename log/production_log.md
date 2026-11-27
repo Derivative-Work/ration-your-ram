@@ -1343,3 +1343,40 @@ On the user's instruction to get it running at all (not an Act 1 decision). Brin
   - Frames 1808, 1879, 1886 and 1935 taken from v19: the worn 1103 next to the clean 1101.
   - "NOT MET" and "No YuE2 run attempted" still read through the wear.
 - Rendered `video/out/animatic_v19_540p.mp4` (180.10 s, 14.4 MB, CPU).
+
+## 115. 2026-11-27 — Cabinets by box (the new box's 1101, the old box's 1103, worn); the brief updated; animatic v20
+
+- User: "Yes, 1101 means the new box. Go ahead and update the brief too."
+- **Cabinets by box:**
+  - `config/picks.json`: `monitor_cabinet` and `monitor_cabinet_S24` are replaced by `monitor_cabinet_new_box` = `monitor_cabinet_s1101` and `monitor_cabinet_old_box` = `monitor_cabinet_s1103`. 1103 is the user's first pick (entry 70). The `_doc` keeps the history.
+  - `scripts/build_timeline.py` writes them to the timeline as `cabinets` and gives S05's panel the new box's. The per-shot `cabinet` from entry 114 is gone.
+  - `video/src/Animatic.jsx`:
+    - `TERMINAL_SHOTS` entries name their `box` (S18b old, S24 new). `TerminalShot` takes that box's cabinet.
+    - The screen is worn when the box is old.
+    - `cabinetOf` is gone.
+    - The card legend gains R, "Blender render".
+  - `video/src/scenes/Scenes3.jsx`: S10 uses the old box's cabinet (worn). S27a, the review page, uses the new box's. So does the unused `BatchThenTime`.
+  - **Result:** S05, S24 and S27a are on 1101 with a clean screen. S10 and S18b are on 1103, worn.
+- **The brief** (the Claude Doc, rev 90 → 115, edited directly; mirror `docs/brief.md` patched to match):
+  - **Source key:** adds **R**, Blender render (stamped).
+  - **Content guardrails:** rendered shots carry the "RENDERED LOCALLY" stamp; real footage carries neither stamp.
+  - **Visual system:**
+    - Censor stamp: adds the RENDERED LOCALLY twin, with the triangulated default cube for its seal.
+    - Real screens: each box has its own cabinet, and the old box's screen has heavier CRT wear.
+  - **Acceptance criteria:** every R shot carries the RENDERED LOCALLY stamp.
+  - **Open lines:** in S18, the probes carry the sticks off (it was the gloved hand).
+  - **Rows:**
+    - S02: the rendered mockup check (no date, check number, bank or account numbers; an anonymous payee), C → R.
+    - S05: the cabinet is the new box's.
+    - S11: rendered, the book full, one stamp torn out after the newspaper clears, C → R.
+    - S14: rendered, the last stamp torn out, C → R.
+    - S15: a rendered mockup box at f/22, C → R.
+    - S16: its S02 insert is rendered, G + C → G + R.
+    - S18: rendered, the probes in place of the hand, C → R.
+    - S18b: the push-in and the worn screen.
+    - S24: the new box's terminal alone, pushed in to its "done" and "OK" lines, with no review page or time card, S + G → S.
+    - S38: rendered, the drawer opening on its own and the stamp tearing free with no hand, C + G → R + G.
+  - The S02 check's dollar amount stays out of the brief: its source still waits for the user's approval.
+- **Timeline rebuilt** from the patched mirror: the sources above changed; still 33 shots, 180.092 s.
+- **Checked:** stills at frames 150 (S05 on 1101), 2350 (S27a on 1101), 670 (S10, worn 1103) and 1880 (S18b, worn 1103).
+- Rendered `video/out/animatic_v20_540p.mp4` (180.10 s, 14.4 MB, CPU).

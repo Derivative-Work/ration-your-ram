@@ -37,7 +37,7 @@ The old box's struggle is the honesty of the piece, so nothing about it may be s
 **Content guardrails**
 
 - No real company logos, retailer pages or product renders in generated footage. Real company names appear only in the end card with sources. The one real quote, Sam Altman's, appears verbatim on the S10 → S11 newspaper with his name, the show and the date, and its source is in the end card.
-- Generated shots carry the "GENERATED LOCALLY" censor stamp. Real footage never does.
+- Generated shots carry the "GENERATED LOCALLY" censor stamp. Rendered shots carry its twin, "RENDERED LOCALLY". Real footage carries neither.
 - Every on-screen number (price, wattage, days, percentage) comes from a log or a cited source. No estimates.
 - The 5090's build date is shown on screen; the bridge owns the hardware rather than hiding it.
 
@@ -74,7 +74,7 @@ The old box's struggle is the honesty of the piece, so nothing about it may be s
 | Camera footage of machines, props and the UPS; wattmeter readings | User | **C** shots and totals |
 | Sources file: prices, dates and claims with links | Claude Code drafts, user approves | Price cards and the end card |
 
-**Source key:** **G** Remotion graphics, **S** real screen capture, **C** real camera footage, **V** generated video (stamped), **A** audio event.
+**Source key:** **G** Remotion graphics, **S** real screen capture, **C** real camera footage, **V** generated video (stamped), **R** Blender render (stamped), **A** audio event.
 
 **Pipeline**
 
@@ -95,9 +95,9 @@ The old box's struggle is the honesty of the piece, so nothing about it may be s
 - **Grade, applied to everything:** black-and-white for Act 1. Act 2 switches to faded two-strip Technicolor when the full band arrives, as if the new box can afford color, and holds it to the end (Act 3, which returned to black-and-white, was cut on Nov 26). Film grain, slight gate weave and occasional dust on all of it, so real and generated footage sit together.
 - **Type:** a condensed poster sans for headlines (all caps) and a typewriter face for data, logs and captions. No modern UI fonts on graphics.
 - **Graphics style:** flat two-tone poster art: bold shapes, halftone dots and strong diagonals, in cream, black, ration-book buff and a single red. Gauges and counters are drawn as period instruments (dial needles, thermometers, mechanical counters), fed from the logs.
-- **Censor stamp:** a red, slightly rotated round rubber stamp after the period "Passed by Censor" stamps: "GENERATED LOCALLY" in circular lettering around a seal of a GPU chip (its die, pins and cores), in the top-right of every **V** shot, held for the whole shot.
+- **Censor stamp:** a red, slightly rotated round rubber stamp after the period "Passed by Censor" stamps: "GENERATED LOCALLY" in circular lettering around a seal of a GPU chip (its die, pins and cores), in the top-right of every **V** shot, held for the whole shot. Its twin, "RENDERED LOCALLY" around a seal of Blender's default cube, triangulated, sits on every rendered (R) shot while the render is on screen.
 - **Captions:** lower third, typewriter face, cream on a black bar, as in a newsreel subtitle.
-- **Real screens:** OBS captures are shown inside a period monitor frame drawn in Remotion and graded with the rest, but never re-created: the text on them must stay the real text.
+- **Real screens:** OBS captures are shown inside a period monitor frame drawn in Remotion and graded with the rest, but never re-created: the text on them must stay the real text. Each box has its own cabinet, both the user's picks: the new box's screens (S05, S24, S27a) on one set, the old box's (S10, S18b) on another, with heavier CRT wear (a ghost image, rows slipping sideways, a rolling hum bar, flicker, snow), so the two can't be confused.
 
 ## Lyrics with section tags
 
@@ -159,7 +159,7 @@ Results not typical. Prices as of [DATE]. Supplies limited. Supplies have been l
 Please do not hoard. Unless you already have.
 ```
 
-**Open lines.** "Six times its low" is from a Nov 23 tracker: 32GB DDR5-6000 at $439 against a historical low of $72. Recheck it before release. "Twenty-thirty" still waits on the sources file. "Seventy times" in Verse 3b is sung loosely (Act 2a made 73 takes, production log 23–47). DDR4 is in demand, not scrap: its chip spot price hit a tracker high on Nov 16, so S18 now has the gloved hand keep the sticks. The tag's "\[WATTS\]" is 828 (the new box's highest complete UPS reading), "\[DATE\]" is the price cards' date, November 25, and "\[SINCE\]" is "the fall of twenty twenty-five": The Register reported a shortage under way on Nov 14, 2025, with Samsung's prices up 60% since September; it waits on the user's approval (`docs/sources.md`).
+**Open lines.** "Six times its low" is from a Nov 23 tracker: 32GB DDR5-6000 at $439 against a historical low of $72. Recheck it before release. "Twenty-thirty" still waits on the sources file. "Seventy times" in Verse 3b is sung loosely (Act 2a made 73 takes, production log 23–47). DDR4 is in demand, not scrap: its chip spot price hit a tracker high on Nov 16, so in S18 two probes carry the sticks off. The tag's "\[WATTS\]" is 828 (the new box's highest complete UPS reading), "\[DATE\]" is the price cards' date, November 25, and "\[SINCE\]" is "the fall of twenty twenty-five": The Register reported a shortage under way on Nov 14, 2025, with Samsung's prices up 60% since September; it waits on the user's approval (`docs/sources.md`).
 
 ## Shot list: Act 1, the old box
 
@@ -170,7 +170,7 @@ Cues are lyric lines or real events; the timing map resolves them to frames. Bla
 | ID | Cue | Picture | Source |
 | --- | --- | --- | --- |
 | S01 | Under S03 (0–4 s) | Both boxes side by side, powered off, in a room dressed with period posters; the leader countdown and title play over it | C |
-| S02 | Moved into S16 | Now an insert in S16: the real GTX 970 settlement check pinned to the corkboard like a war bond, under "Loose tabs sink ships" | C |
+| S02 | Moved into S16 | Now an insert in S16, rendered: a mockup of the GTX 970 settlement check (the user couldn't find theirs; no date, check number, bank or account numbers, and an anonymous payee) pinned to the corkboard like a war bond, under the "Loose tabs sink ships" poster | R |
 | S03 | The fanfare's first beats (0–4.2 s) | Newsreel leader counts 5 to 1 on the beats, then the title card under "Attention, home builders!": RATION YOUR RAM, subtitle "A Public Service Message" | G |
 
 ### Intro and Verse 1
@@ -178,7 +178,7 @@ Cues are lyric lines or real events; the timing map resolves them to frames. Bla
 | ID | Cue | Picture | Source |
 | --- | --- | --- | --- |
 | S04 | Merged into S34 | The old box powering on with its real POST screen now plays in S34, which shows the same thing | C |
-| S05 | Beside S06 (4.2–10.7 s) | A period monitor beside the newsreel, inside the film: the real terminal of the run that made the song's take, typeset from its `terminal.cast` and played fast. It slides out over 12 frames as Verse 1 starts. The monitor is a generated still of a late-1940s cabinet set (FLUX.2 [dev], the user's pick), cut out, with the real text composited onto its blank screen in Remotion and graded with the film | S |
+| S05 | Beside S06 (4.2–10.7 s) | A period monitor beside the newsreel, inside the film: the real terminal of the run that made the song's take, typeset from its `terminal.cast` and played fast. It slides out over 12 frames as Verse 1 starts. The monitor is a generated still of a late-1940s cabinet set (FLUX.2 [dev], the user's pick for the new box's screens), cut out, with the real text composited onto its blank screen in Remotion and graded with the film | S |
 | S06 | "Your memory is needed at the front" | Newsreel: a dockside crane swings a cargo net of crates full of memory sticks aboard a cargo freighter as dockworkers guide it with ropes (changed Nov 26 from chips marching into a freight car, which read Holocaust-adjacent) | V |
 | S07 | "The foundries work the whole night through" | Newsreel: a generic fab at night, no logos | V |
 | S08 | "stacking memory to the sky for servers by the score" | Poster graphic: memory chips stacking into a skyscraper with a server-rack crown; a caption gives the server share of DRAM demand from the sources file | G |
@@ -189,26 +189,26 @@ Cues are lyric lines or real events; the timing map resolves them to frames. Bla
 
 | ID | Cue | Picture | Source |
 | --- | --- | --- | --- |
-| S11 | "Ration your RAM, darling" | A printed ration book with stamps in gigabytes; one stamp torn out | C |
+| S11 | "Ration your RAM, darling" | Rendered: the printed ration book open on a table, full. Once the S10 newspaper clears, the camera eases in, and on the second "ration your RAM" one stamp peels up, tears free and lifts out of frame | R |
 | S12 | "Close all your tabs like a good citizen can" | The real browser's tabs closing one by one on the beat | S |
 | S13 | "Who's it serving? No one knew" | Poster graphic: a giant question mark over a windowless building | G |
-| S14 | Chorus end | The last stamp is torn out; the book is empty | C |
+| S14 | Chorus end | Rendered: the same book with seven stamps gone. The last, the black slow half-gig, tears free and lifts away, and the camera settles on the empty book | R |
 
 ### Verse 2
 
 | ID | Cue | Picture | Source |
 | --- | --- | --- | --- |
-| S15 | "My card was sold with four whole gigs" | Close on the GTX 970 retail box and its "4GB" label | C |
-| S16 | "half a gig ran slow as tar" | A memory bar: 3.5 GB in cream, the last 0.5 GB dripping black like tar. Insert (from S02): the real GTX 970 settlement check pinned to the corkboard | G + C |
+| S15 | "My card was sold with four whole gigs" | Rendered: a mockup of the GTX 970 retail box on a shelf (the user no longer has it; no maker's name or trade dress), at f/22 so the whole box stays sharp. The camera pushes in to its "4GB" label | R |
+| S16 | "half a gig ran slow as tar" | A memory bar: 3.5 GB in cream, the last 0.5 GB dripping black like tar. Insert (from S02, rendered): the mockup GTX 970 settlement check pinned to the corkboard | G + R |
 | S17 | "My CPU's twelve winters old" | Close on the old box's dusty CPU cooler or a BIOS date screen | C |
-| S18 | "like it's 1944" | Scrap-drive bin marked "For the data centers": DDR4 sticks go in, and a gloved hand snatches them straight back out and pockets them: DDR4 isn't scrap this year (see Open lines) | C |
+| S18 | "like it's 1944" | Rendered: a scrap-drive bin marked "For the data centers", packed with scrap RAM. Two DDR4 sticks drop in; two probes, Sandbox Rhapsody's and Not Yet's, swoop in, grab one each and zip off with them: DDR4 isn't scrap this year (see Open lines) | R |
 
 ### Verse 2, the requirements couplet
 
 | ID | Cue | Picture | Source |
 | --- | --- | --- | --- |
 | S18a | "The new tune came with a ration card" | A ration-card graphic quoting YuE2's stated requirement (24 GB GPU with BF16) beside the 970's real spec: 4 GB, no BF16. The requirement is cited from the model card in the corner | G |
-| S18b | "they stopped him at the door" | Claude Code's terminal on the old box reads the card's real memory and compute capability, then prints that YuE2's requirement isn't met. No run is attempted | S |
+| S18b | "they stopped him at the door" | Claude Code's terminal on the old box reads the card's real memory and compute capability, then prints that YuE2's requirement isn't met. No run is attempted. The camera pushes in until the text reads, on the old box's worn screen | S |
 
 ### The Act 1 interlude (cut Nov 25)
 
@@ -222,7 +222,7 @@ Act 2 switches to faded Technicolor when the full band arrives (S28) and holds i
 
 | ID | Cue | Picture | Source |
 | --- | --- | --- | --- |
-| S24 | "I went down to the corner shop" | The new box's batch finishes almost at once; cut to the review page as the user picks a take. A side-by-side card: old box's total time against the new box's, from the logs | S + G |
+| S24 | "I went down to the corner shop" | The new box let in where the old one was turned away: the real terminal of the batch that made take 4, fast-forwarded through its four takes, pushes in and stops on its "done" and "OK" lines, on the new box's clean screen | S |
 | S25 | "to buy a single stick" | Newsreel: a queue outside a generic shop with a hand-lettered SOLD OUT sign | V |
 | S26 | "The price had climbed six times its low" | Poster chart: a 32GB DDR5 kit's historical low against today's lowest price, drawn from the sources file | G |
 | S27 | "Come back in twenty-thirty, son" | A desk calendar flips year by year to 2030, with the source tagged in the corner | G |
@@ -254,7 +254,7 @@ Verse 4A (the mender: S33–S37) and Verse 4B (the reader: S33B–S37B) went wit
 
 | ID | Cue | Picture | Source |
 | --- | --- | --- | --- |
-| S38 | "Ration your RAM, darling" (final chorus) | The hoarder's drawer. On "Ration your RAM", S14's emptied ration book lies on a table, then a hand slides open a drawer packed with full ration books: the new box's 64 GB of RAM and 32 GB graphics card, as 24 books the size of the 970's. On "I've got plenty", a 2–3 s insert: S16's memory bar for the 5090, filled to the song render's logged peak (10,292 MiB, production log 56). On "but I'm doing the best that I can", the hand tears one stamp out of one book, reluctantly. On "The server needs it more than you", the stamp drops into S18's scrap bin. Props: deliverables/props_hoard_2026-11-26 | C + G |
+| S38 | "Ration your RAM, darling" (final chorus) | Rendered: the hoarder's drawer. On "Ration your RAM", S14's emptied ration book lies open on a desk, then the desk's drawer slides open, packed with full ration books: the new box's 64 GB of RAM and 32 GB graphics card, as 24 books the size of the 970's. On "I've got plenty", a 2–3 s insert: S16's memory bar for the 5090, filled to the song render's logged peak (10,292 MiB, production log 56). Under the insert, the top book of one pile opens; on "but I'm doing the best that I can", one stamp peels up, sags back, then tears free: reluctantly, with no hand. On "The server needs it more than you", the stamp flutters down into S18's scrap bin. Props: deliverables/props_hoard_2026-11-26 | R + G |
 | S39 | "And my machine is helping too" | Someone warms their hands over the new box's exhaust like a coal stove | C |
 | S40 | Tag patter (voice-over on the tag bed) | Two price cards: what each box costs to build today. The patter's numbers (828 W, the price date, the shortage date) appear as typed lines, from the logs and the sources file | G |
 
@@ -309,7 +309,7 @@ The user reviews at each gate before work continues.
 - Every take in the master is one the user chose in `takes.json`; Claude Code chose none.
 - Every run folder and `takes.json` are kept, including rejected scores and takes.
 - Anything shown of the old box is shown as recorded, and no YuE2 run is forced on the old box.
-- Every **V** shot carries the censor stamp; no **C** or **S** shot does.
+- Every **V** shot carries the GENERATED LOCALLY stamp and every **R** shot the RENDERED LOCALLY stamp; no **C** or **S** shot carries either.
 - No real logos or retailer pages in the song or the newsreel, and no real people apart from Sam Altman's attributed quote on the S10 → S11 newspaper.
 - Captions match the master as sung.
 - The disclosure line, the review-page still, the take and score counts, the generated announcer and the YuE2 license appear in the end card or sources.

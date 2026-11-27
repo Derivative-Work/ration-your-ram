@@ -114,6 +114,10 @@ def main():
     ap.add_argument("--with-interlude", action="store_true",
                     help="the brief's original layout: hard cut at \"door\", Act 1 interlude S19-S23, then Verse 3")
     args = ap.parse_args()
+    # The monitor cabinets by the box whose screen they show (config/picks.json; user, Nov 27, "Yes, 1101 means the new
+    # box"): the new box's (S05, S24, S27a) and the old box's (S10, S18b). Production log 115.
+    picked = json.loads((REPO / "config/picks.json").read_text())["stills"]
+    cabinets = {"old_box": picked.get("monitor_cabinet_old_box"), "new_box": picked.get("monitor_cabinet_new_box")}
     fps = args.fps
     rows = {r["id"]: r for r in shot_rows((REPO / "docs/brief.md").read_text())}
     tr = REPO / args.transcript
@@ -207,8 +211,9 @@ def main():
                 # user 2026-11-25 "Try the monitor frame", production log 68)
                 shots[-1]["panel"] = {"id": "S05", "source": "S", "cast": "cast_take.json", "slide_out_frames": 12,
                                       "style": "monitor",
-                                      # the cabinet still the user picked (config/picks.json), cut out by scripts/cutouts.py
-                                      "cabinet": json.loads((REPO / "config/picks.json").read_text())["stills"].get("monitor_cabinet"),
+                                      # the new box's cabinet still, the user's pick (config/picks.json), cut out by
+                                      # scripts/cutouts.py: S05 shows the new box's run
+                                      "cabinet": cabinets["new_box"],
                                       "picture": "The real terminal of the run that made the song's take, replayed from "
                                                  "its terminal.cast (" + args.cast + ")"}
             if merged and sid == "S16":
@@ -282,12 +287,6 @@ def main():
     for s in shots:
         if "V" in s["source"]:
             s["clip"] = clip_picks.get(s["id"])
-    # A shot's own cabinet (config/picks.json "stills" "monitor_cabinet_<id>"; S24's, the user, Nov 27: "1101", so the new
-    # box's terminal isn't on the old box's set); every other monitor uses "monitor_cabinet". Production log 114.
-    still_picks = json.loads((REPO / "config/picks.json").read_text()).get("stills", {})
-    for s in shots:
-        if still_picks.get(f"monitor_cabinet_{s['id']}"):
-            s["cabinet"] = still_picks[f"monitor_cabinet_{s['id']}"]
     # Rendered shots (user 2026-11-26: "Let's do some of these are as renders and/or Remotion to speed this up: S02, S14,
     # S15, S18, S38"): config/renders.json names each one's Blender render (renders/<id>/<run>/), encoded by
     # scripts/encode_render.sh to video/public/renders/<id>.mp4, played in place of the card or in the insert window.
@@ -305,7 +304,7 @@ def main():
            "resume_mix_s": round(resume, 3) if args.with_interlude else None, "bar_s": round(BAR_S, 4),
            "segments": [s | {"start": round(s["start"], 3), "end": round(s["end"], 3)} for s in segments],
            "shots": [s | {"grade": grade[s["id"]]} for s in shots], "audio": audio, "captions": captions,
-           "placeholders_s": PLACEHOLDER, "opening": args.opening, "merged_shots": merged,
+           "placeholders_s": PLACEHOLDER, "opening": args.opening, "merged_shots": merged, "cabinets": cabinets,
            "notes": ["Shots marked placeholder have no footage yet; their lengths are guesses to be replaced.",
                      "Technicolor from S28 to the end (brief rev 86: Act 3 and its return to black-and-white were cut)."]}
     Path(REPO / args.out).parent.mkdir(parents=True, exist_ok=True)
