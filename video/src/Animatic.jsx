@@ -1,6 +1,7 @@
 import {AbsoluteFill, Audio, OffthreadVideo, Sequence, interpolate, random, staticFile, useCurrentFrame} from 'remotion';
 import cast from './data/cast_take.json';
 import castS18b from './data/cast_s18b.json';
+import defaultCube from './data/default_cube.json';
 import {SCENES} from './scenes/Scenes.jsx';
 import {Newspaper} from './scenes/Scenes3.jsx';
 import {CabinetMonitor} from './Monitor.jsx';
@@ -181,10 +182,13 @@ const TerminalShot = ({shot, rec, asset}) => {
 };
 
 // A built scene's tag: its ID, and anything it still waits for (an insert to be filmed).
-const SceneTag = ({shot}) => (
-  <div style={{position: 'absolute', left: 18, top: 16, fontFamily: TYPE, fontSize: 20, color: '#fff', background: 'rgba(0,0,0,0.55)',
-    padding: '2px 10px'}}>{shot.id} · {shot.source}{(shot.inserts || []).length ? ` · insert to come: ${shot.inserts.map((x) => x.id).join(', ')}` : ''}</div>
-);
+const SceneTag = ({shot}) => {
+  const toCome = (shot.inserts || []).filter((x) => !(shot.insert_windows || []).some((w) => w.id === x.id && w.render));
+  return (
+    <div style={{position: 'absolute', left: 18, top: 16, fontFamily: TYPE, fontSize: 20, color: '#fff', background: 'rgba(0,0,0,0.55)',
+      padding: '2px 10px'}}>{shot.id} · {shot.source}{toCome.length ? ` · insert to come: ${toCome.map((x) => x.id).join(', ')}` : ''}</div>
+  );
+};
 
 // A V shot's generated clip, once the user has picked it (timeline "clip", from config/picks.json): the LTX-2.3 take,
 // hard-linked into public/gen/clips/, filling the 4:3 picture from its first frame, muted, black-and-white with its act.
@@ -194,22 +198,62 @@ const Clip = ({shot}) => (
       style={{width: '100%', height: '100%', objectFit: 'cover', filter: shot.grade === 'bw' ? 'grayscale(1)' : undefined}} />
   </AbsoluteFill>
 );
-const Picture = ({shot, fps}) => (shot.clip ? <Clip shot={shot} /> : <Card shot={shot} fps={fps} />);
+// A rendered shot (user 2026-11-26: "Let's do some of these are as renders": S02, S14, S15, S18, S38): its Blender render
+// (timeline "render", from config/renders.json; scenes/blender/shots/), encoded by scripts/encode_render.sh and
+// hard-linked into public/renders/, filling the 4:3 picture, graded with its act like any footage.
+const RenderClip = ({render}) => (
+  <AbsoluteFill style={{background: '#000'}}>
+    <OffthreadVideo src={staticFile(render.src)} muted style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+  </AbsoluteFill>
+);
+const Picture = ({shot, fps}) => (shot.render ? <RenderClip render={shot.render} /> : shot.clip ? <Clip shot={shot} /> : <Card shot={shot} fps={fps} />);
 
 // The censor stamp on every V shot, held for the whole shot (brief, Visual system), after the real ones: round, with
 // circular lettering around a seal (user: "GENERATED LOCALLY" around a seal evoking a GPU or RAM). The seal is a chip
 // with its pins and a grid of cores. Worn-ink texture from a fixed noise, so it doesn't crawl. Drawn above the grade,
 // so it stays red on black-and-white footage.
-const Stamp = ({size = 290}) => {
-  const c = 150, rTop = 93, rBot = 118, ink = C.red;
+// The seal of the "RENDERED LOCALLY" stamp (user: "a triangulated 'default' cube in the middle"): Blender's default
+// cube with a Triangulate modifier, as the default camera sees it (data/default_cube.json, from
+// scenes/blender/default_cube_seal.py): its visible edges, the triangulation's diagonals thinner, a dot per vertex.
+const CubeSeal = ({c, ink, box = 104}) => {
+  const P = Object.fromEntries(Object.entries(defaultCube.points).map(([k, [x, y]]) => [k, [x * 1920, y * 1080]]));
+  const used = [...new Set(defaultCube.edges.flatMap((e) => e.v.map(String)))];
+  const xs = used.map((k) => P[k][0]), ys = used.map((k) => P[k][1]);
+  const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+  const k = box / Math.max(x1 - x0, y1 - y0);
+  const at = (v) => [c + (P[v][0] - (x0 + x1) / 2) * k, c + (P[v][1] - (y0 + y1) / 2) * k];
+  return (
+    <g stroke={ink} strokeLinecap="round" strokeLinejoin="round">
+      {defaultCube.edges.map((e, i) => {
+        const [a, b] = e.v.map(String).map(at);
+        return <line key={i} x1={a[0]} y1={a[1]} x2={b[0]} y2={b[1]} strokeWidth={e.diagonal ? 2.5 : 5} />;
+      })}
+      {used.map((v) => { const [x, y] = at(v); return <circle key={v} cx={x} cy={y} r={4.5} fill={ink} stroke="none" />; })}
+    </g>
+  );
+};
+const ChipSeal = ({c, ink}) => {
   const pins = [-30, -18, -6, 6, 18, 30];
+  return (<g>
+    <rect x={c - 38} y={c - 38} width={76} height={76} rx={6} fill="none" stroke={ink} strokeWidth={5} />
+    {pins.map((d) => (
+      <g key={d} stroke={ink} strokeWidth={4} strokeLinecap="round">
+        <line x1={c + d} y1={c - 40} x2={c + d} y2={c - 54} /><line x1={c + d} y1={c + 40} x2={c + d} y2={c + 54} />
+        <line x1={c - 40} y1={c + d} x2={c - 54} y2={c + d} /><line x1={c + 40} y1={c + d} x2={c + 54} y2={c + d} />
+      </g>))}
+    {[0, 1, 2, 3].flatMap((i) => [0, 1, 2, 3].map((j) => (
+      <rect key={`${i}${j}`} x={c - 26 + i * 13.5} y={c - 26 + j * 13.5} width={10} height={10} fill={ink} />)))}
+  </g>);
+};
+const Stamp = ({size = 290, top = 'GENERATED', bottom = 'LOCALLY', seal = 'chip', rotate = -11, id = 'gen'}) => {
+  const c = 150, rTop = 93, rBot = 118, ink = C.red;
   return (
     <svg width={size} height={size} viewBox="0 0 300 300" style={{position: 'absolute', top: 26, right: 30,
-      transform: 'rotate(-11deg)', opacity: 0.9}}>
+      transform: `rotate(${rotate}deg)`, opacity: 0.9}}>
       <defs>
-        <path id="stampTop" d={`M ${c - rTop} ${c} A ${rTop} ${rTop} 0 0 1 ${c + rTop} ${c}`} />
-        <path id="stampBot" d={`M ${c - rBot} ${c} A ${rBot} ${rBot} 0 0 0 ${c + rBot} ${c}`} />
-        <filter id="stampInk" x="-5%" y="-5%" width="110%" height="110%">
+        <path id={`stampTop${id}`} d={`M ${c - rTop} ${c} A ${rTop} ${rTop} 0 0 1 ${c + rTop} ${c}`} />
+        <path id={`stampBot${id}`} d={`M ${c - rBot} ${c} A ${rBot} ${rBot} 0 0 0 ${c + rBot} ${c}`} />
+        <filter id={`stampInk${id}`} x="-5%" y="-5%" width="110%" height="110%">
           <feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="2" seed="11" result="n" />
           <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -5 3.4" result="wear" />
           <feComposite in="SourceGraphic" in2="wear" operator="in" result="worn" />
@@ -217,25 +261,17 @@ const Stamp = ({size = 290}) => {
           <feDisplacementMap in="worn" in2="w" scale="3" />
         </filter>
       </defs>
-      <g filter="url(#stampInk)">
+      <g filter={`url(#stampInk${id})`}>
         <circle cx={c} cy={c} r={140} fill="none" stroke={ink} strokeWidth={8} />
         <circle cx={c} cy={c} r={128} fill="none" stroke={ink} strokeWidth={2.5} />
         <circle cx={c} cy={c} r={80} fill="none" stroke={ink} strokeWidth={4} />
         <text fill={ink} fontFamily={HEAD} fontWeight={700} fontSize={36} letterSpacing="4">
-          <textPath href="#stampTop" startOffset="50%" textAnchor="middle">GENERATED</textPath></text>
+          <textPath href={`#stampTop${id}`} startOffset="50%" textAnchor="middle">{top}</textPath></text>
         <text fill={ink} fontFamily={HEAD} fontWeight={700} fontSize={36} letterSpacing="4">
-          <textPath href="#stampBot" startOffset="50%" textAnchor="middle">LOCALLY</textPath></text>
+          <textPath href={`#stampBot${id}`} startOffset="50%" textAnchor="middle">{bottom}</textPath></text>
         {[-1, 1].map((k) => (
           <text key={k} x={c + k * 106} y={c + 9} fill={ink} fontSize={24} textAnchor="middle">★</text>))}
-        {/* the seal: a chip, pins on all four sides, a 4 x 4 grid of cores on its die */}
-        <rect x={c - 38} y={c - 38} width={76} height={76} rx={6} fill="none" stroke={ink} strokeWidth={5} />
-        {pins.map((d) => (
-          <g key={d} stroke={ink} strokeWidth={4} strokeLinecap="round">
-            <line x1={c + d} y1={c - 40} x2={c + d} y2={c - 54} /><line x1={c + d} y1={c + 40} x2={c + d} y2={c + 54} />
-            <line x1={c - 40} y1={c + d} x2={c - 54} y2={c + d} /><line x1={c + 40} y1={c + d} x2={c + 54} y2={c + d} />
-          </g>))}
-        {[0, 1, 2, 3].flatMap((i) => [0, 1, 2, 3].map((j) => (
-          <rect key={`${i}${j}`} x={c - 26 + i * 13.5} y={c - 26 + j * 13.5} width={10} height={10} fill={ink} />)))}
+        {seal === 'cube' ? <CubeSeal c={c} ink={ink} /> : <ChipSeal c={c} ink={ink} />}
       </g>
     </svg>
   );
@@ -249,6 +285,15 @@ const StampLayer = ({shot}) => {
       <Iris shot={shot} which="in"><Stamp /></Iris>
     </AbsoluteFill>
   );
+};
+
+// The "RENDERED LOCALLY" stamp on every rendered shot and rendered insert (user: "Make a 'RENDERED LOCALLY' censor
+// stamp for these"), the generated stamp's twin, held while the render is on screen: not over a G insert cut into it.
+const RenderStamp = () => <Stamp top="RENDERED" bottom="LOCALLY" seal="cube" rotate={8} id="ren" />;
+const RenderStampLayer = ({shot}) => {
+  const f = useCurrentFrame();
+  const covered = (shot.insert_windows || []).some((w) => !w.render && f >= w.from && f < w.from + w.frames);
+  return covered ? null : <AbsoluteFill><RenderStamp /></AbsoluteFill>;
 };
 
 const Caption = ({text}) => (
@@ -385,18 +430,24 @@ export const Animatic = ({timeline, monitorAsset}) => {
                   ? <MonitorSplit shot={shot} fps={fps} asset={monitorAsset || shot.panel.cabinet}><Picture shot={shot} fps={fps} /></MonitorSplit>
                   : TERMINAL_SHOTS[shot.id] && (monitorAsset || cabinetOf(timeline))
                     ? <TerminalShot shot={shot} rec={TERMINAL_SHOTS[shot.id]} asset={monitorAsset || cabinetOf(timeline)} />
+                  : shot.render
+                    ? <RenderClip render={shot.render} />
                   : SCENES[shot.id]
                     ? <>{(() => { const S = SCENES[shot.id]; return <S shot={shot} />; })()}<SceneTag shot={shot} /></>
                     : <Picture shot={shot} fps={fps} />}
                 {/* a G insert cut into a shot at its cue (S38: the 5090's memory bar on "I've got plenty") */}
-                {(shot.insert_windows || []).filter((w) => SCENES[w.id]).map((w) => (
+                {(shot.insert_windows || []).filter((w) => w.render || SCENES[w.id]).map((w) => (
                   <Sequence key={w.id} from={w.from} durationInFrames={w.frames} name={`insert ${w.id}`}>
                     <ShotDuration.Provider value={w.frames}>
-                      {(() => { const S = SCENES[w.id]; return <S shot={shot} />; })()}<SceneTag shot={{...shot, id: w.id, source: 'G', inserts: []}} />
+                      {w.render ? <RenderClip render={w.render} />
+                        : <>{(() => { const S = SCENES[w.id]; return <S shot={shot} />; })()}<SceneTag shot={{...shot, id: w.id, source: 'G', inserts: []}} /></>}
                     </ShotDuration.Provider>
                   </Sequence>))}
               </Iris></Graded>
               {shot.source.includes('V') && <StampLayer shot={shot} />}
+              {shot.render && <RenderStampLayer shot={shot} />}
+              {(shot.insert_windows || []).filter((w) => w.render).map((w) => (
+                <Sequence key={`stamp${w.id}`} from={w.from} durationInFrames={w.frames} name={`stamp ${w.id}`}><AbsoluteFill><RenderStamp /></AbsoluteFill></Sequence>))}
               </ShotDuration.Provider>
             </Sequence>
           ))}

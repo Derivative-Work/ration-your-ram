@@ -158,6 +158,7 @@ def main():
         pos = t[sid]
     t["S38"], _, _ = find(sung_w, "Ration your RAM, darling", t["S32"])
     plenty, _, _ = find(sung_w, "I've got plenty", t["S38"])   # S38's insert cue
+    learned, _, _ = find(sung_w, "I learned to count my blocks", t["S16"])   # S16's insert cue (S02, the check)
     t["S39"], _, _ = find(sung_w, rows["S39"]["cue"], t["S38"])
     t["S40"], _, _ = find(spoken_w, "This message was generated locally", t["S39"])
 
@@ -212,6 +213,10 @@ def main():
                                                  "its terminal.cast (" + args.cast + ")"}
             if merged and sid == "S16":
                 shots[-1]["inserts"] = [{"id": "S02", "source": rows["S02"]["source"], "picture": rows["S02"]["picture"]}]
+                # the check, rendered (user 2026-11-26), cut in from "I learned to count my blocks" to the shot's end
+                w0 = round((learned - t["S16"]) * fps)
+                shots[-1]["insert_windows"] = [{"id": "S02", "from": w0,
+                                                "frames": shots[-1]["to_frame"] - shots[-1]["from_frame"] - w0}]
             if sid == "S38":   # brief S38: "On "I've got plenty", a 2-3 s insert: S16's memory bar for the 5090"
                 w0 = round((plenty - t["S38"]) * fps)
                 shots[-1]["inserts"] = [{"id": "S38i", "source": "G", "picture": "The 5090's memory bar, filled to the song "
@@ -277,6 +282,17 @@ def main():
     for s in shots:
         if "V" in s["source"]:
             s["clip"] = clip_picks.get(s["id"])
+    # Rendered shots (user 2026-11-26: "Let's do some of these are as renders and/or Remotion to speed this up: S02, S14,
+    # S15, S18, S38"): config/renders.json names each one's Blender render (renders/<id>/<run>/), encoded by
+    # scripts/encode_render.sh to video/public/renders/<id>.mp4, played in place of the card or in the insert window.
+    rp = REPO / "config/renders.json"
+    renders = json.loads(rp.read_text())["shots"] if rp.exists() else {}
+    for s in shots:
+        if s["id"] in renders:
+            s["render"] = {"src": f"renders/{s['id']}.mp4", "run": renders[s["id"]]}
+        for w in s.get("insert_windows", []):
+            if w["id"] in renders:
+                w["render"] = {"src": f"renders/{w['id']}.mp4", "run": renders[w["id"]]}
     out = {"fps": fps, "width": 1920, "height": 1080, "duration_s": round(total, 3),
            "duration_frames": round(total * fps), "mix": args.mix, "mix_end_s": round(mix_end, 3),
            "interlude": args.with_interlude, "cut_after_door_mix_s": round(cut1, 3) if args.with_interlude else None,

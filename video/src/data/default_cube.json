@@ -1,0 +1,145 @@
+{
+ "method": "The \"RENDERED LOCALLY\" stamp's seal: Blender's default cube, triangulated, as the default camera sees it. No render, no GPU: it opens the factory startup scene, adds a Triangulate modifier to \"Cube\" with its default settings, and projects the evaluated mesh's edges through \"Camera\". An edge is kept if it borders a face that faces the camera. Writes video/src/data/default_cube.json (points in the camera frame, 0-1, y down), drawn by Animatic.jsx. ",
+ "blender": "5.2.5 LTS",
+ "quad_method": "SHORTEST_DIAGONAL",
+ "ngon_method": "BEAUTY",
+ "camera": {
+  "location": [
+   7.3589,
+   -6.9258,
+   4.9583
+  ],
+  "rotation_deg": [
+   63.559,
+   0.0,
+   46.692
+  ],
+  "lens_mm": 50.0,
+  "resolution": [
+   1920,
+   1080
+  ]
+ },
+ "triangles": 12,
+ "front_faces": 6,
+ "points": {
+  "0": [
+   0.68122,
+   0.28529
+  ],
+  "1": [
+   0.66738,
+   0.68078
+  ],
+  "2": [
+   0.49278,
+   0.41568
+  ],
+  "3": [
+   0.49339,
+   0.84658
+  ],
+  "4": [
+   0.5039,
+   0.17597
+  ],
+  "5": [
+   0.50363,
+   0.53922
+  ],
+  "6": [
+   0.31801,
+   0.27831
+  ],
+  "7": [
+   0.33182,
+   0.6718
+  ]
+ },
+ "edges": [
+  {
+   "v": [
+    0,
+    1
+   ],
+   "diagonal": false
+  },
+  {
+   "v": [
+    0,
+    2
+   ],
+   "diagonal": false
+  },
+  {
+   "v": [
+    0,
+    3
+   ],
+   "diagonal": true
+  },
+  {
+   "v": [
+    0,
+    4
+   ],
+   "diagonal": false
+  },
+  {
+   "v": [
+    1,
+    3
+   ],
+   "diagonal": false
+  },
+  {
+   "v": [
+    2,
+    3
+   ],
+   "diagonal": false
+  },
+  {
+   "v": [
+    2,
+    4
+   ],
+   "diagonal": true
+  },
+  {
+   "v": [
+    2,
+    6
+   ],
+   "diagonal": false
+  },
+  {
+   "v": [
+    2,
+    7
+   ],
+   "diagonal": true
+  },
+  {
+   "v": [
+    3,
+    7
+   ],
+   "diagonal": false
+  },
+  {
+   "v": [
+    4,
+    6
+   ],
+   "diagonal": false
+  },
+  {
+   "v": [
+    6,
+    7
+   ],
+   "diagonal": false
+  }
+ ]
+}

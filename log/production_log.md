@@ -1210,3 +1210,19 @@ On the user's instruction to get it running at all (not an Act 1 decision). Brin
 - `render.json` records git f170a35, the commit before these scripts were committed. The scripts that made the renders are the ones committed here and in 107. Since then only comments changed (the user's words quoted exactly) and the frame path fix.
 - `scripts/encode_render.sh`: H.264 CRF 12 to `<run>/<SHOT>.mp4`, hard-linked to `video/public/renders/<SHOT>.mp4`.
 - `config/renders.json` names each shot's run, quoting the user. These are the renders the user asked for; nothing was chosen among takes.
+
+## 109. 2026-11-26 — The "RENDERED LOCALLY" stamp; the renders in the animatic; animatic v16
+
+- **The stamp** (user: "a "RENDERED LOCALLY" censor stamp for these with a triangulated "default" cube in the middle"): the twin of the V shots' "GENERATED LOCALLY" stamp in `video/src/Animatic.jsx`, which now takes its words and seal as props. Same round double ring, red worn ink, stars and position, turned +8° where the other turns −11°.
+- **The seal is Blender's actual default cube:** `scenes/blender/default_cube_seal.py` (no render, no GPU; committed with 107) opens the factory startup scene and adds a Triangulate modifier with its defaults (shortest diagonal). It projects the cube through the default camera to `video/src/data/default_cube.json`. That gives the 3 faces facing the camera, as 12 edges: 9 cube edges plus each face's diagonal. The stamp draws them, the diagonals thinner, with a dot at each vertex.
+- **Where it shows:** on every rendered shot while its render is on screen: S14, S15, S18, S38 (not over S38's G insert), and S16 only during the S02 window. It is drawn above the grade, so it stays red in black-and-white.
+- **Timeline** (`scripts/build_timeline.py`):
+  - S16 gets an insert window for S02, from "I learned to count my blocks" to the shot's end (frames 47–92, 1.9 s).
+  - Shots and windows named in `config/renders.json` get `render` (`renders/<SHOT>.mp4`), played in place of the card.
+  - Rebuilt: 33 shots, 180.1 s, otherwise unchanged.
+- S16's scene tag no longer says "insert to come: S02".
+- `scripts/manifest.sh` now also covers `renders/` and `video/public/renders/` (1,426 files).
+- Rendered `video/out/animatic_v16_540p.mp4` (180.10 s, 14.1 MB, CPU, 57 s).
+  - Checked at 0:46 (S14), 0:51 (S15), 0:56 (S16, the bar, then the check with the stamp), 1:06 (S18), and in S38 (the drawer; the insert without the stamp; the close-up; the bin).
+  - The stamp up close at full size: the cube and its diagonals read.
+- **The brief still lists these shots as camera (C) shots.** It hasn't been changed: that waits for the user.

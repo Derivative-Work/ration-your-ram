@@ -184,6 +184,10 @@
    "mix_start": 43.34,
    "from_frame": 1040,
    "to_frame": 1179,
+   "render": {
+    "src": "renders/S14.mp4",
+    "run": "renders/S14/20261126-192251"
+   },
    "grade": "bw"
   },
   {
@@ -198,6 +202,10 @@
    "mix_start": 49.12,
    "from_frame": 1179,
    "to_frame": 1304,
+   "render": {
+    "src": "renders/S15.mp4",
+    "run": "renders/S15/20261126-192335"
+   },
    "grade": "bw"
   },
   {
@@ -217,6 +225,17 @@
      "id": "S02",
      "source": "C",
      "picture": "Now an insert in S16: the real GTX 970 settlement check pinned to the corkboard like a war bond, under \"Loose tabs sink ships\""
+    }
+   ],
+   "insert_windows": [
+    {
+     "id": "S02",
+     "from": 47,
+     "frames": 45,
+     "render": {
+      "src": "renders/S02.mp4",
+      "run": "renders/S02/20261126-192237"
+     }
     }
    ],
    "grade": "bw"
@@ -247,6 +266,10 @@
    "mix_start": 65.88,
    "from_frame": 1581,
    "to_frame": 1624,
+   "render": {
+    "src": "renders/S18.mp4",
+    "run": "renders/S18/20261126-192417"
+   },
    "grade": "bw"
   },
   {
@@ -486,6 +509,10 @@
      "frames": 60
     }
    ],
+   "render": {
+    "src": "renders/S38.mp4",
+    "run": "renders/S38/20261126-192437"
+   },
    "grade": "technicolor"
   },
   {
