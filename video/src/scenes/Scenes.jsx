@@ -178,7 +178,7 @@ export const SCENES = {
   S08: Skyscraper,
   S10: TerminalThermo,
   S13: Question,
-  S24: BatchThenTime,
+  // S24: BatchThenTime, superseded Nov 27 by the terminal alone (Animatic.jsx TERMINAL_SHOTS)
   S27a: ReviewScroll,
   END: EndCard,
   S26: PriceChart,

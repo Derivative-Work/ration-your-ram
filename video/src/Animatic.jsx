@@ -163,31 +163,47 @@ const MonitorSplit = ({shot, fps, asset, children}) => {
 };
 
 // S shots of a terminal that can't be filmed: the run's real terminal.cast on the cabinet monitor, full frame, graded
-// with the act. The recording plays through by 60% of the shot, then its last screen holds so it can be read.
-const TERMINAL_SHOTS = {S18b: castS18b};
+// with the act. The recording plays through by `play` of the shot (to its end, or to the line `upTo` matches), then
+// its last screen holds so it can be read. `cols`: the columns across the screen. `above`: push in on the bottom of
+// the screen's text instead of its centre, ending with it at that height, above the lyric caption (two lines: y 896).
+const TERMINAL_SHOTS = {
+  S18b: {rec: castS18b, play: 0.6, cols: 66},
+  // S24, on "I went down to the corner shop": the new box's batch (the render that made take 4, the run S05 shows),
+  // fast-forwarded through its four takes and stopped on its result line, the new box let in where S18b's old box was
+  // turned away (user, Nov 27, "Yes go ahead" to: one beat; push in on the last lines, "done: 4 take(s) in 173.45 s"
+  // and "OK", as S18b; stop before the UPS warning; drop the old-versus-new card). The recording's last lines, its GPU
+  // and UPS totals, are cut: the UPS line's "1 UPS readings failed: figures incomplete" read as an error on screen.
+  // 80 columns, so the result line and the rules around it don't wrap.
+  S24: {rec: cast, play: 0.4, upTo: /^OK /, cols: 80, above: 880},
+};
 const cabinetOf = (timeline) => timeline.shots.find((x) => x.panel && x.panel.cabinet)?.panel.cabinet;
 // The camera pushes in from the whole cabinet until the screen's text fills the picture, so the real text can be read
 // (user, Nov 26, of S18b on animatic v16: "this appears to show a YuE2 run in error"; at the cabinet's full size the
 // text was too small to read, so its "NOT MET" and "No YuE2 run attempted" didn't come across). Nothing is re-typeset.
 const TERMINAL_PUSH = [6, 0.45];   // the push: from frame 6 to 45% of the shot, eased; it holds from there
-const TerminalShot = ({shot, rec, asset}) => {
+const TerminalShot = ({shot, term: {rec, play, upTo, cols, above}, asset}) => {
   const frame = useCurrentFrame();
   const dur = shot.to_frame - shot.from_frame;
-  const p = Math.min(1, frame / Math.max(1, dur * 0.6));
+  const last = upTo ? rec.events.findIndex((e) => upTo.test(e.text)) : -1;
+  const events = last >= 0 ? rec.events.slice(0, last + 1) : rec.events;
+  const T = last >= 0 ? rec.events[last].t : rec.duration_s;
+  const p = Math.min(1, frame / Math.max(1, dur * play));
   let s = '';
-  for (const e of rec.events) { if (e.t > p * rec.duration_s) break; s += e.text; }
+  for (const e of events) { if (e.t > p * T) break; s += e.text; }
   const text = s.replace(/\r\n?/g, '\n').split('\n').slice(-22).join('\n');
   const H = 930, c = cutouts[asset], k = H / c.height, b = c.screen;
-  const ox = (b.x + b.w / 2) * k - (c.width * k) / 2, oy = (b.y + b.h / 2) * k - H / 2;   // screen centre from the cabinet's
+  const ox = (b.x + b.w / 2) * k - (c.width * k) / 2;                     // the point pushed in on, from the cabinet's centre:
+  const oy = (above ? b.y + b.h * 0.92 : b.y + b.h / 2) * k - H / 2;     // the text's bottom (Monitor.jsx: 8% + 84%) or centre
+  const ty = above ? above - 540 : 0;                                    // and where it ends up, from the picture's centre
   const S = Math.min(1380 / (b.w * 0.86 * k), 1040 / (b.h * 0.84 * k));                     // the text area fills the picture
   const push = interpolate(frame, [TERMINAL_PUSH[0], dur * TERMINAL_PUSH[1]], [0, 1], {...clamp, easing: Easing.inOut(Easing.cubic)});
   const sc = 1 + (S - 1) * push;
   return (
     <AbsoluteFill style={{background: '#1b1812', alignItems: 'center', justifyContent: 'center', filter: 'grayscale(1) contrast(1.08)'}}>
-      <div style={{transform: `translate(${-ox * sc * push}px, ${-oy * sc * push}px) scale(${sc})`}}>
-        <CabinetMonitor asset={asset} text={text} height={H} cols={rec.cols || 66} /></div>
+      <div style={{transform: `translate(${-ox * sc * push}px, ${(ty - oy * sc) * push}px) scale(${sc})`}}>
+        <CabinetMonitor asset={asset} text={text} height={H} cols={cols} /></div>
       <div style={{position: 'absolute', left: 30, top: 20, fontFamily: TYPE, fontSize: 20, color: C.cream}}>
-        {shot.id} · real terminal · {rec.source.split('/').slice(1, 3).join('/')}</div>
+        {shot.id} · real terminal · {rec.source.split('/').slice(1, -1).join('/')}</div>
     </AbsoluteFill>
   );
 };
@@ -441,7 +457,7 @@ export const Animatic = ({timeline, monitorAsset}) => {
                 {shot.panel && shot.panel.style === 'monitor'
                   ? <MonitorSplit shot={shot} fps={fps} asset={monitorAsset || shot.panel.cabinet}><Picture shot={shot} fps={fps} /></MonitorSplit>
                   : TERMINAL_SHOTS[shot.id] && (monitorAsset || cabinetOf(timeline))
-                    ? <TerminalShot shot={shot} rec={TERMINAL_SHOTS[shot.id]} asset={monitorAsset || cabinetOf(timeline)} />
+                    ? <TerminalShot shot={shot} term={TERMINAL_SHOTS[shot.id]} asset={monitorAsset || cabinetOf(timeline)} />
                   : shot.render
                     ? <RenderClip render={shot.render} />
                   : SCENES[shot.id]

@@ -1296,3 +1296,25 @@ On the user's instruction to get it running at all (not an Act 1 decision). Brin
   - 77.8 s: S18b's hold.
   - 136 s: S38's bin.
 - **The brief** still lists S02, S11, S14, S15, S18 and S38 as camera (C) shots and has no RENDERED stamp. It hasn't been changed: that waits for the user.
+
+## 113. 2026-11-27 — S24 is the new box's terminal alone, pushed in on its result; the time card dropped; animatic v18
+
+- User: "Clarify what's supposed to be happening at S24", then "Yes go ahead" to Claude's recommendation (below).
+- **What was wrong with S24 on v17** (Claude's reading):
+  - The time card set the old box's ACE-Step intro (`runs/old/intro/20261105-105703`) against the new box's YuE2 song: two different models. The ACE-Step bring-up was cut on Nov 25, and S18b, just before, shows the old box can't run YuE2.
+  - Its 2.3 s held a terminal (0.9 s) and a two-column card (1.4 s); neither could be read.
+  - The terminal ended on its UPS line, "\*\* 1 UPS readings failed: figures incomplete \*\*", which reads as an error, though the run finished OK.
+  - The user's v16 note on "stopped him at the door" ("this appears to show a YuE2 run in error, potentially the one new box") most likely meant this shot, which starts as that line ends. Entry 112's S18b push-in answered it on S18b; that change stays.
+- **The change** (`video/src/Animatic.jsx` `TERMINAL_SHOTS`, `TerminalShot`):
+  - S24 is now a terminal shot like S18b, from the same recording as before: `runs/new/song/20261125-144622-render/terminal.cast`, the render that made take 4.
+  - It fast-forwards through the four takes by 40% of the shot. It stops on the result line, "OK   new/song/20261125-144622-render   wall 178.35 s   generate 173.45 s", just under "done: 4 take(s) in 173.45 s".
+  - The recording's last three lines (the GPU and UPS totals and the closing rule) are cut. They share the OK line's timestamp (185.12 s), so the cut is made at the line, not at a time. Nothing is re-typeset.
+  - It is set at 80 columns, so the result line and the rules don't wrap. S18b keeps 66.
+  - The push-in ends with the bottom of the screen's text at y 880, above the two-line lyric caption (its top is at y 896). S18b still centres on the screen.
+  - The tag reads the whole run folder, "new/song/20261125-144622-render"; S18b's tag is unchanged.
+  - `BatchThenTime` (`Scenes3.jsx`) and `TimeCard` (`Scenes2.jsx`) are kept but unused. S24's `SCENES` entry is commented out as superseded. `facts.box_times` is unchanged.
+- **Checked:**
+  - Stills at frames 1884, 1900, 1912 and 1936 (half scale): the full cabinet; mid-push, with take 4 scrolling; then the hold, from about 79.2 s to 80.7 s, with "done: 4 take(s) in 173.45 s" and the OK line both above the caption.
+  - S18b is the same as in v17 (PSNR 46.5 dB over 75.2–78.3 s, which is encoder noise).
+- Rendered `video/out/animatic_v18_540p.mp4` (180.10 s, 14.4 MB, CPU).
+- **The brief's S24 row** still describes the review page and the side-by-side card. It hasn't been changed: that waits for the user.

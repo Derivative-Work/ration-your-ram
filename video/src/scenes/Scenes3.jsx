@@ -57,8 +57,10 @@ export const TerminalThermo = () => {
   );
 };
 
-// ---- S24: the new box's batch (the render that made take 4, the run S05 shows) finishing almost at once: its real
-// terminal fast-forwarded to its last line, then the side-by-side time card.
+// ---- S24 (superseded Nov 27, unused; kept): the new box's batch (the render that made take 4, the run S05 shows)
+// finishing almost at once: its real terminal fast-forwarded to its last line, then the side-by-side time card. The
+// card set the old box's ACE-Step intro against the new box's YuE2 song, two models, after the ACE-Step bring-up was
+// cut; S24 is now the terminal alone, pushed in (Animatic.jsx TERMINAL_SHOTS).
 export const BatchThenTime = () => {
   const f = useCurrentFrame();
   const d = useShotDuration();
