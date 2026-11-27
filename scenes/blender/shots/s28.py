@@ -35,6 +35,8 @@ a = R.args()
 R.reset()
 N = R.frames_of(SID)
 s = R.setup(N, a)
+s.eevee.motion_blur_steps = 8     # the fans' rotation blurred along its arc, not strobing (user: "flicker inside the case")
+s.eevee.motion_blur_max = 64
 T0 = R.timing(SID)["start"]
 B.use_map("music_map_S28.json", T0)
 n = N
@@ -74,7 +76,14 @@ samples = [(t_of(r) - t_first, float(r["power_w"]), float(r["line_v"]), float(r[
 i_peak = int(np.argmax([x[1] for x in samples]))
 i_low = int(np.argmin([x[2] for x in samples]))
 t_peak, t_low = samples[i_peak][0], samples[i_low][0]
-A0, A1, B0, B1 = f_hit, 58, 65, 90                   # LOAD climbs over A0-A1, holds; IN falls over B0-B1, holds
+# The LCD changes reading every STEP frames, three times a second (user, Nov 27: "reduce the framerate on the UPS
+# display"; it changed every other frame). LOAD steps from the run's first reading to its peak, holds; IN steps from
+# the first to the lowest.
+STEP = 8
+A0 = f_hit
+A1 = A0 + 6 * STEP
+B0 = A1 + STEP
+B1 = B0 + 3 * STEP
 
 
 def at(t):
@@ -83,14 +92,15 @@ def at(t):
 
 readings = []
 for f in range(n):
-    fq = f - (f - A0) % 2 if f >= A0 else f            # the reading changes at most every other frame
     if f < A0:
         x = samples[0]
         readings.append(("LOAD", x[1], x[3]))
     elif f < B0:
+        fq = A0 + (f - A0) // STEP * STEP
         x = at(t_peak * min(1.0, (fq - A0) / (A1 - A0)))
         readings.append(("LOAD", x[1], x[3]))
     else:
+        fq = B0 + (f - B0) // STEP * STEP
         x = at(t_low * min(1.0, (fq - B0) / (B1 - B0)))
         readings.append(("IN", x[2], x[3]))
 X.key_lcd(u, readings)
@@ -103,6 +113,7 @@ lcd = u["lcd"].matrix_world.translation.copy()
 glass = (box["root"].matrix_world @ Vector((-0.12, 0.0, 0.30)))
 cam, tgt = R.camera("cam", (0.30, -1.10, 0.220), (0.30, 0.05, 0.150), 32, fstop=8)
 cam.data.dof.focus_object = None
+cam.data.clip_start, cam.data.clip_end = 0.05, 10.0
 p0c, p0t = Vector((0.30, -1.10, 0.220)), Vector((0.30, 0.05, 0.150))
 p1c = lcd + Vector((-0.045, -0.33, 0.030))
 p1t = lcd.lerp(glass, 0.40)

@@ -1,0 +1,40 @@
+{
+  "label": "render-S28",
+  "box": "new",
+  "command": "cd /home/antiai-aiclub/Projects/ration-your-ram && blender -b --factory-startup --python scenes/blender/shots/s28.py",
+  "note": "S28 after the user's notes (flicker in the case; the UPS display's rate): all 98 frames",
+  "created_at": "2026-11-27T10:57:23.762-05:00",
+  "started_at": "2026-11-27T10:57:26.763-05:00",
+  "ended_at": "2026-11-27T10:58:24.403-05:00",
+  "exit_code": 0,
+  "wall_s": 57.64,
+  "energy": {
+    "window": [
+      "2026-11-27T10:57:26.763-05:00",
+      "2026-11-27T10:58:24.403-05:00"
+    ],
+    "gpu_old": {
+      "energy_wh": 0.229,
+      "samples": 57,
+      "peak_power_w": 14.8,
+      "peak_mem_mib": 155.0,
+      "peak_util_pct": 0.0
+    },
+    "gpu_new": {
+      "energy_wh": 4.933,
+      "samples": 58,
+      "peak_power_w": 363.87,
+      "peak_mem_mib": 2408.0,
+      "peak_util_pct": 86.0
+    },
+    "ups": {
+      "energy_wh": 7.473,
+      "samples": 58,
+      "failed_samples": 0,
+      "peak_power_w": 531.0,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  }
+}

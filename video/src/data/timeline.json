@@ -43,8 +43,8 @@
    "underlay": {
     "id": "S01",
     "cue": "Under S03 (0\u20134 s)",
-    "picture": "Both boxes side by side, powered off, in a room dressed with period posters; the leader countdown and title play over it",
-    "source": "C",
+    "picture": "Rendered: a band of the series' probes (drums, upright bass, trombone, trumpet) plays the fanfare on a bandstand before the three posters, each playing its own part from the fanfare's stems, as the machines in Sandbox Rhapsody and the band in All Systems Operational did; the leader countdown and title play over it",
+    "source": "R",
     "render": {
      "src": "renders/S01.mp4",
      "run": "renders/S01/20261127-100909",
@@ -425,8 +425,8 @@
   {
    "id": "S28",
    "cue": "Full band arrives",
-   "picture": "The grade blooms into faded Technicolor. The new box's fans spin up; wattmeter on the wall",
-   "source": "C",
+   "picture": "The grade blooms into faded Technicolor. Rendered: the new box, at real size beside the probe band, powers up as the band comes in (its fans spin up, the RGB memory comes on), and its UPS's display plays the UPS log of take 4's run, time-lapsed: the load climbing to its peak, then the mains voltage sagging",
+   "source": "R",
    "start": 105.72,
    "end": 109.8,
    "segment": "song",
@@ -436,7 +436,7 @@
    "to_frame": 2635,
    "render": {
     "src": "renders/S28.mp4",
-    "run": "renders/S28/20261127-104537"
+    "run": "renders/S28/20261127-105731"
    },
    "grade": "technicolor"
   },

@@ -1557,3 +1557,32 @@ On the user's instruction to get it running at all (not an Act 1 decision). Brin
   - Checked: the bloom into Technicolor and the RENDERED LOCALLY stamp on S28. "IN 114" sits above the caption.
 - Entries 122 and 123 are one commit: the notes came in while 122's render was being checked, so its code was changed before it was committed.
 - Not changed: the brief. Its S28 row still says "The new box's fans spin up; wattmeter on the wall", source C.
+
+## 124. 2026-11-27 — S28: the flicker in the case fixed, the UPS display slowed; the brief updated (S01, S28); animatic v25
+
+- User: "Yes, update the brief. Looks like there's some z-fighting/flicker inside the case. Also reduce the framerate on the UPS display; it's hard to read as a result as-sis".
+- **The flicker:** measured on entry 123's render over frames 66–97, where the camera holds still. A pixel counts as flickering if it changes by more than 10 grey levels between frames in at least 30% of the frames.
+  - 2,479 such pixels in the case, nearly all on the cooler's front fan (3,037 in the frame; the rest are the cymbal still ringing and the LCD's digits).
+  - The fans' rotation was blurred in a single straight step, so at 24 fps the blades strobed. `s28.py` now blurs over 8 steps along the arc (`eevee.motion_blur_steps`, max blur 64 px).
+  - After: 5 flickering pixels in the case (506 in the frame).
+- **Surfaces that shared a plane, separated** (`ryr_box.pc_case`), as they could fight while the camera moves:
+  - the walnut frame's corners (the horizontal pieces now run between the verticals; the top and rear pieces stop short of the front and top pieces);
+  - the top panel, 0.5 mm below the walnut's top;
+  - the right panel short of the back panel;
+  - the glass's printed border, now 1.6 mm behind the glass (it was 0.1 mm);
+  - the card's end caps, clear of its fins.
+  - The UPS screen's layers are spaced: ghost segments 0.35 mm and lit ones 0.7 mm in front of the backing, with the cover glass 1 mm in front of them.
+  - The camera's clipping range is 0.05–10 m. The fin stripes are half as fine (they shimmered as the camera moved).
+- **The UPS display** changes reading every 8 frames, three times a second; it was every other frame.
+  - LOAD steps 162, 513, 522, 783, 531, 549, 819 W, the last on the run's peak, and holds.
+  - IN steps 119, 115, 115, 114 V.
+  - That is 43.6× and 134× real time. Read back from the saved scene's keyed segments.
+- **Render:** `renders/S28/20261127-105731`, all 98 frames (`runs_aux/render-S28/20261127-105723`). Wall 57.64 s; GPU (new) 4.933 Wh, peak 363.87 W / 2,408 MiB.
+  - UPS 7.473 Wh, peak 531 W (58 samples, 0 failed).
+  - `config/renders.json` lists entry 123's run as superseded.
+- **The brief** (the Claude Doc, rev 115 → 120, edited directly; mirror `docs/brief.md` patched):
+  - S01: rendered, the probe band before the three posters, each probe playing its own part from the fanfare's stems as in Sandbox Rhapsody and All Systems Operational, the countdown and title over it. C → R.
+  - S28: rendered, the new box at real size beside the band, powering up as the band comes in, its UPS's display playing take 4's run time-lapsed (the load to its peak, then the mains sag). C → R.
+  - Bookends: the video opens on the probe band, not the two machines switched off.
+- **Timeline** rebuilt from the mirror: S01's underlay and S28 are now R; still 4,322 frames.
+- Rendered `video/out/animatic_v25_540p.mp4` (180.10 s, 14.7 MB, 50.5 s on the CPU). Against v24, only frames 2537–2750 differ (S28, and the encoder settling after it).

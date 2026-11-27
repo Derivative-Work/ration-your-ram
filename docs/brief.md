@@ -169,7 +169,7 @@ Cues are lyric lines or real events; the timing map resolves them to frames. Bla
 
 | ID | Cue | Picture | Source |
 | --- | --- | --- | --- |
-| S01 | Under S03 (0–4 s) | Both boxes side by side, powered off, in a room dressed with period posters; the leader countdown and title play over it | C |
+| S01 | Under S03 (0–4 s) | Rendered: a band of the series' probes (drums, upright bass, trombone, trumpet) plays the fanfare on a bandstand before the three posters, each playing its own part from the fanfare's stems, as the machines in Sandbox Rhapsody and the band in All Systems Operational did; the leader countdown and title play over it | R |
 | S02 | Moved into S16 | Now an insert in S16, rendered: a mockup of the GTX 970 settlement check (the user couldn't find theirs; no date, check number, bank or account numbers, and an anonymous payee) pinned to the corkboard like a war bond, under the "Loose tabs sink ships" poster | R |
 | S03 | The fanfare's first beats (0–4.2 s) | Newsreel leader counts 5 to 1 on the beats, then the title card under "Attention, home builders!": RATION YOUR RAM, subtitle "A Public Service Message" | G |
 
@@ -240,7 +240,7 @@ Act 2 switches to faded Technicolor when the full band arrives (S28) and holds i
 
 | ID | Cue | Picture | Source |
 | --- | --- | --- | --- |
-| S28 | Full band arrives | The grade blooms into faded Technicolor. The new box's fans spin up; wattmeter on the wall | C |
+| S28 | Full band arrives | The grade blooms into faded Technicolor. Rendered: the new box, at real size beside the probe band, powers up as the band comes in (its fans spin up, the RGB memory comes on), and its UPS's display plays the UPS log of take 4's run, time-lapsed: the load climbing to its peak, then the mains voltage sagging | R |
 | S29 | "I stocked it 'fore the rush" | The real Micro Center receipt, redacted, with the date (Aug 20, 2025) and the 5090, RAM and SSD lines left legible. Redact the name, serial numbers, card digits, reference number, barcode, staff names and the game voucher code | G |
 | S30 | "I keep it hush-hush" | Exterior at night: the RGB glows through a blackout curtain as an air-raid warden's flashlight sweeps past | C |
 | S31 | "It's worth more now than what I paid" | Card: each receipt line against today's lowest price, from the sources file. As of Nov 25: RTX 5090 $2,299.99 paid, about $6,200 to $6,550 now; 64GB DDR5-6000 CL30 $223.26 paid, $1,154.99 now; 4TB 9100 Pro $389.99 paid, about $771 now. Recapture on the price-card date | G |
@@ -272,7 +272,7 @@ Default is a straight cut on the beat. These are the exceptions.
 
 ## Bookends, end card and vertical cut
 
-**Bookends.** The video opens on both machines switched off (S01), under the leader countdown with the music already playing, and closes on the hoarder's drawer of full ration books (S38) and hands warming over the new box's exhaust (S39). No talking head and no narration beyond the announcer.
+**Bookends.** The video opens on a band of probes playing before the posters (S01), under the leader countdown with the music already playing, and closes on the hoarder's drawer of full ration books (S38) and hands warming over the new box's exhaust (S39). No talking head and no narration beyond the announcer.
 
 **End card (about 15 s), in order:**
 

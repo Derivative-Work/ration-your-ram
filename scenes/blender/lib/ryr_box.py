@@ -57,7 +57,7 @@ def _fins(name):
     w = nt.nodes.new("ShaderNodeTexWave")
     w.wave_type = "BANDS"
     w.bands_direction = "Z"
-    w.inputs["Scale"].default_value = 60.0
+    w.inputs["Scale"].default_value = 30.0      # 60 shimmered as the camera moved
     nt.links.new(tc.outputs["Object"], w.inputs["Vector"])
     ramp = nt.nodes.new("ShaderNodeValToRGB")
     ramp.color_ramp.elements[0].color = R.lin("#5f6368")
@@ -181,9 +181,10 @@ def pc_case(name, loc, rot_z):
     walnut = R.wood(f"{name}.walnut", "#7a4a2b", "#4a2a16", 14.0, 0.45, 0.3)
     wt = 0.016
     # shell: right side, back, top, bottom
-    R.box(f"{name}.right", (0.004, D, H), (W / 2 - 0.002, 0, H / 2), black, root)
+    # (no two surfaces share a plane: user, Nov 27, "some z-fighting/flicker inside the case")
+    R.box(f"{name}.right", (0.004, D - 0.004, H), (W / 2 - 0.002, -0.002, H / 2), black, root)
     R.box(f"{name}.back", (W, 0.004, H), (0, D / 2 - 0.002, H / 2), black, root)
-    R.box(f"{name}.top", (W, D, 0.004), (0, 0, H - 0.002), satin, root)
+    R.box(f"{name}.top", (W, D, 0.004), (0, 0, H - 0.0025), satin, root)
     R.box(f"{name}.bottom", (W, D, 0.004), (0, 0, 0.012), black, root)
     for sx in (-1, 1):
         for sy in (-1, 1):
@@ -197,11 +198,11 @@ def pc_case(name, loc, rot_z):
     for sx in (-1, 1):
         R.box(f"{name}.wood_v{sx}", (wt, 0.022, H), (sx * (W / 2 - wt / 2), -D / 2 + 0.008, H / 2), walnut, root, bevel=0.002)
     for sz, z in ((1, H - wt / 2), (-1, wt / 2 + 0.010)):
-        R.box(f"{name}.wood_h{sz}", (W, 0.022, wt), (0, -D / 2 + 0.008, z), walnut, root, bevel=0.002)
+        R.box(f"{name}.wood_h{sz}", (W - 2 * wt, 0.021, wt), (0, -D / 2 + 0.0085, z), walnut, root, bevel=0.002)
     # glass side (-X), framed in walnut along its top and rear edges, black bezel below
     R.box(f"{name}.glass", (0.004, D - 0.03, H - 0.04), (-W / 2 + 0.002, 0.005, H / 2 + 0.004), _glass(f"{name}.glass"), root)
-    R.box(f"{name}.wood_top", (0.014, D, wt), (-W / 2 + 0.003, 0, H - wt / 2), walnut, root, bevel=0.002)
-    R.box(f"{name}.wood_rear", (0.014, 0.016, H), (-W / 2 + 0.003, D / 2 - 0.008, H / 2), walnut, root, bevel=0.002)
+    R.box(f"{name}.wood_top", (0.014, D - 0.019, wt), (-W / 2 + 0.003, 0.0095, H - wt / 2), walnut, root, bevel=0.002)
+    R.box(f"{name}.wood_rear", (0.014, 0.016, H - wt), (-W / 2 + 0.003, D / 2 - 0.008, (H - wt) / 2), walnut, root, bevel=0.002)
     R.box(f"{name}.bezel", (0.006, D, 0.024), (-W / 2 + 0.003, 0, 0.024), black, root)
 
     # inside, on the motherboard tray (the right wall): an ATX board, 244 mm front to back and 305 mm tall, its rear
@@ -280,9 +281,9 @@ def pc_case(name, loc, rot_z):
     gm = _mat(f"{name}.gpum", "#121314", 0.4, 0.5)
     R.box(f"{name}.gpu.body", (0.140, 0.335, 0.064), (0, 0, -0.004), gm, gpu, bevel=0.004)
     R.box(f"{name}.gpu.plate", (0.140, 0.335, 0.004), (0, 0, 0.030), _perf(f"{name}.gpu.platem", "#2a2b2d", "#111111", 0.7), gpu)
-    R.box(f"{name}.gpu.fins", (0.004, 0.300, 0.040), (-0.071, 0.0, -0.008), _fins(f"{name}.gpu.finm"), gpu)
+    R.box(f"{name}.gpu.fins", (0.004, 0.284, 0.040), (-0.071, 0.0, -0.008), _fins(f"{name}.gpu.finm"), gpu)
     for k, y in enumerate((-0.15, 0.15)):
-        R.box(f"{name}.gpu.cap{k}", (0.006, 0.012, 0.064), (-0.070, y, -0.004), _mat(f"{name}.gpu.capm", "#26272a", 0.4, 0.6), gpu)
+        R.box(f"{name}.gpu.cap{k}", (0.006, 0.012, 0.064), (-0.069, y, -0.004), _mat(f"{name}.gpu.capm", "#26272a", 0.4, 0.6), gpu)
     R.box(f"{name}.gpu.strip", (0.003, 0.240, 0.004), (-0.072, 0.0, 0.020), _emit(f"{name}.gpu.led", "#e8eef8", 3.0), gpu)
     R.box(f"{name}.gpu.plug", (0.014, 0.020, 0.008), (-0.035, -0.06, 0.035), plastic, gpu)
     gpu_fans = []
@@ -319,7 +320,7 @@ def pc_case(name, loc, rot_z):
     # the glass's printed black border
     for k, (dy, dz, sy, sz) in enumerate(((0, (H - 0.04) / 2 - 0.006, D - 0.03, 0.012), (0, -(H - 0.04) / 2 + 0.006, D - 0.03, 0.012),
                                           ((D - 0.03) / 2 - 0.006, 0, 0.012, H - 0.04), (-(D - 0.03) / 2 + 0.006, 0, 0.012, H - 0.04))):
-        R.box(f"{name}.print{k}", (0.0008, sy, sz), (-W / 2 + 0.0045, 0.005 + dy, H / 2 + 0.004 + dz), black, root)
+        R.box(f"{name}.print{k}", (0.0008, sy, sz), (-W / 2 + 0.006, 0.005 + dy, H / 2 + 0.004 + dz), black, root)
     glow = bpy.data.lights.new(f"{name}.glow", "POINT")
     glow.shadow_soft_size = 0.05
     gl = bpy.data.objects.new(f"{name}.glow", glow)
@@ -392,10 +393,10 @@ def ups(name, loc, rot_z):
     lcd = R.empty(f"{name}.lcd", (0, -D / 2 - 0.0055, H - 0.052), root)
     LW, LH = 0.050, 0.072
     _quad(f"{name}.lcd.bg", -LW / 2, -LH / 2, LW / 2, LH / 2, _emit(f"{name}.lcd.bgm", "#070b12", 0.6), lcd, y=0.0)
-    R.box(f"{name}.lcd.cover", (LW + 0.004, 0.0015, LH + 0.004), (0, -0.0012, 0), _glass(f"{name}.lcd.glass", "#0b0f14", 0.12), lcd)
+    R.box(f"{name}.lcd.cover", (LW + 0.004, 0.0015, LH + 0.004), (0, -0.0025, 0), _glass(f"{name}.lcd.glass", "#0b0f14", 0.12), lcd)
     lit = _emit(f"{name}.lcd.lit", "#d6eaff", 7.0)
     ghost = _emit(f"{name}.lcd.ghost", "#1b2a3a", 0.5)
-    y = -0.0004
+    y = -0.0007           # the lit layer; the ghosts at half that, the cover glass 1 mm in front
     # the plug icon and ON LINE
     _quad(f"{name}.plug", -0.021, 0.022, -0.014, 0.028, lit, lcd, y)
     for k, z in enumerate((0.0235, 0.0265)):
