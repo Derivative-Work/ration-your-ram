@@ -1,0 +1,40 @@
+{
+  "label": "render-16x9",
+  "box": "new",
+  "command": "cd /home/antiai-aiclub/Projects/ration-your-ram ; blender -b --factory-startup --python scenes/blender/shots/s01.py > /dev/null 2>&1 && echo S01 ok || echo S01 FAILED ; blender -b --factory-startup --python scenes/blender/shots/s02.py > /dev/null 2>&1 && echo S02 ok || echo S02 FAILED ; blender -b --factory-startup --python scenes/blender/shots/s11.py > /dev/null 2>&1 && echo S11 ok || echo S11 FAILED ; blender -b --factory-startup --python scenes/blender/shots/s14.py > /dev/null 2>&1 && echo S14 ok || echo S14 FAILED ; blender -b --factory-startup --python scenes/blender/shots/s15.py > /dev/null 2>&1 && echo S15 ok || echo S15 FAILED ; blender -b --factory-startup --python scenes/blender/shots/s17.py > /dev/null 2>&1 && echo S17 ok || echo S17 FAILED ; blender -b --factory-startup --python scenes/blender/shots/s18.py > /dev/null 2>&1 && echo S18 ok || echo S18 FAILED ; blender -b --factory-startup --python scenes/blender/shots/s28.py > /dev/null 2>&1 && echo S28 ok || echo S28 FAILED ; blender -b --factory-startup --python scenes/blender/shots/s30.py > /dev/null 2>&1 && echo S30 ok || echo S30 FAILED ; blender -b --factory-startup --python scenes/blender/shots/s38.py > /dev/null 2>&1 && echo S38 ok || echo S38 FAILED ; blender -b --factory-startup --python scenes/blender/shots/s39.py > /dev/null 2>&1 && echo S39 ok || echo S39 FAILED",
+  "note": "The 11 rendered shots again at 1920x1080 (16:9, height-fitted sensor: each keeps its vertical framing and gains width), 64 samples (user, Nov 27: \"From here on out, let's work in full resolution. Let's drop the letterboxing\"); checked first on test stills (runs_aux/render-16x9-stills)",
+  "created_at": "2026-11-27T17:58:51.963-05:00",
+  "started_at": "2026-11-27T17:58:54.965-05:00",
+  "ended_at": "2026-11-27T18:10:48.804-05:00",
+  "exit_code": 0,
+  "wall_s": 713.84,
+  "energy": {
+    "window": [
+      "2026-11-27T17:58:54.965-05:00",
+      "2026-11-27T18:10:48.804-05:00"
+    ],
+    "gpu_old": {
+      "energy_wh": 2.908,
+      "samples": 711,
+      "peak_power_w": 14.99,
+      "peak_mem_mib": 150.0,
+      "peak_util_pct": 0.0
+    },
+    "gpu_new": {
+      "energy_wh": 64.651,
+      "samples": 714,
+      "peak_power_w": 499.69,
+      "peak_mem_mib": 3657.0,
+      "peak_util_pct": 95.0
+    },
+    "ups": {
+      "energy_wh": 97.796,
+      "samples": 713,
+      "failed_samples": 1,
+      "peak_power_w": 639.0,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  }
+}

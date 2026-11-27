@@ -1,0 +1,36 @@
+{
+ "shot": "S14",
+ "note": "the last stamp torn out; the book empty",
+ "frames": [
+  0,
+  138
+ ],
+ "frame_count": 139,
+ "fps": 24,
+ "timeline": {
+  "start": 43.34,
+  "end": 49.12,
+  "from_frame": 1040,
+  "to_frame": 1179
+ },
+ "size": [
+  1920,
+  1080
+ ],
+ "engine": "BLENDER_EEVEE",
+ "samples": 64,
+ "view": [
+  "AgX",
+  "AgX - Medium High Contrast"
+ ],
+ "blender": "5.2.5 LTS",
+ "git": "594c928",
+ "script": "scenes/blender/shots/s14.py",
+ "textures": {
+  "assets/render/textures/book_holes.png": "3d60ecb8afac130e99527d7e6d15341a92f464dc66cddcaf756ff9cc4c3eda21",
+  "deliverables/props_2026-11-26/ration-book_1-outside.png": "2e676f2c4f634bea46f99dddab356608816b4d60f4987a7b32b24e5e6b94e153",
+  "deliverables/props_2026-11-26/ration-book_2-inside.png": "6d862d941518469d276348713398367afbf935356b44f4edd02ce20403ee6a15"
+ },
+ "started_at": "2026-11-27T18:00:40",
+ "ended_at": "2026-11-27T18:01:30"
+}

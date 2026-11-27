@@ -1,0 +1,37 @@
+{
+ "shot": "S18",
+ "note": "DDR4 into the scrap bin, and the two probes snatch it straight back out",
+ "frames": [
+  0,
+  42
+ ],
+ "frame_count": 43,
+ "fps": 24,
+ "timeline": {
+  "start": 65.88,
+  "end": 67.66,
+  "from_frame": 1581,
+  "to_frame": 1624
+ },
+ "size": [
+  1920,
+  1080
+ ],
+ "engine": "BLENDER_EEVEE",
+ "samples": 64,
+ "view": [
+  "AgX",
+  "AgX - Medium High Contrast"
+ ],
+ "blender": "5.2.5 LTS",
+ "git": "594c928",
+ "script": "scenes/blender/shots/s18.py",
+ "textures": {
+  "assets/render/textures/dimm-label_ddr3.png": "cf9f5bbe8e25aeed64875c8697f31ae7746ae7ca3adc1e19d88266216ac4fd82",
+  "assets/render/textures/dimm-label_ddr4.png": "0288fc31c266f9f6fe1b9eda1bd379be7899a116f6bf3d9e945213f16213641b",
+  "assets/render/textures/dimm-label_ddr5.png": "bb7d60647f574df1a8a1d0ea1298fbefb3473f9a350345297d4de1e74623c9d4",
+  "deliverables/props_2026-11-26/scrap-bin-label.png": "5cc54b72a84e9e33bd223e734351dcc25101c5f006ba4d0cc5c602bc2f3e64bd"
+ },
+ "started_at": "2026-11-27T18:04:00",
+ "ended_at": "2026-11-27T18:04:21"
+}

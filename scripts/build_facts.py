@@ -194,9 +194,128 @@ def main():
         "claims": claims,
         "source": "production_log.md (titles); run folders' run.json (totals); takes.json and the run folders (counts); "
                   "docs/sources.md (each claim's status)"}
+    facts["endcard"]["power"] = power_slide()
+    facts["endcard"]["cards"] = end_cards(facts, claims)
     out = REPO / "video/src/data/facts.json"
     out.write_text(json.dumps(facts, indent=1))
     print(f"{out.relative_to(REPO)}: {', '.join(facts)}; {len(batches)} key batches")
+
+
+# ---- The end card (config/credits.json; production log 143). The power slide (user, Nov 27: "keep the power slide up
+# to date, with a full total at the bottom. Frame the energy total as something like \"[x] kWh of wind energy = [y]
+# BTU not heated via natural gas\""): every logged run (gen.py's runs/, the bring-up's runs_bringup/, logged.py's
+# runs_aux/; not the dry runs or the harness tests), by what it was for. Energy over each run is what the meters saw:
+# the new box at the wall (its UPS; it covers the new box only) plus the old box's GPU (nvidia-smi; it has no meter).
+BTU_PER_KWH = 3412   # EIA, "Electricity: 1 kilowatthour=3,412 Btu" (docs/sources.md, END, the power slide)
+ACT3 = ("m2-", "m8y", "audition-sweeps", "postfilter", "nvidia-smi-training")
+
+
+def _power_row(path, run):
+    label, box = run.get("label") or "", run["box"]
+    gen = run.get("generator", "acestep")
+    if path.startswith(("runs/old/", "runs_bringup/old/")) or label.startswith(("diag-nan", "q8")):
+        return "old"
+    if label.startswith(ACT3):
+        return "act3"
+    if label.startswith(("render-",)):
+        return "renders"
+    if label.startswith(("stills-", "clips-")):
+        return "video"
+    if gen == "qwen3tts":
+        return "voice"
+    if gen == "yue2" or label.startswith(("yue2-", "stems-")):
+        return "song"
+    if path.startswith(("runs/new/", "runs_bringup/new/")) or label == "ref-audio-test":
+        return "act2a"
+    return "checks"
+
+
+def power_slide():
+    rows = {}
+    for pat in ("runs/*/*/*/run.json", "runs_bringup/**/run.json", "runs_aux/*/*/run.json"):
+        for f in sorted(REPO.glob(pat)):
+            run = json.loads(f.read_text())
+            e = run.get("energy_worker") or run.get("energy")
+            if not e:
+                continue   # a score edit: no worker, no GPU
+            path = str(f.relative_to(REPO))
+            key = _power_row(path, run)
+            r = rows.setdefault(key, {"runs": 0, "wall_s": 0.0, "ups_wh": 0.0, "gpu_old_wh": 0.0, "ups_failed": 0})
+            r["runs"] += 1
+            r["wall_s"] += run.get("wall_s") or 0
+            ups = e.get("ups") or {}
+            r["ups_wh"] += ups.get("energy_wh") or 0
+            r["ups_failed"] += ups.get("failed_samples") or 0
+            r["gpu_old_wh"] += (e.get("gpu_old") or {}).get("energy_wh") or 0
+    for r in rows.values():
+        r["wh"] = round(r["ups_wh"] + r["gpu_old_wh"], 1)
+        for k in ("wall_s", "ups_wh", "gpu_old_wh"):
+            r[k] = round(r[k], 1)
+    tot = {k: round(sum(r[k] for r in rows.values()), 1) for k in ("runs", "wall_s", "ups_wh", "gpu_old_wh", "wh")}
+    tot["runs"] = int(tot["runs"])
+    kwh = tot["wh"] / 1000
+    return {"rows": rows, "total": tot, "kwh": round(kwh, 1), "btu": int(round(kwh * BTU_PER_KWH, -2)),
+            "btu_per_kwh": BTU_PER_KWH,
+            "source": "every run.json under runs/, runs_bringup/ and runs_aux/ (energy_worker or energy: ups + gpu_old); "
+                      "EIA, https://www.eia.gov/energyexplained/units-and-calculators/british-thermal-units.php"}
+
+
+def _words(text):
+    return len(re.findall(r"\S+", text))
+
+
+def end_cards(facts, claims):
+    """The end card's text with its placeholders filled, each card's reading time, and a check that every source
+    line rests on items of docs/sources.md that have their links."""
+    cfg = json.loads((REPO / "config/credits.json").read_text())
+    pace = cfg["pace"]
+    e, pw = facts["endcard"], facts["endcard"]["power"]
+    hi = (REPO / "log/human_interventions.md").read_text()
+    counts = e["counts"] | {"takes": e["counts"]["music_takes"] + e["counts"]["voice_takes"]}
+    fill = {"repo": cfg["repo"], "interventions": len(re.findall(r"^- \*\*", hi, re.M)),
+            "act2a_takes": e["act2a"]["takes"], "kwh": f"{pw['kwh']:.1f}", "btu": f"{pw['btu']:,}"} | counts
+    f = lambda t: t.format(**fill)
+    status = {c["what"]: c["status"] for c in claims}
+    used = set()
+    src = []
+    for ln in cfg["sources"]["lines"]:
+        missing = [r for r in ln["refs"] if r not in status]
+        if missing:
+            raise SystemExit(f"config/credits.json: source line {ln['claim']!r} names items not in docs/sources.md: {missing}")
+        used.update(ln["refs"])
+        src.append({"claim": ln["claim"], "source": ln["source"],
+                    "status": "sourced" if all(status[r] == "sourced" for r in ln["refs"]) else "link to come"})
+    unlisted = [c for c in status if c not in used]
+    if unlisted:
+        print("NOTE: sources.md items no source line covers:", unlisted)
+
+    def hold(words, wpm):
+        return round(max(pace["min_s"], words / wpm * 60 + pace["find_s"]), 1)
+    p = cfg["power"]
+    rows = [{"key": r["key"], "what": f(r["what"])} for r in p["rows"] if r["key"] in pw["rows"]]
+    power_words = _words(" ".join([p["title"], *p["columns"], *(r["what"] + " 0 0:00 0.00" for r in rows),
+                                   p["total_label"], "0 0:00 0.00", f(p["headline"]), p["note"]]))
+    disc = [f(x) for x in cfg["disclosure"]["lines"]]
+    credits = [[a, f(b)] for a, b in cfg["credits"]["lines"]]
+    cards = [
+        {"part": "power", "title": p["title"], "columns": p["columns"], "rows": rows, "total_label": p["total_label"],
+         "headline": f(p["headline"]), "note": p["note"], "words": power_words, "s": hold(power_words, pace["list_wpm"])},
+        {"part": "disclosure", "title": cfg["disclosure"]["title"], "lines": disc,
+         "words": _words(" ".join([cfg["disclosure"]["title"], *disc]))},
+        {"part": "sources", "title": cfg["sources"]["title"], "lines": src, "footer": f(cfg["sources"]["footer"]),
+         "words": _words(" ".join([cfg["sources"]["title"], *(l["claim"] + " " + l["source"] for l in src), f(cfg["sources"]["footer"])]))},
+        {"part": "credits", "label": cfg["credits"]["label"], "title": cfg["credits"]["title"], "lines": credits,
+         "words": _words(" ".join([cfg["credits"]["label"], cfg["credits"]["title"], *(a + " " + b for a, b in credits)]))},
+        {"part": "title", "title": cfg["series"], "words": _words(cfg["series"])},
+    ]
+    for c in cards[1:]:
+        c["s"] = hold(c["words"], pace["prose_wpm"] if c["part"] == "disclosure" else pace["list_wpm"])
+    t = 0.0
+    for c in cards:
+        c["at_s"] = round(t, 1)
+        t += c["s"]
+    return {"cards": cards, "total_s": round(t, 1), "pace": pace, "fill": fill,
+            "source": "config/credits.json; docs/sources.md (each source line's items); log/human_interventions.md (the count)"}
 
 
 if __name__ == "__main__":

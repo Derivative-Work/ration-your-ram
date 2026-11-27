@@ -8,11 +8,12 @@ import {Newspaper} from './scenes/Scenes3.jsx';
 import {CabinetMonitor} from './Monitor.jsx';
 import {ShotDuration} from './shot.js';
 import {Img} from 'remotion';
+import {W} from './theme.js';
 import {loadFont as loadOswald} from '@remotion/google-fonts/Oswald';
 import {loadFont as loadCourier} from '@remotion/google-fonts/CourierPrime';
 
-// The brief's visual system: a 4:3 picture pillarboxed in 16:9 with a thin rounded gate; cream, black, ration-book
-// buff and one red; a condensed poster sans for headlines and a typewriter face for data and captions.
+// The brief's visual system: the picture fills the 16:9 frame (it was 4:3, pillarboxed, until Nov 27: "Let's drop the
+// letterboxing"; production log 144) inside a thin rounded gate; cream, black, ration-book buff and one red; a condensed poster sans for headlines and a typewriter face for data and captions.
 const {fontFamily: HEAD} = loadOswald('normal', {weights: ['500', '700'], subsets: ['latin']});
 const {fontFamily: TYPE} = loadCourier('normal', {weights: ['400', '700'], subsets: ['latin']});
 const C = {cream: '#f3ead3', paper: '#fbf6e8', ink: '#1d1a14', buff: '#d8c39a', red: '#b3261e', muted: '#6b6250'};
@@ -81,7 +82,7 @@ const Countdown = ({shot, fps}) => {
           background: `conic-gradient(rgba(0,0,0,0.38) ${sweep}deg, rgba(0,0,0,0.18) ${sweep}deg)`}} />}
         <div style={{position: 'absolute', width: 720, height: 720, borderRadius: '50%', border: `10px solid ${C.cream}`, filter: ink}} />
         <div style={{position: 'absolute', width: 2, height: 1080, background: C.cream, filter: ink}} />
-        <div style={{position: 'absolute', width: 1440, height: 2, background: C.cream, filter: ink}} />
+        <div style={{position: 'absolute', width: W, height: 2, background: C.cream, filter: ink}} />
         <div style={{fontFamily: HEAD, fontWeight: 700, fontSize: 420, lineHeight: 1, filter: ink}}>{n}</div>
       </>) : (<div style={{position: 'relative', textAlign: 'center', padding: '34px 80px', background: under ? 'rgba(0,0,0,0.62)' : undefined}}>
         <div style={{fontFamily: HEAD, fontWeight: 700, fontSize: 150, letterSpacing: '0.04em'}}>RATION YOUR RAM</div>
@@ -210,7 +211,7 @@ const along = (path, f) => {
 };
 
 // A real screen capture the user recorded (timeline "capture", from config/captures.json): the encode at full size, in
-// segments (each from its own point in the recording), cropped to the 4:3 picture by eased keyframed boxes in the
+// segments (each from its own point in the recording), cropped to the 16:9 picture by eased keyframed boxes in the
 // recording's pixels, with any drawn pointer and censor bars. Graded with its act like any footage. S12: the user's Mac.
 const CaptureShot = ({shot, cap}) => {
   const f = useCurrentFrame();
@@ -219,7 +220,7 @@ const CaptureShot = ({shot, cap}) => {
   const a = k[Math.min(i, k.length - 1)], b = k[Math.min(i + 1, k.length - 1)];
   const u = f >= k[k.length - 1].f ? 1 : interpolate(f, [a.f, b.f], [0, 1], {...clamp, easing: Easing.inOut(Easing.cubic)});
   const box = f >= k[k.length - 1].f ? k[k.length - 1].box : a.box.map((v, j) => v + (b.box[j] - v) * u);
-  const [x, y, w] = box, sc = 1440 / w;
+  const [x, y, w] = box, sc = W / w;
   return (
     <AbsoluteFill style={{background: '#000', overflow: 'hidden'}}>
       <div style={{position: 'absolute', left: 0, top: 0, width: cap.size[0], height: cap.size[1], transformOrigin: '0 0',
@@ -293,7 +294,8 @@ const SceneTag = ({shot}) => {
 };
 
 // A V shot's generated clip, once the user has picked it (timeline "clip", from config/picks.json): the LTX-2.3 take,
-// hard-linked into public/gen/clips/, filling the 4:3 picture from its first frame, muted, black-and-white with its act.
+// hard-linked into public/gen/clips/, filling the 16:9 picture from its first frame (a 4:3 clip is cropped top and
+// bottom: production log 144), muted, black-and-white with its act.
 // A shot longer than its clip plays the clip slowed to fill it (timeline "clip_frames"): S25, 3.04 s of clip in 3.68 s
 // of shot since S24 was cut (0.83x), rather than freezing on its last frame.
 const Clip = ({shot}) => {
@@ -308,7 +310,7 @@ const Clip = ({shot}) => {
 };
 // A rendered shot (user 2026-11-26: "Let's do some of these are as renders": S02, S14, S15, S18, S38): its Blender render
 // (timeline "render", from config/renders.json; scenes/blender/shots/), encoded by scripts/encode_render.sh and
-// hard-linked into public/renders/, filling the 4:3 picture, graded with its act like any footage.
+// hard-linked into public/renders/, filling the 16:9 picture (rendered 1920 x 1080 since Nov 27), graded with its act.
 const RenderClip = ({render}) => (
   <AbsoluteFill style={{background: '#000'}}>
     <OffthreadVideo src={staticFile(render.src)} muted style={{width: '100%', height: '100%', objectFit: 'cover'}} />
@@ -417,7 +419,7 @@ const Strip = ({timeline}) => {
   const total = timeline.duration_s;
   const now = frame / timeline.fps;
   return (
-    <div style={{position: 'absolute', left: 240, width: 1440, bottom: 14, height: 18, display: 'flex'}}>
+    <div style={{position: 'absolute', left: 0, width: W, bottom: 0, height: 12, display: 'flex', opacity: 0.85}}>
       {timeline.segments.map((s, i) => (
         <div key={i} title={s.name} style={{width: `${((s.end - s.start) / total) * 100}%`, height: '100%',
           background: s.name.startsWith('song') ? C.buff : '#3a352b', borderRight: `2px solid ${C.ink}`}} />))}
@@ -462,8 +464,8 @@ const Graded = ({shot, children}) => {
   if (tr.in === 'bloom') colour = interpolate(f, [0, BLOOM_FRAMES], [0, 1], clamp);
   if (tr.in === 'drain') colour = interpolate(f, [0, BLOOM_FRAMES], [1, 0], clamp);
   let x = 0;
-  if (tr.out === 'whip' && f >= dur - WHIP_FRAMES) x = -interpolate(f, [dur - WHIP_FRAMES, dur], [0, 1440], clamp);
-  if (tr.in === 'whip' && f < WHIP_FRAMES) x = interpolate(f, [0, WHIP_FRAMES], [1440, 0], clamp);
+  if (tr.out === 'whip' && f >= dur - WHIP_FRAMES) x = -interpolate(f, [dur - WHIP_FRAMES, dur], [0, W], clamp);
+  if (tr.in === 'whip' && f < WHIP_FRAMES) x = interpolate(f, [0, WHIP_FRAMES], [W, 0], clamp);
   const filter = (colour > 0 ? `url(#twostrip) saturate(0.9) grayscale(${(1 - colour).toFixed(3)})` : 'grayscale(1)')
     + ' contrast(1.06)' + (x ? ' url(#whip)' : '');
   return <AbsoluteFill style={{filter, transform: x ? `translateX(${x}px)` : undefined}}>{children}</AbsoluteFill>;
@@ -485,18 +487,18 @@ const FilmTexture = () => {
   const specks = [];
   if (random(`dust-${f}`) < 0.22) {
     const n = 1 + Math.floor(random(`dn-${f}`) * 3);
-    for (let i = 0; i < n; i++) specks.push({x: random(`dx-${f}-${i}`) * 1440, y: random(`dy-${f}-${i}`) * 1080,
+    for (let i = 0; i < n; i++) specks.push({x: random(`dx-${f}-${i}`) * W, y: random(`dy-${f}-${i}`) * 1080,
       r: 1.5 + random(`dr-${f}-${i}`) * 4, light: random(`dl-${f}-${i}`) < 0.35});
   }
   const hair = random(`hair-${f}`) < 0.03;
   const fl = (random(`fl-${f}`) - 0.5) * 0.06;
-  const hx = random(`hx-${f}`) * 1300, hy = random(`hy-${f}`) * 900;
+  const hx = random(`hx-${f}`) * (W - 140), hy = random(`hy-${f}`) * 900;
   return (
     <AbsoluteFill style={{pointerEvents: 'none'}}>
-      <svg width={1440} height={1080} style={{position: 'absolute', inset: 0, mixBlendMode: 'overlay', opacity: 0.42}}>
+      <svg width={W} height={1080} style={{position: 'absolute', inset: 0, mixBlendMode: 'overlay', opacity: 0.42}}>
         <filter id={`grain${f}`}><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" seed={f % 997} />
           <feColorMatrix type="saturate" values="0" /></filter>
-        <rect width={1440} height={1080} filter={`url(#grain${f})`} />
+        <rect width={W} height={1080} filter={`url(#grain${f})`} />
       </svg>
       <AbsoluteFill style={{background: fl > 0 ? `rgba(255,250,235,${fl})` : `rgba(0,0,0,${-fl})`}} />
       <AbsoluteFill style={{background: 'radial-gradient(ellipse at center, transparent 58%, rgba(0,0,0,0.32) 100%)'}} />
@@ -504,7 +506,7 @@ const FilmTexture = () => {
         <div key={i} style={{position: 'absolute', left: d.x, top: d.y, width: d.r * 2, height: d.r * 1.6, borderRadius: '50%',
           background: d.light ? 'rgba(255,252,240,0.85)' : 'rgba(10,8,6,0.8)'}} />))}
       {hair && (
-        <svg width={1440} height={1080} style={{position: 'absolute', inset: 0}}>
+        <svg width={W} height={1080} style={{position: 'absolute', inset: 0}}>
           <path d={`M ${hx} ${hy} q 40 ${30 + random(`hq-${f}`) * 60} 10 ${90 + random(`hl-${f}`) * 80} t 30 60`}
             stroke="rgba(10,8,6,0.75)" strokeWidth={1.6} fill="none" />
         </svg>)}
@@ -517,7 +519,7 @@ const weave = (f) => `translate(${(1.1 * Math.sin(f * 0.9) + 0.6 * Math.sin(f * 
 export const Animatic = ({timeline, monitorAsset}) => {
   const {fps} = timeline;
   const frame = useCurrentFrame();
-  const d = gateDock(timeline, frame);   // 1: docked right at 75% beside a panel; 0: centred, full size
+  const d = gateDock(timeline, frame);   // 1: docked right at 75% beside a panel; 0: full frame
   const panelShot = timeline.shots.find((x) => x.panel && x.panel.style !== 'monitor');   // an ungraded side panel
   return (
     <AbsoluteFill style={{background: '#000'}}>
@@ -525,10 +527,10 @@ export const Animatic = ({timeline, monitorAsset}) => {
         <Sequence from={panelShot.from_frame} durationInFrames={panelShot.to_frame - panelShot.from_frame} name="S05 panel">
           <Panel shot={panelShot} fps={fps} />
         </Sequence>)}
-      {/* 4:3 picture, pillarboxed, thin rounded gate */}
-      <div style={{position: 'absolute', left: 0, top: 0, width: 1440, height: 1080, overflow: 'hidden', borderRadius: 26,
+      {/* the picture, 16:9 to the frame's edges, in a thin rounded gate */}
+      <div style={{position: 'absolute', left: 0, top: 0, width: W, height: 1080, overflow: 'hidden', borderRadius: 26,
         boxShadow: `inset 0 0 0 3px ${C.cream}`, transformOrigin: '0 0',
-        transform: `translate(${240 + 570 * d}px, ${135 * d}px) scale(${1 - 0.25 * d})`}}>
+        transform: `translate(${(W - 0.75 * W) * d}px, ${135 * d}px) scale(${1 - 0.25 * d})`}}>
         <FilmDefs />
         <AbsoluteFill style={{transform: weave(frame)}}>
           {timeline.shots.map((shot) => (

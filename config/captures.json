@@ -19,28 +19,28 @@
     {
      "f": 0,
      "box": [
-      1062,
+      600,
       60,
-      2768
+      3691
      ],
-     "what": "the whole Firefox window (x 1388-3503, y 85-1845), each tab's page as the tab before it closes (closes at 13.48, 14.00, 14.54, 15.15 and 15.72 s of the recording, master 36.06-38.30 s, on the beat), all of it above the lyric caption (user, Nov 27: \"watch the positioning of the burned captions atop it: it's currently covering the PCPartPicker price quote\"; the total, $9894.12 at y 1647-1690, had been below the picture's edge behind the caption). Before: [1380, 40, 2136], the window's lower 200 px cut off"
+     "what": "the whole Firefox window (x 1388-3503, y 85-1845), each tab's page as the tab before it closes (closes at 13.48, 14.00, 14.54, 15.15 and 15.72 s of the recording, master 36.06-38.30 s, on the beat), all of it above the lyric caption (user, Nov 27: \"watch the positioning of the burned captions atop it: it's currently covering the PCPartPicker price quote\"; the total, $9894.12 at y 1647-1690, had been below the picture's edge behind the caption). Before: [1380, 40, 2136], the window's lower 200 px cut off 16:9 since Nov 27 (production log 144): [600, 60, 3691], the same 0.52× and the same height, so the window still clears the caption; the extra width is the mask's black at the sides. The 4:3 box was [1062, 60, 2768]."
     },
     {
      "f": 112,
      "box": [
-      1062,
+      600,
       60,
-      2768
+      3691
      ]
     },
     {
      "f": 136,
      "box": [
-      1400,
+      1388,
       1112,
-      1634
+      2115
      ],
-     "what": "eased in over frames 112-136 (a pan, not a cut: user, Nov 27): the video's captions over Activity Monitor's memory panel (Memory Used 14.12-14.22 GB here; 14.28 GB before the closes, 13.71 GB after; swap 11.10 GB of 16 GB), low enough that the panel clears the lyric caption"
+     "what": "eased in over frames 112-136 (a pan, not a cut: user, Nov 27): the video's captions over Activity Monitor's memory panel (Memory Used 14.12-14.22 GB here; 14.28 GB before the closes, 13.71 GB after; swap 11.10 GB of 16 GB), low enough that the panel clears the lyric caption 16:9 since Nov 27 (production log 144): [1388, 1112, 2115], the Firefox window's full width (0.91×; the 4:3 box was [1400, 1112, 1634], 0.88×)."
     }
    ],
    "redact": [

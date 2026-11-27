@@ -1,0 +1,64 @@
+{
+ "shot": "S38",
+ "note": "the hoarder's drawer: 24 full books, one stamp torn out reluctantly and dropped into the scrap bin",
+ "frames": [
+  0,
+  272
+ ],
+ "frame_count": 273,
+ "fps": 24,
+ "timeline": {
+  "start": 126.48,
+  "end": 137.86,
+  "from_frame": 3036,
+  "to_frame": 3309
+ },
+ "size": [
+  1920,
+  1080
+ ],
+ "engine": "BLENDER_EEVEE",
+ "samples": 64,
+ "view": [
+  "AgX",
+  "AgX - Medium High Contrast"
+ ],
+ "blender": "5.2.5 LTS",
+ "git": "594c928",
+ "script": "scenes/blender/shots/s38.py",
+ "textures": {
+  "assets/render/textures/book_holes.png": "3d60ecb8afac130e99527d7e6d15341a92f464dc66cddcaf756ff9cc4c3eda21",
+  "assets/render/textures/dimm-label_ddr3.png": "cf9f5bbe8e25aeed64875c8697f31ae7746ae7ca3adc1e19d88266216ac4fd82",
+  "assets/render/textures/dimm-label_ddr5.png": "bb7d60647f574df1a8a1d0ea1298fbefb3473f9a350345297d4de1e74623c9d4",
+  "deliverables/props_2026-11-26/ration-book_1-outside.png": "2e676f2c4f634bea46f99dddab356608816b4d60f4987a7b32b24e5e6b94e153",
+  "deliverables/props_2026-11-26/ration-book_2-inside.png": "6d862d941518469d276348713398367afbf935356b44f4edd02ce20403ee6a15",
+  "deliverables/props_2026-11-26/scrap-bin-label.png": "5cc54b72a84e9e33bd223e734351dcc25101c5f006ba4d0cc5c602bc2f3e64bd",
+  "deliverables/props_hoard_2026-11-26/covers/hoard-book_1-outside_book-01.png": "3ee818240022f2da4229e90a4202df3fb32775c096a8e17fe380d4909414df50",
+  "deliverables/props_hoard_2026-11-26/covers/hoard-book_1-outside_book-02.png": "fbd19949dc652a7aef2f4f435e9f491ba07f3c102c174089bd7aeb163f3dd472",
+  "deliverables/props_hoard_2026-11-26/covers/hoard-book_1-outside_book-03.png": "0dbb9125e9fd926a93d1f41e8b197fa79a72e677cbec29c46f09a82fe5ad5561",
+  "deliverables/props_hoard_2026-11-26/covers/hoard-book_1-outside_book-04.png": "1f5523bd36a95abc5604180941048068977034e4592111b5ce509e3badc747b0",
+  "deliverables/props_hoard_2026-11-26/covers/hoard-book_1-outside_book-05.png": "44b77eddcf90bd8c71af4bd5744e9028eb6a32d26e0b8ade9d9337557fe9da2c",
+  "deliverables/props_hoard_2026-11-26/covers/hoard-book_1-outside_book-06.png": "929fc155a8b89f2c0a2b6532054c1b9a31af10ceab1881ad52922006be674bbd",
+  "deliverables/props_hoard_2026-11-26/covers/hoard-book_1-outside_book-07.png": "9a0c7f4a930c26cdc1aeba9b2b30a3f3400649114ed3d402220006e431ca41d2",
+  "deliverables/props_hoard_2026-11-26/covers/hoard-book_1-outside_book-08.png": "2b29d084a2d8a0e488397f6b39b691d26dc82661a890f63685d6aa8263aae1e7",
+  "deliverables/props_hoard_2026-11-26/covers/hoard-book_1-outside_book-09.png": "cfc57e3f4e99e74e5303c99fa12a0c1dca4d3f9a3ade31dc5a83d9f0308bb0b8",
+  "deliverables/props_hoard_2026-11-26/covers/hoard-book_1-outside_book-10.png": "a46e69cf3c82b68280d419611ca0b5281452573672bc5fafb3afad9a3577cfdb",
+  "deliverables/props_hoard_2026-11-26/covers/hoard-book_1-outside_book-11.png": "0c2e42045f7e49386359d221ef20c21a49066446d6dd04afafd8c196b6c83033",
+  "deliverables/props_hoard_2026-11-26/covers/hoard-book_1-outside_book-12.png": "1824c787a50a40f4ef9e5b3b50b74398c2f26b3cc7ea51c8db7ad581adbabb83",
+  "deliverables/props_hoard_2026-11-26/covers/hoard-book_1-outside_book-13.png": "319901f9e3645dc540add91ea745f9d71f7abc042c1dd4c00a0bbb0a501c55e5",
+  "deliverables/props_hoard_2026-11-26/covers/hoard-book_1-outside_book-14.png": "fcd18256728ee30f6e548f747fca5f6f216bb143ef2f8db710be3b26103a4c2d",
+  "deliverables/props_hoard_2026-11-26/covers/hoard-book_1-outside_book-15.png": "3b83048fe094bc9a156328086ad954ec170112ca20c5aebdd067b7af4c532955",
+  "deliverables/props_hoard_2026-11-26/covers/hoard-book_1-outside_book-16.png": "1fcdefcb2376ba7742ee58fa8f35a42b06d43683fe877cee80a95bc171472a30",
+  "deliverables/props_hoard_2026-11-26/covers/hoard-book_1-outside_book-17.png": "ba714c67075ffdd02fec2cc99efa84798de8d37cfb266dc13de934c1f9c1f4c4",
+  "deliverables/props_hoard_2026-11-26/covers/hoard-book_1-outside_book-18.png": "338771dadc5d38fa63927f2d6d52c40566c70b25f3309fa5bc913c298c294cba",
+  "deliverables/props_hoard_2026-11-26/covers/hoard-book_1-outside_book-19.png": "024de05b856ac5bc8564f746aba42401e2fef525a738ed91d117d9e511b83558",
+  "deliverables/props_hoard_2026-11-26/covers/hoard-book_1-outside_book-20.png": "548e4f4d46d99f3ebedf423fe967933fa605b05b98c95efb8482e4fa16921692",
+  "deliverables/props_hoard_2026-11-26/covers/hoard-book_1-outside_book-21.png": "8b88324714b0107d2f89f59a4ca431748ea73b9ed4579eb09c0cc0603884e2eb",
+  "deliverables/props_hoard_2026-11-26/covers/hoard-book_1-outside_book-22.png": "4fae1d08aac47db825fbabbfd450c4abb2c0ccc12bc5874a7abd2a24f51fd71f",
+  "deliverables/props_hoard_2026-11-26/covers/hoard-book_1-outside_book-23.png": "8b35d1186eaa649910bd4fda1ed6ff6690b439d40158a64cb511bdf1e394d328",
+  "deliverables/props_hoard_2026-11-26/covers/hoard-book_1-outside_book-24.png": "5f4d7c69b155b36be0af2eb26a3f47c6e4854dc5023faf8df1470596c53cd197",
+  "deliverables/props_hoard_2026-11-26/hoard-book_2-inside.png": "24844b03144563c450c344b1fb7ba363501e92cb0c91667bfd3fa15f99c13a21"
+ },
+ "started_at": "2026-11-27T18:06:36",
+ "ended_at": "2026-11-27T18:08:35"
+}

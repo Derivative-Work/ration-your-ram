@@ -1,12 +1,12 @@
 import {AbsoluteFill, Img, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import {ShotDuration, useShotDuration} from '../shot.js';
-import {C, HEAD, Halftone, T, TYPE, money} from '../theme.js';
+import {C, HEAD, Halftone, Stage, T, TYPE, W, money} from '../theme.js';
 import facts from '../data/facts.json';
 import receipt from '../data/receipt.json';
 import {Calendar, KeyBoard, PriceChart, Question, SheetMusic, Skyscraper, TagCards} from './Scenes2.jsx';
 import {BatchThenTime, EndCard, ReviewApprove, ReviewScroll, TerminalThermo} from './Scenes3.jsx';
 
-// G scenes, each filling the 4:3 picture (1440 x 1080). Every number comes from facts.json (scripts/build_facts.py) or
+// G scenes, each filling the 16:9 picture (1920 x 1080; laid out on the centred Stage, theme.js). Every number comes from facts.json (scripts/build_facts.py) or
 // receipt.json (scripts/receipt_render.mjs); nothing is typed in here. Production log 71.
 
 const ease = (f, a, b) => interpolate(f, [a, b], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
@@ -21,18 +21,19 @@ export const MemoryBar = ({mode = 'tar'}) => {
   const f = useCurrentFrame();
   const {fps} = useVideoConfig();
   const g = facts.gtx970;
-  const W = 1100, x0 = 170, y0 = 470, H = 150;
-  const fastW = (g.fast_gb / g.total_gb) * W, slowW = (g.slow_gb / g.total_gb) * W;
+  const BW = 1100, x0 = 170, y0 = 470, H = 150;
+  const fastW = (g.fast_gb / g.total_gb) * BW, slowW = (g.slow_gb / g.total_gb) * BW;
   const grow = ease(f, 0, fps * 0.8);
   const drip = mode === 'tar' ? ease(f, fps * 0.9, fps * 3.4) : 0;
   return (
     <AbsoluteFill style={{background: C.paper, filter: 'grayscale(1)'}}>
       <Halftone />
+      <Stage>
       <div style={{position: 'absolute', left: x0, top: 200, fontFamily: HEAD, fontWeight: 700, fontSize: 96, color: C.ink}}>
         GTX 970 · {g.total_gb} GB</div>
       <div style={{position: 'absolute', left: x0, top: 320, fontFamily: TYPE, fontSize: 34, color: C.ink}}>
         {mode === 'tar' ? `${g.fast_gb} GB at full speed, ${g.slow_gb} GB slow as tar` : `${g.fast_gb} + ${g.slow_gb} GB, all of it at work`}</div>
-      <div style={{position: 'absolute', left: x0, top: y0, width: W, height: H, border: `6px solid ${C.ink}`}} />
+      <div style={{position: 'absolute', left: x0, top: y0, width: BW, height: H, border: `6px solid ${C.ink}`}} />
       <div style={{position: 'absolute', left: x0 + 6, top: y0 + 6, width: (fastW - 6) * grow, height: H - 12, background: C.cream,
         borderRight: `4px solid ${C.ink}`}} />
       <div style={{position: 'absolute', left: x0 + fastW, top: y0 + 6, width: (slowW - 6) * (mode === 'tar' ? ease(f, fps * 0.6, fps * 1.4) : grow),
@@ -42,7 +43,8 @@ export const MemoryBar = ({mode = 'tar'}) => {
           height: 40 + 160 * drip * (1 - i * 0.22), background: C.ink, borderRadius: '0 0 12px 12px'}} />))}
       <div style={{position: 'absolute', left: x0, top: y0 + H + 18, fontFamily: TYPE, fontSize: 28}}>0</div>
       <div style={{position: 'absolute', left: x0 + fastW - 130, top: y0 - 46, fontFamily: TYPE, fontSize: 28}}>{g.fast_gb} GB</div>
-      <div style={{position: 'absolute', left: x0 + W - 70, top: y0 - 46, fontFamily: TYPE, fontSize: 28}}>{g.total_gb} GB</div>
+      <div style={{position: 'absolute', left: x0 + BW - 70, top: y0 - 46, fontFamily: TYPE, fontSize: 28}}>{g.total_gb} GB</div>
+      </Stage>
       <Source>{g.cite}</Source>
     </AbsoluteFill>
   );
@@ -54,23 +56,25 @@ export const NewBoxBar = () => {
   const f = useCurrentFrame();
   const {fps} = useVideoConfig();
   const nb = facts.newbox_memory;
-  const W = 1100, x0 = 170, y0 = 470, H = 150;
+  const BW = 1100, x0 = 170, y0 = 470, H = 150;
   const usedGb = nb.song_peak_mib / 1024;
-  const usedW = (usedGb / nb.vram_gb) * W;
+  const usedW = (usedGb / nb.vram_gb) * BW;
   const grow = ease(f, 0, fps * 0.6);
   return (
     <AbsoluteFill style={{background: T.paper}}>
       <Halftone color="rgba(34,22,14,0.08)" />
+      <Stage>
       <div style={{position: 'absolute', left: x0, top: 200, fontFamily: HEAD, fontWeight: 700, fontSize: 96, color: T.ink}}>
         RTX 5090 · {nb.vram_gb} GB</div>
       <div style={{position: 'absolute', left: x0, top: 320, fontFamily: TYPE, fontSize: 34, color: T.ink}}>
         {usedGb.toFixed(1)} GB at the song's peak. Plenty left.</div>
-      <div style={{position: 'absolute', left: x0, top: y0, width: W, height: H, border: `6px solid ${T.ink}`, background: T.cream}} />
+      <div style={{position: 'absolute', left: x0, top: y0, width: BW, height: H, border: `6px solid ${T.ink}`, background: T.cream}} />
       <div style={{position: 'absolute', left: x0 + 6, top: y0 + 6, width: Math.max(0, usedW - 6) * grow, height: H - 12, background: T.red,
         borderRight: `4px solid ${T.ink}`}} />
       <div style={{position: 'absolute', left: x0, top: y0 + H + 18, fontFamily: TYPE, fontSize: 28, color: T.ink}}>0</div>
       <div style={{position: 'absolute', left: x0 + usedW - 120, top: y0 - 46, fontFamily: TYPE, fontSize: 28, color: T.ink}}>{usedGb.toFixed(1)} GB</div>
-      <div style={{position: 'absolute', left: x0 + W - 90, top: y0 - 46, fontFamily: TYPE, fontSize: 28, color: T.ink}}>{nb.vram_gb} GB</div>
+      <div style={{position: 'absolute', left: x0 + BW - 90, top: y0 - 46, fontFamily: TYPE, fontSize: 28, color: T.ink}}>{nb.vram_gb} GB</div>
+      </Stage>
       <Source>{nb.bar_cite}</Source>
     </AbsoluteFill>
   );
@@ -122,7 +126,7 @@ export const Receipt = () => {
   return (
     <AbsoluteFill style={{background: T.cream}}>
       <Halftone color="rgba(120,60,20,0.10)" />
-      <div style={{position: 'absolute', left: (1440 - receipt.clip.width * k) / 2, top: 70, width: receipt.clip.width * k, height: h,
+      <div style={{position: 'absolute', left: (W - receipt.clip.width * k) / 2, top: 70, width: receipt.clip.width * k, height: h,
         transform: `scale(${push}) rotate(-0.8deg)`,
         transformOrigin: '50% 40%', boxShadow: '0 18px 40px rgba(60,30,10,0.35)', background: '#fff'}}>
         <Img src={staticFile('gen/receipt_redacted.png')} style={{width: receipt.clip.width * k, height: h, filter: 'sepia(0.25) saturate(0.85)'}} />
@@ -149,8 +153,9 @@ export const PriceCard = () => {
   const paidOn = new Date(`${y}-${m}-${d}T12:00:00`).toLocaleDateString('en-US', {month: 'short', day: 'numeric', year: 'numeric'});
   const asOf = new Date(`${facts.prices_today.as_of}T12:00:00`).toLocaleDateString('en-US', {month: 'short', day: 'numeric', year: 'numeric'});
   return (
-    <AbsoluteFill style={{background: T.paper, padding: '70px 80px'}}>
+    <AbsoluteFill style={{background: T.paper}}>
       <Halftone color="rgba(160,70,30,0.10)" />
+      <Stage style={{padding: '70px 80px'}}>
       <div style={{fontFamily: HEAD, fontWeight: 700, fontSize: 88, color: T.ink, letterSpacing: '0.03em'}}>WORTH MORE NOW</div>
       <div style={{display: 'flex', fontFamily: TYPE, fontSize: 28, color: T.ink, marginTop: 30, borderBottom: `4px solid ${T.ink}`, paddingBottom: 10}}>
         <div style={{width: 420}}>ITEM</div><div style={{width: 280, textAlign: 'right'}}>PAID<br />{paidOn.toUpperCase()}</div>
@@ -169,6 +174,7 @@ export const PriceCard = () => {
       {/* under the table, clear of the burned caption (it names the sources: production log 139) */}
       <div style={{marginTop: 22, fontFamily: TYPE, fontSize: 22, lineHeight: 1.4, color: T.ink, maxWidth: 1260}}>
         Paid: the receipt. Lowest prices as of {asOf}: {Object.entries(lines).map(([key, l]) => `${l.label}, ${today[key].cite}`).join('; ')}.</div>
+      </Stage>
     </AbsoluteFill>
   );
 };

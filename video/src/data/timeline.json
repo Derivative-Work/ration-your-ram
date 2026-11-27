@@ -2,8 +2,8 @@
  "fps": 24,
  "width": 1920,
  "height": 1080,
- "duration_s": 180.091,
- "duration_frames": 4322,
+ "duration_s": 328.391,
+ "duration_frames": 7881,
  "mix": "audio/mix/mix_2026-11-27c/ration-your-ram.wav",
  "mix_end_s": 165.091,
  "interlude": false,
@@ -17,9 +17,9 @@
    "end": 165.091
   },
   {
-   "name": "end card (placeholder length)",
+   "name": "end card",
    "start": 165.091,
-   "end": 180.091
+   "end": 328.391
   }
  ],
  "shots": [
@@ -47,7 +47,7 @@
     "source": "R",
     "render": {
      "src": "renders/S01.mp4",
-     "run": "renders/S01/20261127-100909",
+     "run": "renders/S01/20261127-175857",
      "note": "a probe band (drums, upright bass, trombone, trumpet) plays the fanfare before the three posters"
     }
    },
@@ -151,7 +151,7 @@
    "to_frame": 813,
    "render": {
     "src": "renders/S11.mp4",
-    "run": "renders/S11/20261126-204029"
+    "run": "renders/S11/20261127-175956"
    },
    "grade": "bw"
   },
@@ -178,28 +178,28 @@
      {
       "f": 0,
       "box": [
-       1062,
+       600,
        60,
-       2768
+       3691
       ],
-      "what": "the whole Firefox window (x 1388-3503, y 85-1845), each tab's page as the tab before it closes (closes at 13.48, 14.00, 14.54, 15.15 and 15.72 s of the recording, master 36.06-38.30 s, on the beat), all of it above the lyric caption (user, Nov 27: \"watch the positioning of the burned captions atop it: it's currently covering the PCPartPicker price quote\"; the total, $9894.12 at y 1647-1690, had been below the picture's edge behind the caption). Before: [1380, 40, 2136], the window's lower 200 px cut off"
+      "what": "the whole Firefox window (x 1388-3503, y 85-1845), each tab's page as the tab before it closes (closes at 13.48, 14.00, 14.54, 15.15 and 15.72 s of the recording, master 36.06-38.30 s, on the beat), all of it above the lyric caption (user, Nov 27: \"watch the positioning of the burned captions atop it: it's currently covering the PCPartPicker price quote\"; the total, $9894.12 at y 1647-1690, had been below the picture's edge behind the caption). Before: [1380, 40, 2136], the window's lower 200 px cut off 16:9 since Nov 27 (production log 144): [600, 60, 3691], the same 0.52\u00d7 and the same height, so the window still clears the caption; the extra width is the mask's black at the sides. The 4:3 box was [1062, 60, 2768]."
      },
      {
       "f": 112,
       "box": [
-       1062,
+       600,
        60,
-       2768
+       3691
       ]
      },
      {
       "f": 136,
       "box": [
-       1400,
+       1388,
        1112,
-       1634
+       2115
       ],
-      "what": "eased in over frames 112-136 (a pan, not a cut: user, Nov 27): the video's captions over Activity Monitor's memory panel (Memory Used 14.12-14.22 GB here; 14.28 GB before the closes, 13.71 GB after; swap 11.10 GB of 16 GB), low enough that the panel clears the lyric caption"
+      "what": "eased in over frames 112-136 (a pan, not a cut: user, Nov 27): the video's captions over Activity Monitor's memory panel (Memory Used 14.12-14.22 GB here; 14.28 GB before the closes, 13.71 GB after; swap 11.10 GB of 16 GB), low enough that the panel clears the lyric caption 16:9 since Nov 27 (production log 144): [1388, 1112, 2115], the Firefox window's full width (0.91\u00d7; the 4:3 box was [1400, 1112, 1634], 0.88\u00d7)."
      }
     ],
     "sync": {
@@ -348,7 +348,7 @@
    "to_frame": 1179,
    "render": {
     "src": "renders/S14.mp4",
-    "run": "renders/S14/20261126-192251"
+    "run": "renders/S14/20261127-180040"
    },
    "grade": "bw"
   },
@@ -366,7 +366,7 @@
    "to_frame": 1304,
    "render": {
     "src": "renders/S15.mp4",
-    "run": "renders/S15/20261126-204105"
+    "run": "renders/S15/20261127-180131"
    },
    "grade": "bw"
   },
@@ -396,7 +396,7 @@
      "frames": 45,
      "render": {
       "src": "renders/S02.mp4",
-      "run": "renders/S02/20261126-204706"
+      "run": "renders/S02/20261127-175939"
      }
     }
    ],
@@ -416,7 +416,7 @@
    "to_frame": 1581,
    "render": {
     "src": "renders/S17.mp4",
-    "run": "renders/S17/20261127-130002"
+    "run": "renders/S17/20261127-180220"
    },
    "grade": "bw"
   },
@@ -434,7 +434,7 @@
    "to_frame": 1624,
    "render": {
     "src": "renders/S18.mp4",
-    "run": "renders/S18/20261126-204220"
+    "run": "renders/S18/20261127-180400"
    },
    "grade": "bw"
   },
@@ -580,7 +580,7 @@
    "to_frame": 2635,
    "render": {
     "src": "renders/S28.mp4",
-    "run": "renders/S28/20261127-130339"
+    "run": "renders/S28/20261127-180426"
    },
    "grade": "technicolor"
   },
@@ -612,7 +612,7 @@
    "to_frame": 2800,
    "render": {
     "src": "renders/S30.mp4",
-    "run": "renders/S30/20261127-130304"
+    "run": "renders/S30/20261127-180529"
    },
    "grade": "technicolor"
   },
@@ -672,7 +672,7 @@
    ],
    "render": {
     "src": "renders/S38.mp4",
-    "run": "renders/S38/20261126-204320"
+    "run": "renders/S38/20261127-180636"
    },
    "grade": "technicolor"
   },
@@ -690,7 +690,7 @@
    "to_frame": 3515,
    "render": {
     "src": "renders/S39.mp4",
-    "run": "renders/S39/20261127-134019"
+    "run": "renders/S39/20261127-180839"
    },
    "grade": "technicolor"
   },
@@ -714,12 +714,12 @@
    "picture": "",
    "source": "",
    "start": 165.091,
-   "end": 180.091,
+   "end": 328.391,
    "segment": "end card",
-   "placeholder": true,
+   "placeholder": false,
    "mix_start": null,
    "from_frame": 3962,
-   "to_frame": 4322,
+   "to_frame": 7881,
    "grade": "bw"
   }
  ],

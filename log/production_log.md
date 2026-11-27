@@ -1981,3 +1981,52 @@ On the user's instruction to get it running at all (not an Act 1 decision). Brin
 - **The brief** (rev 148 → 150; `docs/brief.md` synced): the S31 row's 5090 price; the S40 row's two caveats and $1,012.
 - Checked with stills: S31 (frame 2950: $5,799.99, 2.5×, the footnote under the table) and S40 (frame 3950: both notes clear of their prices).
 - `video/out/animatic_v38_540p.mp4` (180.10 s, 15.8 MB, 67 s on the CPU; the GPU was not used).
+
+## 143. 2026-11-27 — 16:9 to the frame's edges, every render again at 1920 × 1080; the end card rebuilt (no logs, a power slide with a full total, an honest disclosure, plain sources, credits with the repository); animatic v39 at full resolution
+
+- User: "Inspect the sibling projects for the credits structure. In particular, let's drop the logs from the video. Update the "song and newsreel..." slide to be honest, particularly about the renders. The S* on the sources slide is not going to make sense in the final video. We'll need a proper credits slide. Add a link to the repository there -- it will be public upon publish. Let me know how long the credits run if played at a readable pace … From here on out, let's work in full resolution. Let's drop the letterboxing so that taller screens (iPads, foldables) don't add additional letterboxing on the 16x9 video. Check to see which gates are passed". Mid-task: "also make sure to keep the power slide up to date, with a full total at the bottom. Frame the energy total as something like "[x] kWh of wind energy = [y] BTU not heated via natural gas"".
+- **The siblings' credits** (read only; a survey subagent over Effective Immediately, Share the Shares, Sugar Push, All Systems Operational, Ever Present, Sandbox Rhapsody and Buy It on Margin):
+  - The shared pattern is a title, then one line per contributor, "Human interventions: N, each logged" and "Full production log: github.com/Derivative-Work/<repo>", with licences (CC BY-NC-SA 4.0 for video and assets, MIT for code) where given.
+  - The pace rule comes from All Systems Operational (decisions 44 and 53), carried to Sugar Push. A card holds for 160 words a minute, plus 2 s, and never under 4 s. A scanned list holds for 260 words a minute.
+  - Music under the credits was the human's cover in five of the seven.
+- **The end card** (`config/credits.json`, new; `scripts/build_facts.py` fills and times it; `Scenes3.jsx` `EndCard` rewritten). Five cards, each as long as it takes to read. `build_timeline.py` now makes END that long, so the video runs 5:28.
+  1. **What it took**, 37.3 s. Every logged run (`runs/`, `runs_bringup/`, `runs_aux/`) is grouped by what it was for: runs, wall-clock time and energy. The energy is the new box at the wall (its UPS) plus the old box's GPU (nvidia-smi; it has no meter). There's a full total at the bottom: 195 runs, 10:41, 5.80 kWh. Then "5.8 kWh of wind energy = 19,800 BTU not heated via natural gas" (EIA: 1 kWh = 3,412 Btu). The largest row is the cut Act 3's restoration model, 4.74 kWh of it. The UPS missed some readings over that training (347 samples), so its figure is a floor.
+  2. **What's generated, rendered, drawn and real**, 53.8 s.
+     - It replaces "Song and newsreel generated locally; everything else is real", which wasn't true of the renders.
+     - Generated: the song, the announcer, the three moving shots and their stills, and the period monitors around the real terminals. The monitors are generated stills and carry no stamp.
+     - Rendered in Blender with no AI image model, a few showing real readings.
+     - Drawn in code (Remotion).
+     - Real: the screen recording, the receipt, the terminals and logs, the review page, the live shots and the UPS's alarm.
+     - Chosen by hand: 3 of 111 takes. The review-page still stays.
+  3. **Sources**, 39.2 s. Thirteen lines in plain words, no shot IDs, ending on the link to `docs/sources.md`. Each line names the `sources.md` items it rests on, and `build_facts.py` stops if one is missing. None is "link to come".
+  4. **Credits**, 29.0 s. Words, music, mix, announcer, ACE-Step, stems, stills and moving shots, rendered scenes (with the series' probes and Ever Present's figure library), edit, type, real footage, "Human interventions: 138, each logged", "Full production log: github.com/Derivative-Work/ration-your-ram", and the series' licences.
+  5. **DERIVATIVE WORK**, 4 s.
+  - Total 163.3 s. The logs' entry titles are gone from the video.
+- `docs/sources.md`:
+  - New **END, the power slide**: what's counted, the EIA factor (https://www.eia.gov/energyexplained/units-and-calculators/british-thermal-units.php, "Electricity: 1 kilowatthour=3,412 Btu"), and "wind energy" as the creator's own framing.
+  - **END, the totals and counts** is updated.
+- **16:9, no pillarbox:**
+  - **Remotion** (`theme.js` `W`, `Stage`): the picture fills 1920 × 1080 inside the thin rounded gate.
+    - The grain, dust, whip pan and countdown span the full width.
+    - Each card's 4:3 layout sits on a centred 1440-wide Stage, while its background, halftone, rules and corner citations run to the frame's edges.
+    - S08 and S13 are recentred on the frame, with their ground and beams the full width.
+    - The animatic's scrubber is a 12 px strip at the bottom.
+  - **S12** (`config/captures.json`):
+    - Before the pan, the crop is `[600, 60, 3691]`: the same 0.52× and height, so the window still clears the caption, with the mask's black at the sides.
+    - After it, the crop is `[1388, 1112, 2115]`, the window's full width.
+  - **The three generated clips** (S06, S07, S25, 1024 × 768) fill the frame cropped top and bottom, until the user says whether to regenerate them at 16:9.
+  - **Blender** (`ryr_kit.py`): 1920 × 1080, with the sensor fitted to the height (27 mm, the 4:3 frame's), so each shot keeps its vertical framing and lens and gains width.
+    - Test stills of all eleven (first, middle and last frames, 16 samples): `runs_aux/render-16x9-stills/`. Wall 115 s; GPU (new) 1.14 Wh, peak 193 W; UPS 6.7 Wh. Nothing at the new edges needed changing.
+    - Then the full renders: `runs_aux/render-16x9/`, 64 samples. Wall 713.8 s; GPU (new) 64.65 Wh, peak 500 W; UPS 97.8 Wh, peak 639 W (1 sample missed); GTX 970 idle 2.9 Wh.
+    - Encoded and swapped into `config/renders.json`; the 4:3 runs are listed under superseded. S01 is 101 frames and S39 206, following the timeline (entry 140).
+- **Animatic:** `video/out/animatic_v39_1080p.mp4`, full resolution (1920 × 1080, CRF 23), 328.4 s, 140.8 MB, 5 min 39 s on the CPU.
+  - Its audio is the Nov 27c mix (residual −38 to −40 dB), with silence over the end card.
+  - Checked with stills: every Remotion shot and the five end cards (full size), plus frames of the renders from the video.
+- **Gates** (the brief's milestone table; reported to the user, not changed in the brief):
+  - **Passed:** M0, M1c and M2; M1a closed, M1b skipped.
+  - **M3 open:** the live shots S09 and S32 and the UPS's alarm are still to come, and the caption differences Whisper heard were never checked by ear ("RAM"/"am", "fabs"/"faps", "stocked"/"stopped", "its low"/"its load"; no `log/ai_changes.md`).
+  - **M4 met** as far as Claude can check: every G scene is built and reads its numbers from facts.
+  - **M5:** the user's review of the full cut.
+  - **M6:** the source review, The Register's date for "[SINCE]", and licence files in this repo (it has none yet).
+  - **M7:** not started (the master, the 9:16 cut, the captions file).
+- Not changed: the brief (its visual system still says 4:3, and its end card still lists the logs).

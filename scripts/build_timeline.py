@@ -268,9 +268,14 @@ def main():
                       "to": round(mix_end, 3), "what": "song part 2: one bar before Verse 3 to the end of the mix"})
         segments.append({"name": "song part 2 (one bar before Verse 3 to the end)", "start": now, "end": song2_at + mix_end})
         now = song2_at + mix_end
-    add_shot("END", now, PLACEHOLDER["END"], "end card", placeholder=True)
-    segments.append({"name": "end card (placeholder length)", "start": now, "end": now + PLACEHOLDER["END"]})
-    total = now + PLACEHOLDER["END"]
+    # The end card runs as long as its cards take to read (config/credits.json's pace; scripts/build_facts.py times them:
+    # production log 143); without that, the placeholder length.
+    facts_p = REPO / "video/src/data/facts.json"
+    end_s = (json.loads(facts_p.read_text()).get("endcard", {}).get("cards") or {}).get("total_s") if facts_p.exists() else None
+    end_len = end_s or PLACEHOLDER["END"]
+    add_shot("END", now, end_len, "end card", placeholder=not end_s)
+    segments.append({"name": "end card" if end_s else "end card (placeholder length)", "start": now, "end": now + end_len})
+    total = now + end_len
 
     # Captions: the lyric lines as written, at their heard times (scripts/transcribe_master.py lines.json).
     lines = ([ln for ln in json.loads((tr / "lines.json").read_text()) if ln["stem"] != "Spoken"]

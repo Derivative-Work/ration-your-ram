@@ -1,11 +1,11 @@
 import {AbsoluteFill, interpolate, random, spring, useCurrentFrame, useVideoConfig} from 'remotion';
 import {ShotDuration, useShotDuration} from '../shot.js';
-import {C, HEAD, Halftone, T, TYPE, money} from '../theme.js';
+import {C, HEAD, Halftone, Stage, T, TYPE, W, money} from '../theme.js';
 import facts from '../data/facts.json';
 import timeline from '../data/timeline.json';
 import {header, Staff, voiceBars} from './Sheet.jsx';
 
-// More G scenes (production log 72), each filling the 4:3 picture (1440 x 1080), graded black-and-white like their acts.
+// More G scenes (production log 72), each filling the 16:9 picture (1920 x 1080; the centred Stage, theme.js), graded black-and-white like their acts.
 // Numbers come only from facts.json (scripts/build_facts.py: run folders, logs, config/prices.json, config/claims.json).
 // A value still waiting on a source or on the user shows as "TO COME" rather than a guess.
 
@@ -16,8 +16,8 @@ const Cite = ({children, dark}) => (
     maxWidth: 760, textAlign: 'right'}}>{children}</div>
 );
 const clock = (s) => `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, '0')}`;
-const Rays = ({color = 'rgba(0,0,0,0.07)', cx = 720, cy = 1300}) => (
-  <svg style={{position: 'absolute', inset: 0}} width={1440} height={1080}>
+const Rays = ({color = 'rgba(0,0,0,0.07)', cx = W / 2, cy = 1300}) => (
+  <svg style={{position: 'absolute', inset: 0}} width={W} height={1080}>
     {Array.from({length: 18}, (_, i) => {
       const a0 = Math.PI + (i / 18) * Math.PI, a1 = a0 + Math.PI / 36;
       return <path key={i} d={`M ${cx} ${cy} L ${cx + 3000 * Math.cos(a0)} ${cy + 3000 * Math.sin(a0)} L ${cx + 3000 * Math.cos(a1)} ${cy + 3000 * Math.sin(a1)} Z`} fill={color} />;
@@ -38,6 +38,7 @@ export const KeyBoard = () => {
   const KEYS = ['C major', 'Db major', 'D major', 'G minor', 'Bb minor', 'A minor', 'Gb major', 'E minor'];
   return (
     <AbsoluteFill style={{background: C.ink, ...BW}}>
+      <Stage>
       <div style={{position: 'absolute', left: 60, top: 36, fontFamily: HEAD, fontWeight: 700, fontSize: 52, color: C.cream}}>ACT 2A · EVERY BATCH</div>
       <div style={{position: 'absolute', left: 60, top: 112, display: 'flex', fontFamily: TYPE, fontSize: 22, color: C.buff}}>
         <div style={{width: 250}}>SECTION</div><div style={{width: 200}}>ASKED FOR</div><div>LANDED IN, EACH TAKE</div></div>
@@ -58,6 +59,7 @@ export const KeyBoard = () => {
         <span style={{fontFamily: HEAD, fontWeight: 700, fontSize: 76, color: C.cream, background: 'rgba(29,26,20,0.92)', padding: '10px 36px',
           border: `6px solid ${C.cream}`, whiteSpace: 'nowrap'}}>{bs.length} BATCHES · {k.takes} TAKES · {k.chosen ? `${k.chosen} CHOSEN` : 'NONE CHOSEN'}</span>
       </div>
+      </Stage>
       <Cite dark>{k.cite} · {k.note}</Cite>
     </AbsoluteFill>
   );
@@ -112,13 +114,13 @@ export const Skyscraper = () => {
   const floors = 14, per = (durationInFrames * 0.7) / floors;
   const built = Math.min(floors, Math.floor(f / per) + 1);
   const crown = spring({frame: f - floors * per, fps, config: {damping: 14}});
-  const w = 420, x0 = 720 - w / 2, fh = 46, base = 900;
+  const w = 420, x0 = W / 2 - w / 2, fh = 46, base = 900;
   return (
     <AbsoluteFill style={{background: C.cream, ...BW}}>
       <Rays />
       <Halftone color="rgba(0,0,0,0.08)" />
-      <svg style={{position: 'absolute', inset: 0}} width={1440} height={1080}>
-        <rect x={0} y={base} width={1440} height={180} fill={C.ink} />
+      <svg style={{position: 'absolute', inset: 0}} width={W} height={1080}>
+        <rect x={0} y={base} width={W} height={180} fill={C.ink} />
         {Array.from({length: built}, (_, i) => {
           const drop = i === built - 1 ? interpolate(f - i * per, [0, per * 0.6], [-260, 0], {extrapolateRight: 'clamp'}) : 0;
           const y = base - (i + 1) * fh + drop;
@@ -133,7 +135,7 @@ export const Skyscraper = () => {
             </g>);
         })}
         {crown > 0.01 && (() => {
-          const cw = w - 2 * floors * 6 + 40, cx = 720 - cw / 2, cy = base - floors * fh - 150 * crown;
+          const cw = w - 2 * floors * 6 + 40, cx = W / 2 - cw / 2, cy = base - floors * fh - 150 * crown;
           return (
             <g opacity={crown}>
               <rect x={cx} y={cy} width={cw} height={150} fill={C.ink} />
@@ -142,13 +144,13 @@ export const Skyscraper = () => {
                   <rect x={cx + 14} y={cy + 12 + j * 27} width={cw - 28} height={18} fill="#3a352b" />
                   <circle cx={cx + cw - 30} cy={cy + 21 + j * 27} r={5} fill={(Math.floor(f / 4) + j) % 3 ? C.cream : C.red} />
                 </g>))}
-              <line x1={720} x2={720} y1={cy} y2={cy - 90} stroke={C.ink} strokeWidth={8} />
+              <line x1={W / 2} x2={W / 2} y1={cy} y2={cy - 90} stroke={C.ink} strokeWidth={8} />
             </g>);
         })()}
       </svg>
-      <div style={{position: 'absolute', left: 70, top: 70, fontFamily: HEAD, fontWeight: 700, fontSize: 84, color: C.ink, lineHeight: 1}}>
+      <div style={{position: 'absolute', left: 160, top: 90, fontFamily: HEAD, fontWeight: 700, fontSize: 96, color: C.ink, lineHeight: 1}}>
         MEMORY<br />TO THE SKY</div>
-      <div style={{position: 'absolute', right: 70, top: 300, width: 380, fontFamily: TYPE, fontSize: 30, color: C.ink, background: C.paper,
+      <div style={{position: 'absolute', right: 160, top: 320, width: 420, fontFamily: TYPE, fontSize: 30, color: C.ink, background: C.paper,
         border: `4px solid ${C.ink}`, padding: '14px 18px', opacity: ease(f, durationInFrames * 0.35, durationInFrames * 0.45)}}>
         {c.value != null ? <><b style={{fontSize: 56}}>{c.value}%</b><br />{c.label}</> : <>Server share of DRAM demand:<br /><b>SOURCE TO COME</b></>}
       </div>
@@ -165,17 +167,17 @@ export const Question = () => {
   const sweep = interpolate(f, [0, 60], [-0.5, 0.4]);
   return (
     <AbsoluteFill style={{background: '#26231c', ...BW}}>
-      <svg style={{position: 'absolute', inset: 0}} width={1440} height={1080}>
+      <svg style={{position: 'absolute', inset: 0}} width={W} height={1080}>
         {[0, 1].map((i) => {
-          const a = -Math.PI / 2 + sweep * (i ? -1 : 1) + (i ? 0.5 : -0.5), sx = i ? 1150 : 290, sy = 1080;
+          const a = -Math.PI / 2 + sweep * (i ? -1 : 1) + (i ? 0.5 : -0.5), sx = i ? 1390 : 530, sy = 1080;
           return <path key={i} d={`M ${sx} ${sy} L ${sx + 1600 * Math.cos(a - 0.05)} ${sy + 1600 * Math.sin(a - 0.05)} L ${sx + 1600 * Math.cos(a + 0.05)} ${sy + 1600 * Math.sin(a + 0.05)} Z`} fill="rgba(243,234,211,0.13)" />;
         })}
-        <rect x={0} y={900} width={1440} height={180} fill={C.ink} />
-        <rect x={250} y={600} width={940} height={300} fill={C.ink} stroke={C.buff} strokeWidth={4} />
-        <rect x={250} y={570} width={940} height={36} fill={C.ink} stroke={C.buff} strokeWidth={4} />
-        {Array.from({length: 9}, (_, i) => <rect key={i} x={300 + i * 100} y={540} width={50} height={30} fill={C.ink} stroke={C.buff} strokeWidth={3} />)}
-        <rect x={670} y={820} width={100} height={80} fill="#111" stroke={C.buff} strokeWidth={3} />
-        {Array.from({length: 40}, (_, i) => <circle key={`s${i}`} cx={random(`x${i}`) * 1440} cy={random(`y${i}`) * 480} r={random(`r${i}`) * 2 + 1} fill={C.cream} opacity={0.6} />)}
+        <rect x={0} y={900} width={W} height={180} fill={C.ink} />
+        <rect x={490} y={600} width={940} height={300} fill={C.ink} stroke={C.buff} strokeWidth={4} />
+        <rect x={490} y={570} width={940} height={36} fill={C.ink} stroke={C.buff} strokeWidth={4} />
+        {Array.from({length: 9}, (_, i) => <rect key={i} x={540 + i * 100} y={540} width={50} height={30} fill={C.ink} stroke={C.buff} strokeWidth={3} />)}
+        <rect x={910} y={820} width={100} height={80} fill="#111" stroke={C.buff} strokeWidth={3} />
+        {Array.from({length: 53}, (_, i) => <circle key={`s${i}`} cx={random(`x${i}`) * W} cy={random(`y${i}`) * 480} r={random(`r${i}`) * 2 + 1} fill={C.cream} opacity={0.6} />)}
       </svg>
       <div style={{position: 'absolute', left: 0, right: 0, top: -40 + (1 - drop) * -700, textAlign: 'center', fontFamily: HEAD, fontWeight: 700,
         fontSize: 640, lineHeight: 1, color: C.cream, textShadow: `12px 12px 0 ${C.red}`}}>?</div>
@@ -240,11 +242,13 @@ export const PriceChart = () => {
       <Halftone />
       <div style={{position: 'absolute', left: 70, top: 60, fontFamily: HEAD, fontWeight: 700, fontSize: 80, color: C.ink}}>{k.label.toUpperCase()}</div>
       <div style={{position: 'absolute', left: 0, right: 0, top: base, height: 6, background: C.ink}} />
+      <Stage>
       <Bar x={300} h={lowH} label="ITS LOW" value={known ? money(k.low, 0) : 'PRICE TO COME'} show={lowH > 1 || !known} />
       <Bar x={760} h={nowH} label={`${asOf.toUpperCase()}`} value={known ? money(k.now * nowP, 0) : 'PRICE TO COME'} show={nowH > 1 || !known} />
       {known && (
         <div style={{position: 'absolute', left: 1060, top: 420, fontFamily: HEAD, fontWeight: 700, fontSize: 150, color: C.red,
           opacity: ease(f, durationInFrames * 0.58, durationInFrames * 0.66), transform: 'rotate(-8deg)'}}>{ratio.toFixed(1)}×</div>)}
+      </Stage>
       <Cite>Source: {k.cite || 'a price tracker'}, {asOf}</Cite>
     </AbsoluteFill>
   );
@@ -270,9 +274,11 @@ export const Calendar = () => {
   return (
     <AbsoluteFill style={{background: C.cream, ...BW}}>
       <Halftone />
+      <Stage>
       <div style={{position: 'absolute', left: 400, top: 180, width: 640, height: 40, background: C.ink, borderRadius: 8}} />
       {i + 1 < years.length && <Page year={years[i + 1]} />}
       <Page year={years[i]} style={{transformOrigin: '50% 0%', transform: `perspective(1400px) rotateX(${flip * 100}deg)`, opacity: 1 - flip * 0.3}} />
+      </Stage>
       <div style={{position: 'absolute', right: 40, top: 22, fontFamily: TYPE, fontSize: 24, color: C.ink, background: C.paper,
         border: `2px solid ${C.ink}`, padding: '4px 12px'}}>{c.source ? `Source: ${c.cite || c.source}` : 'SOURCE TO COME'}</div>
     </AbsoluteFill>
@@ -288,6 +294,7 @@ export const SheetMusic = () => {
   const open = ease(f, fps * 1.0, fps * 1.6);
   return (
     <AbsoluteFill style={{background: '#2b261d', ...BW}}>
+      <Stage>
       {/* The first page, under the cover. */}
       <div style={{position: 'absolute', left: 170, top: 40, width: 1100, height: 1000, background: C.paper, boxShadow: '0 10px 30px rgba(0,0,0,0.5)'}}>
         <div style={{textAlign: 'center', fontFamily: HEAD, fontWeight: 700, fontSize: 52, color: C.ink, marginTop: 30}}>RATION YOUR RAM</div>
@@ -310,6 +317,7 @@ export const SheetMusic = () => {
         <div style={{position: 'absolute', right: 60, top: 690, fontFamily: HEAD, fontWeight: 700, fontSize: 40, color: C.ink, background: C.buff, border: `4px solid ${C.ink}`, padding: '2px 14px'}}>
           PRICE {s.bytes.toLocaleString('en-US')} BYTES</div>
       </div>
+      </Stage>
       <Cite dark>{s.cite}</Cite>
     </AbsoluteFill>
   );
@@ -351,6 +359,7 @@ export const TagCards = ({shot}) => {
   return (
     <AbsoluteFill style={{background: T.cream}}>
       <Halftone color="rgba(34,22,14,0.08)" />
+      <Stage>
       <div style={{position: 'absolute', left: 80, top: 70, display: 'flex', gap: 60}}>
         <Card c={b.new} at={0} /><Card c={b.old} at={6} />
       </div>
@@ -361,6 +370,7 @@ export const TagCards = ({shot}) => {
           return <div key={i}>{text.slice(0, n)}{n < text.length ? '▌' : ''}</div>;
         })}
       </div>
+      </Stage>
       <Cite>{w.cite}</Cite>
     </AbsoluteFill>
   );

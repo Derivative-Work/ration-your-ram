@@ -1,0 +1,40 @@
+{
+  "label": "render-16x9-stills",
+  "box": "new",
+  "command": "cd /home/antiai-aiclub/Projects/ration-your-ram && blender -b --factory-startup --python scenes/blender/shots/s01.py -- --frames 0,51,101 --samples 16 > /dev/null 2>&1 && echo S01 ok || echo S01 FAILED ; blender -b --factory-startup --python scenes/blender/shots/s02.py -- --frames 0,22,44 --samples 16 > /dev/null 2>&1 && echo S02 ok || echo S02 FAILED ; blender -b --factory-startup --python scenes/blender/shots/s11.py -- --frames 0,58,115 --samples 16 > /dev/null 2>&1 && echo S11 ok || echo S11 FAILED ; blender -b --factory-startup --python scenes/blender/shots/s14.py -- --frames 0,69,138 --samples 16 > /dev/null 2>&1 && echo S14 ok || echo S14 FAILED ; blender -b --factory-startup --python scenes/blender/shots/s15.py -- --frames 0,62,124 --samples 16 > /dev/null 2>&1 && echo S15 ok || echo S15 FAILED ; blender -b --factory-startup --python scenes/blender/shots/s17.py -- --frames 0,92,184 --samples 16 > /dev/null 2>&1 && echo S17 ok || echo S17 FAILED ; blender -b --factory-startup --python scenes/blender/shots/s18.py -- --frames 0,21,42 --samples 16 > /dev/null 2>&1 && echo S18 ok || echo S18 FAILED ; blender -b --factory-startup --python scenes/blender/shots/s28.py -- --frames 0,49,97 --samples 16 > /dev/null 2>&1 && echo S28 ok || echo S28 FAILED ; blender -b --factory-startup --python scenes/blender/shots/s30.py -- --frames 0,24,48 --samples 16 > /dev/null 2>&1 && echo S30 ok || echo S30 FAILED ; blender -b --factory-startup --python scenes/blender/shots/s38.py -- --frames 0,136,272 --samples 16 > /dev/null 2>&1 && echo S38 ok || echo S38 FAILED ; blender -b --factory-startup --python scenes/blender/shots/s39.py -- --frames 0,102,204 --samples 16 > /dev/null 2>&1 && echo S39 ok || echo S39 FAILED",
+  "note": "16:9 test stills of the 11 rendered shots (first, middle and last frames, 16 samples) after the kit's switch to 1920x1080 with a height-fitted sensor (user, Nov 27: \"From here on out, let's work in full resolution. Let's drop the letterboxing\")",
+  "created_at": "2026-11-27T17:55:50.611-05:00",
+  "started_at": "2026-11-27T17:55:53.613-05:00",
+  "ended_at": "2026-11-27T17:57:48.603-05:00",
+  "exit_code": 0,
+  "wall_s": 114.99,
+  "energy": {
+    "window": [
+      "2026-11-27T17:55:53.613-05:00",
+      "2026-11-27T17:57:48.603-05:00"
+    ],
+    "gpu_old": {
+      "energy_wh": 0.468,
+      "samples": 115,
+      "peak_power_w": 14.89,
+      "peak_mem_mib": 150.0,
+      "peak_util_pct": 0.0
+    },
+    "gpu_new": {
+      "energy_wh": 1.142,
+      "samples": 115,
+      "peak_power_w": 192.67,
+      "peak_mem_mib": 3655.0,
+      "peak_util_pct": 89.0
+    },
+    "ups": {
+      "energy_wh": 6.717,
+      "samples": 114,
+      "failed_samples": 0,
+      "peak_power_w": 405.0,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  }
+}

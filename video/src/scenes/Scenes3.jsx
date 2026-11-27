@@ -1,6 +1,6 @@
 import {AbsoluteFill, Audio, Img, Sequence, interpolate, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import {ShotDuration, useShotDuration} from '../shot.js';
-import {C, HEAD, Halftone, TYPE} from '../theme.js';
+import {C, HEAD, Halftone, Stage, TYPE, W} from '../theme.js';
 import {CabinetMonitor, castAt} from '../Monitor.jsx';
 import facts from '../data/facts.json';
 import timeline from '../data/timeline.json';
@@ -45,6 +45,7 @@ export const TerminalThermo = () => {
   return (
     <AbsoluteFill style={{background: C.paper, filter: 'grayscale(1)'}}>
       <Halftone />
+      <Stage>
       <div style={{position: 'absolute', left: 36, top: 96}}>
         <CabinetMonitor asset={CABINETS.old_box} text={castAt(castS10, t, 34)} height={640} cols={72} worn />
         <div style={{width: 590, marginTop: 12, fontFamily: TYPE, fontSize: 30, color: C.ink, background: C.cream,
@@ -54,6 +55,7 @@ export const TerminalThermo = () => {
       <div style={{position: 'absolute', left: 700, top: 170, width: 1440, height: 1080, transform: 'scale(0.6)', transformOrigin: '0 0'}}>
         <Thermometer />
       </div>
+      </Stage>
       <Label dark={false}>S10 · real terminal · {castS10.source.split('/').slice(0, 4).join('/')}</Label>
     </AbsoluteFill>
   );
@@ -182,65 +184,71 @@ export const Newspaper = ({spin = 14}) => {
   );
 };
 
-// ---- END: the end card, in the brief's order: the logs scrolling as typewriter text, the totals, the disclosure,
-// the sources, the series title: Derivative Work (user, Nov 27: "Series title is Derivative Work"; production log 139); the optional quote
-// (item 5) waits on the user and isn't shown.
-const PARTS = [['logs', 0, 0.27], ['totals', 0.27, 0.5], ['disclosure', 0.5, 0.77], ['sources', 0.77, 0.92], ['title', 0.92, 1]];
-const wh = (v) => `${v.toLocaleString('en-US', {maximumFractionDigits: 1})} Wh`;
+// ---- END: the end card (config/credits.json, filled and timed by scripts/build_facts.py; production log 143). In
+// order: what it took (every logged run's time and energy, a full total at the bottom), what's generated, rendered,
+// drawn and real, the sources in plain words, the credits with the repository, and the series title. Each card holds
+// for its reading time (the siblings' pace rule), so the END shot is as long as the cards take. The logs' entry titles
+// left the video on Nov 27 (user: "let's drop the logs from the video"), and with them the shot IDs on the sources.
+const hm = (s) => `${Math.floor(s / 3600)}:${String(Math.round((s % 3600) / 60)).padStart(2, '0')}`;
+const kwh = (w) => `${(w / 1000).toFixed(2)} kWh`;
 export const EndCard = () => {
   const f = useCurrentFrame();
-  const d = useShotDuration();
-  const e = facts.endcard;
-  const part = PARTS.find(([, a, b]) => f >= a * d && f < b * d) || PARTS[PARTS.length - 1];
-  const local = f - part[1] * d, len = (part[2] - part[1]) * d;
-  const H1 = ({children}) => <div style={{fontFamily: HEAD, fontWeight: 700, fontSize: 64, letterSpacing: '0.05em', marginBottom: 22}}>{children}</div>;
-  const Row = ({a, b, c}) => (
-    <div style={{display: 'flex', fontFamily: TYPE, fontSize: 30, padding: '12px 0', borderBottom: `2px dashed ${C.buff}`}}>
-      <div style={{width: 720}}>{a}</div><div style={{width: 230}}>{b}</div><div style={{width: 310, textAlign: 'right'}}>{c}</div></div>
-  );
-  const runs = (r) => `${r.runs} run${r.runs === 1 ? '' : 's'}${r.failed ? `, ${r.failed} failed` : ''}`;
+  const {fps} = useVideoConfig();
+  const e = facts.endcard, cards = e.cards.cards, pw = e.power;
+  const c = cards.find((x) => f >= Math.round(x.at_s * fps) && f < Math.round((x.at_s + x.s) * fps)) || cards[cards.length - 1];
+  const local = f - Math.round(c.at_s * fps);
+  const inAt = (i, step = 4) => ease(local, 6 + i * step, 14 + i * step);   // lines settle in one after another
+  const H1 = ({children}) => <div style={{fontFamily: HEAD, fontWeight: 700, fontSize: 68, letterSpacing: '0.05em', marginBottom: 26}}>{children}</div>;
   return (
-    <AbsoluteFill style={{background: C.ink, color: C.cream, padding: '70px 90px', filter: 'grayscale(1)'}}>
-      {part[0] === 'logs' && (<>
-        <H1>FROM THE LOGS · {e.log_titles.length} ENTRIES</H1>
-        <div style={{position: 'absolute', left: 90, right: 90, top: 190, bottom: 170, overflow: 'hidden'}}>
-          <div style={{fontFamily: TYPE, fontSize: 26, lineHeight: 1.45, transform: `translateY(${-ease(local, 0, len) * (e.log_titles.length * 37.7 - 600)}px)`}}>
-            {e.log_titles.map((t, i) => <div key={i} style={{whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis'}}>{t}</div>)}
-          </div>
-        </div></>)}
-      {part[0] === 'totals' && (<>
-        <H1>TOTALS</H1>
-        <Row a="WHAT" b="RUNS" c="TIME · GPU" />
-        <Row a={e.old_box.what} b={runs(e.old_box)} c={`${clock(e.old_box.wall_s)} · ${wh(e.old_box.gpu_wh)}`} />
-        <Row a={e.yue2.what} b={runs(e.yue2)} c={`${clock(e.yue2.wall_s)} · ${wh(e.yue2.gpu_wh)}`} />
-        <Row a={e.announcer.what} b={runs(e.announcer)} c={`${clock(e.announcer.wall_s)} · ${wh(e.announcer.gpu_wh)}`} />
-        <Row a={`RTX 5090 · ACE-Step, Act 2a: ${e.act2a.takes} takes, ${e.act2a.chosen || 'none'} chosen`} b={`${e.act2a.batches} batches`}
-          c={`${wh(e.act2a.gpu_wh_generate)} generating`} />
-        <div style={{fontFamily: TYPE, fontSize: 22, color: C.buff, marginTop: 18}}>Wall-clock time per run; GPU energy from nvidia-smi over each run (Act 2a: during generation).</div>
+    <AbsoluteFill style={{background: C.ink, color: C.cream, padding: '72px 150px', filter: 'grayscale(1)'}}>
+      {c.part === 'power' && (<>
+        <H1>{c.title}</H1>
+        <div style={{display: 'flex', fontFamily: TYPE, fontSize: 24, color: C.buff, paddingBottom: 8, borderBottom: `3px solid ${C.cream}`}}>
+          <div style={{width: 1040}}>{c.columns[0]}</div><div style={{width: 160, textAlign: 'right'}}>{c.columns[1]}</div>
+          <div style={{width: 180, textAlign: 'right'}}>{c.columns[2]}</div><div style={{width: 240, textAlign: 'right'}}>{c.columns[3]}</div></div>
+        {c.rows.map((r, i) => { const v = pw.rows[r.key]; return (
+          <div key={r.key} style={{display: 'flex', fontFamily: TYPE, fontSize: 30, padding: '9px 0', borderBottom: `2px dashed ${C.muted}`, opacity: inAt(i, 3)}}>
+            <div style={{width: 1040}}>{r.what}</div><div style={{width: 160, textAlign: 'right'}}>{v.runs}</div>
+            <div style={{width: 180, textAlign: 'right'}}>{hm(v.wall_s)}</div><div style={{width: 240, textAlign: 'right'}}>{kwh(v.wh)}</div></div>); })}
+        <div style={{display: 'flex', fontFamily: TYPE, fontWeight: 700, fontSize: 32, padding: '12px 0', borderBottom: `4px double ${C.cream}`,
+          opacity: inAt(c.rows.length, 3)}}>
+          <div style={{width: 1040}}>{c.total_label}</div><div style={{width: 160, textAlign: 'right'}}>{pw.total.runs}</div>
+          <div style={{width: 180, textAlign: 'right'}}>{hm(pw.total.wall_s)}</div><div style={{width: 240, textAlign: 'right'}}>{kwh(pw.total.wh)}</div></div>
+        <div style={{fontFamily: HEAD, fontWeight: 700, fontSize: 64, lineHeight: 1.1, marginTop: 34, color: C.cream,
+          opacity: ease(local, 30, 44)}}>{c.headline}</div>
+        <div style={{fontFamily: TYPE, fontSize: 22, color: C.buff, marginTop: 18}}>{c.note}</div>
       </>)}
-      {part[0] === 'disclosure' && (<>
-        <H1>SONG AND NEWSREEL GENERATED LOCALLY; EVERYTHING ELSE IS REAL.</H1>
-        <div style={{display: 'flex', gap: 44}}>
-          <div style={{fontFamily: TYPE, fontSize: 29, lineHeight: 1.45, width: 760}}>
-            <div>Generation driven by Claude Code; every take chosen by hand.</div>
-            <div style={{marginTop: 14}}>New box: {e.counts.music_takes + e.counts.voice_takes} takes generated ({e.counts.music_takes} music, {e.counts.voice_takes} voice) and {e.counts.scores} scores ({e.counts.score_edits} of them edits, {e.counts.scores_approved} approved); {e.counts.chosen} takes chosen.</div>
-            <div style={{marginTop: 14}}>The score was edited at the user's request: the song is version A of score 1.</div>
-            <div style={{marginTop: 14}}>The announcer's voice is generated (Qwen3-TTS, a designed voice, no real person's).</div>
-            <div style={{marginTop: 14}}>YuE2's license and its carve-out for generated content: see the sources.</div>
+      {c.part === 'disclosure' && (<>
+        <H1>{c.title}</H1>
+        <div style={{display: 'flex', gap: 60}}>
+          <div style={{fontFamily: TYPE, fontSize: 31, lineHeight: 1.42, width: 1120}}>
+            {c.lines.map((l, i) => <div key={i} style={{marginTop: i ? 18 : 0, opacity: inAt(i, 8)}}>{l}</div>)}
           </div>
-          <div style={{width: 420, height: 560, overflow: 'hidden', border: `3px solid ${C.cream}`}}>
+          <div style={{width: 420, height: 640, overflow: 'hidden', border: `3px solid ${C.cream}`, flexShrink: 0}}>
             <Img src={staticFile('gen/review_act2a.png')} style={{width: review.width * 0.45, maxWidth: 'none', marginLeft: -COL_X * 0.45}} />
           </div>
         </div></>)}
-      {part[0] === 'sources' && (<>
-        <H1>SOURCES</H1>
-        <div style={{columnCount: 2, columnGap: 50, fontFamily: TYPE, fontSize: 22, lineHeight: 1.5}}>
-          {e.claims.map((c, i) => <div key={i} style={{breakInside: 'avoid'}}>{c.what}: {c.status === 'sourced' ? 'in the sources file' : 'LINK TO COME'}</div>)}
-          <div>Every price, date and claim, with links: the sources file{e.claims.some((c) => c.status !== 'sourced') ? ' (links to come)' : ''}.</div>
-        </div></>)}
-      {part[0] === 'title' && (
+      {c.part === 'sources' && (<>
+        <H1>{c.title}</H1>
+        <div style={{columnCount: 2, columnGap: 70, fontFamily: TYPE, fontSize: 25, lineHeight: 1.4}}>
+          {c.lines.map((l, i) => (
+            <div key={i} style={{breakInside: 'avoid', marginBottom: 14, opacity: inAt(i, 2)}}>
+              <span style={{fontWeight: 700}}>{l.claim}:</span> {l.source}{l.status === 'sourced' ? '' : ' (LINK TO COME)'}</div>))}
+        </div>
+        <div style={{position: 'absolute', left: 150, bottom: 72, fontFamily: TYPE, fontSize: 28, color: C.buff}}>{c.footer}</div>
+      </>)}
+      {c.part === 'credits' && (<>
+        <div style={{fontFamily: TYPE, fontSize: 26, color: C.buff, letterSpacing: '0.08em'}}>{c.label.toUpperCase()}</div>
+        <div style={{fontFamily: HEAD, fontWeight: 700, fontSize: 84, letterSpacing: '0.04em', marginBottom: 24}}>{c.title.toUpperCase()}</div>
+        <div style={{display: 'grid', gridTemplateColumns: '520px 1fr', columnGap: 40, rowGap: 9, fontFamily: TYPE, fontSize: 28, lineHeight: 1.3}}>
+          {c.lines.flatMap(([a, b], i) => [
+            <div key={`a${i}`} style={{textAlign: 'right', color: C.buff, opacity: inAt(i, 2)}}>{a}</div>,
+            <div key={`b${i}`} style={{opacity: inAt(i, 2)}}>{b}</div>])}
+        </div>
+      </>)}
+      {c.part === 'title' && (
         <AbsoluteFill style={{alignItems: 'center', justifyContent: 'center'}}>
-          <div style={{fontFamily: HEAD, fontWeight: 700, fontSize: 110, letterSpacing: '0.06em', opacity: ease(local, 0, 8)}}>DERIVATIVE WORK</div>
+          <div style={{fontFamily: HEAD, fontWeight: 700, fontSize: 120, letterSpacing: '0.06em', opacity: ease(local, 0, 10)}}>{c.title}</div>
         </AbsoluteFill>)}
     </AbsoluteFill>
   );
