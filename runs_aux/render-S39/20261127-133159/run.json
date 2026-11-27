@@ -1,0 +1,40 @@
+{
+  "label": "render-S39",
+  "box": "new",
+  "command": "cd /home/antiai-aiclub/Projects/ration-your-ram && blender -b --factory-startup --python scenes/blender/shots/s39.py -- --frames 100 --samples 16",
+  "note": "S39 test stills: person 44 for 6 (height), hands solved to their own side of the box (user, Nov 27)",
+  "created_at": "2026-11-27T13:31:59.605-05:00",
+  "started_at": "2026-11-27T13:32:02.606-05:00",
+  "ended_at": "2026-11-27T13:32:07.182-05:00",
+  "exit_code": 0,
+  "wall_s": 4.58,
+  "energy": {
+    "window": [
+      "2026-11-27T13:32:02.606-05:00",
+      "2026-11-27T13:32:07.182-05:00"
+    ],
+    "gpu_old": {
+      "energy_wh": 0.016,
+      "samples": 5,
+      "peak_power_w": 14.8,
+      "peak_mem_mib": 155.0,
+      "peak_util_pct": 0.0
+    },
+    "gpu_new": {
+      "energy_wh": 0.02,
+      "samples": 5,
+      "peak_power_w": 32.63,
+      "peak_mem_mib": 2074.0,
+      "peak_util_pct": 0.0
+    },
+    "ups": {
+      "energy_wh": 0.226,
+      "samples": 5,
+      "failed_samples": 0,
+      "peak_power_w": 279.0,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  }
+}

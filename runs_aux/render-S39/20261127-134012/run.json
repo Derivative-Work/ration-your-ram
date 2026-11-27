@@ -1,0 +1,40 @@
+{
+  "label": "render-S39",
+  "box": "new",
+  "command": "cd /home/antiai-aiclub/Projects/ration-your-ram && blender -b --factory-startup --python scenes/blender/shots/s39.py",
+  "note": "S39 full render: person 44 for 6 (height); hands palm down over each person's own side, thumbs in, checked on the mesh (user, Nov 27: check the family, particularly for intersecting hands and height differences)",
+  "created_at": "2026-11-27T13:40:12.927-05:00",
+  "started_at": "2026-11-27T13:40:15.929-05:00",
+  "ended_at": "2026-11-27T13:42:05.710-05:00",
+  "exit_code": 0,
+  "wall_s": 109.78,
+  "energy": {
+    "window": [
+      "2026-11-27T13:40:15.929-05:00",
+      "2026-11-27T13:42:05.710-05:00"
+    ],
+    "gpu_old": {
+      "energy_wh": 0.447,
+      "samples": 110,
+      "peak_power_w": 14.9,
+      "peak_mem_mib": 155.0,
+      "peak_util_pct": 0.0
+    },
+    "gpu_new": {
+      "energy_wh": 12.316,
+      "samples": 110,
+      "peak_power_w": 444.49,
+      "peak_mem_mib": 2638.0,
+      "peak_util_pct": 93.0
+    },
+    "ups": {
+      "energy_wh": 17.053,
+      "samples": 110,
+      "failed_samples": 0,
+      "peak_power_w": 612.0,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  }
+}

@@ -1787,3 +1787,25 @@ On the user's instruction to get it running at all (not an Act 1 decision). Brin
   - Bookends: the video closes on "a household warming their hands at the new box beside a cold coal stove (S39)".
   - Two camera shots remain: S09 (the old box dusted, a panel taped) and S32 (the real UPS display climbing to overload, its beep).
 - Timeline rebuilt; `video/out/animatic_v33_540p.mp4` (180.10 s, 15.3 MB, 67 s on the CPU).
+
+## 135. 2026-11-27 — S39's family checked: a man of 1.69 m for the one of 2.17 m; hands re-posed so none meet; re-rendered; animatic v34
+
+- User: "check the family, particularly for intersecting hands and height differences".
+- **What was wrong** (measured on v33's scene, `renders/S39/20261127-132503`, frame 100):
+  - **Height:** person 6 stood 2.17 m tall (MakeHuman height 0.80), against 1.70, 1.63 and 1.51 m for the others.
+  - **Hands:** all four used the same fixed arm pose, whatever their size or place. The tall man's hands were 30 cm higher than everyone else's. Fingertips from different people came within 19 cm of each other (1 and 4; 1 and 7), close enough to cross on screen.
+- **Changes:**
+  - **People:** person 44 (a man in a suit; 1.68 m in the render, head bowed) replaces 6. The household is now 1.50, 1.62, 1.68 and 1.69 m (mesh tops, heads bowed). The shorter two stand in front; 4 moves to the back right, where the camera sees past the front pair (in v33, 7 was mostly hidden behind 4).
+  - **Hands:** new `ryr_people.warm_to()` places each palm over its own target:
+    - Targets are 20 cm apart, over that person's own side of the box, at their shoulder height less 29 cm (at least 0.98 m; the case top is 0.82 m).
+    - Palms face down, turned about 35° inward, fingers splayed a little.
+    - Each arm is solved as two bones with the elbow bent down and out. The palm is turned by the forearm.
+    - The library's wide-set thumbs lie along the hand (their tips had met between a person's hands in the second test).
+  - **Spacing:** the four stand 56–70° apart round the box (`scenes/blender/shots/s39.py`).
+- **New `scenes/blender/tools/hands_check.py`:** reads a saved scene (saves nothing) and reports everyone's height, how close each hand comes to their own other hand, to anyone else and to the case, on the posed mesh as rendered (the body's masks applied).
+  - First run on the v33 scene: 3.4 cm between 1's and 44's hands in an early test; thumbs 0.1 cm apart in the second.
+  - Final, on frames 0, 50, 100, 150 and 204: own hands ≥ 7.2 cm apart; every hand ≥ 6.9 cm from anyone else; no hand in the case; the lowest hand at 0.938 m. Report in the run folder (`hands_check.txt`).
+- **Tests:** five test-still runs (`renders/S39/20261127-1332…`–`1339…-stills`, `runs_aux/render-S39/20261127-133159`–`133936`). The first used the old group: the edit to `s39.py` hadn't applied.
+- **Render:** `renders/S39/20261127-134019`, 205 frames (`runs_aux/render-S39/20261127-134012`). Wall 109.78 s; GPU (new) 12.316 Wh, peak 444.49 W; UPS 17.053 Wh, peak 612 W, 110 samples, none failed. Encoded (7.7 MB); `config/renders.json` points to it, and `20261127-132503` (v33's) is listed as superseded.
+- The brief's S39 row still describes the shot; unchanged.
+- Timeline rebuilt; `video/out/animatic_v34_540p.mp4` (180.10 s, 15.3 MB, 67 s on the CPU).

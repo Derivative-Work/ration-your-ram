@@ -1,0 +1,13 @@
+{"version": 2, "width": 120, "height": 40, "timestamp": 1795804353.1778703, "env": {"TERM": "tmux-256color", "TZ": "America/New_York"}, "title": "scripts/logged.py --box new --label render-S39 --note S39 test still: person 44 for 6 (height), hands solved to their own side of the box (user, Nov 27) -- cd /home/antiai-aiclub/Projects/ration-your-ram && blender -b --factory-startup --python scenes/blender/shots/s39.py -- --frames 100 --samples 16"}
+[8e-05, "o", "==============================================================================\r\n"]
+[0.000118, "o", "LOGGED RUN   NEW BOX   render-S39\r\n"]
+[0.000139, "o", "$ cd /home/antiai-aiclub/Projects/ration-your-ram && blender -b --factory-startup --python scenes/blender/shots/s39.py -- --frames 100 --samples 16\r\n"]
+[0.000197, "o", "run dir   runs_aux/render-S39/20261127-133233\r\n"]
+[0.000218, "o", "==============================================================================\r\n"]
+[7.174073, "o", "00:04.039  render           | Saved: '/home/antiai-aiclub/Projects/ration-your-ram/renders/S39/20261127-133239-stills/frames/0100.png'\n"]
+[7.183023, "o", "Info: Saved as \"scene.blend\"\nRENDERED renders/S39/20261127-133239-stills\n"]
+[7.250888, "o", "Blender 5.2.5 LTS (hash 5f2fd03c4701 built 2026-11-24 02:15:05)\n"]
+[7.299265, "o", "\nBlender quit\n"]
+[11.075227, "o", "==============================================================================\r\n"]
+[11.075266, "o", "EXIT 0   wall 4.36 s   GPU (new) 0.02 Wh   peak 37.64 W   peak mem 2634.0 MiB   peak util 7.0 %\r\n"]
+[11.075293, "o", "==============================================================================\r\n"]

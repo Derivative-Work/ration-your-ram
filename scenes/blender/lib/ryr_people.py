@@ -12,7 +12,7 @@ import sys
 from pathlib import Path
 
 import bpy
-from mathutils import Vector
+from mathutils import Matrix, Vector
 
 import ryr_kit as R
 
@@ -43,11 +43,80 @@ def _pose_warm(rig, u):
     F.aim(rig, "Head", (0, -0.45, 0.89))
 
 
+def _roll(rig, bone, axis, ang):
+    """Turn a bone about an axis through its head (armature space), as figlib's aim() moves bones."""
+    pb = rig.pose.bones[P + bone]
+    bpy.context.view_layer.update()
+    m = pb.matrix.copy()
+    head = m.translation.copy()
+    pb.matrix = Matrix.Translation(head) @ Matrix.Rotation(ang, 4, Vector(axis)) @ Matrix.Translation(-head) @ m
+    bpy.context.view_layer.update()
+
+
+def shoulder_z(who):
+    """Height of person `who`'s shoulder joint above the floor (from the library's rest pose)."""
+    rig = next(o for o in _STAND[who].objects if o.type == "ARMATURE")
+    return (rig.matrix_world @ rig.data.bones[P + "LeftArm"].head_local).z
+
+
+def warm_to(rig, targets, splay=0.15):
+    """Warming the hands at a point: each palm held over its own target (figure space), palm down and turned a little
+    in (the thumb side raised, so the thumbs don't reach for each other), the fingers pointing ahead and a little out so a person's two hands never meet. The arm is solved as
+    two bones to the wrist, the elbow bent down and out (All Systems Operational's perf.Body.two_bone, through figlib's
+    aim()); the forearm turns the palm down (pronation), the hand following. The head bows toward the hands.
+    S39 (user, Nov 27: "check the family, particularly for intersecting hands and height differences")."""
+    bpy.context.view_layer.update()
+    for side, T in targets.items():
+        s = 1 if side == "Left" else -1
+        arm, fore, hand = (rig.pose.bones[P + f"{side}{b}"] for b in ("Arm", "ForeArm", "Hand"))
+        hd = Vector((s * splay, -1.0, -0.08)).normalized()            # fingers ahead, a little out and down
+        W = Vector(T) - hd * 0.5 * hand.length                         # palm centre on T: the wrist behind it
+        S = arm.head.copy()
+        L1, L2 = arm.length, fore.length
+        d = W - S
+        dl = min(max(d.length, abs(L1 - L2) + 1e-3), L1 + L2 - 1e-3)
+        u = d.normalized()
+        a_ = (L1 * L1 - L2 * L2 + dl * dl) / (2 * dl)
+        h = math.sqrt(max(L1 * L1 - a_ * a_, 0.0))
+        pole = Vector((s * 0.6, 0.25, -1.0))                            # elbow out to the side, a little back, down
+        nrm = (pole - u * pole.dot(u)).normalized()
+        E = S + u * a_ + nrm * h
+        F.aim(rig, f"{side}Arm", E - S)
+        F.aim(rig, f"{side}ForeArm", S + u * dl - E)
+        F.aim(rig, f"{side}Hand", hd)
+        # palm down: the knuckles' line (index to little finger) across the hand, the thumb side toward the middle and
+        # raised about 35 degrees. Turned on the forearm's axis (the hand re-aimed after) a few times to settle.
+        want = Vector((-s, 0.0, 0.7)).normalized()
+        for _ in range(4):
+            bpy.context.view_layer.update()
+            k = rig.pose.bones[P + f"{side}HandIndex1"].head - rig.pose.bones[P + f"{side}HandPinky1"].head
+            ax = (fore.tail - fore.head).normalized()
+            kp, wp = (k - ax * k.dot(ax)), (want - ax * want.dot(ax))
+            if kp.length < 1e-6 or wp.length < 1e-6:
+                break
+            kp.normalize(); wp.normalize()
+            ang = math.atan2(ax.dot(kp.cross(wp)), kp.dot(wp))
+            if abs(ang) < math.radians(1):
+                break
+            _roll(rig, f"{side}ForeArm", ax, ang)
+            F.aim(rig, f"{side}Hand", hd)
+        # the library's thumbs stand out wide (their tips met between a person's hands): laid along the hand, about
+        # 20 degrees in and a little down, the end joint curled a touch
+        th = (hd + Vector((-s * 0.50, 0.0, -0.25))).normalized()
+        F.aim(rig, f"{side}HandThumb1", th)
+        F.aim(rig, f"{side}HandThumb2", th)
+        F.aim(rig, f"{side}HandThumb3", (th + Vector((0, 0, -0.3))).normalized())
+    mid = sum((Vector(t) for t in targets.values()), Vector()) / len(targets)
+    head = rig.pose.bones[P + "Head"].head
+    F.aim(rig, "Head", ((mid - head).normalized() + Vector((0, 0, 1.6))).normalized())
+
+
 POSES = {"warm": _pose_warm}
 
 
-def variant(who, pose, u=0.5):
-    """A local collection "pv_<who>_<pose>": library person `who` re-posed (All Systems Operational's poses.variant)."""
+def variant(who, pose, u=0.5, targets=None):
+    """A local collection "pv_<who>_<pose>": library person `who` re-posed (All Systems Operational's poses.variant).
+    With `targets` ({"Left": xyz, "Right": xyz} in figure space) the pose is warm_to() those points."""
     global _HOLD
     name = f"pv_{who:02d}_{pose}"
     if name in bpy.data.collections:
@@ -71,7 +140,10 @@ def variant(who, pose, u=0.5):
     if rig.animation_data:
         rig.animation_data.action = None
     bpy.context.view_layer.update()
-    POSES[pose](rig, u)
+    if targets:
+        warm_to(rig, targets)
+    else:
+        POSES[pose](rig, u)
     bpy.context.view_layer.update()
     return coll
 

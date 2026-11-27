@@ -1,0 +1,105 @@
+HC frame 0
+HC  person1: top 1.622 m; hands at [1.022, 1.024] m; own hands 8.6 cm apart
+HC  person4: top 1.684 m; hands at [1.057, 1.059] m; own hands 7.7 cm apart
+HC  person44: top 1.681 m; hands at [1.054, 1.056] m; own hands 7.2 cm apart
+HC  person7: top 1.499 m; hands at [0.973, 0.974] m; own hands 9.6 cm apart
+HC  person1 Left hand: 6.9 cm from anyone else
+HC  person1 Right hand: 8.0 cm from anyone else
+HC  person4 Left hand: 19.7 cm from anyone else
+HC  person4 Right hand: 32.2 cm from anyone else
+HC  person44 Left hand: 23.1 cm from anyone else
+HC  person44 Right hand: 6.9 cm from anyone else
+HC  person7 Left hand: 8.0 cm from anyone else
+HC  person7 Right hand: 19.7 cm from anyone else
+HC  person1 Left hand: lowest 0.993 m (the box's top is 0.820); 0 vertices inside the case
+HC  person1 Right hand: lowest 0.996 m (the box's top is 0.820); 0 vertices inside the case
+HC  person4 Left hand: lowest 1.024 m (the box's top is 0.820); 0 vertices inside the case
+HC  person4 Right hand: lowest 1.027 m (the box's top is 0.820); 0 vertices inside the case
+HC  person44 Left hand: lowest 1.020 m (the box's top is 0.820); 0 vertices inside the case
+HC  person44 Right hand: lowest 1.024 m (the box's top is 0.820); 0 vertices inside the case
+HC  person7 Left hand: lowest 0.944 m (the box's top is 0.820); 0 vertices inside the case
+HC  person7 Right hand: lowest 0.946 m (the box's top is 0.820); 0 vertices inside the case
+HC frame 50
+HC  person1: top 1.614 m; hands at [1.014, 1.016] m; own hands 8.6 cm apart
+HC  person4: top 1.688 m; hands at [1.061, 1.063] m; own hands 7.7 cm apart
+HC  person44: top 1.679 m; hands at [1.052, 1.054] m; own hands 7.2 cm apart
+HC  person7: top 1.495 m; hands at [0.968, 0.969] m; own hands 9.6 cm apart
+HC  person1 Left hand: 7.9 cm from anyone else
+HC  person1 Right hand: 7.8 cm from anyone else
+HC  person4 Left hand: 19.1 cm from anyone else
+HC  person4 Right hand: 31.8 cm from anyone else
+HC  person44 Left hand: 23.8 cm from anyone else
+HC  person44 Right hand: 7.9 cm from anyone else
+HC  person7 Left hand: 7.8 cm from anyone else
+HC  person7 Right hand: 19.1 cm from anyone else
+HC  person1 Left hand: lowest 0.985 m (the box's top is 0.820); 0 vertices inside the case
+HC  person1 Right hand: lowest 0.988 m (the box's top is 0.820); 0 vertices inside the case
+HC  person4 Left hand: lowest 1.029 m (the box's top is 0.820); 0 vertices inside the case
+HC  person4 Right hand: lowest 1.031 m (the box's top is 0.820); 0 vertices inside the case
+HC  person44 Left hand: lowest 1.019 m (the box's top is 0.820); 0 vertices inside the case
+HC  person44 Right hand: lowest 1.022 m (the box's top is 0.820); 0 vertices inside the case
+HC  person7 Left hand: lowest 0.939 m (the box's top is 0.820); 0 vertices inside the case
+HC  person7 Right hand: lowest 0.941 m (the box's top is 0.820); 0 vertices inside the case
+HC frame 100
+HC  person1: top 1.622 m; hands at [1.022, 1.024] m; own hands 8.6 cm apart
+HC  person4: top 1.687 m; hands at [1.06, 1.062] m; own hands 7.7 cm apart
+HC  person44: top 1.684 m; hands at [1.057, 1.059] m; own hands 7.2 cm apart
+HC  person7: top 1.500 m; hands at [0.974, 0.975] m; own hands 9.6 cm apart
+HC  person1 Left hand: 7.1 cm from anyone else
+HC  person1 Right hand: 7.5 cm from anyone else
+HC  person4 Left hand: 19.3 cm from anyone else
+HC  person4 Right hand: 31.1 cm from anyone else
+HC  person44 Left hand: 22.9 cm from anyone else
+HC  person44 Right hand: 7.1 cm from anyone else
+HC  person7 Left hand: 7.5 cm from anyone else
+HC  person7 Right hand: 19.3 cm from anyone else
+HC  person1 Left hand: lowest 0.993 m (the box's top is 0.820); 0 vertices inside the case
+HC  person1 Right hand: lowest 0.996 m (the box's top is 0.820); 0 vertices inside the case
+HC  person4 Left hand: lowest 1.027 m (the box's top is 0.820); 0 vertices inside the case
+HC  person4 Right hand: lowest 1.030 m (the box's top is 0.820); 0 vertices inside the case
+HC  person44 Left hand: lowest 1.023 m (the box's top is 0.820); 0 vertices inside the case
+HC  person44 Right hand: lowest 1.027 m (the box's top is 0.820); 0 vertices inside the case
+HC  person7 Left hand: lowest 0.945 m (the box's top is 0.820); 0 vertices inside the case
+HC  person7 Right hand: lowest 0.947 m (the box's top is 0.820); 0 vertices inside the case
+HC frame 150
+HC  person1: top 1.614 m; hands at [1.014, 1.016] m; own hands 8.6 cm apart
+HC  person4: top 1.685 m; hands at [1.058, 1.06] m; own hands 7.7 cm apart
+HC  person44: top 1.677 m; hands at [1.05, 1.052] m; own hands 7.2 cm apart
+HC  person7: top 1.494 m; hands at [0.967, 0.968] m; own hands 9.6 cm apart
+HC  person1 Left hand: 7.7 cm from anyone else
+HC  person1 Right hand: 7.9 cm from anyone else
+HC  person4 Left hand: 19.7 cm from anyone else
+HC  person4 Right hand: 32.1 cm from anyone else
+HC  person44 Left hand: 23.8 cm from anyone else
+HC  person44 Right hand: 7.7 cm from anyone else
+HC  person7 Left hand: 7.9 cm from anyone else
+HC  person7 Right hand: 19.7 cm from anyone else
+HC  person1 Left hand: lowest 0.985 m (the box's top is 0.820); 0 vertices inside the case
+HC  person1 Right hand: lowest 0.988 m (the box's top is 0.820); 0 vertices inside the case
+HC  person4 Left hand: lowest 1.025 m (the box's top is 0.820); 0 vertices inside the case
+HC  person4 Right hand: lowest 1.028 m (the box's top is 0.820); 0 vertices inside the case
+HC  person44 Left hand: lowest 1.016 m (the box's top is 0.820); 0 vertices inside the case
+HC  person44 Right hand: lowest 1.020 m (the box's top is 0.820); 0 vertices inside the case
+HC  person7 Left hand: lowest 0.938 m (the box's top is 0.820); 0 vertices inside the case
+HC  person7 Right hand: lowest 0.941 m (the box's top is 0.820); 0 vertices inside the case
+HC frame 204
+HC  person1: top 1.622 m; hands at [1.022, 1.024] m; own hands 8.6 cm apart
+HC  person4: top 1.689 m; hands at [1.062, 1.064] m; own hands 7.7 cm apart
+HC  person44: top 1.684 m; hands at [1.058, 1.059] m; own hands 7.2 cm apart
+HC  person7: top 1.501 m; hands at [0.974, 0.975] m; own hands 9.6 cm apart
+HC  person1 Left hand: 7.4 cm from anyone else
+HC  person1 Right hand: 7.8 cm from anyone else
+HC  person4 Left hand: 19.0 cm from anyone else
+HC  person4 Right hand: 31.8 cm from anyone else
+HC  person44 Left hand: 23.0 cm from anyone else
+HC  person44 Right hand: 7.4 cm from anyone else
+HC  person7 Left hand: 7.8 cm from anyone else
+HC  person7 Right hand: 19.0 cm from anyone else
+HC  person1 Left hand: lowest 0.992 m (the box's top is 0.820); 0 vertices inside the case
+HC  person1 Right hand: lowest 0.995 m (the box's top is 0.820); 0 vertices inside the case
+HC  person4 Left hand: lowest 1.030 m (the box's top is 0.820); 0 vertices inside the case
+HC  person4 Right hand: lowest 1.033 m (the box's top is 0.820); 0 vertices inside the case
+HC  person44 Left hand: lowest 1.024 m (the box's top is 0.820); 0 vertices inside the case
+HC  person44 Right hand: lowest 1.027 m (the box's top is 0.820); 0 vertices inside the case
+HC  person7 Left hand: lowest 0.945 m (the box's top is 0.820); 0 vertices inside the case
+HC  person7 Right hand: lowest 0.947 m (the box's top is 0.820); 0 vertices inside the case

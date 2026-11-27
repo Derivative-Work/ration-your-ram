@@ -7,8 +7,7 @@ Ever Present/All Systems Operational kit and show them silhouetted, with the PC'
 A dim room at night. A pot-belly coal stove stands cold, its door ajar on grey ash, no glow, its pipe up into the wall,
 a coal scuttle beside it. Next to it, on a crate at stove height, the new box (ryr_box.pc_case): fans turning, its
 memory's RGB going round the colour wheel on the song's clock (ryr_box.rgb_hues), and lighting the room far brighter
-than a real one would. Four people from the figure library (ryr_people: 6, 1, 4 and 7, two men and two women, one of
-them older) stand round it, not the stove, hands held out to it. The camera is behind them, so they are silhouettes
+than a real one would. Four people from the figure library (ryr_people: 44, 1, 7 and 4, two men and two women, 1.50-1.69 m) stand round it, not the stove, hands held out to it. The camera is behind them, so they are silhouettes
 against the glow, and it eases in. Colour (the final stretch is in Technicolor).
 
     blender -b --factory-startup --python scenes/blender/shots/s39.py -- [--frames 0,100,204] [--samples 64]
@@ -19,7 +18,7 @@ from pathlib import Path
 
 import bpy
 import numpy as np
-from mathutils import Vector
+from mathutils import Matrix, Vector
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "lib"))
 import ryr_kit as R  # noqa: E402
@@ -139,16 +138,29 @@ for nm, loc, aim_at, w, size in (("rgb.front", (PX, PY - 0.20, 0.62), (PX, -1.5,
 R.area("window", (-2.2, -0.9, 1.6), (SX, SY, 0.5), 60, 0.8, "#9fb4e0")
 
 # ---------------------------------------------------------------- the household, round the box, hands out to it
-# two either side of it, the middle left open so the box glows between them; the outer two side-on to the camera
-RAD = 0.70
-WHO = [(6, -168, 0.3), (1, -132, 0.6), (4, -62, 0.2), (7, -8, 0.8)]        # person, angle round the box (degrees), u
-WHO = [(w, (PX + RAD * math.cos(math.radians(ang)), PY + RAD * math.sin(math.radians(ang))), u) for w, ang, u in WHO]
-P.load([w for w, _, _ in WHO])
-target = (PX, PY, 0.70)
+# two in front either side of it, the middle left open so the box glows between them; one side-on at the left, one
+# further back at the right, where the camera can see past the front pair to them.
+# Heights from the library's own measures (user, Nov 27: "check the family, particularly for intersecting hands and
+# height differences"): 44 (a man in a suit, 1.69 m) in place of 6 (2.17 m, far taller than the rest), 4 (1.69 m),
+# 1 (1.62 m), 7 (1.50 m), the shorter two in front. Each holds their hands out over their own side of the box, palms
+# down and turned a little in, 20 cm apart and splayed, thumbs in, at a height set by their own shoulders: no one's hands meet
+# their own or anyone else's (checked on the mesh, scenes/blender/tools/hands_check.py).
+WHO = [(44, 176, 0.68, 0.30), (1, -120, 0.66, 0.28), (7, -60, 0.66, 0.28), (4, 10, 0.82, 0.34)]
+# person, angle round the box (degrees), distance from it, how far ahead of their feet they hold their palms (m)
+P.load([w[0] for w in WHO])
 people = []
-for who, (x, y), u in WHO:
-    coll = P.variant(who, "warm", u)
-    people.append(P.person(f"person{who}", coll, (x, y, 0.0), target))
+for who, ang, rad, reach in WHO:
+    t = math.radians(ang)
+    loc = Vector((PX + rad * math.cos(t), PY + rad * math.sin(t), 0.0))
+    rot = math.atan2(PY - loc.y, PX - loc.x) + math.pi / 2           # as ryr_people.person() turns them
+    inv = (Matrix.Translation(loc) @ Matrix.Rotation(rot, 4, "Z")).inverted()
+    tang = Vector((-math.sin(t), math.cos(t), 0.0))
+    hz = max(P.shoulder_z(who) - 0.29, 0.98)                          # a little above elbow height, over the box
+    hc = Vector((PX + (rad - reach) * math.cos(t), PY + (rad - reach) * math.sin(t), hz))
+    a_, b_ = inv @ (hc + tang * 0.10), inv @ (hc - tang * 0.10)
+    tg = {"Left": a_, "Right": b_} if a_.x > b_.x else {"Left": b_, "Right": a_}   # the figure's left is its +X
+    coll = P.variant(who, "warm", 0.5, targets=tg)
+    people.append(P.person(f"person{who}", coll, tuple(loc), (PX, PY, 0.70)))
 P.finish()
 # a little life: each sways and breathes at their own pace (All Systems Operational's idle, small)
 for k, e in enumerate(people):

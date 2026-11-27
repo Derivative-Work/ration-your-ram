@@ -1,0 +1,40 @@
+{
+  "label": "render-S39",
+  "box": "new",
+  "command": "cd /home/antiai-aiclub/Projects/ration-your-ram && blender -b --factory-startup --python scenes/blender/shots/s39.py -- --frames 0,100,204 --samples 16",
+  "note": "S39 test still: thumbs laid along the hand, own hands 20 cm apart (user, Nov 27: check the family's hands and heights)",
+  "created_at": "2026-11-27T13:39:36.473-05:00",
+  "started_at": "2026-11-27T13:39:39.475-05:00",
+  "ended_at": "2026-11-27T13:39:44.968-05:00",
+  "exit_code": 0,
+  "wall_s": 5.49,
+  "energy": {
+    "window": [
+      "2026-11-27T13:39:39.475-05:00",
+      "2026-11-27T13:39:44.968-05:00"
+    ],
+    "gpu_old": {
+      "energy_wh": 0.02,
+      "samples": 6,
+      "peak_power_w": 14.6,
+      "peak_mem_mib": 155.0,
+      "peak_util_pct": 0.0
+    },
+    "gpu_new": {
+      "energy_wh": 0.032,
+      "samples": 6,
+      "peak_power_w": 94.68,
+      "peak_mem_mib": 1541.0,
+      "peak_util_pct": 16.0
+    },
+    "ups": {
+      "energy_wh": 0.267,
+      "samples": 6,
+      "failed_samples": 0,
+      "peak_power_w": 270.0,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  }
+}
