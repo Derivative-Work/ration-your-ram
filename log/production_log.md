@@ -1867,3 +1867,28 @@ On the user's instruction to get it running at all (not an Act 1 decision). Brin
   - **Not readable from software:** case, power supply, CPU cooler, case fans.
 - **Fixed:** `docs/setup.md` had the old box at "30 GB DDR3"; it's 32 GB DDR4-2400 (30 GB usable). The brief and the song already say DDR4 (since Nov 25, production log 51).
 - `config/prices.json` `builds.old`: still no total; its note points at the parts list. `facts.json` rebuilt.
+
+## 138. 2026-11-27 — The tag says "November twenty twenty-six": 4 voice-over takes; S40's typed line follows the mix
+
+- User: "Make me a version of the tag that says \"November 2026\" so it doesn't keep having to be re-generated as we approach release date".
+- `config/song.toml` `[placeholders]` DATE: "November twenty-fifth" → "November twenty twenty-six" (the old value and its source kept in a comment). It covers every price reading on screen (Nov 25 for S31, Nov 27 for S26 and S40), so it also settles the Nov 25 / Nov 27 conflict from entry 136.
+- `scripts/gen.py run new vo_tag --user-approved "<the user's words above>"` → `runs/new/vo_tag/20261127-155733`. (The dry run can't resolve the cloned voice: it reads `runs_dry/takes.json`, which has no vo_intro choice.)
+  - Same text as the chosen tag (`tag_noact3`, entry 98) except the date: "This message was generated locally on one well-fed machine drawing eight hundred twenty-eight watts. Results not typical. Prices as of November twenty twenty-six. Supplies limited. Supplies have been limited since the fall of twenty twenty-five. Please do not hoard. Unless you already have."
+  - Clone mode, in the voice of the chosen intro take (`new/vo_intro/20261125-200108/take-2_seed-1804750603.wav`), as before.
+  - Seeds 449329782, 121669358, 1764895477, 250593247. Wall 47.08 s, generate 39.74 s.
+  - Over generate: GPU (new) 1.476 Wh, peak 152.23 W / 6,423 MiB; UPS 3.535 Wh, peak 351 W (39 samples, 0 failed); GTX 970 idle (14.89 W).
+- `scripts/intelligibility.py` (CPU): WER 0.21 on takes 2–4, 0.23 on take 1. Digits only ("828", "2026", "2025"); every word heard. Take 1: Whisper heard "have been been limited".
+- Measured (RMS over 10 ms frames, −40 dBFS):
+
+  | Take | Speech | Pause before "Unless" | Last 50 ms |
+  | --- | --- | --- | --- |
+  | 1 | 15.74 s | 100 ms | −20.8 dB (ends mid-sound) |
+  | 2 | 16.06 s | 190 ms | −32.6 dB |
+  | 3 | 16.64 s | 10 ms | −83.1 dB |
+  | 4 | 18.13 s | 280 ms | −93.5 dB |
+  | chosen Nov 26 take 3 | 16.69 s | 180 ms | −95.7 dB |
+
+  The old tag's speech onset to the bed's end is 18.23 s (entry 98). The user's notes on earlier takes were "cut off at the end" and "needs gap between \"do not hoard\" and \"unless...\"".
+- Unheard by Claude; no take chosen. On the review page (section vo_tag, http://192.168.122.107:8770/).
+- **S40's typed line:** new `facts.tag_date` (`build_facts.py`, from DATE: spoken "November twenty twenty-six", shown "NOVEMBER 2026"). `Scenes2.jsx` types "PRICES AS OF NOVEMBER 2026" only when the mix's tag caption says those words; until the user remixes with a new take, it stays "PRICES AS OF NOV 25", matching the audio. Checked with a still at frame 3800, the captions patched in a copy and then restored: the line fits.
+- Not changed: the mix, `timeline.json`, the animatic, the brief (its Open lines still say "\[DATE\]" is November 25).

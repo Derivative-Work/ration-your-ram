@@ -134,6 +134,13 @@ def main():
     facts["tag_since"] = {"spoken": since["value"],
                           "shown": f"{m.group(1).upper()} {2000 + units[m.group(2)] + units[m.group(3)]}",
                           "source": since["source"]}
+    # S40: the tag's price date, from config/song.toml [placeholders] DATE (production log 138: "November twenty
+    # twenty-six", shown as "NOVEMBER 2026"). The typed line uses it only once the mix's tag says it (Scenes2.jsx).
+    date = tomllib.loads((REPO / "config/song.toml").read_text())["placeholders"]["DATE"]
+    md = re.match(r"(\w+) twenty (\w+)-(\w+)$", date["value"])
+    facts["tag_date"] = {"spoken": date["value"],
+                         "shown": f"{md.group(1).upper()} {2000 + units[md.group(2)] + units[md.group(3)]}" if md else None,
+                         "source": date["source"]}
     facts["tag_watts"] = {"new_w": w1, "old_w": w2, "cite": "Source: the UPS on the new box; the sources file",
                           "source": "runs/new/song_take/20261105-212402/run.json (UPS peak); "
                                     "runs_aux/postfilter-970/20261105-050529/run.json (GPU peak)"}

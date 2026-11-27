@@ -1,0 +1,136 @@
+{
+  "run_id": "new/vo_tag/20261127-155733",
+  "box": "new",
+  "section": "vo_tag",
+  "kind": "batch",
+  "seeds": [
+    449329782,
+    121669358,
+    1764895477,
+    250593247
+  ],
+  "config": "config/song.toml",
+  "config_sha256": "a4a925626be349630dff1fc022b57a2c5a78cca045e88f785e32a6dd06ad1a96",
+  "dry_run": false,
+  "env": [],
+  "guard": "user approved: Make me a version of the tag that says \"November 2026\" so it doesn't keep having to be re-generated as we approach release date",
+  "fulfills": null,
+  "src_take": null,
+  "reference_take": "new/vo_intro/20261125-200108/take-2_seed-1804750603.wav",
+  "generator": "qwen3tts",
+  "src_score": null,
+  "model_label": "Qwen3-TTS 1.7B",
+  "command": [
+    "scripts/gen.py",
+    "run",
+    "new",
+    "vo_tag",
+    "--user-approved",
+    "Make me a version of the tag that says \"November 2026\" so it doesn't keep having to be re-generated as we approach release date"
+  ],
+  "created_at": "2026-11-27T15:57:33.440-05:00",
+  "worker_started_at": "2026-11-27T15:57:36.443-05:00",
+  "worker_ended_at": "2026-11-27T15:58:23.518-05:00",
+  "worker_exit_code": 0,
+  "status": "ok",
+  "error": null,
+  "wall_s": 47.08,
+  "generate_s": 39.74,
+  "energy_worker": {
+    "window": [
+      "2026-11-27T15:57:36.443-05:00",
+      "2026-11-27T15:58:23.518-05:00"
+    ],
+    "gpu_old": {
+      "energy_wh": 0.188,
+      "samples": 47,
+      "peak_power_w": 14.89,
+      "peak_mem_mib": 155.0,
+      "peak_util_pct": 0.0
+    },
+    "gpu_new": {
+      "energy_wh": 1.617,
+      "samples": 48,
+      "peak_power_w": 152.23,
+      "peak_mem_mib": 6633.0,
+      "peak_util_pct": 43.0
+    },
+    "ups": {
+      "energy_wh": 4.06,
+      "samples": 47,
+      "failed_samples": 0,
+      "peak_power_w": 351.0,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  },
+  "energy_generate": {
+    "window": [
+      "2026-11-27T15:57:42.697-05:00",
+      "2026-11-27T15:58:22.439-05:00"
+    ],
+    "gpu_old": {
+      "energy_wh": 0.159,
+      "samples": 40,
+      "peak_power_w": 14.89,
+      "peak_mem_mib": 155.0,
+      "peak_util_pct": 0.0
+    },
+    "gpu_new": {
+      "energy_wh": 1.476,
+      "samples": 39,
+      "peak_power_w": 152.23,
+      "peak_mem_mib": 6423.0,
+      "peak_util_pct": 43.0
+    },
+    "ups": {
+      "energy_wh": 3.535,
+      "samples": 39,
+      "failed_samples": 0,
+      "peak_power_w": 351.0,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  },
+  "takes": [
+    {
+      "n": 1,
+      "seed": 449329782,
+      "file": "take-1_seed-449329782.wav",
+      "sample_rate": 24000,
+      "audio_seconds": 15.84,
+      "e2e_s": 10.25,
+      "ref_take": "new/vo_intro/20261125-200108/take-2_seed-1804750603.wav"
+    },
+    {
+      "n": 2,
+      "seed": 121669358,
+      "file": "take-2_seed-121669358.wav",
+      "sample_rate": 24000,
+      "audio_seconds": 16.56,
+      "e2e_s": 9.45,
+      "ref_take": "new/vo_intro/20261125-200108/take-2_seed-1804750603.wav"
+    },
+    {
+      "n": 3,
+      "seed": 1764895477,
+      "file": "take-3_seed-1764895477.wav",
+      "sample_rate": 24000,
+      "audio_seconds": 16.8,
+      "e2e_s": 9.47,
+      "ref_take": "new/vo_intro/20261125-200108/take-2_seed-1804750603.wav"
+    },
+    {
+      "n": 4,
+      "seed": 250593247,
+      "file": "take-4_seed-250593247.wav",
+      "sample_rate": 24000,
+      "audio_seconds": 19.04,
+      "e2e_s": 10.57,
+      "ref_take": "new/vo_intro/20261125-200108/take-2_seed-1804750603.wav"
+    }
+  ],
+  "finished_at": "2026-11-27T15:58:27.510-05:00"
+}

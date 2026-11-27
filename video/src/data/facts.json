@@ -449,6 +449,11 @@
   "shown": "FALL 2025",
   "source": "https://www.theregister.com/2025/11/14/samsung_price_jump/ (14 Nov 2025): a shortage under way, Samsung's prices up 60 percent since September (Reuters); docs/sources.md"
  },
+ "tag_date": {
+  "spoken": "November twenty twenty-six",
+  "shown": "NOVEMBER 2026",
+  "source": "user, 2026-11-27: 'a version of the tag that says \"November 2026\"'; the price readings are Nov 25 (S31) and Nov 27 (S26, S40), docs/sources.md"
+ },
  "tag_watts": {
   "new_w": 828.0,
   "old_w": 173.81,
@@ -631,7 +636,8 @@
    "134. 2026-11-27 \u2014 S39 rendered: a household at the new box beside a cold coal stove; the brief updated (S17, S30, S39); animatic v33",
    "135. 2026-11-27 \u2014 S39's family checked: a man of 1.69 m for the one of 2.17 m; hands re-posed so none meet; re-rendered; animatic v34",
    "136. 2026-11-27 \u2014 Sources pulled: S08, S26, S27, the new box's build price, the GTX 970's split, the settlement and the generators' licences; source names on screen; animatic v35",
-   "137. 2026-11-27 \u2014 The old box's parts read from kepler, for S40's price card"
+   "137. 2026-11-27 \u2014 The old box's parts read from kepler, for S40's price card",
+   "138. 2026-11-27 \u2014 The tag says \"November twenty twenty-six\": 4 voice-over takes; S40's typed line follows the mix"
   ],
   "old_box": {
    "runs": 3,
@@ -662,17 +668,18 @@
    "what": "RTX 5090 \u00b7 YuE2: the song"
   },
   "announcer": {
-   "runs": 6,
+   "runs": 7,
    "failed": 0,
-   "wall_s": 257.46,
-   "gpu_wh": 8.886,
+   "wall_s": 304.54,
+   "gpu_wh": 10.503,
    "run_dirs": [
     "runs/new/vo_intro/20261125-200108",
     "runs/new/vo_tag/20261125-200135",
     "runs/new/vo_tag/20261125-211851",
     "runs/new/vo_tag/20261125-211950",
     "runs/new/vo_tag/20261125-212907",
-    "runs/new/vo_tag/20261126-155732"
+    "runs/new/vo_tag/20261126-155732",
+    "runs/new/vo_tag/20261127-155733"
    ],
    "what": "RTX 5090 \u00b7 Qwen3-TTS: the announcer"
   },
@@ -684,7 +691,7 @@
   },
   "counts": {
    "music_takes": 83,
-   "voice_takes": 24,
+   "voice_takes": 28,
    "scores": 6,
    "score_edits": 2,
    "scores_approved": 2,

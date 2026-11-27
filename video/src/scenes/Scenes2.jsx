@@ -329,7 +329,10 @@ export const TagCards = ({shot}) => {
   const half = caps[1] && {start: (caps[1].start + caps[1].end) / 2, end: caps[1].end};
   const lines = [
     [caps[0], `ONE WELL-FED MACHINE: ${Math.round(w.new_w)} W`],
-    [caps[1], `PRICES AS OF ${new Date(`${facts.prices_today.as_of}T12:00:00`).toLocaleDateString('en-US', {month: 'short', day: 'numeric'}).toUpperCase()}`],
+    // the price date as the mix's tag says it: config/song.toml's DATE ("November twenty twenty-six", production log
+    // 138) once the chosen take says it, else the older day-dated take's date
+    [caps[1], `PRICES AS OF ${facts.tag_date?.shown && caps[1]?.text.toLowerCase().includes(facts.tag_date.spoken.toLowerCase()) ? facts.tag_date.shown
+      : new Date(`${facts.prices_today.as_of}T12:00:00`).toLocaleDateString('en-US', {month: 'short', day: 'numeric'}).toUpperCase()}`],
     [half, `SUPPLIES LIMITED SINCE ${facts.tag_since.shown}`],
     [caps[2], 'PLEASE DO NOT HOARD.'],
   ];

@@ -1,0 +1,280 @@
+{
+ "model": "large-v3",
+ "faster_whisper": "1.2.1",
+ "device": "cpu int8",
+ "prompt": null,
+ "take": "take-4_seed-250593247.wav",
+ "reference": "This message was generated locally on one well-fed machine drawing eight hundred twenty-eight watts. Results not typical. Prices as of November twenty twenty-six. Supplies limited. Supplies have been limited since the fall of twenty twenty-five. Please do not hoard. Unless you already have.",
+ "hypothesis": "This message was generated locally on one well-fed machine drawing 828 watts. Results not typical. Prices as of November 2026. Supplies limited. Supplies have been limited since the fall of 2025. Please do not hoard unless you already have.",
+ "wer": 0.213,
+ "segments": [
+  {
+   "start": 0.72,
+   "end": 6.48,
+   "text": "This message was generated locally on one well-fed machine drawing 828 watts.",
+   "no_speech_prob": 0.617,
+   "avg_logprob": -0.154,
+   "words": [
+    {
+     "w": "This",
+     "start": 0.49,
+     "end": 0.82,
+     "p": 0.83
+    },
+    {
+     "w": "message",
+     "start": 0.82,
+     "end": 1.32,
+     "p": 0.995
+    },
+    {
+     "w": "was",
+     "start": 1.32,
+     "end": 1.56,
+     "p": 0.996
+    },
+    {
+     "w": "generated",
+     "start": 1.56,
+     "end": 1.98,
+     "p": 0.99
+    },
+    {
+     "w": "locally",
+     "start": 1.98,
+     "end": 2.54,
+     "p": 0.986
+    },
+    {
+     "w": "on",
+     "start": 2.54,
+     "end": 3.2,
+     "p": 0.738
+    },
+    {
+     "w": "one",
+     "start": 3.2,
+     "end": 3.48,
+     "p": 0.96
+    },
+    {
+     "w": "well",
+     "start": 3.48,
+     "end": 3.76,
+     "p": 0.982
+    },
+    {
+     "w": "-fed",
+     "start": 3.76,
+     "end": 4.1,
+     "p": 0.823
+    },
+    {
+     "w": "machine",
+     "start": 4.1,
+     "end": 4.42,
+     "p": 0.986
+    },
+    {
+     "w": "drawing",
+     "start": 4.42,
+     "end": 4.9,
+     "p": 0.991
+    },
+    {
+     "w": "828",
+     "start": 4.9,
+     "end": 5.88,
+     "p": 0.94
+    },
+    {
+     "w": "watts.",
+     "start": 5.88,
+     "end": 6.48,
+     "p": 0.879
+    }
+   ]
+  },
+  {
+   "start": 6.82,
+   "end": 13.36,
+   "text": "Results not typical. Prices as of November 2026. Supplies limited. Supplies have been",
+   "no_speech_prob": 0.617,
+   "avg_logprob": -0.154,
+   "words": [
+    {
+     "w": "Results",
+     "start": 6.82,
+     "end": 7.48,
+     "p": 0.987
+    },
+    {
+     "w": "not",
+     "start": 7.48,
+     "end": 7.68,
+     "p": 0.967
+    },
+    {
+     "w": "typical.",
+     "start": 7.68,
+     "end": 8.08,
+     "p": 0.998
+    },
+    {
+     "w": "Prices",
+     "start": 8.38,
+     "end": 9.04,
+     "p": 0.995
+    },
+    {
+     "w": "as",
+     "start": 9.04,
+     "end": 9.28,
+     "p": 0.961
+    },
+    {
+     "w": "of",
+     "start": 9.28,
+     "end": 9.44,
+     "p": 0.999
+    },
+    {
+     "w": "November",
+     "start": 9.44,
+     "end": 9.78,
+     "p": 0.973
+    },
+    {
+     "w": "2026.",
+     "start": 9.78,
+     "end": 10.72,
+     "p": 0.957
+    },
+    {
+     "w": "Supplies",
+     "start": 11.1,
+     "end": 11.76,
+     "p": 0.997
+    },
+    {
+     "w": "limited.",
+     "start": 11.76,
+     "end": 12.1,
+     "p": 0.971
+    },
+    {
+     "w": "Supplies",
+     "start": 12.42,
+     "end": 13.08,
+     "p": 0.998
+    },
+    {
+     "w": "have",
+     "start": 13.08,
+     "end": 13.22,
+     "p": 0.997
+    },
+    {
+     "w": "been",
+     "start": 13.22,
+     "end": 13.36,
+     "p": 1.0
+    }
+   ]
+  },
+  {
+   "start": 13.36,
+   "end": 18.64,
+   "text": "limited since the fall of 2025. Please do not hoard unless you already have.",
+   "no_speech_prob": 0.617,
+   "avg_logprob": -0.154,
+   "words": [
+    {
+     "w": "limited",
+     "start": 13.36,
+     "end": 13.68,
+     "p": 0.999
+    },
+    {
+     "w": "since",
+     "start": 13.68,
+     "end": 14.0,
+     "p": 0.999
+    },
+    {
+     "w": "the",
+     "start": 14.0,
+     "end": 14.2,
+     "p": 0.998
+    },
+    {
+     "w": "fall",
+     "start": 14.2,
+     "end": 14.48,
+     "p": 0.952
+    },
+    {
+     "w": "of",
+     "start": 14.48,
+     "end": 14.72,
+     "p": 0.999
+    },
+    {
+     "w": "2025.",
+     "start": 14.72,
+     "end": 15.22,
+     "p": 0.991
+    },
+    {
+     "w": "Please",
+     "start": 15.86,
+     "end": 16.34,
+     "p": 0.997
+    },
+    {
+     "w": "do",
+     "start": 16.34,
+     "end": 16.62,
+     "p": 0.992
+    },
+    {
+     "w": "not",
+     "start": 16.62,
+     "end": 16.84,
+     "p": 1.0
+    },
+    {
+     "w": "hoard",
+     "start": 16.84,
+     "end": 17.14,
+     "p": 0.99
+    },
+    {
+     "w": "unless",
+     "start": 17.14,
+     "end": 17.7,
+     "p": 0.869
+    },
+    {
+     "w": "you",
+     "start": 17.7,
+     "end": 17.98,
+     "p": 1.0
+    },
+    {
+     "w": "already",
+     "start": 17.98,
+     "end": 18.28,
+     "p": 0.999
+    },
+    {
+     "w": "have.",
+     "start": 18.28,
+     "end": 18.64,
+     "p": 1.0
+    }
+   ]
+  }
+ ],
+ "span_wer": 0.213
+}

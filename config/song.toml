@@ -380,7 +380,10 @@ WATTS = [
   { value = "eight hundred twenty-eight", source = "828.0 W: highest UPS reading over generate on a new-box run with a complete UPS log, runs/new/song_take/20261105-212402 (run.json energy_generate.ups.peak_power_w; 0 failed readings)" },
   { value = "a hundred seventy-four", source = "173.81 W: GTX 970 GPU peak during the restoration model's runs on the 970, runs_aux/postfilter-970/20261105-050529 (run.json energy.gpu_old.peak_power_w; nvidia-smi, kepler has no UPS)" },
 ]
-DATE = { value = "November twenty-fifth", source = "brief, Act 2 bridge price card (S31): 'As of Nov 25' (receipt lines against today's lowest prices; recapture on the price-card date)" }
+# Was "November twenty-fifth" (brief, S31's price card "As of Nov 25"; runs/new/vo_tag/20261125-* and 20261126-155732).
+# Changed 2026-11-27 (production log 138), user: "Make me a version of the tag that says \"November 2026\" so it doesn't
+# keep having to be re-generated as we approach release date". Covers every price on screen (Nov 25 to Nov 27).
+DATE = { value = "November twenty twenty-six", source = "user, 2026-11-27: 'a version of the tag that says \"November 2026\"'; the price readings are Nov 25 (S31) and Nov 27 (S26, S40), docs/sources.md" }
 # Production log 98. The Register, 14 Nov 2025 ("Memory boom-bust cycle booms again as Samsung reportedly jacks memory
 # prices 60%"): "Amid a shortage broadly attributed to a surge in demand for AI infrastructure, Reuters reports that
 # memory giant Samsung has hiked prices 60 percent since September". Fall 2025 covers both; needs the user's approval.

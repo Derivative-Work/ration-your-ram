@@ -1,0 +1,390 @@
+# Ration Your RAM — the one shared generation config.
+# Both machines generate from this exact file (the harness checks its sha256 on each box).
+# The DiT model differs per box (models.old on the GTX 970, models.new on the RTX 5090), and so do the few
+# settings that model needs ([box_settings.<box>] overrides [settings]).
+
+title = "Ration Your RAM"
+
+# Style prompt (ACE-Step "caption", max 512 chars). Built from the song draft's direction
+# (https://claude.ai/artifact/NavRmMuGwjqKkKvQ5xJmXH: "bright swing tempo, one female lead in the 1940s radio style,
+# plus a spoken newsreel announcer"; "one lead voice, a small swing band, no close-harmony trio"). "Crisp snappy
+# snare" is deliberate, as in the SOLD OUT prompt: it asks for the detail the generator tends to smear, which the
+# 970's restoration then puts back (Verse 4, S33/S37).
+caption = """1940s home-front jingle, bright swing tempo, small swing band, brass fanfares, clarinet, \
+walking upright bass, crisp snappy snare, stride piano, one female lead vocal in 1940s radio style, \
+spoken newsreel announcer, cheerful wartime public service message"""
+
+# Caption for the sung sections: the same style prompt without "spoken newsreel announcer", which every section
+# got until now and which may be why sung takes came back with a cappella or spoken-sounding stretches.
+# User 2026-11-05: "try option 1, drop the announcer from the sung sections" (production log 28).
+# A section with caption = "sung" uses this; the rest (intro, tag: the announcer's parts) keep `caption` above.
+[captions]
+sung = """1940s home-front jingle, bright swing tempo, small swing band, brass fanfares, clarinet, \
+walking upright bass, crisp snappy snare, stride piano, one female lead vocal in 1940s radio style, \
+cheerful wartime public service message"""
+
+[models]
+old = "acestep-v15-sft"        # 2B SFT, user 2026-11-05 "Yes try the model" (was acestep-v15-turbo, ACE-Step's tier1 pick); rev c410d24
+new = "acestep-v15-xl-sft"     # XL (4B) SFT: ACE-Step's "best quality" pick for >=24 GB (README GPU table), user: "the best possible model"
+lm  = "acestep-5Hz-lm-4B"      # same table's LM for >=24 GB; used only where ACE-Step's tier loads an LM (not the 970)
+
+[settings]
+# Fixed tempo/key/meter so separately generated sections join up. Not in the song draft or the planning chat;
+# proposed by Claude, approved with the style prompt (user, 2026-11-05: "The style prompt is fine.").
+bpm = 132
+keyscale = "Bb major"
+timesignature = "4"
+vocal_language = "en"
+inference_steps = 8
+shift = 3.0
+infer_method = "ode"
+audio_format = "flac"
+
+# The SFT model's settings, as ACE-Step's own UI sets them for an SFT model (model_config.get_ui_control_config):
+# 50 steps, shift 3.0, CFG on (GenerationParams default guidance 7.0).
+[box_settings.new]
+inference_steps = 50
+guidance_scale = 7.0
+# The 970's intro (its first output, frozen at M0) came out in Gb major, not the Bb asked for (production log 30).
+# User 2026-11-05: "go with option 1, put the new box in Gb major", so every new-box section matches the intro.
+# Then "Gb" gave D major in 8 of 8 takes (log 32, 34); user: "try F# major" (the same key, spelled with a sharp).
+keyscale = "F# major"
+
+[box_settings.old]   # same SFT settings on the 970 since it switched to acestep-v15-sft
+inference_steps = 50
+guidance_scale = 7.0
+
+# Old box (GTX 970) departures from ACE-Step's own tier1 defaults, user-approved, 2026-11-05 (production log 7, 13).
+# "use the language model for all of act 1 on the 970": the 0.6B LM as ACE-Step's tier3 (6-8 GB) config loads it,
+# on the PyTorch backend ACE-Step picks for pre-Volta GPUs (nano-vllm needs Triton, compute 7.0+).
+[box_runtime.old]
+init_llm = true
+lm_model = "acestep-5Hz-lm-0.6B"
+lm_backend = "pt"
+
+# Patch 04 (patches/kepler-acestep-04-fp32-lyric-encoder.patch): lyric encoder in fp32, else fp16 overflow -> NaN.
+[box_env.old]
+ACESTEP_FP32_LYRIC_ENCODER = "1"
+# Patch 05 (patches/kepler-acestep-05-fp32-decoder-residual.patch): the SFT decoder's residual stream in fp32.
+ACESTEP_FP32_DECODER_RESIDUAL = "1"
+# Patch 06 (patches/kepler-acestep-06-fp32-int8wo-input.patch): fp32 input to int8 weight-only Linears; only acts
+# when quantization = int8_weight_only (ACE-Step's own pick for this card is w8a8_dynamic).
+ACESTEP_FP32_INT8WO_INPUT = "1"
+
+# Musical consistency (user, 2026-11-05: "let's go with option 1"). New-box sections are generated in song order;
+# each batch after the first gets the previous new-box section's chosen take (takes.json) as ACE-Step's
+# reference_audio, its text2music style guide (ACE-Step samples 3 x 10 s of it; there is no strength setting for
+# it in text2music: audio_cover_strength only acts in cover/remix). gen.py refuses a section until the one before
+# it has a chosen take. The first new-box section is the anchor; its reference is anchor_reference (if set).
+[consistency]
+reference_previous_chosen = true
+# The anchor (first new-box section, Verse 1) takes the 970 intro as its reference: the intro's first output,
+# frozen at M0 (production log 19), so Verse 1 hears the intro's actual key (Gb major by estimate, log 30).
+# User 2026-11-05: "use the intro as the reference audio" (production log 33).
+anchor_reference = "old/intro/20261105-105703/take-1_seed-1228559104.flac"
+
+# YuE2 (M-A-P, released 2026-09-10; https://github.com/multimodal-art-projection/YuE), new box only.
+# User 2026-11-25: "I want to try using Yue 2 for generation. It appears it will only run on this machine. Go ahead
+# and get it set up so I can use it from the takes interface." (production log 49). Installed in ~/Code/YuE
+# (docs/setup.md). Chosen per request on the review page, or `gen.py run new <section> --generator yue2`.
+# style: YuE2's style field (genre, instruments, voice, language, tempo; it has no bpm/key fields). The template is
+# the section's ACE-Step caption ([captions]) with the language, tempo and key YuE2's docs ask for put in words.
+# cot = "full": YuE2 writes a melody-and-chord score (score.abc in each take's folder), then sings it.
+[generators.yue2]
+label = "YuE2-3B"
+code = "~/Code/YuE"
+model = "m-a-p/YuE2-3B"
+model_revision = "8f24312f187763b9854adeec87e437e2b03bbff1"
+vae = "m-a-p/YuE2-Vae"
+vae_revision = "152733a19ad43aa67e367f9b5503ef8075bb5126"
+cot = "full"
+style = "English, {caption}, {bpm} BPM, {keyscale}, {timesignature}/4 time"
+
+# Qwen3-TTS (Alibaba, Apache 2.0) for the announcer's voice-overs, new box only (production log 58). User 2026-11-25:
+# "remove the spoken parts so I can try voice-only models (or record my own voice as a fallback)", then "Yes, try it"
+# to Claude's suggestion of Qwen3-TTS VoiceDesign. Installed in ~/Code/Qwen3-TTS (docs/setup.md).
+# voices: written descriptions for VoiceDesign, proposed by Claude (no real person's voice, brief: no real people).
+# A design batch (vo_intro) gives take n the n-th description; vo_tag clones the voice of a vo_intro take.
+# timbre: the description without its pace words, used with a section's `delivery` (vo_tag design mode, log 60).
+[generators.qwen3tts]
+label = "Qwen3-TTS 1.7B"
+code = "~/Code/Qwen3-TTS"
+language = "English"
+design_model = "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign"
+design_revision = "5ecdb67327fd37bb2e042aab12ff7391903235d3"
+clone_model = "Qwen/Qwen3-TTS-12Hz-1.7B-Base"
+clone_revision = "fd4b254389122332181a7c3db7f27e918eec64e3"
+
+[[generators.qwen3tts.voices]]
+id = "newsreel"
+instruct = "Adult American man, about 40, the voice of a 1940s newsreel announcer: brisk, authoritative and upbeat, crisp Mid-Atlantic diction, bright forward tone, fast confident pace, punchy emphasis on key words."
+timbre = "Adult American man, about 40, the voice of a 1940s newsreel announcer: authoritative and upbeat, crisp Mid-Atlantic diction, bright forward tone, emphasis on key words."
+
+[[generators.qwen3tts.voices]]
+id = "radio-baritone"
+instruct = "Adult American man, about 50, the deep warm baritone of a 1940s radio announcer: rich and resonant, polished Mid-Atlantic accent, energetic but smooth, reassuring and grand."
+timbre = "Adult American man, about 50, the deep warm baritone of a 1940s radio announcer: rich and resonant, polished Mid-Atlantic accent, smooth, reassuring and grand."
+
+[[generators.qwen3tts.voices]]
+id = "pitchman"
+instruct = "Adult American man, about 35, a fast-talking 1940s radio pitchman: rapid-fire, cheerful and slightly nasal, clipped consonants, theatrical enthusiasm, every word distinct even at speed."
+timbre = "Adult American man, about 35, a 1940s radio pitchman: cheerful and slightly nasal, clipped consonants, theatrical enthusiasm, every word distinct."
+
+[[generators.qwen3tts.voices]]
+id = "narrator-woman"
+instruct = "Adult American woman, about 35, a 1940s newsreel narrator: clear, bright and authoritative, crisp Mid-Atlantic diction, brisk confident pace, cheerful public-service tone."
+timbre = "Adult American woman, about 35, a 1940s newsreel narrator: clear, bright and authoritative, crisp Mid-Atlantic diction, cheerful public-service tone."
+
+[takes]
+old = 1   # first output only
+new = 4   # seeds per batch
+
+# Sections in song order. `tag` and `lyrics` are what ACE-Step gets (box notes stripped, per the brief).
+# boxes: which machines generate the section. M0 decision (user, 2026-11-05, "Let's go with option 1", "After the
+# intro"): the old box generates only the intro, one run, first output, with the settings frozen as below; the new
+# box sings everything from Verse 1. The brief had the old box sing up to the attempted chorus (production log 19). hold: the harness refuses to run it until the hold is removed.
+# Bracketed ALL-CAPS placeholders ([DAYS], [WATTS], [DATE]) are filled from logs; the harness refuses to run
+# a section that still has one.
+
+[[sections]]
+id = "intro"
+tag = "[Intro — announcer, spoken over a brass fanfare]"
+boxes = ["old"]
+lyrics = """Attention, home builders! Your memory is needed at the front."""
+duration = 20    # seconds; set during the Whisper iteration (production log 9–13), frozen at M0 (log 19)
+
+[[sections]]
+id = "verse1"
+tag = "[Verse 1]"
+caption = "sung"   # production log 28
+boxes = ["new"]   # was ["old"]; M0 decision, production log 19
+duration = 35    # seconds, about 19 bars at 132 BPM; user 2026-11-05 "Set 35 s, then run" (the LM had picked 35 s, then 82 s; production log 24)
+lyrics = """The foundries work the whole night through, the fabs have gone to war,
+They're stacking memory to the sky for servers by the score.
+So Mother's patching up the case and Father's dusting fans,
+We'll all make do with what we've got — it's part of someone's plans."""
+
+[[sections]]
+id = "chorus"
+tag = "[Chorus]"
+caption = "sung"   # production log 28
+boxes = ["new"]   # was ["old"]; M0 decision, production log 19
+duration = 29.09    # seconds = 16 bars of 4/4 at 132 BPM (16 x 1.818 s): 4 bars for each long line, 2 for each short one (4+4+2+2+4); user 2026-11-05 "set the chorus length from its bars too"
+lyrics = """Ration your RAM, darling, ration your RAM,
+Close all your tabs like a good citizen can.
+The server needs it more than you —
+Who's it serving? No one knew —
+So ration your RAM, darling, ration your RAM."""
+
+[[sections]]
+# Verse 1 and the Chorus in one take, so the verse leads into the chorus inside one performance (production log 38).
+# User 2026-11-05: "try generating Verse 1 and the Chorus together". Lyrics are those two sections' (tags included),
+# joined by the harness; nothing is copied here. Cut at the bar line between them at assembly. Not a link in the
+# reference chain: it takes Verse 1's reference (the 970 intro).
+id = "verse1_chorus"
+tag = "[Verse 1] + [Chorus]"
+combines = ["verse1", "chorus"]
+boxes = ["new"]
+caption = "sung"
+duration = 64.09    # verse1 35 s + chorus 29.09 s (16 bars)
+
+[[sections]]
+# The whole sung song in one take (production log 42). User 2026-11-05: "try the whole song in one take".
+# Every sung section in song order except Verse 3 (on hold: open source lines), Verse 4 (its [DAYS] is the 970's
+# restoration training time, not run yet) and the Tag (announcer; [WATTS]/[DAYS]/[DATE] unfilled). Lyrics joined
+# by the harness from the sections themselves.
+id = "song_take"
+note = "ACE-Step whole-song trial (production log 42-47, Act 2a). Its runs used the lyrics as they were then (each run folder's config.toml); the YuE2 whole song is section 'song'."
+tag = "[Verse 1] [Chorus] [Verse 2] [Bridge] [Final Chorus]"
+combines = ["verse1", "chorus", "verse2", "bridge", "final_chorus"]
+boxes = ["new"]
+caption = "sung"
+duration = 145.45    # 80 bars at 132 BPM: 16 per section, 4 bars a long line, 2 a short one (was 87.27 s, 48 bars, production log 43-44: sung at about 2 bars a line, done by 73-77 s); user: "these seem to be turning out way too short"
+takes = 2    # seeds per batch for this section; user: "maybe only do them in batches of 2 so that there is enough VRAM to generate a long enough song"
+
+[[sections]]
+id = "verse2"
+tag = "[Verse 2 — the old card]"
+caption = "sung"   # production log 28
+boxes = ["new"]   # was ["old"]; M0 decision, production log 19
+# Brief, Nov 25 (production log 51): DDR3 -> DDR4, plus the requirements couplet.
+lyrics = """My card was sold with four whole gigs, a promise on the box,
+But half a gig ran slow as tar — I learned to count my blocks.
+My CPU's twelve winters old, it's never asked for more,
+It hums along on DDR4 like it's 1944.
+The new tune came with a ration card — "Twenty-four gigs or more" —
+And Grandpa's got three and a half; they stopped him at the door."""
+
+[[sections]]
+id = "chorus_attempted"
+tag = "[Chorus]"
+boxes = ["old"]
+note = "Old box only; the brief expects it to fail here."
+hold = "Cut at M0 (user: \"After the intro\"): the old box sings only the intro, so its failure comes first, as recorded. Kept here for the brief's review."
+lyrics = """Ration your RAM, darling, ration your —"""
+
+[[sections]]
+id = "verse3"
+tag = "[Verse 3 — the shop]"
+caption = "sung"   # production log 28
+boxes = ["new"]   # was ["old", "new"]; M0 decision, production log 19
+# Brief, Nov 25: "climbed six times its low" (a Nov 23 tracker: 32GB DDR5-6000 at $439 against a historical low of $72;
+# recheck before release). "Twenty-thirty" still waits on the sources file; hold lifted 2026-11-25 so the whole-song
+# scores include the verse as written (production log 51). If the line changes, its scores are redone.
+note = "Open line: 'twenty-thirty' waits on the sources file; 'six times its low' is from a Nov 23 tracker (recheck before release)."
+lyrics = """I went down to the corner shop to buy a single stick,
+The price had climbed six times its low, the shelves were bare and slick.
+The clerk just tipped his hat at me and said, "Now don't you fret,
+Come back in twenty-thirty, son, they haven't sold out yet." """
+
+[[sections]]
+id = "verse3b"
+tag = "[Verse 3b — the sheet music]"
+caption = "sung"
+boxes = ["new"]
+note = "Brief, Nov 25. 'Seventy times' is sung loosely (Act 2a made 73 takes, production log 23-47)."
+lyrics = """The first band played it seventy times and never found the key,
+Then the new one wrote the music down and sang it back to me."""
+
+[[sections]]
+id = "bridge"
+tag = "[Bridge — the lucky neighbor]"
+caption = "sung"   # production log 28
+boxes = ["new"]
+lyrics = """Now I've a cellar full of chips, I stocked it 'fore the rush,
+Thirty-two gigs on the card alone — I keep it hush-hush.
+It's worth more now than what I paid, just sitting in the case,
+So I'm singing you this rationing song from a well-stocked place."""
+
+[[sections]]
+# The brief's Verse 4A (Act 3 branch A). Was id "verse4" (no runs). Tag without the "A", which is a brief label.
+id = "verse4a"
+tag = "[Verse 4 — the mender]"
+caption = "sung"   # production log 28
+boxes = ["new"]
+note = "Act 3 branch A: restored on the old box afterwards. If the restoration isn't clearly audible, the verse ends '…and not a soul could tell.'"
+lyrics = """The fancy box's song came out a little dull and flat,
+The snare went thud, the cymbals hissed — now who'd have reckoned that?
+So Grandpa's card came out the shed, too old to sing along,
+And darned the edges back by hand — just slower than the song.
+Three and a half good gigs, my dears, and half a gig of slack,
+He stitched the snap into the snare and sewed the sparkle back.
+So when the band plays sharp and bright upon the final chorus,
+That's the old man's needlework — he did it all for us."""
+
+[[sections]]
+# The brief's Verse 4B (Act 3 branch B: the old box plays the score). Brief, Nov 25.
+id = "verse4b"
+tag = "[Verse 4 — the reader]"
+caption = "sung"
+boxes = ["new"]
+note = "Act 3 branch B, used instead of Verse 4A if M2 finds YuE2's output clean."
+lyrics = """He couldn't sing a note of it — the new song's far too grand —
+But give him just the sheet of tune and he'll play it out by hand.
+It's just a page of letters, and a page is all it takes;
+He reads it off the screen and plays it, every note it makes.
+Three and a half good gigs, my dears, and half a gig of slack —
+Enough to read the music, though they'll never take him back.
+So when the band plays sharp and bright upon the final chorus,
+The tune the old man's humming is the one they wrote for us."""
+
+[[sections]]
+id = "final_chorus"
+tag = "[Final Chorus]"
+caption = "sung"   # production log 28
+boxes = ["new"]
+lyrics = """Ration your RAM, darling, ration your RAM,
+I've got plenty, but I'm doing the best that I can.
+The server needs it more than you,
+And my machine is helping too —
+So ration your RAM, darling, ration your RAM."""
+
+[[sections]]
+# Brief, Nov 25: the tag carries the Act 2a numbers; one version per Act 3 branch (was id "tag", no runs).
+# Cut 2026-11-25 (production log 60), user: "The tag isn't working as-is. It's too fast and the intonation is
+# unnatural. Let's cut the takes and the \"just a little slower...\" to get it to fit", then "The whole first line":
+# removed "Seventy-three takes rejected. Fifty-six watt-hours spent. Then the sheet music came." and ", just a little
+# slower than the song". The first line is shared by both branches, so tag_b loses it too.
+id = "tag_a"
+tag = "[Tag — announcer, fast patter]"
+boxes = ["new"]
+lyrics = """This message was generated locally on one well-fed machine drawing [WATTS] watts,
+and mended on another drawing [WATTS] watts.
+Results not typical. Supplies limited. Prices as of [DATE].
+Please do not hoard. Unless you already have."""
+
+[[sections]]
+id = "tag_b"
+tag = "[Tag — announcer, fast patter]"
+boxes = ["new"]
+lyrics = """This message was generated locally on one well-fed machine drawing [WATTS] watts,
+and read back on another drawing [WATTS] watts.
+Results not typical. Supplies limited. Prices as of [DATE].
+Please do not hoard. Unless you already have."""
+
+[[sections]]
+# The tag without Act 3 (production log 98). User 2026-11-26, after the audition: "the released model is still the
+# winner. The differences are subtle enough that they would get lost in YouTube compression"; then, for a preview with
+# Verse 4A cut: "The end tag will need something to fill the silence: a previous version had "... Supplies limited.
+# Supplies have been limited since (whenever the shortages started). Please do not hoard..." -- generate this."
+# The branch-A line ("and mended on another...") is out; the Nov 5 sentence is back with its date sourced ([SINCE]);
+# "Prices as of" moved before "Supplies limited" so the user's sequence runs into "Please do not hoard".
+id = "tag_noact3"
+tag = "[Tag — announcer, fast patter]"
+boxes = ["new"]
+lyrics = """This message was generated locally on one well-fed machine drawing [WATTS] watts.
+Results not typical. Prices as of [DATE]. Supplies limited. Supplies have been limited since [SINCE].
+Please do not hoard. Unless you already have."""
+
+[[sections]]
+# The whole song on YuE2, intro included (production log 51). User 2026-11-25: "I think I want to regenerate the
+# whole song using this model - the ACE step version is a viewer retention risk"; then "YuE2 does the intro too",
+# "Verse 4A for now", and for the tag's numbers "Use the previous generations' numbers, which you already have".
+# The top-level caption (with the announcer), since the intro and tag are the announcer's. Lyrics joined from the
+# sections by the harness. Scores first (4 seeds), audio only from a score the user approves (brief).
+id = "song"
+tag = "[Intro] … [Tag] (Verse 4A, branch-A tag)"
+combines = ["intro", "verse1", "chorus", "verse2", "verse3", "verse3b", "bridge", "verse4a", "final_chorus", "tag_a"]
+boxes = ["new"]
+
+[[sections]]
+# The intro's words as a voice-over on YuE2's fanfare (production log 58). Bed: take 4 of the version A render
+# (runs/new/song/20261125-144622-render) sings from 10.7 s (Whisper; vocal stem above -40 dBFS at 11.3 s).
+id = "vo_intro"
+tag = "[Intro — announcer] voice-over"
+combines = ["intro"]
+boxes = ["new"]
+tts_mode = "design"
+bed_seconds = 10.7
+
+[[sections]]
+# The branch-A tag as a voice-over on YuE2's tag bed: 20.5 s in that take (vocal stem last above -40 dBFS at 182.8 s
+# of 203.4 s). Cloned from a vo_intro take, so intro and tag share one voice.
+id = "vo_tag"
+tag = "[Tag — announcer, fast patter] voice-over"
+combines = ["tag_noact3"]   # was ["tag_a"] through runs/new/vo_tag/20261125-212907 (production log 98)
+boxes = ["new"]
+tts_mode = "clone"           # default (page requests): the chosen vo_intro take's voice
+tts_modes = ["clone", "design"]   # design: VoiceDesign with the voice's description plus `delivery`
+voice_of = "vo_intro"
+bed_seconds = 20.5
+# Added to each voice description in design mode (production log 60; user: "too fast and the intonation is unnatural").
+delivery = "Unhurried, natural delivery with relaxed pauses between sentences; warm, conversational intonation, never sing-song or rushed."
+
+# Values for the placeholders, each copied from a log or the sources file (with where it came from).
+# Two [WATTS] in the tag are different numbers, so they are filled in order of appearance.
+[placeholders]
+# Filled 2026-11-25 (production log 51), user: "Use the previous generations' numbers, which you already have".
+# Sung as words. Refresh at M6 if the YuE2 song's own runs or the price cards give different numbers.
+WATTS = [
+  { value = "eight hundred twenty-eight", source = "828.0 W: highest UPS reading over generate on a new-box run with a complete UPS log, runs/new/song_take/20261105-212402 (run.json energy_generate.ups.peak_power_w; 0 failed readings)" },
+  { value = "a hundred seventy-four", source = "173.81 W: GTX 970 GPU peak during the restoration model's runs on the 970, runs_aux/postfilter-970/20261105-050529 (run.json energy.gpu_old.peak_power_w; nvidia-smi, kepler has no UPS)" },
+]
+# Was "November twenty-fifth" (brief, S31's price card "As of Nov 25"; runs/new/vo_tag/20261125-* and 20261126-155732).
+# Changed 2026-11-27 (production log 138), user: "Make me a version of the tag that says \"November 2026\" so it doesn't
+# keep having to be re-generated as we approach release date". Covers every price on screen (Nov 25 to Nov 27).
+DATE = { value = "November twenty twenty-six", source = "user, 2026-11-27: 'a version of the tag that says \"November 2026\"'; the price readings are Nov 25 (S31) and Nov 27 (S26, S40), docs/sources.md" }
+# Production log 98. The Register, 14 Nov 2025 ("Memory boom-bust cycle booms again as Samsung reportedly jacks memory
+# prices 60%"): "Amid a shortage broadly attributed to a surge in demand for AI infrastructure, Reuters reports that
+# memory giant Samsung has hiked prices 60 percent since September". Fall 2025 covers both; needs the user's approval.
+SINCE = { value = "the fall of twenty twenty-five", source = "https://www.theregister.com/2025/11/14/samsung_price_jump/ (14 Nov 2025): a shortage under way, Samsung's prices up 60 percent since September (Reuters); docs/sources.md" }

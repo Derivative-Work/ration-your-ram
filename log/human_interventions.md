@@ -142,3 +142,4 @@ Append-only. Every action the human takes, in their words where possible.
 - **S39's family:** "check the family, particularly for intersecting hands and height differences" (production log 135).
 - **Source names on screen:** "You can put the names of the sources mid-video" (production log 136).
 - **Kepler's sudo; the old box's parts:** the user enabled passwordless sudo on kepler: "passwordless sudo on kepler enabled, pull the hardware details for me so I can get the pricing" (production log 137). The total for S40's old-box card is theirs to price.
+- **The tag's date:** "Make me a version of the tag that says \"November 2026\" so it doesn't keep having to be re-generated as we approach release date" (production log 138). Takes on the review page; the choice and the remix are the user's.
