@@ -1226,3 +1226,4 @@ On the user's instruction to get it running at all (not an Act 1 decision). Brin
   - Checked at 0:46 (S14), 0:51 (S15), 0:56 (S16, the bar, then the check with the stamp), 1:06 (S18), and in S38 (the drawer; the insert without the stamp; the close-up; the bin).
   - The stamp up close at full size: the cube and its diagonals read.
 - **The brief still lists these shots as camera (C) shots.** It hasn't been changed: that waits for the user.
+- `assets/render/textures/book_holes.json` (from 107, read by the kit) was left out of 107's commit; it's committed on its own after this one.
