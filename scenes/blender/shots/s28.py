@@ -8,9 +8,9 @@ snare), then the brass line, bass and drums to about 108.4 s, then the stop unde
 Beside the stand, on the floor at real size, the new box (ryr_box.pc_case) with its UPS in front. On the band's
 entrance the box powers up: the cooler and rear fans spin up from idle, the graphics card's fans start, the memory's
 RGB comes on. The UPS's LCD plays the UPS log of the run that made the song's take 4
-(runs/new/song/20261125-144622-render/ups.csv, one reading a second), time-lapsed: LOAD in watts from the run's first
-reading to its peak, then IN volts over the same span to its lowest. The camera starts wide on band and box and
-pushes in to the LCD.
+(runs/new/song/20261125-144622-render/ups.csv, one reading a second), time-lapsed: LOAD in watts, four readings evenly
+spaced from the run's first to its peak, with each reading's input voltage on a line below (not on the real display).
+The camera starts wide on band and box and pushes in to the LCD.
 
     blender -b --factory-startup --python scenes/blender/shots/s28.py -- [--frames 0,40,90] [--samples 64]
 """
@@ -76,14 +76,14 @@ samples = [(t_of(r) - t_first, float(r["power_w"]), float(r["line_v"]), float(r[
 i_peak = int(np.argmax([x[1] for x in samples]))
 i_low = int(np.argmin([x[2] for x in samples]))
 t_peak, t_low = samples[i_peak][0], samples[i_low][0]
-# The LCD changes reading every STEP frames, three times a second (user, Nov 27: "reduce the framerate on the UPS
-# display"; it changed every other frame). LOAD steps from the run's first reading to its peak, holds; IN steps from
-# the first to the lowest.
-STEP = 8
+# The LCD (user, Nov 27: "now there's too much going on in the UPS display ... just show the power increase", then
+# "deviate from the UPS' actual display and put the voltage below the power"): the run's first reading until the band
+# comes in, then four readings evenly spaced through the run up to its peak (every 29 s of it), each held STEP
+# frames, the peak held to the end; the load on the top line, the input voltage of the same reading below it. Before:
+# a new reading every 8 frames, the load then the voltage in turn (and every other frame before that).
+STEP = 16
 A0 = f_hit
-A1 = A0 + 6 * STEP
-B0 = A1 + STEP
-B1 = B0 + 3 * STEP
+A1 = A0 + 3 * STEP
 
 
 def at(t):
@@ -92,21 +92,14 @@ def at(t):
 
 readings = []
 for f in range(n):
-    if f < A0:
-        x = samples[0]
-        readings.append(("LOAD", x[1], x[3]))
-    elif f < B0:
-        fq = A0 + (f - A0) // STEP * STEP
-        x = at(t_peak * min(1.0, (fq - A0) / (A1 - A0)))
-        readings.append(("LOAD", x[1], x[3]))
-    else:
-        fq = B0 + (f - B0) // STEP * STEP
-        x = at(t_low * min(1.0, (fq - B0) / (B1 - B0)))
-        readings.append(("IN", x[2], x[3]))
+    fq = A0 + max(0, f - A0) // STEP * STEP
+    x = samples[0] if f < A0 else at(t_peak * min(1.0, (fq - A0) / (A1 - A0)))
+    readings.append((x[1], x[2], x[3]))
 X.key_lcd(u, readings)
 print("LCD:", {"run": str(RUN.relative_to(R.REPO)), "samples": len(samples), "first": samples[0][1:3],
                "peak": (samples[i_peak][1], round(t_peak, 1)), "low_v": (samples[i_low][2], round(t_low, 1)),
-               "load_speedup": round(t_peak / ((A1 - A0) / R.FPS), 1), "volt_speedup": round(t_low / ((B1 - B0) / R.FPS), 1)})
+               "load_speedup": round(t_peak / ((A1 - A0) / R.FPS), 1),
+               "shown": [(i, r[0], r[1]) for i, r in enumerate(readings) if i == 0 or readings[i - 1][:2] != r[:2]]})
 
 # ---------------------------------------------------------------- camera: wide on band and box, then in to the LCD
 lcd = u["lcd"].matrix_world.translation.copy()

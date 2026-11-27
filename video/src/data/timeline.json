@@ -425,7 +425,7 @@
   {
    "id": "S28",
    "cue": "Full band arrives",
-   "picture": "The grade blooms into faded Technicolor. Rendered: the new box, at real size beside the probe band, powers up as the band comes in (its fans spin up, the RGB memory comes on), and its UPS's display plays the UPS log of take 4's run, time-lapsed: the load climbing to its peak, then the mains voltage sagging",
+   "picture": "The grade blooms into faded Technicolor. Rendered: the new box, at real size beside the probe band, powers up as the band comes in (its fans spin up, the RGB memory comes on), and its UPS's display plays the UPS log of take 4's run, time-lapsed: the load climbing to its peak, with the mains voltage sagging on a line below it (a line the real display doesn't have)",
    "source": "R",
    "start": 105.72,
    "end": 109.8,
@@ -436,7 +436,7 @@
    "to_frame": 2635,
    "render": {
     "src": "renders/S28.mp4",
-    "run": "renders/S28/20261127-105731"
+    "run": "renders/S28/20261127-110609"
    },
    "grade": "technicolor"
   },

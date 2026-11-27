@@ -1586,3 +1586,24 @@ On the user's instruction to get it running at all (not an Act 1 decision). Brin
   - Bookends: the video opens on the probe band, not the two machines switched off.
 - **Timeline** rebuilt from the mirror: S01's underlay and S28 are now R; still 4,322 frames.
 - Rendered `video/out/animatic_v25_540p.mp4` (180.10 s, 14.7 MB, 50.5 s on the CPU). Against v24, only frames 2537–2750 differ (S28, and the encoder settling after it).
+
+## 125. 2026-11-27 — S28: the UPS display slowed to four readings, the voltage on a line below the power; animatic v26
+
+- User: "hm now there's too much going on in the UPS display. Cut the voltage sag, just show the power increase", then, before that was rendered: "actually: deviate from the UPS' actual display and put the voltage below the power".
+- **The display** (`ryr_box.ups`, `key_lcd`): it departs from the real UPS in one way.
+  - The screen is 18 mm taller. Under the load line (LOAD … W, as before) is a second, smaller line, IN … V: the input voltage of the same reading.
+  - The real display shows one or the other.
+- **The readings** (`s28.py`): the run's first reading until the band comes in (frame 9). Then four readings evenly spaced through take 4's run up to its peak, one every 29.1 s of the run (43.6× real time). Each is held 16 frames (two-thirds of a second), and the peak is held to the end:
+  - frame 0: 162 W / 119 V;
+  - frame 25: 522 W / 117 V;
+  - frame 41: 531 W / 117 V;
+  - frame 57: 819 W / 115 V.
+  - Even spacing gives a climb without choosing readings; the run's dips between them (e.g. 783 W then 531 W) fall between samples. The lowest voltage (114 V, 134 s in) comes after the peak and isn't shown.
+  - Read back from the saved scene's keyed segments.
+- **An interrupted run:** `runs_aux/render-S28/20261127-110419` began a LOAD-only render after the first message. It was cut off before Blender started: its `output.log` is empty, there is no `run.json`, and no frames were written. It's kept as it is.
+- **Render:** `renders/S28/20261127-110609`, all 98 frames, after one test-still run.
+  - Wall 58.09 s; GPU (new) 4.986 Wh, peak 374.73 W / 2,408 MiB.
+  - Encoded. `config/renders.json` lists entry 124's run as superseded.
+  - Flicker re-measured as in entry 124: 5 pixels in the case. The voltage line clears the caption.
+- **The brief** (Doc rev 120 → 121, edited directly; mirror patched): S28's display is now "the load climbing to its peak, with the mains voltage sagging on a line below it (a line the real display doesn't have)". It read "then the mains voltage sagging".
+- Timeline rebuilt; `video/out/animatic_v26_540p.mp4` (180.10 s, 14.7 MB, 50.9 s on the CPU). Against v25, only frames 2537–2750 differ.

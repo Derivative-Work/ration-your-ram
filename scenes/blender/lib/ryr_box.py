@@ -389,11 +389,14 @@ def ups(name, loc, rot_z):
         B.cyl(f"{name}.button{i}", 0.0075, 0.006, (x, -D / 2 + 0.018, H + 0.002), _mat(f"{name}.btn", "#222222", 0.35, coat=0.5), root)
     for i in range(16):        # the vent along the side, as on the real one
         R.box(f"{name}.vent{i}", (0.002, 0.006, 0.050), (-W / 2 - 0.0005, D / 2 - 0.05 - i * 0.011, 0.045), _mat(f"{name}.ventm", "#0a0a0a", 0.9), root)
-    # the LCD, at the top of the face
+    # the LCD, at the top of the face. It departs from the real one in one way (user, Nov 27: "deviate from the UPS'
+    # actual display and put the voltage below the power"): a second line under the load shows the input voltage at
+    # the same moment, and the screen is taller to hold it. The real display shows one or the other.
     lcd = R.empty(f"{name}.lcd", (0, -D / 2 - 0.0055, H - 0.052), root)
-    LW, LH = 0.050, 0.072
-    _quad(f"{name}.lcd.bg", -LW / 2, -LH / 2, LW / 2, LH / 2, _emit(f"{name}.lcd.bgm", "#070b12", 0.6), lcd, y=0.0)
-    R.box(f"{name}.lcd.cover", (LW + 0.004, 0.0015, LH + 0.004), (0, -0.0025, 0), _glass(f"{name}.lcd.glass", "#0b0f14", 0.12), lcd)
+    LW, z_top, z_bot = 0.050, 0.036, -0.054
+    _quad(f"{name}.lcd.bg", -LW / 2, z_bot, LW / 2, z_top, _emit(f"{name}.lcd.bgm", "#070b12", 0.6), lcd, y=0.0)
+    R.box(f"{name}.lcd.cover", (LW + 0.004, 0.0015, z_top - z_bot + 0.004), (0, -0.0025, (z_top + z_bot) / 2),
+          _glass(f"{name}.lcd.glass", "#0b0f14", 0.12), lcd)
     lit = _emit(f"{name}.lcd.lit", "#d6eaff", 7.0)
     ghost = _emit(f"{name}.lcd.ghost", "#1b2a3a", 0.5)
     y = -0.0007           # the lit layer; the ghosts at half that, the cover glass 1 mm in front
@@ -418,29 +421,34 @@ def ups(name, loc, rot_z):
     _quad(f"{name}.spk", -0.021, -0.0035, -0.0185, -0.0005, lit, lcd, y)
     R.mesh(f"{name}.spkcone", [(-0.0185, y, -0.0035), (-0.0155, y, -0.0055), (-0.0155, y, 0.0015), (-0.0185, y, -0.0005)],
            [(0, 1, 2, 3)], lit, parent=lcd)
-    # mode labels and units (one of each shown at a time), then three digits
-    modes = {"LOAD": _text(f"{name}.mode_load", "LOAD", 0.0029, (-0.0232, y, -0.0205), lit, lcd),
-             "IN": _text(f"{name}.mode_in", "IN", 0.0032, (-0.0225, y, -0.0140), lit, lcd)}
-    units = {"W": _text(f"{name}.unit_w", "W", 0.0036, (0.0196, y, -0.0285), lit, lcd),
-             "V": _text(f"{name}.unit_v", "V", 0.0036, (0.0196, y, -0.0285), lit, lcd)}
-    digits = []
-    # three digits 11.8 mm apart, each 7.2 mm wide: about 3 mm between them (user, Nov 27: "the digits are blending
-    # together"; they were 0.2 mm apart)
-    dw, dh, t = 0.0072, 0.0185, 0.0015
-    for k, x0 in enumerate((-0.0150, -0.0032, 0.0086)):
+    # the load, LOAD ... W: three digits 11.8 mm apart, each 7.2 mm wide, about 3 mm between them (user, Nov 27: "the
+    # digits are blending together"; they were 0.2 mm apart)
+    _text(f"{name}.mode_load", "LOAD", 0.0029, (-0.0232, y, -0.0205), lit, lcd)
+    _text(f"{name}.unit_w", "W", 0.0036, (0.0196, y, -0.0285), lit, lcd)
+    watts = _digit_row(f"{name}.d", (-0.0150, -0.0032, 0.0086), -0.0285, 0.0072, 0.0185, 0.0015, 0.0015, lit, ghost, lcd, y)
+    # the voltage below it, IN ... V, smaller, its right end under the load's
+    _text(f"{name}.mode_in", "IN", 0.0030, (-0.0232, y, -0.0445), lit, lcd)
+    _text(f"{name}.unit_v", "V", 0.0030, (0.0196, y, -0.0475), lit, lcd)
+    volts = _digit_row(f"{name}.v", (-0.0051, 0.0031, 0.0113), -0.0475, 0.0050, 0.0125, 0.0011, 0.0010, lit, ghost, lcd, y)
+    return {"root": root, "lcd": lcd, "watts": watts, "volts": volts, "load_bars": load_bars}
+
+
+def _digit_row(prefix, xs, z0, dw, dh, t, sl, lit, ghost, parent, y):
+    """Three seven-segment digits from x positions xs, baseline z0: each segment a lit bar over a faint ghost."""
+    row = []
+    for k, x0 in enumerate(xs):
         segs = {}
         for s, (p0, p1) in SEG.items():
-            sl = 0.0015          # slant: the top leans right
-            q0 = (x0 + p0[0] * dw + p0[1] * sl, -0.0285 + p0[1] * dh)
-            q1 = (x0 + p1[0] * dw + p1[1] * sl, -0.0285 + p1[1] * dh)
-            _segment(f"{name}.d{k}{s}.ghost", q0, q1, t, ghost, lcd, y * 0.5)
-            segs[s] = _segment(f"{name}.d{k}{s}", q0, q1, t, lit, lcd, y)
-        digits.append(segs)
-    return {"root": root, "lcd": lcd, "digits": digits, "load_bars": load_bars, "modes": modes, "units": units}
+            q0 = (x0 + p0[0] * dw + p0[1] * sl, z0 + p0[1] * dh)      # sl: the top leans right
+            q1 = (x0 + p1[0] * dw + p1[1] * sl, z0 + p1[1] * dh)
+            _segment(f"{prefix}{k}{s}.ghost", q0, q1, t, ghost, parent, y * 0.5)
+            segs[s] = _segment(f"{prefix}{k}{s}", q0, q1, t, lit, parent, y)
+        row.append(segs)
+    return row
 
 
 def key_lcd(u, readings):
-    """readings[f] = (mode 'LOAD'|'IN', value, load_pct): key what the LCD shows on each frame (hide_render, held)."""
+    """readings[f] = (watts, volts, load_pct): key what the LCD shows on each frame (hide_render, held)."""
     def keyvis(o, vis):
         last = None
         for f, v in enumerate(vis):
@@ -449,19 +457,17 @@ def key_lcd(u, readings):
                 o.keyframe_insert("hide_render", frame=f)
                 last = v
         o.hide_viewport = False
-    n = len(readings)
-    for m, o in u["modes"].items():
-        keyvis(o, [r[0] == m for r in readings])
-    for unit, o in u["units"].items():
-        keyvis(o, [(r[0] == "LOAD") == (unit == "W") for r in readings])
+
+    def key_row(row, values):
+        for k in range(3):
+            for s, o in row[k].items():
+                vis = []
+                for v in values:
+                    ch = f"{int(round(v)):>3d}"[k]
+                    vis.append(ch != " " and s in DIGITS[int(ch)])
+                keyvis(o, vis)
     for i, o in enumerate(u["load_bars"]):
         keyvis(o, [r[2] is not None and r[2] > 0 and i < max(1, math.ceil(r[2] / 20 - 1e-9)) for r in readings])
-    for k in range(3):
-        for s, o in u["digits"][k].items():
-            vis = []
-            for r in readings:
-                txt = f"{int(round(r[1])):>3d}"
-                ch = txt[k]
-                vis.append(ch != " " and s in DIGITS[int(ch)])
-            keyvis(o, vis)
-    return n
+    key_row(u["watts"], [r[0] for r in readings])
+    key_row(u["volts"], [r[1] for r in readings])
+    return len(readings)

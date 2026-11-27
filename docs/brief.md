@@ -240,7 +240,7 @@ Act 2 switches to faded Technicolor when the full band arrives (S28) and holds i
 
 | ID | Cue | Picture | Source |
 | --- | --- | --- | --- |
-| S28 | Full band arrives | The grade blooms into faded Technicolor. Rendered: the new box, at real size beside the probe band, powers up as the band comes in (its fans spin up, the RGB memory comes on), and its UPS's display plays the UPS log of take 4's run, time-lapsed: the load climbing to its peak, then the mains voltage sagging | R |
+| S28 | Full band arrives | The grade blooms into faded Technicolor. Rendered: the new box, at real size beside the probe band, powers up as the band comes in (its fans spin up, the RGB memory comes on), and its UPS's display plays the UPS log of take 4's run, time-lapsed: the load climbing to its peak, with the mains voltage sagging on a line below it (a line the real display doesn't have) | R |
 | S29 | "I stocked it 'fore the rush" | The real Micro Center receipt, redacted, with the date (Aug 20, 2025) and the 5090, RAM and SSD lines left legible. Redact the name, serial numbers, card digits, reference number, barcode, staff names and the game voucher code | G |
 | S30 | "I keep it hush-hush" | Exterior at night: the RGB glows through a blackout curtain as an air-raid warden's flashlight sweeps past | C |
 | S31 | "It's worth more now than what I paid" | Card: each receipt line against today's lowest price, from the sources file. As of Nov 25: RTX 5090 $2,299.99 paid, about $6,200 to $6,550 now; 64GB DDR5-6000 CL30 $223.26 paid, $1,154.99 now; 4TB 9100 Pro $389.99 paid, about $771 now. Recapture on the price-card date | G |

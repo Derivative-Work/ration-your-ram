@@ -1,0 +1,6 @@
+{"version": 2, "width": 120, "height": 40, "timestamp": 1795795459.259524, "env": {"TERM": "tmux-256color", "TZ": "America/New_York"}, "title": "scripts/logged.py --box new --label render-S28 --note S28, the UPS display LOAD only (user: cut the voltage sag): all 98 frames -- cd /home/antiai-aiclub/Projects/ration-your-ram && blender -b --factory-startup --python scenes/blender/shots/s28.py"}
+[8.3e-05, "o", "==============================================================================\r\n"]
+[0.000118, "o", "LOGGED RUN   NEW BOX   render-S28\r\n"]
+[0.000127, "o", "$ cd /home/antiai-aiclub/Projects/ration-your-ram && blender -b --factory-startup --python scenes/blender/shots/s28.py\r\n"]
+[0.000174, "o", "run dir   runs_aux/render-S28/20261127-110419\r\n"]
+[0.00019, "o", "==============================================================================\r\n"]
