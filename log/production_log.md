@@ -2083,3 +2083,29 @@ On the user's instruction to get it running at all (not an Act 1 decision). Brin
   - The song's take 4 peaks at 0.991 and doesn't reach full scale, so takes 2–4 may clip a little.
 - **Not checked:** whether any take has a voice, and whether it plays the score faithfully. The recipe says files and checks can't confirm either, and Claude hasn't heard them. They're for the user's ear, on the review page (section credits_piano); none chosen.
 - Not changed: the end card's audio (silent until a take is chosen) and its length (166 s against about 200 s of piano).
+
+## 146. 2026-11-27 — The piano cover again, asked in words for harmony and fills; 4 more takes
+
+- User, on entry 145's takes: "None of these are *bad*, but they're all lacking in some way. Is there a way to get it to add more harmony in the melodic lines, like someone actually riffing would do".
+  - Claude: YuE2's score can hold only one note at a time in the melody line and one chord symbol at a time (the recipe's `event-schema.md`: "只能单旋律" — a single melody, no stacked pitches), so harmony can't be written into the right hand. The options offered, cheapest first:
+    1. Ask for it in the style text.
+    2. Raise `cfg_scale`.
+    3. Richer chord symbols, as a version B of the score for the user to approve.
+    4. Fills composed into the melody's rests, on the user's explicit request.
+  - User: "yes" to trying option 1.
+- `config/song.toml` `[captions] piano`: "1940s solo stride piano, warm upright piano, bright swing tempo, an improvising pianist embellishing a cheerful wartime tune: the melody in the right hand in octaves and thirds with block-chord voicings, swing fills and runs between phrases, over a stride left hand". Batch 1's text is kept in a comment. Score, tempo and key words, and settings are unchanged. `git pull` on kepler.
+- `scripts/gen.py cover` gained `--again`: another batch for a section that has one, on the user's words.
+- `scripts/gen.py cover credits_piano --again --user-approved "yes"` → `runs/new/credits_piano/20261127-184848-render`.
+  - Seeds 1307769123, 1059721402, 560341196, 302103517. Wall 178.74 s, generate 173.43 s.
+  - Over generate: GPU (new) 18.6 Wh, peak 580 W; UPS 25.7 Wh, peak 738 W, 4 readings failed.
+  - Takes: 203.72, 201.08, 204.96 and 202.32 s. None truncated; each take's score is the converted score.
+- **Measured against batch 1** (CPU, librosa 1.0.0; rough proxies, not a listen):
+
+  | Measure | Batch 1 | Batch 2 |
+  | --- | --- | --- |
+  | Pitch classes sounding at once (chroma of the harmonic part, bins above half the frame's peak) | 1.66–1.70 | 1.54–1.74 |
+  | Onsets per second | 3.67–4.58 (mean 4.07) | 3.78–4.85 (mean 4.30) |
+  | Samples at full scale | 0, 6, 29, 196 | 24, 0, 0, 58 |
+
+  So no more notes at once and a little more motion, by these measures.
+- On the review page (credits_piano); none chosen. If the user hears too little harmony, option 3 (a version B of the score) is the next lever.

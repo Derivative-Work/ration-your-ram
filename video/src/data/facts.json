@@ -768,7 +768,8 @@
    "142. 2026-11-27 \u2014 S40: the new box's card notes its Asus card, the old box without the rebate; S31's 5090 at PCPartPicker's $5,799.99; animatic v38",
    "143. 2026-11-27 \u2014 16:9 to the frame's edges, every render again at 1920 \u00d7 1080; the end card rebuilt (no logs, a power slide with a full total, an honest disclosure, plain sources, credits with the repository); animatic v39 at full resolution",
    "144. 2026-11-27 \u2014 4:3, not 16:9: the video is the 1440 \u00d7 1080 picture with no pillarbox; the 4:3 renders back; the credits' mix line; animatic v40",
-   "145. 2026-11-27 \u2014 A piano cover for the end card: YuE2's instrumental recipe on score 1, version A; 4 takes on the review page"
+   "145. 2026-11-27 \u2014 A piano cover for the end card: YuE2's instrumental recipe on score 1, version A; 4 takes on the review page",
+   "146. 2026-11-27 \u2014 The piano cover again, asked in words for harmony and fills; 4 more takes"
   ],
   "old_box": {
    "runs": 3,
@@ -784,12 +785,13 @@
   },
   "act3_run": null,
   "yue2": {
-   "runs": 5,
+   "runs": 6,
    "failed": 0,
-   "wall_s": 759.59,
-   "gpu_wh": 74.913,
+   "wall_s": 938.33,
+   "gpu_wh": 93.527,
    "run_dirs": [
     "runs/new/credits_piano/20261127-184220-render",
+    "runs/new/credits_piano/20261127-184848-render",
     "runs/new/song/20261125-101103",
     "runs/new/song/20261125-132337-render",
     "runs/new/song/20261125-135443-edit",
@@ -822,7 +824,7 @@
    "gpu_wh_generate": 56.3
   },
   "counts": {
-   "music_takes": 87,
+   "music_takes": 91,
    "voice_takes": 28,
    "scores": 6,
    "score_edits": 2,
@@ -935,12 +937,12 @@
   "power": {
    "rows": {
     "song": {
-     "runs": 10,
-     "wall_s": 877.0,
-     "ups_wh": 121.5,
-     "gpu_old_wh": 0.7,
-     "ups_failed": 13,
-     "wh": 122.2
+     "runs": 11,
+     "wall_s": 1055.7,
+     "ups_wh": 147.2,
+     "gpu_old_wh": 1.4,
+     "ups_failed": 17,
+     "wh": 148.6
     },
     "act2a": {
      "runs": 22,
@@ -1000,14 +1002,14 @@
     }
    },
    "total": {
-    "runs": 196,
-    "wall_s": 38623.7,
-    "ups_wh": 5547.6,
-    "gpu_old_wh": 274.6,
-    "wh": 5822.1
+    "runs": 197,
+    "wall_s": 38802.4,
+    "ups_wh": 5573.3,
+    "gpu_old_wh": 275.3,
+    "wh": 5848.5
    },
    "kwh": 5.8,
-   "btu": 19900,
+   "btu": 20000,
    "btu_per_kwh": 3412,
    "source": "every run.json under runs/, runs_bringup/ and runs_aux/ (energy_worker or energy: ups + gpu_old); EIA, https://www.eia.gov/energyexplained/units-and-calculators/british-thermal-units.php"
   },
@@ -1057,7 +1059,7 @@
       }
      ],
      "total_label": "Every logged run",
-     "headline": "5.8 kWh of wind energy = 19,900 BTU not heated via natural gas",
+     "headline": "5.8 kWh of wind energy = 20,000 BTU not heated via natural gas",
      "note": "Energy over each run: the new box at the wall (its UPS; a few readings missed, so a floor) and the old box's GPU (nvidia-smi; the old box has no meter). Wall-clock time. 1 kWh = 3,412 BTU (EIA).",
      "words": 153,
      "s": 37.3,
@@ -1071,7 +1073,7 @@
       "Rendered in Blender from scenes Claude Code wrote, with no AI image model: the band, posters, ration books, boxes, rooms and family. Some show real readings: the old box's start-up screen, the UPS's display.",
       "Drawn in code (Remotion): the charts, cards and titles.",
       "Real: the creator's screen recording and receipt, both machines' terminals and logs, the review page, two live shots and the UPS's alarm.",
-      "Chosen by hand: every score and take (3 of 115 takes), by the creator, who also mixed the master and added the harmonies and oohs. Claude Code drove the generation."
+      "Chosen by hand: every score and take (3 of 119 takes), by the creator, who also mixed the master and added the harmonies and oohs. Claude Code drove the generation."
      ],
      "words": 138,
      "s": 53.8,
@@ -1203,7 +1205,7 @@
       ],
       [
        "Human interventions",
-       "140, each logged"
+       "141, each logged"
       ],
       [
        "Full production log",
@@ -1236,17 +1238,17 @@
    },
    "fill": {
     "repo": "github.com/Derivative-Work/ration-your-ram",
-    "interventions": 140,
+    "interventions": 141,
     "act2a_takes": 73,
     "kwh": "5.8",
-    "btu": "19,900",
-    "music_takes": 87,
+    "btu": "20,000",
+    "music_takes": 91,
     "voice_takes": 28,
     "scores": 6,
     "score_edits": 2,
     "scores_approved": 2,
     "chosen": 3,
-    "takes": 115
+    "takes": 119
    },
    "source": "config/credits.json; docs/sources.md (each source line's items); log/human_interventions.md (the count)"
   }

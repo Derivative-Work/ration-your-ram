@@ -1,0 +1,260 @@
+{
+  "run_id": "new/credits_piano/20261127-184848-render",
+  "box": "new",
+  "section": "credits_piano",
+  "kind": "render",
+  "seeds": [
+    1307769123,
+    1059721402,
+    560341196,
+    302103517
+  ],
+  "config": "config/song.toml",
+  "config_sha256": "7a1b919ce3e4565dae37d523adea7cd18291b2b5c1cb4044ced2fa24ac890c2d",
+  "dry_run": false,
+  "env": [],
+  "guard": "instrumental cover of new/song/20261125-135443-edit/score-1_seed-435847401, user approved: yes",
+  "fulfills": null,
+  "src_take": null,
+  "reference_take": null,
+  "generator": "yue2",
+  "src_score": "new/song/20261125-135443-edit/score-1_seed-435847401",
+  "model_label": "YuE2-3B",
+  "command": [
+    "scripts/gen.py",
+    "cover",
+    "credits_piano",
+    "--again",
+    "--user-approved",
+    "yes"
+  ],
+  "created_at": "2026-11-27T18:48:48.525-05:00",
+  "worker_started_at": "2026-11-27T18:48:51.528-05:00",
+  "worker_ended_at": "2026-11-27T18:51:50.268-05:00",
+  "worker_exit_code": 0,
+  "status": "ok",
+  "error": null,
+  "wall_s": 178.74,
+  "generate_s": 173.43,
+  "energy_worker": {
+    "window": [
+      "2026-11-27T18:48:51.528-05:00",
+      "2026-11-27T18:51:50.268-05:00"
+    ],
+    "gpu_old": {
+      "energy_wh": 0.725,
+      "samples": 178,
+      "peak_power_w": 14.9,
+      "peak_mem_mib": 150.0,
+      "peak_util_pct": 0.0
+    },
+    "gpu_new": {
+      "energy_wh": 18.614,
+      "samples": 179,
+      "peak_power_w": 580.14,
+      "peak_mem_mib": 10385.0,
+      "peak_util_pct": 100.0
+    },
+    "ups": {
+      "energy_wh": 25.728,
+      "samples": 173,
+      "failed_samples": 4,
+      "peak_power_w": 738.0,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  },
+  "energy_generate": {
+    "window": [
+      "2026-11-27T18:48:56.111-05:00",
+      "2026-11-27T18:51:49.540-05:00"
+    ],
+    "gpu_old": {
+      "energy_wh": 0.701,
+      "samples": 172,
+      "peak_power_w": 14.9,
+      "peak_mem_mib": 150.0,
+      "peak_util_pct": 0.0
+    },
+    "gpu_new": {
+      "energy_wh": 18.496,
+      "samples": 173,
+      "peak_power_w": 580.14,
+      "peak_mem_mib": 10385.0,
+      "peak_util_pct": 100.0
+    },
+    "ups": {
+      "energy_wh": 25.548,
+      "samples": 168,
+      "failed_samples": 4,
+      "peak_power_w": 738.0,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  },
+  "takes": [
+    {
+      "n": 1,
+      "seed": 1307769123,
+      "file": "take-1_seed-1307769123.flac",
+      "artifacts": "take-1_seed-1307769123",
+      "status": "complete",
+      "truncated": {
+        "abc": false,
+        "semantic": false
+      },
+      "audio_seconds": 203.72,
+      "sample_rate": 48000,
+      "e2e_s": 45.29,
+      "score": {
+        "key": "C",
+        "keys": [
+          "C"
+        ],
+        "tempo": "1/4=102",
+        "meter": "2/4",
+        "chord_count": 183,
+        "chords": [
+          "F",
+          "C",
+          "Dm7",
+          "F6",
+          "F#m7b5",
+          "G",
+          "E7",
+          "Am",
+          "Gm7",
+          "C7",
+          "Fm",
+          "Cmaj7/B",
+          "A7",
+          "Dm",
+          "Gm"
+        ]
+      }
+    },
+    {
+      "n": 2,
+      "seed": 1059721402,
+      "file": "take-2_seed-1059721402.flac",
+      "artifacts": "take-2_seed-1059721402",
+      "status": "complete",
+      "truncated": {
+        "abc": false,
+        "semantic": false
+      },
+      "audio_seconds": 201.08,
+      "sample_rate": 48000,
+      "e2e_s": 42.53,
+      "score": {
+        "key": "C",
+        "keys": [
+          "C"
+        ],
+        "tempo": "1/4=102",
+        "meter": "2/4",
+        "chord_count": 183,
+        "chords": [
+          "F",
+          "C",
+          "Dm7",
+          "F6",
+          "F#m7b5",
+          "G",
+          "E7",
+          "Am",
+          "Gm7",
+          "C7",
+          "Fm",
+          "Cmaj7/B",
+          "A7",
+          "Dm",
+          "Gm"
+        ]
+      }
+    },
+    {
+      "n": 3,
+      "seed": 560341196,
+      "file": "take-3_seed-560341196.flac",
+      "artifacts": "take-3_seed-560341196",
+      "status": "complete",
+      "truncated": {
+        "abc": false,
+        "semantic": false
+      },
+      "audio_seconds": 204.96,
+      "sample_rate": 48000,
+      "e2e_s": 42.88,
+      "score": {
+        "key": "C",
+        "keys": [
+          "C"
+        ],
+        "tempo": "1/4=102",
+        "meter": "2/4",
+        "chord_count": 183,
+        "chords": [
+          "F",
+          "C",
+          "Dm7",
+          "F6",
+          "F#m7b5",
+          "G",
+          "E7",
+          "Am",
+          "Gm7",
+          "C7",
+          "Fm",
+          "Cmaj7/B",
+          "A7",
+          "Dm",
+          "Gm"
+        ]
+      }
+    },
+    {
+      "n": 4,
+      "seed": 302103517,
+      "file": "take-4_seed-302103517.flac",
+      "artifacts": "take-4_seed-302103517",
+      "status": "complete",
+      "truncated": {
+        "abc": false,
+        "semantic": false
+      },
+      "audio_seconds": 202.32,
+      "sample_rate": 48000,
+      "e2e_s": 42.68,
+      "score": {
+        "key": "C",
+        "keys": [
+          "C"
+        ],
+        "tempo": "1/4=102",
+        "meter": "2/4",
+        "chord_count": 183,
+        "chords": [
+          "F",
+          "C",
+          "Dm7",
+          "F6",
+          "F#m7b5",
+          "G",
+          "E7",
+          "Am",
+          "Gm7",
+          "C7",
+          "Fm",
+          "Cmaj7/B",
+          "A7",
+          "Dm",
+          "Gm"
+        ]
+      }
+    }
+  ],
+  "finished_at": "2026-11-27T18:51:53.649-05:00"
+}

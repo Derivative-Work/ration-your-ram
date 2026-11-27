@@ -25,8 +25,14 @@ cheerful wartime public service message"""
 # The credits' piano cover (section credits_piano, production log 145). Proposed by Claude for the user's "let's see
 # what YuE2 can make of a piano cover" (Nov 27; earlier: "a period-appropriate piano cover to run underneath" the end
 # card). worker_yue2.py's instrumental stage adds "Instrumental" and the recipe's no-vocals conditions.
-piano = """1940s solo stride piano, warm upright piano, bright swing tempo, the melody in the right hand over a \
-stride left hand, cheerful wartime public service tune"""
+# Batch 1 (runs/new/credits_piano/20261127-184220-render) had "1940s solo stride piano, warm upright piano, bright swing
+# tempo, the melody in the right hand over a stride left hand, cheerful wartime public service tune". User on it:
+# "None of these are *bad*, but they're all lacking in some way. Is there a way to get it to add more harmony in the
+# melodic lines, like someone actually riffing would do"; then "yes" to asking for it in the style text (production
+# log 146). The harmony and fills are asked for in words: the score's line can hold only one note at a time.
+piano = """1940s solo stride piano, warm upright piano, bright swing tempo, an improvising pianist embellishing a \
+cheerful wartime tune: the melody in the right hand in octaves and thirds with block-chord voicings, swing fills \
+and runs between phrases, over a stride left hand"""
 
 [models]
 old = "acestep-v15-sft"        # 2B SFT, user 2026-11-05 "Yes try the model" (was acestep-v15-turbo, ACE-Step's tier1 pick); rev c410d24

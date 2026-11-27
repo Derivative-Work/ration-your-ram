@@ -629,8 +629,9 @@ def cmd_cover(args):
     if not (sdir / "score.abc").exists():
         raise SystemExit(f"{sdir}/score.abc not found")
     done = [r for _, r in section_runs(args.runs_dir, "new", args.section) if not r.get("dry_run")]
-    if done and not args.dry_run:
-        raise SystemExit(f"{args.section} already has a batch ({done[-1].get('run_id')}); more takes come from the review page")
+    if done and not args.dry_run and not args.again:
+        raise SystemExit(f"{args.section} already has a batch ({done[-1].get('run_id')}); more takes come from the review page, "
+                         "or --again on the user's words (e.g. after a change to the section's style)")
     if not args.dry_run and not generator_installed("yue2"):
         raise SystemExit("YuE2-3B is not installed on this machine (~/Code/YuE/.venv not found)")
     n = args.count
@@ -725,6 +726,7 @@ def main():
     cv = sub.add_parser("cover", help="YuE2: an approved score played by instruments alone (the section's cover_of)")
     cv.add_argument("section")
     cv.add_argument("--count", type=int, default=4)
+    cv.add_argument("--again", action="store_true", help="another batch for a section that has one, on the user's words")
     cv.add_argument("--user-approved", metavar="QUOTE")
     cv.add_argument("--dry-run", action="store_true")
     cv.set_defaults(env=[], generator="yue2")
