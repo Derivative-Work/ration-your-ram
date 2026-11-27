@@ -1,0 +1,40 @@
+{
+  "label": "render-tests",
+  "box": "new",
+  "command": "cd ~/Projects/ration-your-ram && blender -b --factory-startup --python scenes/blender/shots/s14.py -- --frames 40,84,92,100 --samples 32 2>&1 | grep -E \"Error|RENDERED|Traceback|File \\\"\" | head",
+  "note": "S14 stamp fix",
+  "created_at": "2026-11-26T19:15:11.494-05:00",
+  "started_at": "2026-11-26T19:15:14.496-05:00",
+  "ended_at": "2026-11-26T19:15:17.353-05:00",
+  "exit_code": 0,
+  "wall_s": 2.86,
+  "energy": {
+    "window": [
+      "2026-11-26T19:15:14.496-05:00",
+      "2026-11-26T19:15:17.353-05:00"
+    ],
+    "gpu_old": {
+      "energy_wh": 0.008,
+      "samples": 3,
+      "peak_power_w": 14.6,
+      "peak_mem_mib": 150.0,
+      "peak_util_pct": 0.0
+    },
+    "gpu_new": {
+      "energy_wh": 0.011,
+      "samples": 3,
+      "peak_power_w": 35.2,
+      "peak_mem_mib": 556.0,
+      "peak_util_pct": 23.0
+    },
+    "ups": {
+      "energy_wh": 0.244,
+      "samples": 3,
+      "failed_samples": 0,
+      "peak_power_w": 414.0,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  }
+}

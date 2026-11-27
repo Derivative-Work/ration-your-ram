@@ -78,6 +78,20 @@ entry with where it came from. Entries marked **needs link** have no URL in the 
   Finance, Oct 31, 2026, https://finance.yahoo.com/technology/ai/articles/quite-terrible-sam-altman-says-184500058.html
   (Tom's Hardware's article, linked in the planning chat, didn't return its text to the fetch tool). **Needs the user's
   approval**, like every source.
+- **S02, the settlement check** ($30.00, "THIRTY AND 00/100"; now a rendered mockup, production log 107):
+  `config/claims.json` `gtx970_settlement`. In re: NVIDIA GTX 970 Graphics Chip Litigation, No. 4:15-cv-00760 (N.D.
+  Cal.): $30 per GTX 970 to class members with valid claims, no cap; final approval Dec 7, 2016. Tom's Hardware, "GTX
+  970 Owners Get $30 From Settlement With Nvidia, Gigabyte, Asus, EVGA",
+  https://www.tomshardware.com/news/gtx-970-lawsuit-settlement-nvidia,32358.html ; Game Informer, Jul 29, 2016,
+  https://www.gameinformer.com/b/news/archive/2016/07/29/nvidia-will-pay-30-per-customer-in-gtx-970-class-action-settlement.aspx ;
+  Top Class Actions, https://topclassactions.com/lawsuit-settlements/closed-settlements/nvidia-gtx-970-graphics-card-class-action-settlement .
+  From the search results' summaries; the pages weren't fetched. The rest of the check is invented and says nothing
+  further: a descriptive payer ("GTX 970 SETTLEMENT FUND", not the administrator's name), an anonymous payee, no date,
+  check number, bank, routing or account numbers, and no real signature. **Needs the user's approval.**
+- **S15, the box** ("GTX 970", "4GB"): a mockup with the model's name and `facts.json` `gtx970.total_gb`; no maker's
+  name, logo or trade dress.
+- **S18, the sticks** ("DDR4", "DDR3", "DDR5" labels): the memory generation only, as on the printable models; no brand
+  or capacity.
 - **S38, the hoarder's ration books** ("BOOK n OF 24", "4 GB", 512 MB stamps): `facts.json` `newbox_memory`, by
   `scripts/build_facts.py`. RAM 64 GB is the receipt's line ("64GB DDR5-6000 CL30"); the graphics card's 32 GB is from
   `docs/setup.md` ("RTX 5090, 32 GB"). One book holds the GTX 970's 4 GB (`gtx970`), so 96 GB makes 24 books; the

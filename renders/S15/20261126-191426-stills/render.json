@@ -1,0 +1,37 @@
+{
+ "shot": "S15",
+ "note": "the GTX 970 box (a mockup) and its 4GB label",
+ "frames": [
+  0,
+  46,
+  124
+ ],
+ "frame_count": 125,
+ "fps": 24,
+ "timeline": {
+  "start": 49.12,
+  "end": 54.32,
+  "from_frame": 1179,
+  "to_frame": 1304
+ },
+ "size": [
+  1440,
+  1080
+ ],
+ "engine": "BLENDER_EEVEE",
+ "samples": 32,
+ "view": [
+  "AgX",
+  "AgX - Medium High Contrast"
+ ],
+ "blender": "5.2.5 LTS",
+ "git": "f170a35",
+ "script": "scenes/blender/shots/s15.py",
+ "textures": {
+  "assets/render/textures/gpu-box_end.png": "3f0656e3b4588f2eb4ab3dd2191337d872dc87fc9041c887b11a03226dbc2fbb",
+  "assets/render/textures/gpu-box_front.png": "7484c6e60ee8a7aaf5018c64bd2b341f4bfb50d57d42a3adeb53acebe6ab80d8",
+  "assets/render/textures/gpu-box_side.png": "8570d5fccb804a76934a3a2ed1cd57ae33fbcae0ca192667507c5200b24ba500"
+ },
+ "started_at": "2026-11-26T19:14:26",
+ "ended_at": "2026-11-26T19:14:28"
+}

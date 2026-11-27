@@ -1,0 +1,10 @@
+{"version": 2, "width": 120, "height": 40, "timestamp": 1795738365.8989637, "env": {"TERM": "tmux-256color", "TZ": "America/New_York"}, "title": "scripts/logged.py --box new --label render-tests --note S14 test stills (user: renders for S02, S14, S15, S18, S38) -- cd ~/Projects/ration-your-ram && blender -b --factory-startup --python scenes/blender/shots/s14.py -- --frames 0,80,138 --samples 32 2>&1 | grep -E \"Error|error|RENDERED|Traceback|line [0-9]+|Saved\" | grep -v \"^Fra:\" | head -40"}
+[9.3e-05, "o", "==============================================================================\r\n"]
+[0.00013, "o", "LOGGED RUN   NEW BOX   render-tests\r\n"]
+[0.00014, "o", "$ cd ~/Projects/ration-your-ram && blender -b --factory-startup --python scenes/blender/shots/s14.py -- --frames 0,80,138 --samples 32 2>&1 | grep -E \"Error|error|RENDERED|Traceback|line [0-9]+|Saved\" | grep -v \"^Fra:\" | head -40\r\n"]
+[0.000204, "o", "run dir   runs_aux/render-tests/20261126-191245\r\n"]
+[0.00022, "o", "==============================================================================\r\n"]
+[10.214366, "o", "00:05.809  render           | Saved: '/home/antiai-aiclub/Projects/ration-your-ram/renders/S14/20261126-191251-stills/frames/0000.png'\n00:06.132  render           | Saved: '/home/antiai-aiclub/Projects/ration-your-ram/renders/S14/20261126-191251-stills/frames/0080.png'\n00:06.477  render           | Saved: '/home/antiai-aiclub/Projects/ration-your-ram/renders/S14/20261126-191251-stills/frames/0138.png'\nInfo: Saved as \"scene.blend\"\nRENDERED renders/S14/20261126-191251-stills\n"]
+[14.09428, "o", "==============================================================================\r\n"]
+[14.094337, "o", "EXIT 0   wall 7.21 s   GPU (new) 0.092 Wh   peak 152.88 W   peak mem 1842.0 MiB   peak util 22.0 %\r\n"]
+[14.09435, "o", "==============================================================================\r\n"]

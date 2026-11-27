@@ -1,0 +1,11 @@
+{"version": 2, "width": 120, "height": 40, "timestamp": 1795738697.9701643, "env": {"TERM": "tmux-256color", "TZ": "America/New_York"}, "title": "scripts/logged.py --box new --label render-tests --note S18 and S02 test stills -- cd ~/Projects/ration-your-ram && blender -b --factory-startup --python scenes/blender/shots/s18.py -- --frames 6,17,21,29,36 --samples 32 2>&1 | grep -E \"Error|RENDERED|Traceback|File \\\"\" | head; blender -b --factory-startup --python scenes/blender/shots/s02.py -- --frames 44 --samples 32 2>&1 | grep -E \"Error|RENDERED|Traceback\" | head"}
+[7.1e-05, "o", "==============================================================================\r\n"]
+[0.000117, "o", "LOGGED RUN   NEW BOX   render-tests\r\n"]
+[0.000133, "o", "$ cd ~/Projects/ration-your-ram && blender -b --factory-startup --python scenes/blender/shots/s18.py -- --frames 6,17,21,29,36 --samples 32 2>&1 | grep -E \"Error|RENDERED|Traceback|File \\\"\" | head; blender -b --factory-startup --python scenes/blender/shots/s02.py -- --frames 44 --samples 32 2>&1 | grep -E \"Error|RENDERED|Traceback\" | head\r\n"]
+[0.000183, "o", "run dir   runs_aux/render-tests/20261126-191817\r\n"]
+[0.000206, "o", "==============================================================================\r\n"]
+[9.476634, "o", "RENDERED renders/S18/20261126-191824-stills\n"]
+[11.558945, "o", "RENDERED renders/S02/20261126-191828-stills\n"]
+[15.07698, "o", "==============================================================================\r\n"]
+[15.077023, "o", "EXIT 0   wall 8.56 s   GPU (new) 0.143 Wh   peak 177.26 W   peak mem 1812.0 MiB   peak util 16.0 %\r\n"]
+[15.077048, "o", "==============================================================================\r\n"]

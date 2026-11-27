@@ -1,0 +1,10 @@
+{"version": 2, "width": 120, "height": 40, "timestamp": 1795738934.2153854, "env": {"TERM": "tmux-256color", "TZ": "America/New_York"}, "title": "scripts/logged.py --box new --label render-tests --note S38 landing -- cd ~/Projects/ration-your-ram && blender -b --factory-startup --python scenes/blender/shots/s38.py -- --frames 272 --samples 32 2>&1 | grep -E \"Error|RENDERED|Traceback\" | head"}
+[7e-05, "o", "==============================================================================\r\n"]
+[9.8e-05, "o", "LOGGED RUN   NEW BOX   render-tests\r\n"]
+[0.000105, "o", "$ cd ~/Projects/ration-your-ram && blender -b --factory-startup --python scenes/blender/shots/s38.py -- --frames 272 --samples 32 2>&1 | grep -E \"Error|RENDERED|Traceback\" | head\r\n"]
+[0.000146, "o", "run dir   runs_aux/render-tests/20261126-192214\r\n"]
+[0.00016, "o", "==============================================================================\r\n"]
+[7.536186, "o", "RENDERED renders/S38/20261126-192220-stills\n"]
+[11.054321, "o", "==============================================================================\r\n"]
+[11.054368, "o", "EXIT 0   wall 4.54 s   GPU (new) 0.019 Wh   peak 36.36 W   peak mem 3325.0 MiB   peak util 7.0 %\r\n"]
+[11.05439, "o", "==============================================================================\r\n"]

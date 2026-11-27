@@ -1,0 +1,10 @@
+{"version": 2, "width": 120, "height": 40, "timestamp": 1795738511.494914, "env": {"TERM": "tmux-256color", "TZ": "America/New_York"}, "title": "scripts/logged.py --box new --label render-tests --note S14 stamp fix -- cd ~/Projects/ration-your-ram && blender -b --factory-startup --python scenes/blender/shots/s14.py -- --frames 40,84,92,100 --samples 32 2>&1 | grep -E \"Error|RENDERED|Traceback|File \\\"\" | head"}
+[8.7e-05, "o", "==============================================================================\r\n"]
+[0.00012, "o", "LOGGED RUN   NEW BOX   render-tests\r\n"]
+[0.000128, "o", "$ cd ~/Projects/ration-your-ram && blender -b --factory-startup --python scenes/blender/shots/s14.py -- --frames 40,84,92,100 --samples 32 2>&1 | grep -E \"Error|RENDERED|Traceback|File \\\"\" | head\r\n"]
+[0.000174, "o", "run dir   runs_aux/render-tests/20261126-191511\r\n"]
+[0.000188, "o", "==============================================================================\r\n"]
+[5.858264, "o", "RENDERED renders/S14/20261126-191515-stills\n"]
+[9.075894, "o", "==============================================================================\r\n"]
+[9.075938, "o", "EXIT 0   wall 2.86 s   GPU (new) 0.011 Wh   peak 35.2 W   peak mem 556.0 MiB   peak util 23.0 %\r\n"]
+[9.075962, "o", "==============================================================================\r\n"]

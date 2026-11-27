@@ -1,5 +1,5 @@
 import {AbsoluteFill, useCurrentFrame} from 'remotion';
-import {C, HEAD, Halftone, TYPE} from '../theme.js';
+import {C, HEAD, Halftone, TYPE, money} from '../theme.js';
 import facts from '../data/facts.json';
 
 // Printable props for the camera shots (user: "also make the props"), US Letter at 300 dpi, in the brief's poster
@@ -235,6 +235,119 @@ export const ScrapLabel = () => (
   </AbsoluteFill>
 );
 
+// ---- Textures for the rendered shots (user, Nov 26: "Let's do some of these are as renders and/or Remotion"): S02's check
+// (user: "make a mockup of the check, I can't find mine"), S15's box (user: "I don't have the box anymore, this will have
+// to be mocked up") and S18's memory-stick label. Blender maps them onto the models (scenes/blender/lib/ryr_kit.py).
+// Mockups, never copies: no maker's name, logo or trade dress on the box; on the check, the settlement's amount
+// (config/claims.json gtx970_settlement) and nothing that would make it a real record: no date, check number, bank,
+// routing or account numbers, or real signature.
+const settle = facts.claims.gtx970_settlement;
+const Guilloche = ({w, h, color, n = 26}) => (
+  <svg style={{position: 'absolute', inset: 0}} width={w} height={h}>
+    {Array.from({length: n}, (_, k) => {
+      const pts = Array.from({length: 241}, (_, i) => {
+        const x = (i / 240) * w;
+        const y = h * (0.08 + 0.84 * k / (n - 1)) + 26 * Math.sin(x / 61 + k * 0.7) + 14 * Math.sin(x / 23 - k * 1.3);
+        return `${i ? 'L' : 'M'} ${x.toFixed(1)} ${y.toFixed(1)}`;
+      }).join(' ');
+      return <path key={k} d={pts} stroke={color} strokeWidth={3} fill="none" />;
+    })}
+  </svg>
+);
+export const SettlementCheck = () => (
+  <AbsoluteFill style={{background: C.paper, color: C.ink, overflow: 'hidden'}}>
+    <Guilloche w={2550} h={1050} color="rgba(216,195,154,0.55)" />
+    <div style={{position: 'absolute', inset: 34, border: `6px solid ${C.ink}`}} />
+    <div style={{position: 'absolute', inset: 50, border: `2px solid ${C.ink}`}} />
+    <div style={{position: 'absolute', left: 110, top: 90, fontFamily: HEAD, fontWeight: 700, fontSize: 92, letterSpacing: '0.03em'}}>{settle.payer}</div>
+    <div style={{position: 'absolute', left: 114, top: 205, fontFamily: TYPE, fontWeight: 700, fontSize: 34, letterSpacing: '0.08em'}}>CLASS ACTION SETTLEMENT PAYMENT</div>
+    <div style={{position: 'absolute', right: 120, top: 120, fontFamily: TYPE, fontSize: 36, display: 'flex', alignItems: 'flex-end', gap: 16}}>
+      DATE<div style={{width: 420, borderBottom: `4px solid ${C.ink}`, height: 40}} /></div>
+    <div style={{position: 'absolute', left: 110, top: 400, fontFamily: TYPE, fontWeight: 700, fontSize: 32, lineHeight: 1.1}}>PAY TO THE<br />ORDER OF</div>
+    <div style={{position: 'absolute', left: 380, top: 380, width: 1500, borderBottom: `4px solid ${C.ink}`, fontFamily: TYPE, fontWeight: 700, fontSize: 66,
+      paddingLeft: 30}}>{settle.payee}</div>
+    <div style={{position: 'absolute', right: 120, top: 360, width: 420, height: 120, border: `6px solid ${C.ink}`, background: C.paper, display: 'flex',
+      alignItems: 'center', justifyContent: 'center', fontFamily: TYPE, fontWeight: 700, fontSize: 84}}>{money(settle.per_card_usd)}</div>
+    <div style={{position: 'absolute', left: 110, right: 120, top: 560, borderBottom: `4px solid ${C.ink}`, fontFamily: TYPE, fontWeight: 700, fontSize: 56,
+      display: 'flex', justifyContent: 'space-between', paddingLeft: 30}}>
+      <span>{settle.amount_words.replace(/ DOLLARS$/, '')} ———————</span><span style={{fontSize: 36, alignSelf: 'flex-end'}}>DOLLARS</span></div>
+    <div style={{position: 'absolute', left: 110, top: 800, fontFamily: TYPE, fontSize: 36, display: 'flex', alignItems: 'flex-end', gap: 16}}>
+      MEMO<div style={{width: 760, borderBottom: `4px solid ${C.ink}`, fontFamily: TYPE, fontWeight: 700, fontSize: 46, paddingLeft: 20}}>ONE GTX 970</div></div>
+    <svg style={{position: 'absolute', right: 160, top: 700}} width={760} height={140}>
+      <path d="M 20 100 C 60 20, 90 20, 100 80 S 150 130, 180 60 S 240 10, 260 90 C 280 130, 330 40, 370 70 S 450 110, 480 50 C 500 20, 540 120, 600 70 S 700 60, 740 90"
+        stroke={C.ink} strokeWidth={6} fill="none" strokeLinecap="round" />
+    </svg>
+    <div style={{position: 'absolute', right: 120, top: 850, width: 820, borderTop: `4px solid ${C.ink}`, fontFamily: TYPE, fontSize: 30,
+      textAlign: 'center', paddingTop: 8}}>AUTHORIZED SIGNATURE</div>
+  </AbsoluteFill>
+);
+
+// S15's box: 290 x 210 x 60 mm at 300 dpi. A card box in the newsreel's own lettering, the model's name and its
+// memory as facts.json has it (docs/setup.md), and a sticker: the "4GB" label the lyric is about.
+const BOX = {w: 3425, h: 2480, d: 709};
+const Facets = ({w, h}) => (
+  <svg style={{position: 'absolute', inset: 0}} width={w} height={h}>
+    <path d={`M 0 ${h * 0.62} L ${w * 0.55} 0 L ${w * 0.72} 0 L 0 ${h * 0.86} Z`} fill="#2b2a28" />
+    <path d={`M ${w * 0.3} ${h} L ${w} ${h * 0.18} L ${w} ${h * 0.3} L ${w * 0.42} ${h} Z`} fill="#242321" />
+    <path d={`M 0 ${h * 0.9} L ${w * 0.78} 0 L ${w * 0.8} 0 L 0 ${h * 0.93} Z`} fill={C.red} />
+  </svg>
+);
+const CardDrawing = () => (
+  <svg style={{position: 'absolute', left: 1700, top: 300}} width={1550} height={1100} viewBox="0 0 1550 1100">
+    <g transform="rotate(-8 775 550)">
+      <rect x={60} y={260} width={1400} height={560} rx={40} fill="#3a3936" stroke={C.cream} strokeWidth={10} />
+      {[420, 1060].map((cx) => (
+        <g key={cx}>
+          <circle cx={cx} cy={540} r={230} fill="#161614" stroke={C.cream} strokeWidth={8} />
+          {Array.from({length: 9}, (_, i) => (
+            <path key={i} transform={`rotate(${i * 40} ${cx} 540)`} d={`M ${cx} 540 Q ${cx + 90} 430 ${cx + 30} 330 L ${cx - 10} 340 Q ${cx + 40} 440 ${cx} 540 Z`} fill="#55534e" />))}
+          <circle cx={cx} cy={540} r={60} fill="#2b2a28" stroke={C.cream} strokeWidth={6} />
+        </g>))}
+      <rect x={60} y={820} width={900} height={40} fill={C.buff} />
+    </g>
+  </svg>
+);
+export const GpuBoxFront = () => (
+  <AbsoluteFill style={{background: '#121211', overflow: 'hidden', color: C.cream}}>
+    <Facets w={BOX.w} h={BOX.h} />
+    <CardDrawing />
+    <div style={{position: 'absolute', left: 200, top: 210, fontFamily: HEAD, fontWeight: 500, fontSize: 110, letterSpacing: '0.3em'}}>GRAPHICS CARD</div>
+    <div style={{position: 'absolute', left: 180, top: 360, fontFamily: HEAD, fontWeight: 700, fontSize: 640, lineHeight: 0.9}}>GTX<br />970</div>
+    <div style={{position: 'absolute', left: 1500, top: 1620, width: 640, height: 640, borderRadius: '50%', background: C.cream, color: C.ink,
+      transform: 'rotate(-10deg)', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center',
+      boxShadow: `0 0 0 14px ${C.ink}, 0 0 0 26px ${C.cream}`}}>
+      <div style={{fontFamily: HEAD, fontWeight: 700, fontSize: 300, lineHeight: 0.9}}>{g.total_gb}GB</div>
+      <div style={{fontFamily: HEAD, fontWeight: 700, fontSize: 84, letterSpacing: '0.2em'}}>MEMORY</div>
+    </div>
+  </AbsoluteFill>
+);
+export const GpuBoxSide = () => (
+  <AbsoluteFill style={{background: '#121211', color: C.cream, display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '0 180px'}}>
+    <div style={{fontFamily: HEAD, fontWeight: 700, fontSize: 380}}>GTX 970</div>
+    <div style={{fontFamily: HEAD, fontWeight: 700, fontSize: 260, background: C.cream, color: C.ink, padding: '0 50px'}}>{g.total_gb}GB</div>
+  </AbsoluteFill>
+);
+export const GpuBoxEnd = () => (
+  <AbsoluteFill style={{background: '#121211', color: C.cream, alignItems: 'center', justifyContent: 'center'}}>
+    <div style={{fontFamily: HEAD, fontWeight: 700, fontSize: 360}}>GTX 970</div>
+  </AbsoluteFill>
+);
+
+// S18's memory sticks: the white label on the chips, the generation only (as the printable models had it), no
+// brand or capacity. The bars are a fixed pattern, not a code.
+export const DimmLabel = ({gen = 'DDR4'}) => (
+  <AbsoluteFill style={{background: '#f4f2ec', color: C.ink, padding: '30px 50px', display: 'flex', flexDirection: 'row', alignItems: 'center', gap: 50}}>
+    <div style={{fontFamily: HEAD, fontWeight: 700, fontSize: 210, lineHeight: 1}}>{gen}</div>
+    <svg width={420} height={220}>
+      {Array.from({length: 46}, (_, i) => {
+        const w = [3, 6, 3, 9, 3, 3, 6][(i * 5) % 7];
+        return <rect key={i} x={i * 9} y={10} width={w} height={150} fill={C.ink} />;
+      })}
+      <rect x={0} y={180} width={410} height={22} fill={C.muted} />
+    </svg>
+  </AbsoluteFill>
+);
+
 export const PROPS = [
   {id: 'PropPosterTabs', component: PosterTabs, ...LETTER, file: 'poster_loose-tabs-sink-ships', shots: 'S01, S02 (S16 insert)'},
   {id: 'PropPosterFront', component: PosterFront, ...LETTER, file: 'poster_your-memory-is-needed', shots: 'S01'},
@@ -244,4 +357,12 @@ export const PROPS = [
   {id: 'PropScrapLabel', component: ScrapLabel, ...LETTER_LAND, file: 'scrap-bin-label', shots: 'S18'},
   {id: 'PropHoardOutside', component: HoardBookOutside, ...LETTER_LAND, file: 'hoard-book_1-outside', shots: 'S38', frames: nb.books},
   {id: 'PropHoardInside', component: HoardBookInside, ...LETTER_LAND, file: 'hoard-book_2-inside', shots: 'S38'},
+  // textures for the renders (scripts/render_textures.sh -> assets/render/textures/), not for printing
+  {id: 'TexCheck', component: SettlementCheck, width: 2550, height: 1050, file: 'check', shots: 'S02', texture: true},
+  {id: 'TexBoxFront', component: GpuBoxFront, width: BOX.w, height: BOX.h, file: 'gpu-box_front', shots: 'S15', texture: true},
+  {id: 'TexBoxSide', component: GpuBoxSide, width: BOX.w, height: BOX.d, file: 'gpu-box_side', shots: 'S15', texture: true},
+  {id: 'TexBoxEnd', component: GpuBoxEnd, width: BOX.h, height: BOX.d, file: 'gpu-box_end', shots: 'S15', texture: true},
+  {id: 'TexDimmLabel', component: DimmLabel, width: 1100, height: 330, file: 'dimm-label_ddr4', shots: 'S18', texture: true},
+  {id: 'TexDimmLabelDdr3', component: DimmLabel, props: {gen: 'DDR3'}, width: 1100, height: 330, file: 'dimm-label_ddr3', shots: 'S18 (scrap)', texture: true},
+  {id: 'TexDimmLabelDdr5', component: DimmLabel, props: {gen: 'DDR5'}, width: 1100, height: 330, file: 'dimm-label_ddr5', shots: 'S18 (scrap)', texture: true},
 ];

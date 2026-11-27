@@ -18,5 +18,13 @@
   "attribution": "SAM ALTMAN ON THE CHEEKY PINT PODCAST, OCT. 29, 2026",
   "source": "Cheeky Pint (John Collison with Sam Altman), \"Why Sam Altman is against a single superintelligence\", Oct 29, 2026: transcript https://cheekypint.substack.com/p/why-sam-altman-is-against-a-single ; video https://www.youtube.com/watch?v=iMsUcCYNKqY&t=1747s ; reported by Moneywise via Yahoo Finance, Oct 31, 2026, https://finance.yahoo.com/technology/ai/articles/quite-terrible-sam-altman-says-184500058.html",
   "note": "S10 -> S11 newspaper (user 2026-11-26: \"Oh put the Sam Altman quote on the newspaper\"). Verbatim from the transcript, curly apostrophes as printed; the sentence's first word, \"But\", is left out and marked by the ellipsis. Production log 105."
+ },
+ "gtx970_settlement": {
+  "per_card_usd": 30,
+  "amount_words": "THIRTY AND 00/100 DOLLARS",
+  "payer": "GTX 970 SETTLEMENT FUND",
+  "payee": "ONE GTX 970 OWNER",
+  "source": "In re: NVIDIA GTX 970 Graphics Chip Litigation, No. 4:15-cv-00760 (N.D. Cal.): $30 per GTX 970 to class members with valid claims, no cap; final approval Dec 7, 2016. Tom's Hardware, \"GTX 970 Owners Get $30 From Settlement With Nvidia, Gigabyte, Asus, EVGA\", https://www.tomshardware.com/news/gtx-970-lawsuit-settlement-nvidia,32358.html ; Game Informer, Jul 29, 2016, https://www.gameinformer.com/b/news/archive/2016/07/29/nvidia-will-pay-30-per-customer-in-gtx-970-class-action-settlement.aspx ; Top Class Actions, https://topclassactions.com/lawsuit-settlements/closed-settlements/nvidia-gtx-970-graphics-card-class-action-settlement",
+  "note": "S02, the check in S16's insert, now a render (user 2026-11-26: \"make a mockup of the check, I can't find mine\"). A mockup, marked RENDERED LOCALLY: the amount is the settlement's; the payer is a description, not the administrator's name; the payee is anonymous; no date, check number, bank, routing or account numbers, and no real signature. Waits on the user's approval of the source (docs/sources.md)."
  }
 }

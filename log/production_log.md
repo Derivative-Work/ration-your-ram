@@ -1158,3 +1158,39 @@ On the user's instruction to get it running at all (not an Act 1 decision). Brin
   - End card item 5: was the optional quote; now the quote's source (Cheeky Pint, Oct 29, 2026, not Oct 30) and the words as shown.
   - M6: "decide on the optional quote" becomes checking the newspaper's quote against the transcript.
   - Acceptance criteria: no real people in the newsreel apart from the attributed quote on the newspaper.
+
+## 107. 2026-11-26 — A render kit for S02, S14, S15, S18 and S38: textures, models, the probes, test stills
+
+- User: "Let's do some of these are as renders and/or Remotion to speed this up: S02 (make a mockup of the check, I can't find mine), S14, S15 (I don't have the box anymore, this will have to be mocked up), S18 (instead of a hand snatching the stick, make it the probes from Sandbox and Not Yet; make prop models that suit rendering rather than printing), S38. Make a "RENDERED LOCALLY" censor stamp for these with a triangulated "default" cube in the middle".
+- **Blender 5.2.5 (snap), Eevee**, 1440 × 1080 (the 4:3 picture) at 24 fps, AgX Medium High Contrast; colour, graded by the animatic with its act like any footage.
+- **The probes** are the series' probe, copied read-only (the sibling projects untouched) into `scenes/blender/vendor/` at their upstream paths, with a README:
+  - Sandbox Rhapsody's `sr_kit.py` and `config/look.json` (798000c27d96) build the chassis unchanged, as Not Yet did. Its amber LED is Sandbox Rhapsody's.
+  - Not Yet's `config/look.json` (68e0c9b1b0dd) gives the crib probe's `standby` green. Not Yet's own `sr_kit.py` differs elsewhere, but its `probe()` is identical.
+  - Both projects are the user's, MIT.
+- **The kit**, `scenes/blender/lib/ryr_kit.py`:
+  - Two-sided printed card: a folded sheet's back is read mirrored across the fold.
+  - The ration book: two leaves, a hinged cover, and stamps that tear out of holes in the stamp page.
+  - Render-ready memory sticks: the printable models' outlines (`scripts/props3d.py`) with board, gold and chip materials, contacts at 0.85 mm pitch, and a label.
+  - The scrap crate with the S18 label, wood, cork, plaster, lights, cameras.
+  - `render()` writes `renders/<SHOT>/<run>/` with `render.json` (timeline window, settings, texture hashes) and the scene's `.blend`.
+- **Textures made in Remotion** (`video/src/props/Props.jsx`, `Tex*`; `remotion still` to `assets/render/textures/`):
+  - **S02, the check:** the settlement's $30 from new `config/claims.json` `gtx970_settlement` (Tom's Hardware, Game Informer, Top Class Actions; `docs/sources.md`, waiting on the user's approval). The payer "GTX 970 SETTLEMENT FUND" is a description, the payee "ONE GTX 970 OWNER" is anonymous, and the check has no date, number, bank, routing or account numbers, or real signature.
+  - **S15, the box faces:** "GTX 970" and a "4GB MEMORY" sticker from `facts.json`, no maker's name or trade dress.
+  - **The stick labels:** "DDR4" (and DDR3 and DDR5 for the scrap), with a fixed bar pattern.
+  - `facts.json` is rebuilt for the claim.
+- **The stamp holes:** `scripts/book_holes.py` finds each stamp in both printed inside sheets, and checks every one is where Props.jsx lays it out (the 970's book has its black stamp at 7). It writes the hole mask (the tear on the perforation's centre line, a 3 px ragged edge) and `book_holes.json`.
+- **Shots** (`scenes/blender/shots/`; cues are read from the timing map's transcript):
+  - **S02**, 45 frames in S16's new insert window: the check on one red pin, under "Loose tabs sink ships" on a corkboard. The camera pushes from the poster to the check.
+  - **S14:** the S11/S14 book open, seven holes and the black stamp, which curls up and tears away on the second "ration your RAM". The book is left empty.
+  - **S15:** the box on a shelf. The camera pushes from "GTX 970" to the 4GB sticker by "four whole gigs", pulling focus.
+  - **S18:** two DDR4 sticks fall into the crate (free fall). The amber probe and the green probe swoop in, each takes a stick, rises over the rim, blinks at us and zips off.
+  - **S38:** S14's empty book on a desk, then the drawer opens on "ration your RAM": 24 hoard books, 3 to a pile, covers "BOOK n OF 24". Under the S38i insert the top book of one pile opens. Its stamp 7 peels, sags back and tears free on "can". On "The server needs it more than you" it flutters into S18's crate. Three cameras, cut by markers.
+- **Test stills:** 11 logged runs, `runs_aux/render-tests/*` (0.85 Wh on the 5090 in all), in `renders/<SHOT>/*-stills/`. They found and fixed:
+  - overexposure;
+  - banded wood, then slat grain;
+  - a stamp turned by single-key rotation channels;
+  - a gap above S38's drawer;
+  - S38's close-up blocked by the drawer front;
+  - the falling stamp mostly above the frame, then landing under the scrap.
+- In Act 1's black-and-white, the two probes' LEDs (amber, green) both read as a bright grey; only S38 is in colour.
+

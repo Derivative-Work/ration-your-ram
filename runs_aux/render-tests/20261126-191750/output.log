@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/home/antiai-aiclub/Projects/ration-your-ram/scenes/blender/shots/s18.py", line 35, in <module>
+  File "/home/antiai-aiclub/Projects/ration-your-ram/scenes/blender/lib/ryr_kit.py", line 596, in scrap_fill
+  File "/home/antiai-aiclub/Projects/ration-your-ram/scenes/blender/lib/ryr_kit.py", line 553, in dimm
+  File "/home/antiai-aiclub/Projects/ration-your-ram/scenes/blender/lib/ryr_kit.py", line 513, in _m
+  File "/home/antiai-aiclub/Projects/ration-your-ram/scenes/blender/lib/ryr_kit.py", line 553, in <lambda>
+  File "/home/antiai-aiclub/Projects/ration-your-ram/scenes/blender/lib/ryr_kit.py", line 203, in image_mat
+  File "/home/antiai-aiclub/Projects/ration-your-ram/scenes/blender/lib/ryr_kit.py", line 143, in _tex
+  File "/home/antiai-aiclub/Projects/ration-your-ram/scenes/blender/lib/ryr_kit.py", line 136, in _img
+RuntimeError: Error: Cannot read '/home/antiai-aiclub/Projects/ration-your-ram/assets/render/textures/dimm-label_ddr3.png': No such file or directory
+RENDERED renders/S02/20261126-191756-stills

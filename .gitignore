@@ -48,3 +48,9 @@ video/public/gen/*.png
 
 # Personal documents the user supplied (the raw receipt): never in git
 private/
+
+# Blender renders (scenes/blender): frames, scenes and the textures Remotion makes for them (MANIFEST.sha256)
+renders/**/*.png
+renders/**/*.blend
+renders/**/*.blend1
+assets/render/**/*.png

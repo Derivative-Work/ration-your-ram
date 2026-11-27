@@ -1,0 +1,40 @@
+{
+  "label": "render-tests",
+  "box": "new",
+  "command": "cd ~/Projects/ration-your-ram && blender -b --factory-startup --python scenes/blender/shots/s38.py -- --frames 215,230,245,258,272 --samples 32 2>&1 | grep -E \"Error|RENDERED|Traceback|File \\\"\" | head",
+  "note": "S38 cam3 follows the stamp",
+  "created_at": "2026-11-26T19:21:50.839-05:00",
+  "started_at": "2026-11-26T19:21:53.840-05:00",
+  "ended_at": "2026-11-26T19:21:59.967-05:00",
+  "exit_code": 0,
+  "wall_s": 6.13,
+  "energy": {
+    "window": [
+      "2026-11-26T19:21:53.840-05:00",
+      "2026-11-26T19:21:59.967-05:00"
+    ],
+    "gpu_old": {
+      "energy_wh": 0.02,
+      "samples": 6,
+      "peak_power_w": 14.6,
+      "peak_mem_mib": 150.0,
+      "peak_util_pct": 0.0
+    },
+    "gpu_new": {
+      "energy_wh": 0.095,
+      "samples": 7,
+      "peak_power_w": 205.37,
+      "peak_mem_mib": 2855.0,
+      "peak_util_pct": 7.0
+    },
+    "ups": {
+      "energy_wh": 0.493,
+      "samples": 6,
+      "failed_samples": 0,
+      "peak_power_w": 468.0,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{"version": 2, "width": 120, "height": 40, "timestamp": 1795738869.0063787, "env": {"TERM": "tmux-256color", "TZ": "America/New_York"}, "title": "scripts/logged.py --box new --label render-tests --note S38 test stills, exposure and cam2 -- cd ~/Projects/ration-your-ram && blender -b --factory-startup --python scenes/blender/shots/s38.py -- --frames 10,100,180,190,200,240,265 --samples 32 2>&1 | grep -E \"Error|RENDERED|Traceback|File \\\"\" | head"}
+[7.3e-05, "o", "==============================================================================\r\n"]
+[0.000105, "o", "LOGGED RUN   NEW BOX   render-tests\r\n"]
+[0.000113, "o", "$ cd ~/Projects/ration-your-ram && blender -b --factory-startup --python scenes/blender/shots/s38.py -- --frames 10,100,180,190,200,240,265 --samples 32 2>&1 | grep -E \"Error|RENDERED|Traceback|File \\\"\" | head\r\n"]
+[0.000155, "o", "run dir   runs_aux/render-tests/20261126-192109\r\n"]
+[0.00018, "o", "==============================================================================\r\n"]
+[9.809667, "o", "RENDERED renders/S38/20261126-192115-stills\n"]
+[13.084996, "o", "==============================================================================\r\n"]
+[13.085034, "o", "EXIT 0   wall 6.81 s   GPU (new) 0.08 Wh   peak 187.71 W   peak mem 2855.0 MiB   peak util 1.0 %\r\n"]
+[13.085054, "o", "==============================================================================\r\n"]
