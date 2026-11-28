@@ -2683,3 +2683,12 @@ On the user's instruction to get it running at all (not an Act 1 decision). Brin
 - `gh release edit --notes-file docs/release_notes.md`: the notes say 3:49.
 - **Checked:** 16 files, each the size of its staged copy, and GitHub's digests for all 15 data files match `SHA256SUMS`. The other 14 files are unchanged from entry 169; the re-made tars are byte-identical.
 - The video's credits read 160 interventions. This entry's choice is the 161st; the master isn't re-rendered for it.
+
+## 172. 2026-11-28 — The video is on YouTube
+
+- User: "YouTube link https://www.youtube.com/watch?v=CSNvI1Ey5gQ". The human uploaded the main video (`deliverables/ration_your_ram.mp4`, 3:48.8).
+- The link, as https://youtu.be/CSNvI1Ey5gQ, is now in:
+  - the README ("Watch it on YouTube");
+  - `docs/release_notes.md`, and the v1.0 release's notes on GitHub (`gh release edit`; only the text changes, the files don't);
+  - `METADATA.md`: the Shorts' shared footer, and the checklist item marked done.
+- The Shorts are next to upload, with that footer. Not changed: the brief.

@@ -17,7 +17,8 @@ human uploads, on or before Cyber Monday (Monday, Nov 30, 2026).
 - **Pick a thumbnail** from `deliverables/thumbnails/` (A–D, below).
 - **After Cyber Monday,** switch the title (and thumbnail B, if used) to an evergreen one: the dates stop helping a week
   later.
-- **After upload:** put the video's link in the README and the Shorts' footer below.
+- **After upload:** put the video's link in the README and the Shorts' footer below. Done: https://youtu.be/CSNvI1Ey5gQ (uploaded by the
+  human, 2026-11-28), in the README, the release notes and the Shorts' footer.
 
 ---
 
@@ -146,7 +147,7 @@ Short's SRT; Standard YouTube License. Related video: the main video. No thumbna
 **Shared footer** (end of every description):
 
 ```
-Full video, with what's real and every source: [the main video's link]
+Full video, with what's real and every source: https://youtu.be/CSNvI1Ey5gQ
 Production log, with every run and every human intervention: https://github.com/Derivative-Work/ration-your-ram
 Words: Claude (Anthropic) · Music: YuE2 · Video: Claude Code
 Video and assets CC BY-NC-SA 4.0. Satire; not affiliated with any company named.

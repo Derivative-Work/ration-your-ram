@@ -2,7 +2,7 @@ A cheerful 1940s home-front jingle about rationing memory for the AI buildout, c
 
 AI-generated satire. Every claim and number on screen is listed with its source in [docs/sources.md](https://github.com/Derivative-Work/ration-your-ram/blob/main/docs/sources.md); the prices were read on November 27, 2026. Who has a stake: Claude, made by Anthropic, wrote the lyrics, and Anthropic's models run in the kind of data center the song is about. See the [README](https://github.com/Derivative-Work/ration-your-ram#ration-your-ram).
 
-**Watch:** the video's link goes here after upload.
+**Watch:** [the video](https://youtu.be/CSNvI1Ey5gQ)
 
 ## Files
 

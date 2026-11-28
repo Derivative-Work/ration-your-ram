@@ -14,7 +14,7 @@ watts included, and the end card adds them up.
 Anthropic, an AI company whose models run in the kind of data center the song is about. The disclosure card says what
 was generated, rendered, drawn and real.
 
-**Watch it on YouTube:** the link goes here after upload · [the release](https://github.com/Derivative-Work/ration-your-ram/releases/tag/v1.0)
+**Watch it on YouTube:** https://youtu.be/CSNvI1Ey5gQ · [the release](https://github.com/Derivative-Work/ration-your-ram/releases/tag/v1.0)
 (the files: the video, the two Shorts, subtitles, the thumbnail options, the mixes and the production archive)
 
 This repository is the production record the video's credits point to. Claude Code drove the generation, built the

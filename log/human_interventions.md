@@ -171,3 +171,4 @@ Append-only. Every action the human takes, in their words where possible.
 - **The brief; the release:** "update the brief, then create the GitHub release" (production log 168–169).
 - **The end cards a third as long:** "hm, the end cards section is way too long -- just cut the duration for everything there to a third of its current duration. if folks want to read it in detail without skimming, they can pause the video" (production log 170).
 - **Move v1.0:** asked to choose how to update the release with the shorter end card: "Yes, move 1.0" (production log 171).
+- **Uploaded:** uploaded the main video to YouTube: "YouTube link https://www.youtube.com/watch?v=CSNvI1Ey5gQ" (production log 172).
