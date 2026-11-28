@@ -15,7 +15,7 @@ A cheerful 1940s home-front jingle telling ordinary people to ration their memor
 **Deliverables**
 
 - A 4:3 master at 1440 × 1080 (user, Nov 27: "I want a 4:3 1080p video"), about 5:56 with the end card (the song runs 2:45 since the Act 3 cut).
-- A 9:16 vertical cut of 45–60 s (see Bookends).
+- Two 9:16 Shorts: the first chorus (20 s) and the bridge into the tag (44 s) (see Bookends).
 - A captions file matching the master as sung.
 - A sources file listing every on-screen number with its origin.
 
@@ -85,7 +85,7 @@ The old box's struggle is the honesty of the piece, so nothing about it may be s
 5. Build the timing map: each lyric cue in the shot list resolves to a frame range on the master.
 6. Build the **G** scenes in Remotion, reading every number from the CSVs, run folders and sources file, never hard-coded.
 7. Assemble **S**, **C** and **V** footage against the timing map, then apply the newsreel grade to the whole cut.
-8. Render the 4:3 master (1440 × 1080) and the 9:16 cut.
+8. Render the 4:3 master (1440 × 1080) and the two 9:16 Shorts.
 
 **Timing note.** The music starts on frame 0 and plays straight through: the user's mix, its timing frozen on Nov 25 (203.4 s), then Verse 4A cut on Nov 26 (bars 109–141, 38.3 s), leaving 165.1 s. The opening shots play over the intro's 10.7 s fanfare. Every lyric cue resolves on the mix (`scripts/build_timeline.py` → `video/src/data/timeline.json`); the end card holds each card for its reading time (3:11), so the video runs 5:56.
 
@@ -169,9 +169,9 @@ Cues are lyric lines or real events; the timing map resolves them to frames. Bla
 
 | ID | Cue | Picture | Source |
 | --- | --- | --- | --- |
-| S01 | Under S03 (0–4 s) | Rendered: a band of the series' probes (drums, upright bass, trombone, trumpet) plays the fanfare on a bandstand before the three posters, each playing its own part from the fanfare's stems, as the machines in Sandbox Rhapsody and the band in All Systems Operational did; the leader countdown and title play over it | R |
+| S01 | Under S03 (0–4 s) | Rendered: a band of the series' probes (drums, upright bass, trombone, trumpet) plays the fanfare on a bandstand before the three posters, each playing its own part from the fanfare's stems, as the machines in Sandbox Rhapsody and the band in All Systems Operational did; the title card plays over it (the leader countdown was removed on Nov 28) | R |
 | S02 | Moved into S16 | Now an insert in S16, rendered: a mockup of the GTX 970 settlement check (the user couldn't find theirs; no date, check number, bank or account numbers, and an anonymous payee) pinned to the corkboard like a war bond, under the "Loose tabs sink ships" poster | R |
-| S03 | The fanfare's first beats (0–4.2 s) | Newsreel leader counts 5 to 1 on the beats, then the title card under "Attention, home builders!": RATION YOUR RAM, subtitle "A Public Service Message" | G |
+| S03 | The fanfare's first beats (0–4.2 s) | S01's band from the first frame, then, on the fanfare's fifth beat, the title card under "Attention, home builders!": RATION YOUR RAM, subtitle "A Public Service Message" | G |
 
 ### Intro and Verse 1
 
@@ -263,7 +263,7 @@ Default is a straight cut on the beat. These are the exceptions.
 
 | From → To | Transition | Why |
 | --- | --- | --- |
-| Start → S03 | The leader countdown starts on the music's first beat, over S01 | Opens the newsreel frame with the music already playing |
+| Start → S03 | S01's band starts on the music's first beat (no leader countdown since Nov 28: "remove the countdown from the intro entirely") | Opens the newsreel frame with the music already playing |
 | S03 → S06 | Iris wipe into the newsreel as the S05 monitor slides in beside it; the monitor slides out over 12 frames as Verse 1 starts | Period convention for entering the newsreel world; the real terminal shows the song being made |
 | S10 → S11 | Spinning-newspaper headline: "RATIONING BEGINS", with Sam Altman's DRAM remark quoted under it (Cheeky Pint, Oct 29, 2026); the paper holds 2 s into S11 so the quote can be read | Marks the first chorus |
 | S27 → S28 | Black-and-white blooms into Technicolor over 12 frames as the band enters | The new box can afford color |
@@ -271,7 +271,7 @@ Default is a straight cut on the beat. These are the exceptions.
 
 ## Bookends, end card and vertical cut
 
-**Bookends.** The video opens on a band of probes playing before the posters (S01), under the leader countdown with the music already playing, and closes on the hoarder's drawer of full ration books (S38) and a household warming their hands at the new box beside a cold coal stove (S39). No talking head and no narration beyond the announcer.
+**Bookends.** The video opens on a band of probes playing before the posters (S01), with the music already playing and the title card over it, and closes on the hoarder's drawer of full ration books (S38) and a household warming their hands at the new box beside a cold coal stove (S39). No talking head and no narration beyond the announcer.
 
 **End card (3:11), in order:**
 
@@ -284,7 +284,7 @@ Default is a straight cut on the beat. These are the exceptions.
 
 Each card holds for its reading time, the siblings' rule: 160 words a minute for prose and 260 for lists, plus 2 s, at least 4 s (`config/credits.json`). Under the cards, take 3 of the YuE2 piano cover (the reharmonized score) plays at its own level and fades over the last 5 s.
 
-**Vertical cut (9:16, 48.8 s).** S11 is the hook (user, Nov 28: "go with S11"): the S10 newspaper, then the full ration book, over the first chorus's first line. One splice on the beat, to the bridge's last line, then unbroken through the UPS overload (S32), the final chorus over the hoarder's drawer (S38) and the household (S39), to the tag's cards and jokes (S40). The newspaper, the cards and S32 show whole on a dark ground; the book, the drawer and the family fill the height. Captions sit above the Shorts player's bottom bar, and the stamps are redrawn in the tall frame (`config/short.json`, `video/src/Short.jsx`).
+**Shorts (9:16).** Two (user, Nov 28: "Let's go with two shorts: the first chorus, then "so I'm singing you..." into the current short"). The first chorus, whole (20.1 s): the S10 newspaper, the full ration book, the browser's tabs closing, WHO'S IT SERVING? and the emptied book. Then the bridge's last line into the tag (43.9 s): the price card, the UPS overload (S32), the final chorus over the hoarder's drawer (S38) and the household (S39), and the tag's cards and jokes (S40). The newspaper, the cards, S12 and S32 show whole on a dark ground; the book, the drawer and the family fill the height. Captions sit above the Shorts player's bottom bar, and the stamps are redrawn in the tall frame (`config/shorts.json`, `video/src/Short.jsx`).
 
 ## Milestones, review gates and acceptance criteria
 
@@ -301,7 +301,7 @@ The user reviews at each gate before work continues.
 | M4 | Every **G** scene built in Remotion, reading from the logs and the sources file | No hard-coded numbers |
 | M5 | Rough cut of the full video in the newsreel grade | **Passed** Nov 28: the user's review of the full cut, v44 ("Full cut is good"): pacing, the turn from 2a to 2b and the Technicolor switch |
 | M6 | Facts checked; end card and sources file complete, including the YuE2 license | **Passed** Nov 28: every number traced, every source approved by the user ("Everything checked"), and the newspaper's quote checked against the transcript; the cleaned-up list is the public sources file |
-| M7 | Final 4:3 master (1440 × 1080), 9:16 cut and captions | **In progress** Nov 28: the master without the animatic's working labels, the Short (v1, for the user's review), both captions files and the upload text (`METADATA.md`). Acceptance criteria below |
+| M7 | Final 4:3 master (1440 × 1080), 9:16 cut and captions | **Delivered** Nov 28: the master (no countdown, no working labels), two Shorts (the first chorus; the bridge into the tag), three captions files, four thumbnail options and the upload text (`METADATA.md`). Acceptance criteria below |
 
 **Acceptance criteria**
 
