@@ -2208,3 +2208,17 @@ On the user's instruction to get it running at all (not an Act 1 decision). Brin
   - Above 16 kHz, where YuE2's decoder leaves almost nothing (16–20 kHz about −96 dB of the total), the model adds a faint layer at about −84 dB of the total.
   - This matches M6f on take 4 (−36.2 dB, +0.02 dB above 8 kHz; entries 87 and 93).
 - Unheard by me. The end card still plays the raw take.
+
+## 152. 2026-11-27 — The user's mix with the UPS's alarm (Nov 27d)
+
+- User: "New masters and stems, now containing the UPS beep are in ~/Downloads."
+- **The mix:** copied unchanged (sha256 checked) into `audio/mix/mix_2026-11-27d/`, stems in `stems/` as before. `.DS_Store` not copied; the Nov 27c mix stays.
+  - `ration-your-ram.wav` `1bb95eef…`: 48 kHz 32-bit float stereo, 165.691 s, the same length as 27c. RMS −16.75 dBFS (27c −16.40), peak −1.04 dBFS (unchanged).
+  - Stems, 16-bit: `Instrumental.aif` `3451655d…`, `Sung.aif` `e84104f3…`, `Spoken.aif` `0ef32420…`, `Sung harmonies.aif` `9c6f9aff…`, `Ooohs.aif` `7a828b0f…`, and a new one, `UPS beep.aif` `49176662…` (stereo, 131.755 s).
+- **Measured against the Nov 27c stems** (CPU, numpy; lag by cross-correlation, then gain-matched):
+  - Instrumental, Sung, Spoken and Sung harmonies: the same audio at 0 ms lag and 0.00 dB, with residuals below −205 dB. Only the files' bytes differ.
+  - Ooohs: the same until 70.5 s. After that the last ooh decays more slowly: −24.2 dBFS at 70.75–71.0 s, against −40.2 before. It is silent from 73.0 s, against 72.75 s before.
+  - UPS beep: one span, 125.65–131.35 s (above −50 dBFS). It is the UPS's alarm tone at 2.4 kHz with its 4.8 kHz harmonic; peak −34.8 dBFS. It is the camera's audio of C0151, EQ'd (entry 153).
+- **The master** is sample-aligned with 27c: stretches the stems don't touch null exactly, for example 7–28 s and 98–123 s. It differs at 2–7 s (the intro's voice), 28–45, 52–59, 70–76, 81–83, 86–88 and 95–97 s (the harmonies and oohs), 123–141 s (the beep and the final chorus) and 146–165 s (the tag), by −3.5 to −54 dB against the new master. Those are mix changes: the stems that play there are unchanged.
+- **Not re-transcribed:** the Sung and Spoken stems are the same audio as before, so the timing transcripts still hold (`timing/mix_2026-11-26` for the Sung stem, `timing/mix_2026-11-27c` for the Spoken one). The Instrumental is unchanged, so S01's music map stands too.
+- The timeline moves to this mix in the next entry, with the live shots.
