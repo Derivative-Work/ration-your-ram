@@ -240,9 +240,10 @@ tag = "[Verse 3 — the shop]"
 caption = "sung"   # production log 28
 boxes = ["new"]   # was ["old", "new"]; M0 decision, production log 19
 # Brief, Nov 25: "climbed six times its low" (a Nov 23 tracker: 32GB DDR5-6000 at $439 against a historical low of $72;
-# recheck before release). "Twenty-thirty" still waits on the sources file; hold lifted 2026-11-25 so the whole-song
+# recheck before release). "Twenty-thirty" is sourced (SK Group's chairman); both approved by the user on Nov 28 (production
+# log 160: "Everything checked"). Hold lifted 2026-11-25 so the whole-song
 # scores include the verse as written (production log 51). If the line changes, its scores are redone.
-note = "Open line: 'twenty-thirty' waits on the sources file; 'six times its low' is from a Nov 23 tracker (recheck before release)."
+note = "Sourced and approved Nov 28 (docs/sources.md): 'twenty-thirty' (SK Group's chairman); 'six times its low' (Tom's Hardware's tracker, Nov 27)."
 lyrics = """I went down to the corner shop to buy a single stick,
 The price had climbed six times its low, the shelves were bare and slick.
 The clerk just tipped his hat at me and said, "Now don't you fret,
@@ -412,5 +413,6 @@ WATTS = [
 DATE = { value = "November twenty twenty-six", source = "user, 2026-11-27: 'a version of the tag that says \"November 2026\"'; the price readings are all Nov 27 (S26, S31, S40; docs/sources.md)" }
 # Production log 98. The Register, 14 Nov 2025 ("Memory boom-bust cycle booms again as Samsung reportedly jacks memory
 # prices 60%"): "Amid a shortage broadly attributed to a surge in demand for AI infrastructure, Reuters reports that
-# memory giant Samsung has hiked prices 60 percent since September". Fall 2025 covers both; needs the user's approval.
+# memory giant Samsung has hiked prices 60 percent since September". Fall 2025 covers both; approved by the user on
+# Nov 28 (production log 160).
 SINCE = { value = "the fall of twenty twenty-five", source = "https://www.theregister.com/2025/11/14/samsung_price_jump/ (14 Nov 2025): a shortage under way, Samsung's prices up 60 percent since September (Reuters); docs/sources.md" }

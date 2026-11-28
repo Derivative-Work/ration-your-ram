@@ -779,7 +779,10 @@
    "153. 2026-11-27 \u2014 The live shots: S09 from three clips, S32's UPS synced by its beep; the timeline on the Nov 27d mix; animatic v42",
    "154. 2026-11-27 \u2014 The slides' flicker: the gate weave moves by whole pixels",
    "155. 2026-11-27 \u2014 S32 runs into the final chorus as far as \"darling\"; Tuna Fish's credit; M3 passed; animatic v43",
-   "156. 2026-11-27 \u2014 The brief updated (rev 150 \u2192 165)"
+   "156. 2026-11-27 \u2014 The brief updated (rev 150 \u2192 165)",
+   "157. 2026-11-27 \u2014 The harmonies disclosed as AI (Tuna Fish) and its datasets credited; the socials on the title card; animatic v44",
+   "158. 2026-11-27 \u2014 The brief updated (rev 165 \u2192 172); what's left before an upload-ready cut",
+   "159. 2026-11-27 \u2014 The sources, cleaned up for the user's review (a Claude Doc)"
   ],
   "old_box": {
    "runs": 3,
@@ -846,107 +849,147 @@
   },
   "claims": [
    {
-    "what": "S29, S31 paid prices and date",
+    "what": "Paid: RTX 5090 $2,299.99; 64GB DDR5-6000 CL30 $223.26; 4TB 9100 Pro $389.99; Aug 20, 2025",
     "status": "sourced"
    },
    {
-    "what": "S31 today's prices",
+    "what": "RTX 5090 now: $5,799.99 (2.5\u00d7)",
     "status": "sourced"
    },
    {
-    "what": "S18a, YuE2's requirement",
+    "what": "64GB DDR5-6000 CL30 now: $1,049.99 (4.7\u00d7)",
     "status": "sourced"
    },
    {
-    "what": "S16, S18a, S36, the GTX 970",
+    "what": "4TB 9100 Pro now: $975 (2.5\u00d7)",
     "status": "sourced"
    },
    {
-    "what": "S27b, Act 2a keys",
+    "what": "The new box's build today: $9,894.12",
     "status": "sourced"
    },
    {
-    "what": "S10, the 970's memory",
+    "what": "The old box's build today: $1,011.69",
     "status": "sourced"
    },
    {
-    "what": "S24, each box's time",
+    "what": "\"The price had climbed six times its low\": a 32GB DDR5 kit, $72 to $439 (6.1\u00d7)",
     "status": "sourced"
    },
    {
-    "what": "S26, a 32GB DDR5-6000 kit",
+    "what": "\"Prices as of November twenty twenty-six\"",
     "status": "sourced"
    },
    {
-    "what": "S27, the calendar's 2030",
+    "what": "57% of 2026's DRAM goes to data centers (\"stacking memory to the sky for servers\")",
     "status": "sourced"
    },
    {
-    "what": "S08, the server share of DRAM demand",
+    "what": "\"Come back in twenty-thirty\": the shortage lasts to 2030",
     "status": "sourced"
    },
    {
-    "what": "S27c, the sheet music",
+    "what": "\"Supplies have been limited since the fall of twenty twenty-five\" (FALL 2025 on screen)",
     "status": "sourced"
    },
    {
-    "what": "S40, the tag",
+    "what": "Sam Altman: \"\u2026from a global allocation perspective, actually, it's quite terrible to have everybody have a bunch of the world's limited supply of DRAM sitting in their own computer.\"",
     "status": "sourced"
    },
    {
-    "what": "S10 \u2192 S11, the newspaper's quote",
+    "what": "DDR4 is carried off, not scrapped (no number on screen)",
     "status": "sourced"
    },
    {
-    "what": "S02, the settlement check",
+    "what": "\"Four whole gigs\", \"half a gig ran slow\", \"Grandpa's got three and a half\": 4 GB, split 3.5 + 0.5 GB",
     "status": "sourced"
    },
    {
-    "what": "S15, the box",
+    "what": "The $30 settlement check",
     "status": "sourced"
    },
    {
-    "what": "S18, the sticks",
+    "what": "\"My CPU's twelve winters old\": the i7-5820K, launched in 2014",
     "status": "sourced"
    },
    {
-    "what": "S38, the hoarder's ration books",
+    "what": "\"It hums along on DDR4\"; the firmware on the start-up screen",
     "status": "sourced"
    },
    {
-    "what": "S38's insert, the 5090's memory bar",
+    "what": "\"Twenty-four gigs or more\": YuE2 needs 24 GB and BF16",
     "status": "sourced"
    },
    {
-    "what": "The tag without Act 3, \"Supplies have been limited since the fall of twenty twenty-five\"",
+    "what": "YuE2 (the song, the piano cover)",
     "status": "sourced"
    },
    {
-    "what": "S10, the 970's terminal",
+    "what": "ACE-Step 1.5 (Act 2a, the old box's intro)",
     "status": "sourced"
    },
    {
-    "what": "S24, the batch terminal",
+    "what": "Qwen3-TTS (the announcer)",
     "status": "sourced"
    },
    {
-    "what": "S27a, the review page",
+    "what": "FLUX.2 [dev] (the stills, the period monitors)",
     "status": "sourced"
    },
    {
-    "what": "END, the totals and counts",
+    "what": "LTX-2.3 (the three moving shots)",
     "status": "sourced"
    },
    {
-    "what": "END, the power slide",
+    "what": "MelBand RoFormer (the vocal split)",
     "status": "sourced"
    },
    {
-    "what": "END, the disclosure: Tuna Fish's training data",
+    "what": "Demucs `htdemucs_6s` (the six stems, the harmonies' input)",
     "status": "sourced"
    },
    {
-    "what": "S11, S14, the ration book's stamps",
+    "what": "Tuna Fish's training data (the harmonies)",
+    "status": "sourced"
+   },
+   {
+    "what": "The 970's memory climbing to 3,707 MiB of 4,096, past the 3.5 GB line",
+    "status": "sourced"
+   },
+   {
+    "what": "\"No new output for 1:27\"",
+    "status": "sourced"
+   },
+   {
+    "what": "Each box's time: old 165.6 s for 20 s of music (8.3 s per second); new 4 scores in 88.7 s and 4 takes of 3:23\u20133:26 in 178.4 s (0.33 s per second)",
+    "status": "sourced"
+   },
+   {
+    "what": "\"The first band played it seventy times and never found the key\": Act 2a, 20 batches, 73 takes, none chosen",
+    "status": "sourced"
+   },
+   {
+    "what": "The sheet music",
+    "status": "sourced"
+   },
+   {
+    "what": "\"Thirty-two gigs on the card alone\"; the drawer's 24 ration books",
+    "status": "sourced"
+   },
+   {
+    "what": "10.1 GB at the song's peak, of 32 GB",
+    "status": "sourced"
+   },
+   {
+    "what": "\"Drawing eight hundred twenty-eight watts\"",
+    "status": "sourced"
+   },
+   {
+    "what": "The UPS overload: 993 W, then past 1.00 kW",
+    "status": "sourced"
+   },
+   {
+    "what": "The end card's totals: runs, time, kWh and BTU; takes chosen; human interventions",
     "status": "sourced"
    }
   ],
@@ -1242,7 +1285,7 @@
       ],
       [
        "Human interventions",
-       "151, each logged"
+       "155, each logged"
       ],
       [
        "Full production log",
@@ -1279,7 +1322,7 @@
    },
    "fill": {
     "repo": "github.com/Derivative-Work/ration-your-ram",
-    "interventions": 151,
+    "interventions": 155,
     "act2a_takes": 73,
     "kwh": "5.9",
     "btu": "20,100",

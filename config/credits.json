@@ -74,114 +74,114 @@
     "claim": "What the parts cost in 2025",
     "source": "the creator's Micro Center receipt, Aug 20, 2025",
     "refs": [
-     "S29, S31 paid prices and date"
+     "Paid:"
     ]
    },
    {
     "claim": "What they cost now",
     "source": "PCPartPicker, pgrid.app and Tom's Hardware, Nov 27, 2026",
     "refs": [
-     "S31 today's prices"
+     "RTX 5090 now",
+     "64GB DDR5-6000 CL30 now",
+     "4TB 9100 Pro now"
     ]
    },
    {
     "claim": "Each box's build today",
     "source": "PCPartPicker, Nov 27, 2026 (the old box with equivalent parts)",
     "refs": [
-     "S40, the tag"
+     "The new box's build today",
+     "The old box's build today"
     ]
    },
    {
     "claim": "A 32GB DDR5 kit, $72 to $439",
     "source": "Tom's Hardware's RAM price tracker, Nov 27, 2026",
     "refs": [
-     "S26, a 32GB DDR5-6000 kit"
+     "\"The price had climbed six times its low\""
     ]
    },
    {
     "claim": "57% of DRAM to data centers",
     "source": "Counterpoint Research, June 29, 2026",
     "refs": [
-     "S08, the server share of DRAM demand"
+     "57% of 2026's DRAM"
     ]
    },
    {
     "claim": "Short until 2030",
     "source": "SK Group's chairman, via The Korea Times, Mar 17, 2026",
     "refs": [
-     "S27, the calendar's 2030"
+     "\"Come back in twenty-thirty\""
     ]
    },
    {
     "claim": "Short since fall 2025",
     "source": "The Register, Nov 14, 2025",
     "refs": [
-     "The tag without Act 3, \"Supplies have been limited since the fall of twenty twenty-five\""
+     "\"Supplies have been limited since the fall"
     ]
    },
    {
     "claim": "Sam Altman's quote",
     "source": "Cheeky Pint, Oct 29, 2026",
     "refs": [
-     "S10 → S11, the newspaper's quote"
+     "Sam Altman:"
     ]
    },
    {
     "claim": "The GTX 970's 3.5 + 0.5 GB",
     "source": "NVIDIA, via PC Perspective, Jan 24, 2015",
     "refs": [
-     "S16, S18a, S36, the GTX 970"
+     "\"Four whole gigs\""
     ]
    },
    {
     "claim": "The $30 settlement",
     "source": "In re NVIDIA GTX 970 Graphics Chip Litigation, N.D. Cal.",
     "refs": [
-     "S02, the settlement check"
+     "The $30 settlement check"
     ]
    },
    {
     "claim": "YuE2's 24 GB and BF16",
     "source": "YuE2's README",
     "refs": [
-     "S18a, YuE2's requirement"
+     "\"Twenty-four gigs or more\""
     ]
    },
    {
     "claim": "Memory, watts, times, takes, keys, the score",
     "source": "the machines' own logs and run folders",
     "refs": [
-     "S10, the 970's memory",
-     "S24, each box's time",
-     "S27b, Act 2a keys",
-     "S27c, the sheet music",
-     "S38's insert, the 5090's memory bar",
-     "S10, the 970's terminal",
-     "S24, the batch terminal",
-     "S27a, the review page",
-     "END, the totals and counts",
-     "S11, S14, the ration book's stamps",
-     "S15, the box",
-     "S18, the sticks",
-     "S38, the hoarder's ration books"
+     "The 970's memory climbing",
+     "\"No new output for 1:27\"",
+     "Each box's time",
+     "\"The first band played it seventy times",
+     "The sheet music",
+     "\"Thirty-two gigs on the card alone\"",
+     "10.1 GB at the song's peak",
+     "\"Drawing eight hundred twenty-eight watts\"",
+     "The end card's totals"
     ]
    },
    {
     "claim": "Tuna Fish's training singing",
     "source": "VocalSet (CC BY 4.0); the Choral Singing, ESMUC Choir and Cantoría datasets (CC BY-NC 4.0)",
     "refs": [
-     "END, the disclosure: Tuna Fish's training data"
+     "Tuna Fish's training data"
     ]
    },
    {
     "claim": "Wind energy",
     "source": "the creator's electricity; 1 kWh = 3,412 BTU, EIA",
     "refs": [
-     "END, the power slide"
+     "The end card's totals"
     ]
    }
   ],
-  "footer": "Every source, with links: {repo}/blob/main/docs/sources.md"
+  "footer": "Every source, with links: {repo}/blob/main/docs/sources.md",
+  "_doc": "Each line's refs name rows of docs/sources.md by the start of their Claim cell (scripts/build_facts.py checks each names exactly one; production log 160)."
  },
  "credits": {
   "label": "AI-generated satire",

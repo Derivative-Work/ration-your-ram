@@ -165,15 +165,16 @@ def main():
     takes_json = json.loads((REPO / "takes.json").read_text())
     scores = sorted(REPO.glob("runs/new/song/*/score-*/score.abc"))
     plog = (REPO / "log/production_log.md").read_text()
+    # docs/sources.md, the public list the creator checked on Nov 28 (production log 160): one table row per claim,
+    # | Claim | Where | Source | What it says |. A row is pending if it still says it needs a link or an approval.
     sources_md = (REPO / "docs/sources.md").read_text()
     claims = []
-    for sec in ("## Prices and claims", "## Shot graphics"):
-        body = sources_md.split(sec, 1)[1].split("\n## ", 1)[0]
-        for item in re.split(r"\n(?=- \*\*)", body):
-            mm = re.match(r"- \*\*(.+?)\*\*", item.strip())
-            if mm:
-                pending = re.search(r"needs (a )?link|needs a source|waits on a source", item, re.I)
-                claims.append({"what": mm.group(1).rstrip(":"), "status": "link to come" if pending else "sourced"})
+    for line in sources_md.splitlines():
+        cells = [c.strip() for c in re.split(r"(?<!\\)\|", line.strip())[1:-1]]
+        if len(cells) != 4 or cells[0] in ("Claim", "---"):
+            continue
+        pending = re.search(r"needs (a )?link|needs a source|waits on a source|needs (your|the user's) approval", line, re.I)
+        claims.append({"what": cells[0], "status": "link to come" if pending else "sourced"})
     facts["endcard"] = {
         "log_titles": re.findall(r"^## (\d+\. .+)$", plog, re.M),
         "old_box": total([p.parent for p in sorted(REPO.glob("runs/old/*/2026*/run.json"))], "old")
@@ -284,12 +285,16 @@ def end_cards(facts, claims):
     used = set()
     src = []
     for ln in cfg["sources"]["lines"]:
-        missing = [r for r in ln["refs"] if r not in status]
-        if missing:
-            raise SystemExit(f"config/credits.json: source line {ln['claim']!r} names items not in docs/sources.md: {missing}")
-        used.update(ln["refs"])
+        # each ref names a row of docs/sources.md by the start of its Claim cell, and must name exactly one
+        rows = {r: [w for w in status if w.startswith(r)] for r in ln["refs"]}
+        bad = {r: m for r, m in rows.items() if len(m) != 1}
+        if bad:
+            raise SystemExit(f"config/credits.json: source line {ln['claim']!r} refs match no row, or several, in "
+                             f"docs/sources.md: {bad}")
+        hits = [m[0] for m in rows.values()]
+        used.update(hits)
         src.append({"claim": ln["claim"], "source": ln["source"],
-                    "status": "sourced" if all(status[r] == "sourced" for r in ln["refs"]) else "link to come"})
+                    "status": "sourced" if all(status[h] == "sourced" for h in hits) else "link to come"})
     unlisted = [c for c in status if c not in used]
     if unlisted:
         print("NOTE: sources.md items no source line covers:", unlisted)

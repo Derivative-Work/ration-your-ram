@@ -2414,3 +2414,23 @@ On the user's instruction to get it running at all (not an Act 1 decision). Brin
   - "My CPU's twelve winters old" had no entry in `docs/sources.md`. Its row cites the old box's own reading (i7-5820K) and the setup notes' "launched 2014", and needs a link. Intel's product page refused an automated fetch (553 bytes back).
   - The DDR4 row (S18's picture, no number on screen) and the settlement's final-approval date are marked as context.
 - **Unchanged:** `docs/sources.md`, the file the end card links to. Once the user has reviewed the doc, its rows can replace that file, with the working notes moved to a separate notes file. `build_facts.py` parses the current file's sections, so that change needs the parser updated too.
+
+## 160. 2026-11-28 — Sources approved; the cleaned-up list is the public `docs/sources.md`
+
+- The user marked all 36 rows of the review doc (https://claude.ai/artifact/DYsHEkRPbqFKj4PqrujH9N) Approved and ticked its six open items. Then: "Everything checked. Tuna Fish is not yet released publicly. The Intel page confirms the release date in 2014."
+- **The review doc** (rev 7 → 53; the statuses and ticks are the user's):
+  - The CPU row cites Intel's product page for the i7-5820K, https://www.intel.com/content/www/us/en/products/sku/82932/intel-core-i75820k-processor-15m-cache-up-to-3-60-ghz/specifications.html . A web search (intel.com only) gives that address and "Launch Date Q3'14". The page itself still refuses an automated fetch; the user checked it.
+  - The Tuna Fish row notes its README isn't public yet. The "Still open" lead records the approval.
+- **`docs/sources.md` is now the public list**, the file the end card's sources card links to. It has the doc's rows, without the review's Status column and without the words addressed to the user:
+  - five sections: prices, the memory shortage, the old box, the models and their licences, and numbers from the machines' own logs;
+  - one table row per claim: Claim | Where | Source | What it says;
+  - the dates (prices read Nov 27; sources checked Nov 28);
+  - the end card's totals given without their numbers, which change with every run.
+- **The old file** moved to `docs/sources_notes.md` (`git mv`), kept as it stood apart from a new header. Its "Needs the user's approval" on the fall of 2025 now reads approved, Nov 28.
+- **`scripts/build_facts.py`** reads the new tables: one claim per row, pending only if a row still says it needs a link or an approval (none do).
+  - `config/credits.json`: each sources-card line's `refs` now name rows by the start of their Claim cell, and the build checks that each names exactly one row.
+  - The sources card is unchanged on screen. Every line is sourced.
+  - The build notes twelve rows no card line covers: the licence rows, the CPU's age, DDR4, the UPS footage and the tag's date. Those are in the public file, not on the card.
+- **`config/song.toml`:** the notes on "twenty-thirty", "six times its low" and SINCE now say approved, Nov 28. Notes only, no values changed. `git pull` on kepler.
+- `facts.json` rebuilt: only the credits' interventions count changes (151 → 155: entries 158–160). The timeline and the end card's length (191.2 s) are unchanged. Not re-rendered: v44's only difference from now is that count.
+- **Gate M6** ("Facts checked; end card and sources file complete, including the YuE2 license"): met by this entry. The brief's M6 row and its open-lines note on SINCE are unchanged until the user says to update the brief.
