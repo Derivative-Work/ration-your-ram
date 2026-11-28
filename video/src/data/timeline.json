@@ -2,8 +2,8 @@
  "fps": 24,
  "width": 1440,
  "height": 1080,
- "duration_s": 340.691,
- "duration_frames": 8177,
+ "duration_s": 356.291,
+ "duration_frames": 8551,
  "mix": "audio/mix/mix_2026-11-27d/ration-your-ram.wav",
  "mix_end_s": 165.091,
  "interlude": false,
@@ -19,7 +19,7 @@
   {
    "name": "end card",
    "start": 165.091,
-   "end": 340.691
+   "end": 356.291
   }
  ],
  "shots": [
@@ -112,7 +112,7 @@
   {
    "id": "S09",
    "cue": "\"Mother's patching up the case and Father's dusting fans\"",
-   "picture": "Hands dust the old box with compressed air; a strip of tape patches a case panel",
+   "picture": "Real footage of the old box, cut on the words: its windowed side panel set in place on \"Mother's patching up the case\", a duster at its fans on \"Father's dusting fans\", a thumb screw tightened on \"We'll all make do\". The panel and the thumb screw replace the taped panel (user, Nov 27: \"use these two in place of taping the case\")",
    "source": "C",
    "start": 20.48,
    "end": 26.96,
@@ -702,7 +702,7 @@
   {
    "id": "S32",
    "cue": "\"from a well-stocked place\"",
-   "picture": "The real UPS display climbs to overload; its alarm beep lands on the beat",
+   "picture": "The real UPS display, filmed through the overload: dark, then lit by the alarm at 993 W, then past 1.00 kW. The beep in the mix is the camera's own audio, so the picture is synced to it. S32 runs into the final chorus as far as \"darling\" (user, Nov 27: \"S32 can eat into S38 a little so more of the UPS is visible\"), framed wide enough to keep the new box's RAM RGB behind the display",
    "source": "C + A",
    "start": 123.82,
    "end": 128.18,
@@ -749,8 +749,8 @@
   },
   {
    "id": "S38",
-   "cue": "\"Ration your RAM, darling\" (final chorus)",
-   "picture": "Rendered: the hoarder's drawer. On \"Ration your RAM\", S14's emptied ration book lies open on a desk, then the desk's drawer slides open, packed with full ration books: the new box's 64 GB of RAM and 32 GB graphics card, as 24 books the size of the 970's. On \"I've got plenty\", a 2\u20133 s insert: S16's memory bar for the 5090, filled to the song render's logged peak (10,292 MiB, production log 56). Under the insert, the top book of one pile opens; on \"but I'm doing the best that I can\", one stamp peels up, sags back, then tears free: reluctantly, with no hand. On \"The server needs it more than you\", the stamp flutters down into S18's scrap bin. Props: deliverables/props_hoard_2026-11-26",
+   "cue": "\"darling\" (S32 takes \"Ration your RAM\"; final chorus)",
+   "picture": "Rendered: the hoarder's drawer. On \"Ration your RAM\", S14's emptied ration book lies open on a desk (seen from \"darling\": the render skips its first 40 frames to stay on the words), then the desk's drawer slides open, packed with full ration books: the new box's 64 GB of RAM and 32 GB graphics card, as 24 books the size of the 970's. On \"I've got plenty\", a 2\u20133 s insert: S16's memory bar for the 5090, filled to the song render's logged peak (10,292 MiB, production log 56). Under the insert, the top book of one pile opens; on \"but I'm doing the best that I can\", one stamp peels up, sags back, then tears free: reluctantly, with no hand. On \"The server needs it more than you\", the stamp flutters down into S18's scrap bin. Props: deliverables/props_hoard_2026-11-26",
    "source": "R + G",
    "start": 128.18,
    "end": 137.86,
@@ -818,12 +818,12 @@
    "picture": "",
    "source": "",
    "start": 165.091,
-   "end": 340.691,
+   "end": 356.291,
    "segment": "end card",
    "placeholder": false,
    "mix_start": null,
    "from_frame": 3962,
-   "to_frame": 8177,
+   "to_frame": 8551,
    "grade": "bw"
   }
  ],
@@ -839,7 +839,7 @@
    "src": "audio/credits_piano_20261127-190922-render_take-3_seed-8982643.flac",
    "at": 165.091,
    "from": 0.0,
-   "to": 175.6,
+   "to": 191.2,
    "what": "the end card's piano: new/credits_piano/20261127-190922-render/take-3_seed-8982643.flac",
    "gain": 1.0,
    "fade_out_s": 5.0

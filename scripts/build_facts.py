@@ -311,7 +311,10 @@ def end_cards(facts, claims):
          "words": _words(" ".join([cfg["sources"]["title"], *(l["claim"] + " " + l["source"] for l in src), f(cfg["sources"]["footer"])]))},
         {"part": "credits", "label": cfg["credits"]["label"], "title": cfg["credits"]["title"], "lines": credits,
          "words": _words(" ".join([cfg["credits"]["label"], cfg["credits"]["title"], *(a + " " + b for a, b in credits)]))},
-        {"part": "title", "title": cfg["series"], "words": _words(cfg["series"])},
+        # the series title with its socials (user, Nov 27: "On the "Derivative Work" slide, also put socials:
+        # youtube.com/@DerivativeWork", then "github.com/Derivative-Work"; production log 157)
+        {"part": "title", "title": cfg["series"], "socials": cfg.get("socials", []),
+         "words": _words(" ".join([cfg["series"], *cfg.get("socials", [])]))},
     ]
     for c in cards[1:]:
         c["s"] = hold(c["words"], pace["prose_wpm"] if c["part"] == "disclosure" else pace["list_wpm"])

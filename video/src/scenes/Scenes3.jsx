@@ -247,8 +247,10 @@ export const EndCard = () => {
         </div>
       </>)}
       {c.part === 'title' && (
-        <AbsoluteFill style={{alignItems: 'center', justifyContent: 'center'}}>
+        <AbsoluteFill style={{alignItems: 'center', justifyContent: 'center', flexDirection: 'column'}}>
           <div style={{fontFamily: HEAD, fontWeight: 700, fontSize: 110, letterSpacing: '0.06em', opacity: ease(local, 0, 10)}}>{c.title}</div>
+          {(c.socials || []).map((x, i) => (   // the series' socials (production log 157)
+            <div key={x} style={{fontFamily: TYPE, fontSize: 34, color: C.buff, marginTop: i ? 8 : 36, opacity: ease(local, 6 + 4 * i, 16 + 4 * i)}}>{x}</div>))}
         </AbsoluteFill>)}
     </AbsoluteFill>
   );
