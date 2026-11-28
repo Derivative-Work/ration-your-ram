@@ -344,6 +344,8 @@ def main():
             u["render"] = {"src": f"renders/{u['id']}.mp4", "run": renders[u["id"]], "note": note}
     # Real screen captures (config/captures.json; user, Nov 27: "Screen recording for S12 is in. You'll need to crop and
     # maybe pan it appropriately"): the synced encode, the crop keys and the censor bars, the bars' times as shot frames.
+    # Camera footage ("kind": "camera": S09's three clips cut into one encode, S32's UPS synced by its beep; production
+    # log 153) takes the same path.
     cpath = REPO / "config/captures.json"
     captures = json.loads(cpath.read_text())["shots"] if cpath.exists() else {}
     for s in shots:
@@ -351,7 +353,11 @@ def main():
         if c:
             r0 = c["sync"]["recording_s"]
             e0 = c.get("encode_start_s", r0)
+            if c.get("frames") and c["frames"] != s["to_frame"] - s["from_frame"]:
+                print(f"WARNING: {s['id']} runs {s['to_frame'] - s['from_frame']} frames; its encode "
+                      f"({c['encode']}) was cut for {c['frames']}")
             s["capture"] = {"src": c["src"], "size": c["size"], "recording": c["recording"], "keys": c["keys"],
+                            "kind": c.get("kind", "screen"),
                             "sync": {k: c["sync"][k] for k in ("recording_s", "master_s", "offset_s")},
                             # where each segment starts in the shot, and in the encode (frames from its start)
                             "segments": [{"f": g["f"], "trim": round((g["recording_s"] - e0) * fps)}
@@ -359,7 +365,7 @@ def main():
                             "pointer": c.get("pointer"),
                             "mask": c.get("mask"),
                             "redact": [{"from": round((r["from_s"] - r0) * fps), "to": round((r["to_s"] - r0) * fps),
-                                        "box": r["box"]} for r in c["redact"]]}
+                                        "box": r["box"]} for r in c.get("redact", [])]}
     # the video is the 4:3 picture itself, 1440 x 1080, no pillarbox (user, Nov 27: "I want a 4:3 1080p video";
     # production log 144); it was 1920 x 1080 with the picture pillarboxed
     out = {"fps": fps, "width": 1440, "height": 1080, "duration_s": round(total, 3),

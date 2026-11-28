@@ -213,6 +213,7 @@ const along = (path, f) => {
 // A real screen capture the user recorded (timeline "capture", from config/captures.json): the encode at full size, in
 // segments (each from its own point in the recording), cropped to the 4:3 picture by eased keyframed boxes in the
 // recording's pixels, with any drawn pointer and censor bars. Graded with its act like any footage. S12: the user's Mac.
+// The user's camera footage takes the same path (kind "camera"): S09's three clips in one encode, S32's UPS display.
 const CaptureShot = ({shot, cap}) => {
   const f = useCurrentFrame();
   const k = cap.keys;
@@ -252,7 +253,7 @@ const CaptureShot = ({shot, cap}) => {
             background: '#141210'}} />))}
       </div>
       <div style={{position: 'absolute', left: 30, top: 20, fontFamily: TYPE, fontSize: 20, color: C.cream,
-        textShadow: '0 0 6px #000'}}>{shot.id} · real screen capture · {cap.recording.split('/')[1]}</div>
+        textShadow: '0 0 6px #000'}}>{shot.id} · {cap.kind === 'camera' ? 'real footage' : 'real screen capture'} · {cap.recording.split('/')[1]}</div>
     </AbsoluteFill>
   );
 };

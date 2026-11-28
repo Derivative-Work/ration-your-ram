@@ -4,7 +4,7 @@
  "height": 1080,
  "duration_s": 339.291,
  "duration_frames": 8143,
- "mix": "audio/mix/mix_2026-11-27c/ration-your-ram.wav",
+ "mix": "audio/mix/mix_2026-11-27d/ration-your-ram.wav",
  "mix_end_s": 165.091,
  "interlude": false,
  "cut_after_door_mix_s": null,
@@ -121,6 +121,74 @@
    "mix_start": 20.48,
    "from_frame": 492,
    "to_frame": 647,
+   "capture": {
+    "src": "captures/S09.mp4",
+    "size": [
+     3840,
+     2160
+    ],
+    "recording": "footage/s09_2026-11-27/C0155.MP4",
+    "keys": [
+     {
+      "f": 0,
+      "box": [
+       480,
+       0,
+       2880
+      ],
+      "what": "C0155: the case and the hand bringing the panel in from the left; its right-hand thumb screws in frame"
+     },
+     {
+      "f": 56,
+      "box": [
+       480,
+       0,
+       2880
+      ]
+     },
+     {
+      "f": 57,
+      "box": [
+       960,
+       0,
+       2880
+      ],
+      "what": "C0152: the two fans, the cooler and the duster coming in from the top right"
+     },
+     {
+      "f": 105,
+      "box": [
+       960,
+       0,
+       2880
+      ]
+     },
+     {
+      "f": 106,
+      "box": [
+       0,
+       0,
+       2880
+      ],
+      "what": "C0156: the hand and the thumb screw, at about the picture's centre"
+     }
+    ],
+    "kind": "camera",
+    "sync": {
+     "recording_s": 0.0,
+     "master_s": 20.5,
+     "offset_s": 20.5
+    },
+    "segments": [
+     {
+      "f": 0,
+      "trim": 0
+     }
+    ],
+    "pointer": null,
+    "mask": null,
+    "redact": []
+   },
    "grade": "bw"
   },
   {
@@ -202,6 +270,7 @@
       "what": "eased in over frames 112-136 (a pan, not a cut: user, Nov 27): the video's captions over Activity Monitor's memory panel (Memory Used 14.12-14.22 GB here; 14.28 GB before the closes, 13.71 GB after; swap 11.10 GB of 16 GB), low enough that the panel clears the lyric caption"
      }
     ],
+    "kind": "screen",
     "sync": {
      "recording_s": 11.3,
      "master_s": 33.88,
@@ -642,6 +711,40 @@
    "mix_start": 123.82,
    "from_frame": 2972,
    "to_frame": 3036,
+   "capture": {
+    "src": "captures/S32.mp4",
+    "size": [
+     3840,
+     2160
+    ],
+    "recording": "footage/s32_2026-11-27/C0151.MP4",
+    "keys": [
+     {
+      "f": 0,
+      "box": [
+       400,
+       0,
+       2880
+      ],
+      "what": "the camera's own framing, as wide as 4:3 allows (user, Nov 27: \"my framing was intentional so that the RGB from the RAM is still visible\"): the UPS's display (x 860-1440, y 1040-1760) and the new box's RAM RGB behind it (x 2720-3020), full height; only the UPS's black side is lost at the left. Not used: [0, 540, 2160] (centred on the display, 1.33x; it lost the RAM's RGB) and [0, 0, 2880] (the RGB at the picture's edge)"
+     }
+    ],
+    "kind": "camera",
+    "sync": {
+     "recording_s": 8.0343,
+     "master_s": 123.8333,
+     "offset_s": 115.799
+    },
+    "segments": [
+     {
+      "f": 0,
+      "trim": 0
+     }
+    ],
+    "pointer": null,
+    "mask": null,
+    "redact": []
+   },
    "grade": "technicolor"
   },
   {
@@ -725,7 +828,7 @@
  ],
  "audio": [
   {
-   "src": "audio/mix_2026-11-27c.wav",
+   "src": "audio/mix_2026-11-27d.wav",
    "at": 0.0,
    "from": 0.0,
    "to": 165.091,

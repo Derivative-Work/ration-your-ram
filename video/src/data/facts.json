@@ -774,7 +774,8 @@
    "148. 2026-11-27 \u2014 The piano cover's score reharmonized (option 3) under recomposed fills, for the user to approve",
    "149. 2026-11-27 \u2014 The piano cover from the reharmonized score: 4 takes",
    "150. 2026-11-27 \u2014 Take 3 of the piano cover under the end card; Claude Code credited for the reharmonization and fills; animatic v41",
-   "151. 2026-11-27 \u2014 The released postfilter (M6f) on the piano cover's take 3, for the user to hear"
+   "151. 2026-11-27 \u2014 The released postfilter (M6f) on the piano cover's take 3, for the user to hear",
+   "152. 2026-11-27 \u2014 The user's mix with the UPS's alarm (Nov 27d)"
   ],
   "old_box": {
    "runs": 3,
@@ -1228,7 +1229,7 @@
       ],
       [
        "Human interventions",
-       "146, each logged"
+       "148, each logged"
       ],
       [
        "Full production log",
@@ -1261,7 +1262,7 @@
    },
    "fill": {
     "repo": "github.com/Derivative-Work/ration-your-ram",
-    "interventions": 146,
+    "interventions": 148,
     "act2a_takes": 73,
     "kwh": "5.9",
     "btu": "20,100",

@@ -1,5 +1,5 @@
 {
- "_doc": "Real screen captures the user recorded for a shot, synced, cropped and panned (user, Nov 27: \"Screen recording for S12 is in. You'll need to crop and maybe pan it appropriately\"). Each names the recording (footage/), the synced 24 fps encode the animatic plays (video/public/captures/<id>.mp4, a hard link), how it was synced, the crop over time and the censor bars. Boxes are in the recording's pixels [x, y, width] (height = width * 3/4, the 4:3 picture); keys are shot frames, eased between; bars are [x, y, width, height] over recording seconds. scripts/build_timeline.py attaches them to the shot; Animatic.jsx CaptureShot plays them. Production log 127.",
+ "_doc": "Real screen captures the user recorded for a shot, synced, cropped and panned (user, Nov 27: \"Screen recording for S12 is in. You'll need to crop and maybe pan it appropriately\"). Each names the recording (footage/), the synced 24 fps encode the animatic plays (video/public/captures/<id>.mp4, a hard link), how it was synced, the crop over time and the censor bars. Boxes are in the recording's pixels [x, y, width] (height = width * 3/4, the 4:3 picture); keys are shot frames, eased between; bars are [x, y, width, height] over recording seconds. scripts/build_timeline.py attaches them to the shot; Animatic.jsx CaptureShot plays them. Production log 127. Camera footage (\"kind\": \"camera\") uses the same path: S09 and S32, production log 153.",
  "shots": {
   "S12": {
    "recording": "footage/s12_2026-11-27/Screen Recording 2026-11-27 at 11.46.06.mov",
@@ -161,6 +161,132 @@
     ],
     "r": 26
    }
+  },
+  "S09": {
+   "kind": "camera",
+   "recording": "footage/s09_2026-11-27/C0155.MP4",
+   "recordings": [
+    "footage/s09_2026-11-27/C0155.MP4",
+    "footage/s09_2026-11-27/C0152.MP4",
+    "footage/s09_2026-11-27/C0156.MP4"
+   ],
+   "user": "\"Real shots are in ~/Downloads/ration-your-ram-shots: C0152: dusting starts at 0:04; C0155: placing case cover starts at 0:10; C0156: tightening thumb screws starts at 0:03 (use these two in place of taping the case)\"",
+   "encode": "footage/s09_2026-11-27/S09_C0155-10.00s_C0152-4.00s_C0156-3.00s_24fps.mp4",
+   "src": "captures/S09.mp4",
+   "size": [
+    3840,
+    2160
+   ],
+   "frames": 155,
+   "parts": [
+    {
+     "f": 0,
+     "recording": "footage/s09_2026-11-27/C0155.MP4",
+     "from_s": 10.0,
+     "frames": 57,
+     "words": "Mother's patching up the case and",
+     "what": "the side panel lowered onto the old box"
+    },
+    {
+     "f": 57,
+     "recording": "footage/s09_2026-11-27/C0152.MP4",
+     "from_s": 4.0,
+     "frames": 49,
+     "words": "Father's dusting fans",
+     "what": "the duster at the old box's fans and cooler (its GTX 970 below)"
+    },
+    {
+     "f": 106,
+     "recording": "footage/s09_2026-11-27/C0156.MP4",
+     "from_s": 3.0,
+     "frames": 49,
+     "words": "We'll all make do with what we've",
+     "what": "a thumb screw tightened on the closed case"
+    }
+   ],
+   "how_cut": "Each part starts at the user's in-point and runs at its own speed (29.97 fps camera to 24 fps, nearest frame). The cuts fall on the sung words (Whisper, timing/mix_2026-11-26): \"Father's\" at 22.88 s (shot frame 57) and \"We'll\" at 24.90 s (frame 106); the shot runs from \"Mother's\" (20.48 s) to S10. Lyric order, not the order filmed: the cover on \"patching up the case\", the duster on \"dusting fans\".",
+   "sync": {
+    "recording_s": 0.0,
+    "master_s": 20.5,
+    "offset_s": 20.5,
+    "how": "The encode is the montage itself: its frame 0 is S09's first frame (frame 492)."
+   },
+   "keys": [
+    {
+     "f": 0,
+     "box": [
+      480,
+      0,
+      2880
+     ],
+     "what": "C0155: the case and the hand bringing the panel in from the left; its right-hand thumb screws in frame"
+    },
+    {
+     "f": 56,
+     "box": [
+      480,
+      0,
+      2880
+     ]
+    },
+    {
+     "f": 57,
+     "box": [
+      960,
+      0,
+      2880
+     ],
+     "what": "C0152: the two fans, the cooler and the duster coming in from the top right"
+    },
+    {
+     "f": 105,
+     "box": [
+      960,
+      0,
+      2880
+     ]
+    },
+    {
+     "f": 106,
+     "box": [
+      0,
+      0,
+      2880
+     ],
+     "what": "C0156: the hand and the thumb screw, at about the picture's centre"
+    }
+   ],
+   "redact": []
+  },
+  "S32": {
+   "kind": "camera",
+   "recording": "footage/s32_2026-11-27/C0151.MP4",
+   "user": "\"C0151 is the UPS shot. Use the camera audio to align the beep with the master\"",
+   "encode": "footage/s32_2026-11-27/S32_from-8.034s-to-end_24fps.mp4",
+   "src": "captures/S32.mp4",
+   "size": [
+    3840,
+    2160
+   ],
+   "encode_start_s": 8.0343,
+   "sync": {
+    "recording_s": 8.0343,
+    "master_s": 123.8333,
+    "offset_s": 115.799,
+    "how": "The beep in the master (stem 'UPS beep', mix 2026-11-27d) is the camera's own audio, EQ'd. Cross-correlated in the 300-2000 Hz band, the room noise under the tone (not periodic, unlike the 2.4 kHz tone): master = camera + 115.7998 s (left channel, r 0.574, next best 0.289) and + 115.7980 s (right, r 0.535 against 0.194). The tone's onset agrees: camera 9.8547 s, master 125.6544 s (+115.7997). The encode starts at S32's first frame (2972, master 123.8333 s = camera 8.0343 s). The display wakes with the alarm: dark through shot frame 42, lighting at 43, lit at 44; the beep starts at 43.7."
+   },
+   "keys": [
+    {
+     "f": 0,
+     "box": [
+      400,
+      0,
+      2880
+     ],
+     "what": "the camera's own framing, as wide as 4:3 allows (user, Nov 27: \"my framing was intentional so that the RGB from the RAM is still visible\"): the UPS's display (x 860-1440, y 1040-1760) and the new box's RAM RGB behind it (x 2720-3020), full height; only the UPS's black side is lost at the left. Not used: [0, 540, 2160] (centred on the display, 1.33x; it lost the RAM's RGB) and [0, 0, 2880] (the RGB at the picture's edge)"
+    }
+   ],
+   "redact": []
   }
  }
 }

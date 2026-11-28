@@ -6,6 +6,9 @@
 *.mp3
 *.mp4
 *.mov
+# Camera originals (Sony XAVC S writes upper-case names)
+*.MP4
+*.MOV
 *.mkv
 *.webm
 *.safetensors

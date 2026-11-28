@@ -2222,3 +2222,51 @@ On the user's instruction to get it running at all (not an Act 1 decision). Brin
 - **The master** is sample-aligned with 27c: stretches the stems don't touch null exactly, for example 7–28 s and 98–123 s. It differs at 2–7 s (the intro's voice), 28–45, 52–59, 70–76, 81–83, 86–88 and 95–97 s (the harmonies and oohs), 123–141 s (the beep and the final chorus) and 146–165 s (the tag), by −3.5 to −54 dB against the new master. Those are mix changes: the stems that play there are unchanged.
 - **Not re-transcribed:** the Sung and Spoken stems are the same audio as before, so the timing transcripts still hold (`timing/mix_2026-11-26` for the Sung stem, `timing/mix_2026-11-27c` for the Spoken one). The Instrumental is unchanged, so S01's music map stands too.
 - The timeline moves to this mix in the next entry, with the live shots.
+
+## 153. 2026-11-27 — The live shots: S09 from three clips, S32's UPS synced by its beep; the timeline on the Nov 27d mix; animatic v42
+
+- User: "Real shots are in ~/Downloads/ration-your-ram-shots: C0152: dusting starts at 0:04; C0155: placing case cover starts at 0:10; C0156: tightening thumb screws starts at 0:03 (use these two in place of taping the case)". Then: "C0151 is the UPS shot. Use the camera audio to align the beep with the master". Then, on S32's crop: "my framing was intentional so that the RGB from the RAM is still visible".
+- **Footage:** copied unchanged (sha256 checked) into `footage/s09_2026-11-27/` (C0152 `17efeeab…`, C0155 `511369f5…`, C0156 `d682af31…`) and `footage/s32_2026-11-27/` (C0151 `fa00157e…`).
+  - All four are Sony XAVC S: 3840 × 2160 H.264 at 29.97 fps, with 48 kHz camera audio.
+  - Lengths: C0151 24.5 s, C0152 31.5 s, C0155 34.0 s, C0156 11.0 s.
+  - `.gitignore` now ignores `*.MP4` and `*.MOV`. `*.mp4` didn't match the camera's upper-case names, so they would otherwise have been tracked.
+- **What's in them** (contact sheets, 1 and 4 per second):
+  - C0151: the UPS's display reads 436 W at 0 s, then goes dark from about 1 s. It lights again at 9.85 s, with the alarm, and reads 993 W, 1.00 kW, 998, 994, 1.01 kW, then 1.12 kW at 15 s. It falls to 990 and 852–857 W, then 359 and 343 W from 22 s. The new box's RAM RGB and MSI fan are behind it.
+  - C0152: the old box from above, its two fans, cooler and EVGA GTX 970; an electric duster comes in from the top right at 4 s.
+  - C0155: the old box open from above; the windowed side panel comes in at 10.5 s and is down by 12.5 s.
+  - C0156: fingers turning a thumb screw on the closed case at 3–5 s.
+  - The camera's clock (C0151 created 21:39:02) runs about 33 s behind this machine's. The UPS log of entry 151 has the overload at 21:39:45–51; the camera has the alarm at 21:39:12–18 by its own clock.
+- **S32's sync:** the master's UPS beep (entry 152) is the camera's own audio, EQ'd.
+  - The 2.4 kHz tone alone can't place it: a steady tone matches at many offsets (best 0.960, next 0.959).
+  - The room noise under it can (300–2000 Hz band): master = camera + 115.7998 s on the left channel (r 0.574, next best 0.289), + 115.7980 s on the right (0.535 against 0.194). The tone's onset agrees: camera 9.8547 s, master 125.6544 s (+115.7997).
+  - S32 (frames 2972–3036, 123.833–126.5 s) therefore shows camera 8.034–10.70 s. The display is dark through shot frame 42, starts to light at 43 and is lit at 44. The beep starts at 43.7.
+  - The beep runs on to 131.35 s, under S38. The display's climb to 1.12 kW (camera 10–15 s, master 125.8–130.8 s) falls there too, so it isn't seen.
+- **Encodes** (ffmpeg, libx264 CRF 14, 24 fps, nearest frame, full size, CPU):
+  - `footage/s09_2026-11-27/S09_C0155-10.00s_C0152-4.00s_C0156-3.00s_24fps.mp4` (155 frames, 103 MB, 8.4 s to encode), hard-linked as `video/public/captures/S09.mp4`. It holds the three parts back to back, each from the user's in-point at its own speed:
+    - C0155 from 10.00 s, 57 frames, on "Mother's patching up the case and";
+    - C0152 from 4.00 s, 49 frames, on "Father's dusting fans";
+    - C0156 from 3.00 s, 49 frames, on "We'll all make do with what we've".
+  - The cuts fall on the sung words (Whisper): "Father's" at 22.88 s (shot frame 57) and "We'll" at 24.90 s (frame 106). The order follows the lyric, not the order filmed.
+  - `footage/s32_2026-11-27/S32_from-8.034s-to-end_24fps.mp4` (396 frames, 279 MB, 15.9 s), hard-linked as `video/public/captures/S32.mp4`. Its first frame is S32's first frame. It runs to the clip's end, so the shot can be lengthened without a new encode.
+- **In the film** (`config/captures.json`, the same path as S12's screen recording):
+  - New `"kind": "camera"`; the animatic's corner tag reads "real footage".
+  - `scripts/build_timeline.py` passes the kind and makes the censor bars optional. It warns if a shot's length no longer matches an encode cut for it (S09: 155 frames).
+  - S09's crops are full-height 4:3 windows, one per part, with hard cuts:
+    - C0155 [480, 0, 2880]: the case and the hand bringing the panel in;
+    - C0152 [960, 0, 2880]: the fans, the cooler and the duster;
+    - C0156 [0, 0, 2880]: the thumb screw near the picture's centre.
+  - S09 is in black and white, as Act 1 is.
+  - **S32's crop is [400, 0, 2880]**: the camera's framing, as wide as 4:3 allows. It keeps the display (x 860–1440) and the RAM's RGB (x 2720–3020); only the UPS's black side is lost.
+  - S32 is in two-strip colour, as the rest of Act 2 is.
+  - Two other S32 crops were tried in stills and not used: [0, 540, 2160], centred on the display at 1.33× (I chose it; it lost the RAM's RGB, and the user said the framing was intentional), and [0, 0, 2880] (the RGB at the picture's edge). A v42 render with the 1.33× crop was stopped before it finished.
+- **Timeline** on the Nov 27d mix:
+  - `--mix audio/mix/mix_2026-11-27d/ration-your-ram.wav --transcript timing/mix_2026-11-26 --spoken-transcript timing/mix_2026-11-27c --opening panel`.
+  - Hard link `video/public/audio/mix_2026-11-27d.wav`.
+  - Still 8,143 frames, every cut where it was. Only the mix and the S09, S12 (`kind: screen`) and S32 capture entries changed.
+- `video/src/data/facts.json` rebuilt: the interventions count is 148, with entries 152 and 153.
+- `video/out/animatic_v42_1440x1080.mp4` (1440 × 1080, CRF 23): 8,143 frames, 339.3 s, 122.7 MB, 4 min 53 s on the CPU.
+- **Checked:**
+  - Stills from the video at frames 520, 570 and 630 (S09's three parts, black and white), 2990 and 3020 (S32: the dark display, then 993 W with the RAM's RGB behind), and 7500 (credits: 148 interventions).
+  - Audio: the Nov 27d mix at 0 ms lag and −0.01 to −0.02 dB, residual −38 to −41 dB, including the beep's span (123.8–126.5 s: −39.7 dB; 126.5–131.5 s: −37.6 dB).
+- **Gate M3** ("All footage in; transcription diff; timing map"): all footage is now in, the UPS's alarm included. Still open: the captions checked by ear against the master as sung.
+- Not changed: the brief. Its S09 row still reads "a strip of tape patches a case panel".
