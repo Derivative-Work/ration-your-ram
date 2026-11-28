@@ -2610,3 +2610,28 @@ On the user's instruction to get it running at all (not an Act 1 decision). Brin
   - **Each Short's section:** its frames, file, captions and three titles; for the bridge, "Black Friday: my RAM costs 4.7× what I paid for it" ($223.26 → $1,049.99).
   - **Lengths checked by script:** title counts corrected to their measured lengths; the description at 3,603 characters; the Shorts' at 222 and 331.
 - `LICENSE-media.md` covers the two Shorts and the thumbnails.
+
+## 168. 2026-11-28 — The brief updated (rev 182 → 190); the v1.0 release staged
+
+- User: "update the brief, then create the GitHub release".
+- **The brief** (no one else's edits since rev 182; `docs/brief.md` synced):
+  - The deliverables and pipeline step 8: two 9:16 Shorts.
+  - S01's row: the title card plays over the band; the leader countdown was removed on Nov 28.
+  - S03's row: the band from the first frame, then the title card on the fanfare's fifth beat.
+  - Transitions, Start → S03: the band starts on the music's first beat, no countdown.
+  - Bookends: no countdown.
+  - "Vertical cut" became "Shorts (9:16)": the two Shorts, their framing, captions and stamps.
+  - M7: delivered Nov 28 (the master, two Shorts, three captions files, four thumbnail options, `METADATA.md`).
+- **The release, staged** (`scripts/release.sh`, after Effective Immediately's; read only). `release/` is git-ignored, the videos hard-linked.
+  - The upload files: the master, the two Shorts, their three SRTs and the four thumbnail options.
+  - `inputs-mix.tar`: 992 MB, the human's mixes and stems, 33 files.
+  - `takes-yue2-voice.tar`: 846 MB; the song's, the piano's and the announcer's takes, 76 files.
+  - `takes-acestep.tar`: 1,967 MB; Act 2a, the old box's intro and the bring-up runs, 264 files.
+  - `pictures.tar`: 80 MB; `assets/gen`, 60 files.
+  - `footage.tar`: 399 MB; S09's and S32's encodes as the video uses them.
+  - `SHA256SUMS`.
+  - Each file is under GitHub's 2 GiB, every file in the tars is in `MANIFEST.sha256` or in git, and the manifest matches.
+  - Left out, as the script's header says: the receipt and the full screen recording, the camera originals, the earlier new-box footage and the reference photos, the PCPartPicker PDFs, the test runs' audio, the animatic's hard-linked copies, the people kit library, renders and animatics, Act 3's analyses and checkpoints, and the session transcript.
+- **Fixed on the way:** `scripts/manifest.sh` never listed `runs_bringup/` or `runs_aux/`, so their audio had no checksums. Both are added (5,556 → 5,699 files). The release check accepts files git tracks: a few small notes in `assets/gen`.
+- `docs/release_notes.md`: what it is, the stake, and a table of the files. The README links the release.
+- The video's credits count 158 interventions (rendered after entry 166's). This entry's request is the 159th; the master isn't re-rendered for it.

@@ -14,6 +14,9 @@ watts included, and the end card adds them up.
 Anthropic, an AI company whose models run in the kind of data center the song is about. The disclosure card says what
 was generated, rendered, drawn and real.
 
+**Watch it on YouTube:** the link goes here after upload · [the release](https://github.com/Derivative-Work/ration-your-ram/releases/tag/v1.0)
+(the files: the video, the two Shorts, subtitles, the thumbnail options, the mixes and the production archive)
+
 This repository is the production record the video's credits point to. Claude Code drove the generation, built the
 scenes and graphics, and cut the video. A human approved each milestone, chose every score and take, mixed the master
 and added the harmonies and oohs, filmed the real footage, recorded the screen, supplied the receipt and the parts lists,
@@ -79,8 +82,11 @@ it, as the human checked them on Nov 28, 2026. How each figure was found and der
 ## Reproducing it
 
 Large files (audio, footage, stills, renders, weights and the videos) are not in git;
-[`MANIFEST.sha256`](MANIFEST.sha256) lists them with checksums. The steps, in order, with their exact commands, are in the
-production log.
+[`MANIFEST.sha256`](MANIFEST.sha256) lists them with checksums. The production archive is the
+[v1.0 release](https://github.com/Derivative-Work/ration-your-ram/releases/tag/v1.0), built by
+[`scripts/release.sh`](scripts/release.sh): the upload files, the human's mixes and stems, every YuE2, ACE-Step and
+announcer take, every generated still and clip, and the two live shots as cut. The steps, in order, with their exact
+commands, are in the production log.
 
 - The song can't be regenerated exactly: YuE2's takes come from seeds that the run folders record, but the master is the
   human's mix in Logic Pro.
