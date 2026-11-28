@@ -2431,6 +2431,6 @@ On the user's instruction to get it running at all (not an Act 1 decision). Brin
   - `config/credits.json`: each sources-card line's `refs` now name rows by the start of their Claim cell, and the build checks that each names exactly one row.
   - The sources card is unchanged on screen. Every line is sourced.
   - The build notes twelve rows no card line covers: the licence rows, the CPU's age, DDR4, the UPS footage and the tag's date. Those are in the public file, not on the card.
-- **`config/song.toml`:** the notes on "twenty-thirty", "six times its low" and SINCE now say approved, Nov 28. Notes only, no values changed. `git pull` on kepler.
+- **`config/song.toml`:** the notes on "twenty-thirty", "six times its low" and SINCE now say approved, Nov 28. Notes only, no values changed. The `git pull` on kepler failed: "No route to host" (kepler is off). It's owed when kepler is next up; gen.py checks the config's hash before any old-box run.
 - `facts.json` rebuilt: only the credits' interventions count changes (151 → 155: entries 158–160). The timeline and the end card's length (191.2 s) are unchanged. Not re-rendered: v44's only difference from now is that count.
 - **Gate M6** ("Facts checked; end card and sources file complete, including the YuE2 license"): met by this entry. The brief's M6 row and its open-lines note on SINCE are unchanged until the user says to update the brief.
