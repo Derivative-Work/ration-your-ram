@@ -2402,3 +2402,15 @@ On the user's instruction to get it running at all (not an Act 1 decision). Brin
     - 310 of 2,217 tracked files have this machine's home path or LAN addresses (logs, run records, casts).
     - `private/` (8 files) is git-ignored.
     - The large files (audio, video, weights) are only listed in `MANIFEST.sha256`.
+
+## 159. 2026-11-27 — The sources, cleaned up for the user's review (a Claude Doc)
+
+- User: "the sources is hard to go through as-is; I'd like to review a properly cleaned-up version instead".
+- **New Claude Doc, "Ration Your RAM: Sources for Review"**: https://claude.ai/artifact/DYsHEkRPbqFKj4PqrujH9N (doc `65a0b4f8-042e-4448-8f57-49d82ac27b95`, rev 7).
+  - Every claim and number in the video, one row each: the claim as sung or shown, where it appears, the source with its link, the words that support it, and a Status dropdown (To check / Approved / Needs a change) for the user.
+  - Sections: Prices (8 rows); The memory shortage (5); The old box (4); The models and their licences (9); Numbers from the machines' own logs (10); Still open (6 items to tick).
+  - Built from `docs/sources.md`, `config/claims.json`, `facts.json` and the timeline's captions, with no new reading of the sources. The Altman row is marked Approved (the user, Nov 27); every other row is "To check".
+- **New in it:**
+  - "My CPU's twelve winters old" had no entry in `docs/sources.md`. Its row cites the old box's own reading (i7-5820K) and the setup notes' "launched 2014", and needs a link. Intel's product page refused an automated fetch (553 bytes back).
+  - The DDR4 row (S18's picture, no number on screen) and the settlement's final-approval date are marked as context.
+- **Unchanged:** `docs/sources.md`, the file the end card links to. Once the user has reviewed the doc, its rows can replace that file, with the working notes moved to a separate notes file. `build_facts.py` parses the current file's sections, so that change needs the parser updated too.
