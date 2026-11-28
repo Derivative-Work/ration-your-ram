@@ -313,7 +313,8 @@ const Clip = ({shot}) => {
 // hard-linked into public/renders/, filling the 4:3 picture, graded with its act like any footage.
 const RenderClip = ({render}) => (
   <AbsoluteFill style={{background: '#000'}}>
-    <OffthreadVideo src={staticFile(render.src)} muted style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+    <OffthreadVideo src={staticFile(render.src)} muted trimBefore={render.trim || 0}
+      style={{width: '100%', height: '100%', objectFit: 'cover'}} />
   </AbsoluteFill>
 );
 const Picture = ({shot, fps}) => (shot.render ? <RenderClip render={shot.render} /> : shot.clip ? <Clip shot={shot} /> : <Card shot={shot} fps={fps} />);

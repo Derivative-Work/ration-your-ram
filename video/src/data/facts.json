@@ -775,7 +775,9 @@
    "149. 2026-11-27 \u2014 The piano cover from the reharmonized score: 4 takes",
    "150. 2026-11-27 \u2014 Take 3 of the piano cover under the end card; Claude Code credited for the reharmonization and fills; animatic v41",
    "151. 2026-11-27 \u2014 The released postfilter (M6f) on the piano cover's take 3, for the user to hear",
-   "152. 2026-11-27 \u2014 The user's mix with the UPS's alarm (Nov 27d)"
+   "152. 2026-11-27 \u2014 The user's mix with the UPS's alarm (Nov 27d)",
+   "153. 2026-11-27 \u2014 The live shots: S09 from three clips, S32's UPS synced by its beep; the timeline on the Nov 27d mix; animatic v42",
+   "154. 2026-11-27 \u2014 The slides' flicker: the gate weave moves by whole pixels"
   ],
   "old_box": {
    "runs": 3,
@@ -1185,7 +1187,7 @@
       ],
       [
        "Mix, harmonies and oohs",
-       "the creator, using Apple Logic Pro and Tuna Fish, a harmonizer vibe-coded with Claude"
+       "the creator, using Apple Logic Pro and Tuna Fish, a harmonizer vibe-coded with Claude and trained on the new box"
       ],
       [
        "Piano cover",
@@ -1229,7 +1231,7 @@
       ],
       [
        "Human interventions",
-       "148, each logged"
+       "149, each logged"
       ],
       [
        "Full production log",
@@ -1240,8 +1242,8 @@
        "video and assets CC BY-NC-SA 4.0 \u00b7 code MIT"
       ]
      ],
-     "words": 143,
-     "s": 35.0,
+     "words": 149,
+     "s": 36.4,
      "at_s": 135.2
     },
     {
@@ -1249,10 +1251,10 @@
      "title": "DERIVATIVE WORK",
      "words": 2,
      "s": 4,
-     "at_s": 170.2
+     "at_s": 171.6
     }
    ],
-   "total_s": 174.2,
+   "total_s": 175.6,
    "pace": {
     "_doc": "The siblings' rule (All Systems Operational, decisions 44 and 53; carried to Sugar Push): a card holds for its words at 160 a minute (the usual pace for broadcast subtitles), plus 2 s to find the start, never under 4 s; a list that is scanned rather than read (the credits, the sources, the power table) at 260 a minute. Numbers count as words.",
     "prose_wpm": 160,
@@ -1262,7 +1264,7 @@
    },
    "fill": {
     "repo": "github.com/Derivative-Work/ration-your-ram",
-    "interventions": 148,
+    "interventions": 149,
     "act2a_takes": 73,
     "kwh": "5.9",
     "btu": "20,100",

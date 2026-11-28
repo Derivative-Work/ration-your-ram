@@ -169,8 +169,13 @@ def main():
     for sid in ["S29", "S30", "S31", "S32"]:
         t[sid], _, _ = find(sung_w, rows[sid]["cue"], pos)
         pos = t[sid]
-    t["S38"], _, _ = find(sung_w, "Ration your RAM, darling", t["S32"])
-    plenty, _, _ = find(sung_w, "I've got plenty", t["S38"])   # S38's insert cue
+    chorus, i_ch, _ = find(sung_w, "Ration your RAM, darling", t["S32"])
+    # S32 runs into the final chorus as far as "darling" (user, Nov 27: "S32 can eat into S38 a little so more of the UPS
+    # is visible"): the UPS display passes 1.00 kW (master 127.10-127.77 s) before the cut. S38's render keeps its sync
+    # with the words by skipping its head (below). Production log 155.
+    assert sung_w[i_ch + 3]["t"].startswith("darling"), sung_w[i_ch + 3]
+    t["S38"] = sung_w[i_ch + 3]["start"]
+    plenty, _, _ = find(sung_w, "I've got plenty", chorus)   # S38's insert cue
     learned, _, _ = find(sung_w, "I learned to count my blocks", t["S16"])   # S16's insert cue (S02, the check)
     t["S39"], _, _ = find(sung_w, rows["S39"]["cue"], t["S38"])
     t["S40"], _, _ = find(spoken_w, "This message was generated locally", t["S39"])
@@ -333,6 +338,13 @@ def main():
     for s in shots:
         if s["id"] in renders:
             s["render"] = {"src": f"renders/{s['id']}.mp4", "run": renders[s["id"]]}
+            # A render made for a shot that now starts later plays from the frame that was on screen then, so it keeps
+            # its sync with the words (S38, since S32 runs to "darling"; production log 155).
+            rj = json.loads((REPO / renders[s["id"]] / "render.json").read_text()).get("timeline") or {}
+            if rj.get("from_frame") is not None and s["from_frame"] - rj["from_frame"] > 1:
+                s["render"]["trim"] = s["from_frame"] - rj["from_frame"]
+                print(f"{s['id']}: its render starts {s['render']['trim']} frames in "
+                      f"(made for frame {rj['from_frame']}, the shot now starts at {s['from_frame']})")
         for w in s.get("insert_windows", []):
             if w["id"] in renders:
                 w["render"] = {"src": f"renders/{w['id']}.mp4", "run": renders[w["id"]]}

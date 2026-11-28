@@ -243,7 +243,7 @@ export const EndCard = () => {
         <div style={{display: 'grid', gridTemplateColumns: '440px 1fr', columnGap: 30, rowGap: 9, fontFamily: TYPE, fontSize: 22, lineHeight: 1.3}}>
           {c.lines.flatMap(([a, b], i) => [
             <div key={`a${i}`} style={{textAlign: 'right', color: C.buff, opacity: inAt(i, 2)}}>{a}</div>,
-            <div key={`b${i}`} style={{opacity: inAt(i, 2)}}>{b}</div>])}
+            <div key={`b${i}`} style={{opacity: inAt(i, 2), textWrap: 'pretty'}}>{b}</div>])}   {/* no one-word last line (production log 155) */}
         </div>
       </>)}
       {c.part === 'title' && (

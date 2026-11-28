@@ -2287,3 +2287,41 @@ On the user's instruction to get it running at all (not an Act 1 decision). Brin
 
 - After the change, the edges change by about as much as the grain does everywhere else. The weave still moves the picture (the measured shifts are up to 2 px a frame).
 - No animatic yet; v43 follows with the next entry.
+
+## 155. 2026-11-27 — S32 runs into the final chorus as far as "darling"; Tuna Fish's credit; M3 passed; animatic v43
+
+- User: "S09 is fine. S32 can eat into S38 a little so more of the UPS is visible. … The captions are correct." Then: "oh also for the credits: Tuna Fish was trained on the new box".
+- **What the display shows** (C0151 at 6 frames a second, mapped to the master by entry 153's sync, master = camera + 115.80 s):
+
+| master (s) | reading |
+| --- | --- |
+| 125.65 | wakes, 988 → 993 W |
+| 127.10 | 1.00 kW |
+| 127.93 | 998 W |
+| 128.43 | 996 W |
+| 129.27 | 994 W |
+| 129.77 | 1.01 kW |
+| 130.60 | 1.08 kW |
+| 131.10 | 1.12 kW |
+
+- **The cut:** S38 now starts on "darling" (128.18 s), the fourth word of "Ration your RAM, darling", so S32 runs 4.36 s (it was 2.66). The display passes 1.00 kW (127.10–127.77 s) and reads 998 W at the cut.
+  - Reaching the 1.12 kW peak would have taken 4.6 s of S38's 11.4 s, more than "a little".
+  - `scripts/build_timeline.py` asserts that the word after "Ration your RAM" is "darling". S38's insert cue ("I've got plenty") is still found from the chorus's start.
+- **S38's render keeps its sync with the words:**
+  - It was rendered for frame 3036 (`render.json` `timeline`), and the shot now starts at 3076. So it plays from its frame 40 (`trimBefore`; `render.trim` in the timeline, set by `build_timeline.py` whenever a shot starts more than a frame after the frame its render was made for). S38 is the only render this applies to.
+  - It opens on S14's emptied book on the desk, about 0.6 s before the drawer opens.
+  - The 5090's memory-bar insert is now 72 frames in, at frame 3148 (131.167 s): one frame earlier than before (3149), nearer the word ("I've" at 131.18 s).
+  - S38 runs 9.68 s.
+- **Credits** (`config/credits.json`): "Mix, harmonies and oohs: the creator, using Apple Logic Pro and Tuna Fish, a harmonizer vibe-coded with Claude and trained on the new box".
+  - The line runs to three lines. The credits' values now wrap with `text-wrap: pretty` (`Scenes3.jsx`), so the last line is "new box", not "box".
+  - The credits card holds 36.4 s (was 35.0). The end card is 175.6 s and the video 340.7 s (8,177 frames).
+  - Tuna Fish's training isn't in this project's run folders, so the power slide doesn't count it.
+- **Gate M3 passed:** all footage is in (entries 152–153), and the user confirmed the captions ("The captions are correct").
+- `video/out/animatic_v43_1440x1080.mp4` (1440 × 1080, CRF 23): 8,177 frames, 340.7 s, 87.5 MB (v42: 122.7 MB; whole-pixel weave frames compress better), 4 min 54 s on the CPU. It has entry 154's whole-pixel weave.
+- **Checked:**
+  - Frames 3050, 3070 and 3075: S32 reading 1.00 kW, then 998 W, under "Ration your RAM, darling, ration your RAM", the caption below the display.
+  - Frame 3076: S38's first frame, the emptied book on the desk.
+  - Frame 3150: the insert.
+  - Frame 7520: the credits with the new line.
+  - Audio: the Nov 27d mix at 0 ms lag, residual −37.5 to −41.3 dB (123.8–128.2 s: −38.7 dB).
+- v43's credits read 148 interventions. With this round's entry the count is 149; `facts.json` is rebuilt, and the next render shows it.

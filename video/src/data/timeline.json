@@ -2,8 +2,8 @@
  "fps": 24,
  "width": 1440,
  "height": 1080,
- "duration_s": 339.291,
- "duration_frames": 8143,
+ "duration_s": 340.691,
+ "duration_frames": 8177,
  "mix": "audio/mix/mix_2026-11-27d/ration-your-ram.wav",
  "mix_end_s": 165.091,
  "interlude": false,
@@ -19,7 +19,7 @@
   {
    "name": "end card",
    "start": 165.091,
-   "end": 339.291
+   "end": 340.691
   }
  ],
  "shots": [
@@ -705,12 +705,12 @@
    "picture": "The real UPS display climbs to overload; its alarm beep lands on the beat",
    "source": "C + A",
    "start": 123.82,
-   "end": 126.48,
+   "end": 128.18,
    "segment": "song",
    "placeholder": false,
    "mix_start": 123.82,
    "from_frame": 2972,
-   "to_frame": 3036,
+   "to_frame": 3076,
    "capture": {
     "src": "captures/S32.mp4",
     "size": [
@@ -752,12 +752,12 @@
    "cue": "\"Ration your RAM, darling\" (final chorus)",
    "picture": "Rendered: the hoarder's drawer. On \"Ration your RAM\", S14's emptied ration book lies open on a desk, then the desk's drawer slides open, packed with full ration books: the new box's 64 GB of RAM and 32 GB graphics card, as 24 books the size of the 970's. On \"I've got plenty\", a 2\u20133 s insert: S16's memory bar for the 5090, filled to the song render's logged peak (10,292 MiB, production log 56). Under the insert, the top book of one pile opens; on \"but I'm doing the best that I can\", one stamp peels up, sags back, then tears free: reluctantly, with no hand. On \"The server needs it more than you\", the stamp flutters down into S18's scrap bin. Props: deliverables/props_hoard_2026-11-26",
    "source": "R + G",
-   "start": 126.48,
+   "start": 128.18,
    "end": 137.86,
    "segment": "song",
    "placeholder": false,
-   "mix_start": 126.48,
-   "from_frame": 3036,
+   "mix_start": 128.18,
+   "from_frame": 3076,
    "to_frame": 3309,
    "inserts": [
     {
@@ -769,13 +769,14 @@
    "insert_windows": [
     {
      "id": "S38i",
-     "from": 113,
+     "from": 72,
      "frames": 60
     }
    ],
    "render": {
     "src": "renders/S38.mp4",
-    "run": "renders/S38/20261126-204320"
+    "run": "renders/S38/20261126-204320",
+    "trim": 40
    },
    "grade": "technicolor"
   },
@@ -817,12 +818,12 @@
    "picture": "",
    "source": "",
    "start": 165.091,
-   "end": 339.291,
+   "end": 340.691,
    "segment": "end card",
    "placeholder": false,
    "mix_start": null,
    "from_frame": 3962,
-   "to_frame": 8143,
+   "to_frame": 8177,
    "grade": "bw"
   }
  ],
@@ -838,7 +839,7 @@
    "src": "audio/credits_piano_20261127-190922-render_take-3_seed-8982643.flac",
    "at": 165.091,
    "from": 0.0,
-   "to": 174.2,
+   "to": 175.6,
    "what": "the end card's piano: new/credits_piano/20261127-190922-render/take-3_seed-8982643.flac",
    "gain": 1.0,
    "fade_out_s": 5.0
