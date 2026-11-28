@@ -2109,3 +2109,25 @@ On the user's instruction to get it running at all (not an Act 1 decision). Brin
 
   So no more notes at once and a little more motion, by these measures.
 - On the review page (credits_piano); none chosen. If the user hears too little harmony, option 3 (a version B of the score) is the next lever.
+
+## 147. 2026-11-27 — The piano cover's score with fills composed into it (option 4), for the user to approve
+
+- User, on entry 146's takes: "it didn't make any difference at all in the melody at all, try option 4". Option 4: fills composed into the melody's rests. YuE2's recipe allows Claude to compose only on an explicit request, and the brief has the user approve a score before YuE2 renders it.
+- **New `scripts/score_fills.py`** (CPU only: no model, no GPU). It never changes the parent; it writes `runs/new/credits_piano/20261127-185938-edit/score-1_seed-435847401/`.
+  - It starts from the approved score 1, version A, converted exactly as the cover's renders convert it (YuE2's `convert_score`).
+  - It composes runs by rule into the places a pianist riffing on a tune fills:
+    - each rest in the line of ¾ beat or more, and the bar before the first note;
+    - each held note of 1½ beats or more. The note keeps its onset and pitch for max(1, length − 2) beats, and the rest of its hold becomes the run. A note is shortened only where a run was composed.
+  - The rule: a sixteenth-note scale run in the chord's scale (the score's key, C, with the chord's own tones in it: G♯ over E7, A♭ over Fm, B♭ over C7 and Gm, C♯ over A7). It climbs into the next note from below when the line rises to it and falls from above when the line drops, ending on the next note's chromatic neighbour. A two-beat run starts with two eighths on the beat, the chord's tones just before the run (a broken chord). Range E3–G6.
+  - A first draft had empty fills where a triad ran out of notes, which would have left holes, plus octave leaps into arpeggios. It was redrafted before anything was written; neither draft is in `runs/`.
+- **Result:**
+  - 35 fills (28 in rests, 6 under held notes, 1 pickup), 136 notes, about one every 6 s. They begin at 0:00.9, 0:03.2, 0:05.4, 0:11.0, 0:15.7 …, and close together in the interlude, from 3:08 on. The full list with notes is in `fills.json`.
+  - 708 notes in the line, up from 572.
+  - Held notes shortened (beat, pitch, from → to): 71/4 G4 2 → 1; 318 E5 4 → 2; 322 G♯5 4 → 2; 326 A5 4 → 2; 330 A♯5 2 → 1; 334 F5 4 → 2.
+- **Checked** (`compare.json`, with YuE2's parser):
+  - Every parent note keeps its onset and pitch, and its duration except the six holds. Nothing was added outside the fills.
+  - The chords (183) and bars (175 of 2/4, 205.9 s at ♩ = 102) are identical, and the vocal line has no notes.
+  - It passes the recipe's `validate_score`. The ABC is 3,437 tokens by YuE2's own tokenizer at the pinned revision (budget 4,096).
+  - The worker's dry run of the instrumental stage on it passes the score through unchanged.
+- In the edit folder: `score.abc`, `fills.json`, `compare.json`, `edit.json` (with the user's words), `plan.json`, `score_inspect.json` and `preview.flac` (plain synth, 206.9 s). It's on the review page (credits_piano) as a score to approve; nothing is rendered until it's approved.
+- Then: `cover_of` → this score, and `gen.py cover credits_piano --again` on the user's words.

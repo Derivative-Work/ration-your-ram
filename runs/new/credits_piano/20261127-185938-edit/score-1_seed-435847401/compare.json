@@ -1,0 +1,64 @@
+{
+ "parent_notes": 572,
+ "edit_notes": 708,
+ "fill_notes": 136,
+ "fills": 35,
+ "missing_parent_notes": [],
+ "shortened_holds": [
+  [
+   "71/4",
+   67,
+   "2",
+   "1"
+  ],
+  [
+   "318",
+   76,
+   "4",
+   "2"
+  ],
+  [
+   "322",
+   80,
+   "4",
+   "2"
+  ],
+  [
+   "326",
+   81,
+   "4",
+   "2"
+  ],
+  [
+   "330",
+   82,
+   "2",
+   "1"
+  ],
+  [
+   "334",
+   77,
+   "4",
+   "2"
+  ]
+ ],
+ "added_outside_fills": [],
+ "chords_identical": true,
+ "bars_identical": true,
+ "vocal_notes": 0,
+ "total_quarters": "350",
+ "conversion": {
+  "vocal_notes_before": 495,
+  "vocal_notes_after": 0,
+  "original_ins_notes": 77,
+  "unaltered_ins_notes": 77,
+  "output_ins_notes": 572,
+  "vocal_pitch_onset_duration_preserved": true,
+  "meter_and_tempo_preserved": true,
+  "chords": "preserved",
+  "overlap_policy": "vocal",
+  "nominal_seconds": 205.88235294117646
+ },
+ "ok": true,
+ "abc_tokens": 3437
+}

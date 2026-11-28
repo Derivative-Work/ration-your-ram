@@ -151,3 +151,4 @@ Append-only. Every action the human takes, in their words where possible.
 - **4:3, not 16:9:** "I think you misunderstood: I want a 4:3 1080p video" (production log 144). Mid-task, for the credits: ""mix harmonies and oohs" are "the creator, using Apple Logic Pro and Tuna Fish, a harmonizer vibe-coded with Claude"" (production log 144).
 - **A piano cover:** "hm let's see what YuE2 can make of a piano cover" (production log 145).
 - **The piano cover, again:** on the first batch, "None of these are *bad*, but they're all lacking in some way. Is there a way to get it to add more harmony in the melodic lines, like someone actually riffing would do"; then "yes" to asking for it in the style text (production log 146).
+- **Fills (option 4):** on the second batch, "it didn't make any difference at all in the melody at all, try option 4" (production log 147).
