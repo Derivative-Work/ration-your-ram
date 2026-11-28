@@ -301,7 +301,7 @@ The user reviews at each gate before work continues.
 | M4 | Every **G** scene built in Remotion, reading from the logs and the sources file | No hard-coded numbers |
 | M5 | Rough cut of the full video in the newsreel grade | **Passed** Nov 28: the user's review of the full cut, v44 ("Full cut is good"): pacing, the turn from 2a to 2b and the Technicolor switch |
 | M6 | Facts checked; end card and sources file complete, including the YuE2 license | **Passed** Nov 28: every number traced, every source approved by the user ("Everything checked"), and the newspaper's quote checked against the transcript; the cleaned-up list is the public sources file |
-| M7 | Final 4:3 master (1440 × 1080), 9:16 cut and captions | **Delivered** Nov 28: the master (no countdown, no working labels), two Shorts (the first chorus; the bridge into the tag), three captions files, four thumbnail options and the upload text (`METADATA.md`). Acceptance criteria below |
+| M7 | Final 4:3 master (1440 × 1080), 9:16 cut and captions | **Delivered** Nov 28: the master (no countdown, no working labels), two Shorts (the first chorus; the bridge into the tag), three captions files, four thumbnail options and the upload text (`METADATA.md`). The files are in the [GitHub release v1.0](https://github.com/Derivative-Work/ration-your-ram/releases/tag/v1.0) (Nov 28). Acceptance criteria below |
 
 **Acceptance criteria**
 

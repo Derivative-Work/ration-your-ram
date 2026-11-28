@@ -2635,3 +2635,17 @@ On the user's instruction to get it running at all (not an Act 1 decision). Brin
 - **Fixed on the way:** `scripts/manifest.sh` never listed `runs_bringup/` or `runs_aux/`, so their audio had no checksums. Both are added (5,556 → 5,699 files). The release check accepts files git tracks: a few small notes in `assets/gen`.
 - `docs/release_notes.md`: what it is, the stake, and a table of the files. The README links the release.
 - The video's credits count 158 interventions (rendered after entry 166's). This entry's request is the 159th; the master isn't re-rendered for it.
+
+## 169. 2026-11-28 — The GitHub release v1.0
+
+- `scripts/release.sh --create`: https://github.com/Derivative-Work/ration-your-ram/releases/tag/v1.0, "Ration Your RAM v1.0", published 2026-11-28 07:01 UTC with `docs/release_notes.md`.
+  - The tag `v1.0` is at `507a649`.
+  - The repository is still private, so the release is too until it is made public.
+  - 18 min 19 s to stage and upload.
+- **16 files,** each the size of its staged copy:
+  - the master (322.9 MB), the two Shorts (36.3 and 62.7 MB), three SRTs and four thumbnail PNGs;
+  - `inputs-mix.tar` (992.4 MB), `takes-yue2-voice.tar` (845.7 MB), `takes-acestep.tar` (1,967.5 MB), `pictures.tar` (79.6 MB) and `footage.tar` (399.0 MB);
+  - `SHA256SUMS`.
+  - GitHub's own sha256 digests for the 15 data files all match `SHA256SUMS`.
+- **The brief** (rev 190 → 191): M7's row links the release. `docs/brief.md` synced.
+- **Not in the release:** the human's Logic project, which this repository doesn't hold; it can be added with `gh release upload v1.0 <file>`. The video's link goes in the README, the release notes and the Shorts' footer after upload.
