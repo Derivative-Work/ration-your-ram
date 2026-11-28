@@ -1,11 +1,12 @@
 {
  "_doc": "The end card after S40 (user, Nov 27: \"Inspect the sibling projects for the credits structure. In particular, let's drop the logs from the video. Update the \\\"song and newsreel...\\\" slide to be honest, particularly about the renders. The S* on the sources slide is not going to make sense in the final video. We'll need a proper credits slide. Add a link to the repository there\"; and \"keep the power slide up to date, with a full total at the bottom. Frame the energy total as something like \\\"[x] kWh of wind energy = [y] BTU not heated via natural gas\\\"\"). Production log 143. The cards, in order: power, disclosure, sources, credits, title. scripts/build_facts.py fills the {placeholders} from the run folders, the logs and takes.json, checks each source line against docs/sources.md, and times each card by the pace rule below; scripts/build_timeline.py makes the END shot that long. Text here is on screen as written.",
  "pace": {
-  "_doc": "The siblings' rule (All Systems Operational, decisions 44 and 53; carried to Sugar Push): a card holds for its words at 160 a minute (the usual pace for broadcast subtitles), plus 2 s to find the start, never under 4 s; a list that is scanned rather than read (the credits, the sources, the power table) at 260 a minute. Numbers count as words.",
+  "_doc": "The siblings' rule (All Systems Operational, decisions 44 and 53; carried to Sugar Push): a card holds for its words at 160 a minute (the usual pace for broadcast subtitles), plus 2 s to find the start, never under 4 s; a list that is scanned rather than read (the credits, the sources, the power table) at 260 a minute. Numbers count as words. Then every card, the title too, holds for a third of that (user, Nov 28: \"the end cards section is way too long -- just cut the duration for everything there to a third of its current duration. if folks want to read it in detail without skimming, they can pause the video\"; production log 170).",
   "prose_wpm": 160,
   "list_wpm": 260,
   "find_s": 2,
-  "min_s": 4
+  "min_s": 4,
+  "scale": 0.3333
  },
  "power": {
   "title": "WHAT IT TOOK",

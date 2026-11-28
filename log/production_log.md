@@ -2649,3 +2649,24 @@ On the user's instruction to get it running at all (not an Act 1 decision). Brin
   - GitHub's own sha256 digests for the 15 data files all match `SHA256SUMS`.
 - **The brief** (rev 190 → 191): M7's row links the release. `docs/brief.md` synced.
 - **Not in the release:** the human's Logic project, which this repository doesn't hold; it can be added with `gh release upload v1.0 <file>`. The video's link goes in the README, the release notes and the Shorts' footer after upload.
+
+## 170. 2026-11-28 — The end cards a third as long: 1:04, the video 3:49; the release's video replaced
+
+- User: "hm, the end cards section is way too long -- just cut the duration for everything there to a third of its current duration. if folks want to read it in detail without skimming, they can pause the video".
+- `config/credits.json` `pace.scale` 0.3333; `scripts/build_facts.py` `hold()` scales every card's reading time by it, the title's too.
+  - The cards: power 12.6 s (was 37.8), disclosure 23.2 (69.5), sources 14.5 (43.5), credits 12.1 (36.4), title 1.3 (4.0). The end card runs 63.7 s (was 191.2).
+  - The video runs 228.8 s (5,491 frames; was 356.3).
+  - The piano under the cards still fades over the last 5 s.
+- **Checked with stills near each card's last frame** (4258, 4815, 5165, 5455, 5485): every line has settled in. The reveals take under 2 s, the last on the disclosure card at 46 frames. The title's links are in by frame 20 of its 31.
+- **The master** (CPU: 2 min 10 s, audio 27 s), muxed with the −0.4 dB trim of entry 163:
+  - `deliverables/ration_your_ram.mp4`: 5,491 frames, 3:48.8, 244 MB, −16.0 LUFS, −1.1 dBTP.
+  - Its audio is the Nov 27d mix at 0 ms lag; the last 6 s fall from −20.7 to −36.7 dBFS.
+  - The credits read 160 interventions.
+  - The Shorts, their SRTs and the thumbnails don't include the end card and are unchanged.
+- **`METADATA.md`:**
+  - The file is 3:48.8.
+  - The end card's chapters: 2:45 What it took, 2:57 What's generated…, 3:20 Sources, 3:35 Credits, each 10 s or more.
+  - The end screen runs from 3:44 over the credits' last 3.7 s and the 1.3 s title card, its elements to be placed clear of the credits' lines.
+  - The count is 160.
+- **The brief** (rev 191 → 195; `docs/brief.md` synced): about 3:49; the end card 1:04, each card a third of its reading time, with the user's words.
+- `docs/release_notes.md`: the video is 3:49.

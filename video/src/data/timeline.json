@@ -2,8 +2,8 @@
  "fps": 24,
  "width": 1440,
  "height": 1080,
- "duration_s": 356.291,
- "duration_frames": 8551,
+ "duration_s": 228.791,
+ "duration_frames": 5491,
  "mix": "audio/mix/mix_2026-11-27d/ration-your-ram.wav",
  "mix_end_s": 165.091,
  "interlude": false,
@@ -19,14 +19,14 @@
   {
    "name": "end card",
    "start": 165.091,
-   "end": 356.291
+   "end": 228.791
   }
  ],
  "shots": [
   {
    "id": "S03",
    "cue": "The fanfare's first beats (0\u20134.2 s)",
-   "picture": "Newsreel leader counts 5 to 1 on the beats, then the title card under \"Attention, home builders!\": RATION YOUR RAM, subtitle \"A Public Service Message\"",
+   "picture": "S01's band from the first frame, then, on the fanfare's fifth beat, the title card under \"Attention, home builders!\": RATION YOUR RAM, subtitle \"A Public Service Message\"",
    "source": "G",
    "start": 0.0,
    "end": 4.21,
@@ -43,7 +43,7 @@
    "underlay": {
     "id": "S01",
     "cue": "Under S03 (0\u20134 s)",
-    "picture": "Rendered: a band of the series' probes (drums, upright bass, trombone, trumpet) plays the fanfare on a bandstand before the three posters, each playing its own part from the fanfare's stems, as the machines in Sandbox Rhapsody and the band in All Systems Operational did; the leader countdown and title play over it",
+    "picture": "Rendered: a band of the series' probes (drums, upright bass, trombone, trumpet) plays the fanfare on a bandstand before the three posters, each playing its own part from the fanfare's stems, as the machines in Sandbox Rhapsody and the band in All Systems Operational did; the title card plays over it (the leader countdown was removed on Nov 28)",
     "source": "R",
     "render": {
      "src": "renders/S01.mp4",
@@ -818,12 +818,12 @@
    "picture": "",
    "source": "",
    "start": 165.091,
-   "end": 356.291,
+   "end": 228.791,
    "segment": "end card",
    "placeholder": false,
    "mix_start": null,
    "from_frame": 3962,
-   "to_frame": 8551,
+   "to_frame": 5491,
    "grade": "bw"
   }
  ],
@@ -839,7 +839,7 @@
    "src": "audio/credits_piano_20261127-190922-render_take-3_seed-8982643.flac",
    "at": 165.091,
    "from": 0.0,
-   "to": 191.2,
+   "to": 63.7,
    "what": "the end card's piano: new/credits_piano/20261127-190922-render/take-3_seed-8982643.flac",
    "gain": 1.0,
    "fade_out_s": 5.0

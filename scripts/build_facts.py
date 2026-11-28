@@ -299,8 +299,8 @@ def end_cards(facts, claims):
     if unlisted:
         print("NOTE: sources.md items no source line covers:", unlisted)
 
-    def hold(words, wpm):
-        return round(max(pace["min_s"], words / wpm * 60 + pace["find_s"]), 1)
+    def hold(words, wpm):   # the reading time, then scaled (a third since Nov 28: pause to read; production log 170)
+        return round(max(pace["min_s"], words / wpm * 60 + pace["find_s"]) * pace.get("scale", 1), 1)
     p = cfg["power"]
     rows = [{"key": r["key"], "what": f(r["what"])} for r in p["rows"] if r["key"] in pw["rows"]]
     power_words = _words(" ".join([p["title"], *p["columns"], *(r["what"] + " 0 0:00 0.00" for r in rows),

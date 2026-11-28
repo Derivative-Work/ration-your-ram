@@ -8,7 +8,7 @@ AI-generated satire. Every claim and number on screen is listed with its source 
 
 | File | What |
 | --- | --- |
-| `ration_your_ram.mp4` | The video, 5:56, H.264 1440×1080 (4:3), 24 fps, AAC: the YouTube upload file itself |
+| `ration_your_ram.mp4` | The video, 3:49, H.264 1440×1080 (4:3), 24 fps, AAC: the YouTube upload file itself |
 | `ration_your_ram_short_chorus.mp4` | Short 1, 20 s, 1080×1920: the first chorus |
 | `ration_your_ram_short_bridge.mp4` | Short 2, 44 s, 1080×1920: the bridge's last line, the UPS overload, the final chorus and the tag |
 | `ration_your_ram.en.srt`, `…_short_chorus.en.srt`, `…_short_bridge.en.srt` | Captions: the lyrics as sung and the announcer's lines |

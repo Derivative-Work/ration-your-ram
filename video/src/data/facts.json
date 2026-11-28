@@ -788,7 +788,11 @@
    "162. 2026-11-28 \u2014 The Short, v1: S11's hook, then the UPS overload, the drawer and the tag (48.75 s, 9:16)",
    "163. 2026-11-28 \u2014 The final master and the Short for upload; the captions files; the true peak under \u22121 dBTP",
    "164. 2026-11-28 \u2014 README, the licence files and METADATA.md (the upload text), as the sibling songs have them",
-   "165. 2026-11-28 \u2014 The brief updated (rev 172 \u2192 182): M5 and M6 passed, M7 under way, the Short, the monitors' badge"
+   "165. 2026-11-28 \u2014 The brief updated (rev 172 \u2192 182): M5 and M6 passed, M7 under way, the Short, the monitors' badge",
+   "166. 2026-11-28 \u2014 No countdown in the opening; stray animatic text gone; two Shorts; the finals re-rendered",
+   "167. 2026-11-28 \u2014 Thumbnail options and clickbait-adjacent titles for a release by Cyber Monday",
+   "168. 2026-11-28 \u2014 The brief updated (rev 182 \u2192 190); the v1.0 release staged",
+   "169. 2026-11-28 \u2014 The GitHub release v1.0"
   ],
   "old_box": {
    "runs": 3,
@@ -1135,7 +1139,7 @@
      "headline": "5.9 kWh of wind energy = 20,100 BTU not heated via natural gas",
      "note": "Energy over each run: the new box at the wall (its UPS; a few readings missed, so a floor) and the old box's GPU (nvidia-smi; the old box has no meter). Wall-clock time. 1 kWh = 3,412 BTU (EIA).",
      "words": 155,
-     "s": 37.8,
+     "s": 12.6,
      "at_s": 0.0
     },
     {
@@ -1149,8 +1153,8 @@
       "Chosen by hand: every score and take (4 of 123 takes), by the creator, who also mixed the master and added the harmonies and oohs. Claude Code drove the generation."
      ],
      "words": 180,
-     "s": 69.5,
-     "at_s": 37.8
+     "s": 23.2,
+     "at_s": 12.6
     },
     {
      "part": "sources",
@@ -1229,8 +1233,8 @@
      ],
      "footer": "Every source, with links: github.com/Derivative-Work/ration-your-ram/blob/main/docs/sources.md",
      "words": 180,
-     "s": 43.5,
-     "at_s": 107.3
+     "s": 14.5,
+     "at_s": 35.8
     },
     {
      "part": "credits",
@@ -1291,7 +1295,7 @@
       ],
       [
        "Human interventions",
-       "158, each logged"
+       "160, each logged"
       ],
       [
        "Full production log",
@@ -1303,8 +1307,8 @@
       ]
      ],
      "words": 149,
-     "s": 36.4,
-     "at_s": 150.8
+     "s": 12.1,
+     "at_s": 50.3
     },
     {
      "part": "title",
@@ -1314,21 +1318,22 @@
       "github.com/Derivative-Work"
      ],
      "words": 4,
-     "s": 4,
-     "at_s": 187.2
+     "s": 1.3,
+     "at_s": 62.4
     }
    ],
-   "total_s": 191.2,
+   "total_s": 63.7,
    "pace": {
-    "_doc": "The siblings' rule (All Systems Operational, decisions 44 and 53; carried to Sugar Push): a card holds for its words at 160 a minute (the usual pace for broadcast subtitles), plus 2 s to find the start, never under 4 s; a list that is scanned rather than read (the credits, the sources, the power table) at 260 a minute. Numbers count as words.",
+    "_doc": "The siblings' rule (All Systems Operational, decisions 44 and 53; carried to Sugar Push): a card holds for its words at 160 a minute (the usual pace for broadcast subtitles), plus 2 s to find the start, never under 4 s; a list that is scanned rather than read (the credits, the sources, the power table) at 260 a minute. Numbers count as words. Then every card, the title too, holds for a third of that (user, Nov 28: \"the end cards section is way too long -- just cut the duration for everything there to a third of its current duration. if folks want to read it in detail without skimming, they can pause the video\"; production log 170).",
     "prose_wpm": 160,
     "list_wpm": 260,
     "find_s": 2,
-    "min_s": 4
+    "min_s": 4,
+    "scale": 0.3333
    },
    "fill": {
     "repo": "github.com/Derivative-Work/ration-your-ram",
-    "interventions": 158,
+    "interventions": 160,
     "act2a_takes": 73,
     "kwh": "5.9",
     "btu": "20,100",

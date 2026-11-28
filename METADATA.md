@@ -11,7 +11,7 @@ human uploads, on or before Cyber Monday (Monday, Nov 30, 2026).
   it has moved, the RAM chart, thumbnail B and the text below take the new reading; the lyric stays.
 - **Make the repository public.** The end card and every description link to
   https://github.com/Derivative-Work/ration-your-ram, which is private until then.
-- **Intervention count.** The credits card counts the entries in `log/human_interventions.md` (158 in this render). If
+- **Intervention count.** The credits card counts the entries in `log/human_interventions.md` (160 in this render). If
   more are logged before upload, rebuild (`python3 scripts/build_facts.py`), re-render the end card, and update the
   number in the description.
 - **Pick a thumbnail** from `deliverables/thumbnails/` (A–D, below).
@@ -23,7 +23,7 @@ human uploads, on or before Cyber Monday (Monday, Nov 30, 2026).
 
 ## Main video (4:3, 1440×1080, 24 fps)
 
-**File:** `deliverables/ration_your_ram.mp4` (5:56.3). Captions: `deliverables/ration_your_ram.en.srt`.
+**File:** `deliverables/ration_your_ram.mp4` (3:48.8). Captions: `deliverables/ration_your_ram.en.srt`.
 
 ### Title
 
@@ -60,7 +60,7 @@ A cheerful 1940s home-front jingle, cut as a wartime newsreel, about rationing m
 
 It was made locally, on two real PCs. The old box, with a 2014 CPU and a GTX 970 with 3.5 GB of fast memory, couldn't run the song model, which asks for 24 GB. The new box, an RTX 5090 bought in August 2025, made the song, the announcer and the pictures, and its parts now cost two and a half to almost five times what was paid for them. Every run was logged, watts included: 5.9 kWh in all.
 
-The lyrics were written by Claude and the video made by Claude Code, both from Anthropic, an AI company whose models run in the kind of data center the song is about. A human chose every score and take, mixed the master, filmed the real footage and checked every source; all 158 of their interventions are logged in the repository:
+The lyrics were written by Claude and the video made by Claude Code, both from Anthropic, an AI company whose models run in the kind of data center the song is about. A human chose every score and take, mixed the master, filmed the real footage and checked every source; all 160 of their interventions are logged in the repository:
 https://github.com/Derivative-Work/ration-your-ram
 
 CHAPTERS
@@ -73,9 +73,9 @@ CHAPTERS
 2:06 Final chorus
 2:26 The tag: one well-fed machine
 2:45 What it took
-3:22 What's generated, rendered, drawn and real
-4:32 Sources
-5:15 Credits
+2:57 What's generated, rendered, drawn and real
+3:20 Sources
+3:35 Credits
 
 WHAT'S REAL
 • Real: the creator's screen recording and receipt, both machines' terminals and logs, the review page where every take was chosen, two live shots and the UPS's overload alarm.
@@ -128,7 +128,7 @@ Ration Your RAM, RAM shortage, RAM prices, Cyber Monday, Black Friday, DRAM, mem
 | License | Standard YouTube License. YouTube's only Creative Commons option is CC BY, which would drop the NC-SA terms; the description states the licence instead. |
 | Thumbnail | From `deliverables/thumbnails/` (the human's pick of A–D). |
 | Chapters | From the description (first at 0:00, each 10 s or longer). |
-| End screen | Over the last 5 s (from 5:51): the title card (4 s, with the series' links) and the credits' last second. YouTube's minimum is 5 s; a longer end screen would cover more of the credits, or the title card could be held longer. |
+| End screen | Over the last 5 s (from 3:44): the credits' last 3.7 s and the title card (1.3 s, with the series' links). YouTube's minimum is 5 s, so place its elements clear of the credits' lines (the right half is free below them), or hold the title card longer. The end cards run a third of their reading time (user, Nov 28: "if folks want to read it in detail without skimming, they can pause the video"). |
 | Comments | Open. |
 | Visibility | Unlisted for a check pass, then public. |
 
