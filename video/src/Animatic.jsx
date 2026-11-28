@@ -513,8 +513,12 @@ const FilmTexture = () => {
     </AbsoluteFill>
   );
 };
-const weave = (f) => `translate(${(1.1 * Math.sin(f * 0.9) + 0.6 * Math.sin(f * 2.3 + 1)).toFixed(2)}px, ` +
-  `${(0.8 * Math.sin(f * 0.7 + 2) + 0.5 * Math.sin(f * 1.7)).toFixed(2)}px) scale(1.006)`;
+// The gate weave moves by whole pixels (user, Nov 27: "the slides are flickering on pixel boundaries -- probably the same
+// subpixel issue that was previously fixed in the other songs"; folks-like-us and Sugar Push round their offsets the same
+// way). A fractional offset re-rasterizes every text edge at a new sub-pixel phase each frame; a whole-pixel one shifts
+// the same pixels. The 1.006 overscan stays constant, so it never changes the sampling between frames. Production log 154.
+const weave = (f) => `translate(${Math.round(1.1 * Math.sin(f * 0.9) + 0.6 * Math.sin(f * 2.3 + 1))}px, ` +
+  `${Math.round(0.8 * Math.sin(f * 0.7 + 2) + 0.5 * Math.sin(f * 1.7))}px) scale(1.006)`;
 
 export const Animatic = ({timeline, monitorAsset}) => {
   const {fps} = timeline;

@@ -2270,3 +2270,20 @@ On the user's instruction to get it running at all (not an Act 1 decision). Brin
   - Audio: the Nov 27d mix at 0 ms lag and −0.01 to −0.02 dB, residual −38 to −41 dB, including the beep's span (123.8–126.5 s: −39.7 dB; 126.5–131.5 s: −37.6 dB).
 - **Gate M3** ("All footage in; transcription diff; timing map"): all footage is now in, the UPS's alarm included. Still open: the captions checked by ear against the master as sung.
 - Not changed: the brief. Its S09 row still reads "a strip of tape patches a case panel".
+
+## 154. 2026-11-27 — The slides' flicker: the gate weave moves by whole pixels
+
+- User: "I'm also noticing that the slides are flickering on pixel boundaries -- probably the same subpixel issue that was previously fixed in the other songs".
+- **The precedent:** the siblings round animated offsets to whole pixels. folks-like-us `overlays/folks.js`: "whole pixels: subpixel scrolls rasterize unrepeatably", and its `log/decisions.md`: "S35's chat scroll landed on fractional pixels … so it now scrolls by whole pixels". Sugar Push's `Prompts.tsx` rounds its translate too. Read only; nothing there was changed.
+- **The cause here:** the gate weave (entry 59's film layer, `Animatic.jsx` `weave`) moved the whole picture by a fractional offset each frame (up to about ±1.7 px, to 0.01 px), under a 1.006 scale. A still slide's text edges were re-rasterized at a new sub-pixel phase every frame.
+- **The change:** the weave's x and y offsets are rounded to whole pixels, now −2 to +2 px. The 1.006 overscan is unchanged and constant, so it doesn't change the sampling between frames.
+- **Measured** on eight consecutive frames each of three still slides: S31's price card (frames 2900–2907), the power slide (4450–4457) and the credits (7500–7507). Each pair of frames was aligned by the best whole-pixel shift; then I measured the change on text edges (gradient > 40) and on flat areas:
+
+| slide | before: edge change | before: edge pixels > 24 levels | after: edge change | after: edge pixels > 24 levels | flat (grain), before / after |
+| --- | --- | --- | --- | --- | --- |
+| S31 | 27.6 | 33.8% | 3.5 | 0.0% | 2.8 / 2.6 |
+| power | 24.8 | 30.7% | 2.8 | 0.0% | 2.8 / 2.6 |
+| credits | 22.5 | 26.7% | 4.6 | 0.0% | 3.1 / 3.0 |
+
+- After the change, the edges change by about as much as the grain does everywhere else. The weave still moves the picture (the measured shifts are up to 2 px a frame).
+- No animatic yet; v43 follows with the next entry.
