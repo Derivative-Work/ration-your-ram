@@ -2650,7 +2650,7 @@ On the user's instruction to get it running at all (not an Act 1 decision). Brin
 - **The brief** (rev 190 → 191): M7's row links the release. `docs/brief.md` synced.
 - **Not in the release:** the human's Logic project, which this repository doesn't hold; it can be added with `gh release upload v1.0 <file>`. The video's link goes in the README, the release notes and the Shorts' footer after upload.
 
-## 170. 2026-11-28 — The end cards a third as long: 1:04, the video 3:49; the release's video replaced
+## 170. 2026-11-28 — The end cards a third as long: 1:04, the video 3:49; the release not yet updated
 
 - User: "hm, the end cards section is way too long -- just cut the duration for everything there to a third of its current duration. if folks want to read it in detail without skimming, they can pause the video".
 - `config/credits.json` `pace.scale` 0.3333; `scripts/build_facts.py` `hold()` scales every card's reading time by it, the title's too.
@@ -2670,3 +2670,7 @@ On the user's instruction to get it running at all (not an Act 1 decision). Brin
   - The count is 160.
 - **The brief** (rev 191 → 195; `docs/brief.md` synced): about 3:49; the end card 1:04, each card a third of its reading time, with the user's words.
 - `docs/release_notes.md`: the video is 3:49.
+- **The release is not updated yet.** `scripts/release.sh` re-staged it: only `ration_your_ram.mp4` changed (`ed5501dc…`); the tars are byte-identical to v1.0's.
+  - Moving the `v1.0` tag to this commit (a force-push of the tag) and replacing the release's video and `SHA256SUMS` (`gh release upload --clobber`) was refused by the session's permission check as destructive.
+  - Left for the user to choose: move v1.0 and replace its video; replace only the video and keep v1.0's tag where it is (`507a649`, the code with the long end card); or publish v1.1 alongside.
+
