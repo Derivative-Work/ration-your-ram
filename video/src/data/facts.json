@@ -782,7 +782,10 @@
    "156. 2026-11-27 \u2014 The brief updated (rev 150 \u2192 165)",
    "157. 2026-11-27 \u2014 The harmonies disclosed as AI (Tuna Fish) and its datasets credited; the socials on the title card; animatic v44",
    "158. 2026-11-27 \u2014 The brief updated (rev 165 \u2192 172); what's left before an upload-ready cut",
-   "159. 2026-11-27 \u2014 The sources, cleaned up for the user's review (a Claude Doc)"
+   "159. 2026-11-27 \u2014 The sources, cleaned up for the user's review (a Claude Doc)",
+   "160. 2026-11-28 \u2014 Sources approved; the cleaned-up list is the public `docs/sources.md`",
+   "161. 2026-11-28 \u2014 M5 passed; the monitors' GENERATED LOCALLY badge; decisions; music-deslop's branch pushed",
+   "162. 2026-11-28 \u2014 The Short, v1: S11's hook, then the UPS overload, the drawer and the tag (48.75 s, 9:16)"
   ],
   "old_box": {
    "runs": 3,
@@ -1285,7 +1288,7 @@
       ],
       [
        "Human interventions",
-       "155, each logged"
+       "157, each logged"
       ],
       [
        "Full production log",
@@ -1322,7 +1325,7 @@
    },
    "fill": {
     "repo": "github.com/Derivative-Work/ration-your-ram",
-    "interventions": 155,
+    "interventions": 157,
     "act2a_takes": 73,
     "kwh": "5.9",
     "btu": "20,100",

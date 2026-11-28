@@ -2497,3 +2497,29 @@ On the user's instruction to get it running at all (not an Act 1 decision). Brin
   - 1160: the tag's cards and lines.
 - The animatic is unchanged by `Bare.jsx`: its default shows everything (a still of S10 rendered as before).
 - Not done: a final master (the animatic without its working labels and strip, through the same `Bare` switch), its encode, the captions file, the README and LICENSE files.
+
+## 163. 2026-11-28 — The final master and the Short for upload; the captions files; the true peak under −1 dBTP
+
+- User: "yes, go ahead -- put the upload text in METADATA.md like the sibling songs" (the final master, its encode, the captions files, the README and LICENSE files, the upload text and the brief; entries 163–165).
+- **The master** (`video/src/Master.jsx`, composition "Master"): the animatic through `Bare.jsx` without its working labels (the shot tags, the "real terminal · path" and "real footage" lines, the end card's tag) and without the timeline strip. Stamps, burned-in captions, badges and audio as in the animatic.
+  - Checked with stills at frames 150, 680, 2350, 3020 and 8540, and with frames 520, 3030 and 8540 of the final file.
+- **Renders** (CPU):
+  - Master: CRF 17, 8,551 frames, 2 min 45 s.
+  - Its audio as WAV: 16-bit, 356.29 s, 41 s.
+  - The Short: CRF 17, 1,170 frames, 33 s.
+  - All in `deliverables/upload_work/`.
+- **The true peak.** Remotion's AAC lifted the master's true peak to −0.7 dBTP (the WAV's mix is at −1.0) and the Short's to −0.9; the brief asks for below −1.
+  - Test encodes (AAC 320 kb/s) of the master's audio: 0 dB → −0.7 dBTP; −0.3 dB → −1.0; −0.5 dB → −1.2. At −0.4 dB: −1.1 (master), −1.4 (Short).
+  - So both files take a plain −0.4 dB trim. Nothing else in the user's mix changes.
+- **The deliverables** (ffmpeg: the video streams copied unchanged, the audio trimmed and encoded once at AAC 320 kb/s, `+faststart`):
+  - `deliverables/ration_your_ram.mp4`: 1440 × 1080, 24 fps, 8,551 frames, 5:56.3, 308 MB. −16.4 LUFS integrated, −1.1 dBTP. Its audio is the Nov 27d mix at 0 ms lag and −0.41 dB, residual −36.6 to −39.7 dB.
+  - `deliverables/ration_your_ram_short_s11.mp4`: 1080 × 1920, 1,170 frames, 48.75 s, 68 MB. −13.9 LUFS, −1.4 dBTP.
+  - The credits read 157 interventions.
+- **Loudness**, against the brief's "around −14 LUFS integrated":
+  - The song alone is −14.8 LUFS before the trim, −15.2 after.
+  - The whole master is −16.4 because the 3:11 end card, with the piano, is quieter. YouTube only turns loud uploads down, so it plays as mixed.
+  - The Short is −13.9.
+- **Captions files** (new `scripts/captions_srt.py`): every timeline line, the announcer's as well as the sung ones (the burned-in captions carry the sung lines only).
+  - A line over 42 characters breaks in two at the space nearest its middle. A cue over two lines (the tag) splits at its sentences, its time shared by their lengths.
+  - `deliverables/ration_your_ram.en.srt`: 35 cues.
+  - `deliverables/ration_your_ram_short_s11.en.srt`: 11 cues, mapped through the Short's segments.

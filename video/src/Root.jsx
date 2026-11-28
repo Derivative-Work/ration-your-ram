@@ -3,6 +3,7 @@ import {Animatic} from './Animatic.jsx';
 import timeline from './data/timeline.json';
 import {PROPS} from './props/Props.jsx';
 import {Short} from './Short.jsx';
+import {Master} from './Master.jsx';
 import short from './data/short.json';
 
 // The animatic: every shot of the brief as a card at its timing-map position, with the real audio and captions.
@@ -11,6 +12,9 @@ import short from './data/short.json';
 export const Root = () => (
   <>
     <Composition id="Animatic" component={Animatic} durationInFrames={timeline.duration_frames}
+      fps={timeline.fps} width={timeline.width} height={timeline.height} defaultProps={{timeline}} />
+    {/* the master for upload: the animatic without its working labels and strip (production log 163) */}
+    <Composition id="Master" component={Master} durationInFrames={timeline.duration_frames}
       fps={timeline.fps} width={timeline.width} height={timeline.height} defaultProps={{timeline}} />
     {/* the Short, 9:16 (config/short.json; production log 162) */}
     <Composition id="Short" component={Short} durationInFrames={short.frames} fps={short.fps} width={short.width} height={short.height} />
