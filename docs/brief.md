@@ -159,7 +159,7 @@ Results not typical. Prices as of [DATE]. Supplies limited. Supplies have been l
 Please do not hoard. Unless you already have.
 ```
 
-**Open lines.** "Six times its low" is from Tom's Hardware's RAM price tracker, rechecked Nov 27: 32GB DDR5-6000 at $439 against a lowest-ever $72 (6.1×). Recheck it before release. "Twenty-thirty" is SK Group's chairman's forecast, via The Korea Times, Mar 17, 2026. "Seventy times" in Verse 3b is sung loosely (Act 2a made 73 takes, production log 23–47). DDR4 is in demand, not scrap: its chip spot price is still about 55% above January's (TrendForce, via XenoSpectrum, Nov 25, 2026), so in S18 two probes carry the sticks off. The tag's "\[WATTS\]" is 828 (the new box's highest complete UPS reading), "\[DATE\]" is "November twenty twenty-six", so the tag needn't be re-voiced as release nears (user, Nov 27; every price reading on screen is from Nov 27), and "\[SINCE\]" is "the fall of twenty twenty-five": The Register reported a shortage under way on Nov 14, 2025, with Samsung's prices up 60% since September; it waits on the user's approval (`docs/sources.md`).
+**Open lines.** "Six times its low" is from Tom's Hardware's RAM price tracker, rechecked Nov 27: 32GB DDR5-6000 at $439 against a lowest-ever $72 (6.1×). Recheck it before release. "Twenty-thirty" is SK Group's chairman's forecast, via The Korea Times, Mar 17, 2026. "Seventy times" in Verse 3b is sung loosely (Act 2a made 73 takes, production log 23–47). DDR4 is in demand, not scrap: its chip spot price is still about 55% above January's (TrendForce, via XenoSpectrum, Nov 25, 2026), so in S18 two probes carry the sticks off. The tag's "\[WATTS\]" is 828 (the new box's highest complete UPS reading), "\[DATE\]" is "November twenty twenty-six", so the tag needn't be re-voiced as release nears (user, Nov 27; every price reading on screen is from Nov 27), and "\[SINCE\]" is "the fall of twenty twenty-five": The Register reported a shortage under way on Nov 14, 2025, with Samsung's prices up 60% since September; it was approved by the user on Nov 28 (`docs/sources.md`).
 
 ## Shot list: Act 1, the old box
 
@@ -284,7 +284,7 @@ Default is a straight cut on the beat. These are the exceptions.
 
 Each card holds for its reading time, the siblings' rule: 160 words a minute for prose and 260 for lists, plus 2 s, at least 4 s (`config/credits.json`). Under the cards, take 3 of the YuE2 piano cover (the reharmonized score) plays at its own level and fades over the last 5 s.
 
-**Vertical cut (9:16, 45–60 s).** Built from S11 and S32, a ration-book chorus and the UPS overload, plus a closer to choose: S37's before/after snare went with Act 3 on Nov 26, and S38's drawer is the candidate. S19–S21 (the real failure and the settlement check) and the hook on S19's error frame went with the Act 1 interlude on Nov 25, so the hook needs choosing again; the UPS overload (S32) and the ration-book chorus (S11) are the candidates. Crop to the center of the 4:3 frame; captions move above the bottom safe area.
+**Vertical cut (9:16, 48.8 s).** S11 is the hook (user, Nov 28: "go with S11"): the S10 newspaper, then the full ration book, over the first chorus's first line. One splice on the beat, to the bridge's last line, then unbroken through the UPS overload (S32), the final chorus over the hoarder's drawer (S38) and the household (S39), to the tag's cards and jokes (S40). The newspaper, the cards and S32 show whole on a dark ground; the book, the drawer and the family fill the height. Captions sit above the Shorts player's bottom bar, and the stamps are redrawn in the tall frame (`config/short.json`, `video/src/Short.jsx`).
 
 ## Milestones, review gates and acceptance criteria
 
@@ -299,9 +299,9 @@ The user reviews at each gate before work continues.
 | M2 | Raw master; round-trip check of YuE2's decoder (log-spectral distance and onset error against clean audio, plus a listen) | **Done** Nov 26: branch A chosen and the restoration model retrained three ways (production log 77–96). By the user's listen none beat the released model, whose change is too subtle to survive streaming, so Act 3 was cut (production log 97–99) |
 | M3 | All footage in; transcription diff; timing map | **Passed** Nov 27: all footage in (S09, S32 and the UPS's alarm; production log 152–153), and the user confirmed the captions match the master as sung ("The captions are correct") |
 | M4 | Every **G** scene built in Remotion, reading from the logs and the sources file | No hard-coded numbers |
-| M5 | Rough cut of the full video in the newsreel grade | **Review:** pacing, the turn from 2a to 2b and the Technicolor switch |
-| M6 | Facts checked; end card and sources file complete, including the YuE2 license | **Review:** every number traced, and the newspaper's quote checked against the transcript |
-| M7 | Final 4:3 master (1440 × 1080), 9:16 cut and captions | Acceptance criteria below |
+| M5 | Rough cut of the full video in the newsreel grade | **Passed** Nov 28: the user's review of the full cut, v44 ("Full cut is good"): pacing, the turn from 2a to 2b and the Technicolor switch |
+| M6 | Facts checked; end card and sources file complete, including the YuE2 license | **Passed** Nov 28: every number traced, every source approved by the user ("Everything checked"), and the newspaper's quote checked against the transcript; the cleaned-up list is the public sources file |
+| M7 | Final 4:3 master (1440 × 1080), 9:16 cut and captions | **In progress** Nov 28: the master without the animatic's working labels, the Short (v1, for the user's review), both captions files and the upload text (`METADATA.md`). Acceptance criteria below |
 
 **Acceptance criteria**
 
@@ -310,7 +310,7 @@ The user reviews at each gate before work continues.
 - Every take in the master is one the user chose in `takes.json`; Claude Code chose none.
 - Every run folder and `takes.json` are kept, including rejected scores and takes.
 - Anything shown of the old box is shown as recorded, and no YuE2 run is forced on the old box.
-- Every **V** shot carries the GENERATED LOCALLY stamp and every **R** shot the RENDERED LOCALLY stamp; no **C** or **S** shot carries either.
+- Every **V** shot carries the GENERATED LOCALLY stamp and every **R** shot the RENDERED LOCALLY stamp, and the period monitors (generated stills) carry GENERATED LOCALLY as their maker's badge; no **C** or **S** shot carries either.
 - No real logos or retailer pages in the song or the newsreel, and no real people apart from Sam Altman's attributed quote on the S10 → S11 newspaper, except in S12, the user's screen recording of the real sources, shown as-is. Sources may be named on the shots that cite them.
 - Captions match the master as sung.
 - The disclosure line, the review-page still, the take and score counts, the generated announcer and the YuE2 license appear in the end card or sources.

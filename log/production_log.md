@@ -2548,3 +2548,14 @@ On the user's instruction to get it running at all (not an Act 1 decision). Brin
   - **The Short:** its file, captions and what it shows, a title (68 characters), a description (678 characters) with a footer that links the main video after upload, and tags.
 - Every relative link and path in the three files resolves (checked by script: 53, 26 and 11).
 - Not done: a thumbnail (options named in the checklist), and the release archive of the large files that the siblings make (`scripts/release.sh` there).
+
+## 165. 2026-11-28 — The brief updated (rev 172 → 182): M5 and M6 passed, M7 under way, the Short, the monitors' badge
+
+- The user's "yes, go ahead" (entry 163) covered the brief's update for M5, M6 and the Short. No one else had edited it since rev 172; `docs/brief.md` is synced, the open-lines paragraph keeping its escaping.
+- **Changed:**
+  - M5: passed Nov 28 ("Full cut is good").
+  - M6: passed Nov 28 (every source approved, the cleaned-up public sources file).
+  - M7: in progress (the master, the Short v1 for review, the captions files, `METADATA.md`).
+  - The vertical cut: 48.8 s, S11's hook and the one splice, the framing, captions and stamps.
+  - The open lines: SINCE approved on Nov 28.
+  - The acceptance criteria: the period monitors carry GENERATED LOCALLY as their maker's badge.
