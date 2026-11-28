@@ -2377,3 +2377,28 @@ On the user's instruction to get it running at all (not an Act 1 decision). Brin
 - **Checked in the video:**
   - Frames 6500 (disclosure), 7540 (sources), 7800 (credits: 151 interventions) and 8530 (the title and both links).
   - Audio: the Nov 27d mix at 0 ms lag, residual −37.5 to −41.3 dB. The piano fades over the last 5 s (−14.9 dBFS six seconds from the end, −31.0 in the last second).
+
+## 158. 2026-11-27 — The brief updated (rev 165 → 172); what's left before an upload-ready cut
+
+- User: "Yes, update the brief. What's left at this point before cutting a ready-for-upload video? Off the top of my head it's cleaning up the repository for publishing, my sources check, and figuring out shorts cuts".
+- **The brief** (rev 165 → 172, no one else's edits since 165; `docs/brief.md` synced, the open-lines paragraph keeping its old escaping):
+  - The video runs about 5:56 and the end card 3:11.
+  - Inputs: Tuna Fish makes the harmonies.
+  - The end card's disclosure: the harmonies are AI (Tuna Fish, its four datasets and the creator's singing), and a still of the review page sits beside the text.
+  - The sources: Tuna Fish's datasets have their own line with each record's licence.
+  - The title: the series' socials.
+- **Checked for the list of what's left** (CPU, read only):
+  - No placeholder shots, and every sources-card line is sourced.
+  - `docs/sources.md` still marks "the fall of 2025" (The Register, Nov 14, 2025) as "Needs the user's approval".
+  - Loudness (ffmpeg `ebur128`, true peak), against the brief's "around −14 LUFS integrated, with true peak below −1 dBTP":
+    - v44: −16.0 LUFS, −0.7 dBTP.
+    - The Nov 27d mix alone: −14.8 LUFS, −1.0 dBTP.
+    - The end card from 165.1 s: −17.4 LUFS, −1.7 dBTP.
+    - So the long, quieter end card lowers the whole, and the animatic's AAC encode lifts the peak above −1 dBTP.
+  - The animatic draws working overlays that a master would drop: the shot-ID tags (`SceneTag`; the capture and terminal labels, e.g. "S32 · real footage · s32_2026-11-27") and the timeline strip at the bottom (`Strip`). Only the `Animatic` composition exists (`Root.jsx`).
+  - Publishing:
+    - The repository has no README and no LICENSE files, though the credits name CC BY-NC-SA 4.0 and MIT.
+    - One tracked file has the user's email address: the From line of `patches/kepler-music-deslop-01-maxwell-streaming.patch`.
+    - 310 of 2,217 tracked files have this machine's home path or LAN addresses (logs, run records, casts).
+    - `private/` (8 files) is git-ignored.
+    - The large files (audio, video, weights) are only listed in `MANIFEST.sha256`.
