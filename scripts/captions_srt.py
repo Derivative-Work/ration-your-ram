@@ -4,8 +4,8 @@
     python3 scripts/captions_srt.py
 
 deliverables/ration_your_ram.en.srt: the master, in its own time (the music starts on frame 0, so master time is mix
-time). deliverables/ration_your_ram_short_<id>.en.srt: the Short, each line mapped through its segments
-(video/src/data/short.json) and clipped to them. The burned-in captions carry only the sung lines (user, Nov 27); these
+time). deliverables/ration_your_ram_short_<id>.en.srt: each Short, each line mapped through its segments
+(video/src/data/shorts.json) and clipped to them. The burned-in captions carry only the sung lines (user, Nov 27); these
 files carry the announcer's too, for viewers who need them. A line longer than 42 characters breaks in two at the space nearest its middle;
 one longer than two lines (the tag) splits at its sentences, its time shared by their lengths.
 """
@@ -58,22 +58,25 @@ def cues_to_srt(cues):
 
 def main():
     tl = json.loads((REPO / "video/src/data/timeline.json").read_text())
-    sh = json.loads((REPO / "video/src/data/short.json").read_text())
+    sh = json.loads((REPO / "video/src/data/shorts.json").read_text())
     fps = tl["fps"]
     lines = sorted(tl["captions"], key=lambda c: c["start"])
     main_cues = [(c["start"], c["end"], c["text"]) for c in lines]
     (REPO / "deliverables/ration_your_ram.en.srt").write_text(cues_to_srt(main_cues))
-    short_cues = []
-    for c in lines:
-        a, b = c["start"] * fps, c["end"] * fps
-        for g in sh["segments"]:
-            lo, hi = max(a, g["from_frame"]), min(b, g["from_frame"] + g["frames"])
-            if hi - lo >= 1:
-                short_cues.append(((g["out"] + lo - g["from_frame"]) / fps, (g["out"] + hi - g["from_frame"]) / fps, c["text"]))
-    short_cues.sort()
-    name = f"deliverables/ration_your_ram_short_{sh['id'].removeprefix('short_')}.en.srt"
-    (REPO / name).write_text(cues_to_srt(short_cues))
-    print(f"deliverables/ration_your_ram.en.srt: {len(split_long(main_cues))} cues; {name}: {len(split_long(short_cues))} cues")
+    report = [f"deliverables/ration_your_ram.en.srt: {len(split_long(main_cues))} cues"]
+    for short in sh["shorts"]:
+        cues = []
+        for c in lines:
+            a, b = c["start"] * fps, c["end"] * fps
+            for g in short["segments"]:
+                lo, hi = max(a, g["from_frame"]), min(b, g["from_frame"] + g["frames"])
+                if hi - lo >= 1:
+                    cues.append(((g["out"] + lo - g["from_frame"]) / fps, (g["out"] + hi - g["from_frame"]) / fps, c["text"]))
+        cues.sort()
+        name = f"deliverables/ration_your_ram_short_{short['id']}.en.srt"
+        (REPO / name).write_text(cues_to_srt(cues))
+        report.append(f"{name}: {len(split_long(cues))} cues")
+    print("; ".join(report))
 
 
 if __name__ == "__main__":

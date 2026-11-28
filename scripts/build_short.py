@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""The Short: config/short.json against the timeline -> video/src/data/short.json and its spliced audio.
+"""The Shorts: config/shorts.json against the timeline -> video/src/data/shorts.json and each Short's audio.
 
     .venv/bin/python -I scripts/build_short.py
 
-For each output frame the Short shows one master frame (the segments, in order), framed by the shot (or insert window)
-that master frame falls in. Captions keep their master timing, mapped into the Short. The audio is the timeline's mix,
-cut at the same frames, with a short equal-power crossfade at each splice (production log 162).
+For each output frame a Short shows one master frame (its segments, in order), framed by the shot (or insert window) that
+master frame falls in. Captions keep their master timing, mapped into the Short. The audio is the timeline's mix, cut at
+the same frames, with a short equal-power crossfade at any splice and fades at the ends (production log 162; two Shorts
+since 166).
 """
 import json
 from pathlib import Path
@@ -14,15 +15,13 @@ import numpy as np
 import soundfile as sf
 
 REPO = Path(__file__).resolve().parent.parent
-XFADE_S = 0.010   # at each splice
-EDGE_S = 0.005    # fade in at the start, out at the end (no click)
+XFADE_S = 0.010    # at a splice
+FADE_IN_S = 0.005  # at the start (no click)
+FADE_OUT_S = 0.060  # at the end, which can fall on the next section's downbeat
 
 
-def main():
-    cfg = json.loads((REPO / "config/short.json").read_text())
-    tl = json.loads((REPO / "video/src/data/timeline.json").read_text())
-    fps = tl["fps"]
-    shots = tl["shots"]
+def build(sh, cfg, tl, x, sr):
+    fps, shots = tl["fps"], tl["shots"]
 
     def where(mf):   # the shot (and insert window) a master frame falls in
         for s in shots:
@@ -34,9 +33,9 @@ def main():
         raise SystemExit(f"master frame {mf} is in no shot")
 
     segs, out = [], 0
-    for g in cfg["segments"]:
+    for g in sh["segments"]:
         n = g["to_frame"] - g["from_frame"]
-        segs.append({"out": out, "from_frame": g["from_frame"], "frames": n, "what": g["what"]})
+        segs.append({"out": out, "from_frame": g["from_frame"], "frames": n})
         out += n
     total = out
 
@@ -47,7 +46,7 @@ def main():
             mf = g["from_frame"] + i
             s, key = where(mf)
             if key not in cfg["framing"]:
-                raise SystemExit(f"config/short.json: no framing for {key} (master frame {mf})")
+                raise SystemExit(f"config/shorts.json: no framing for {key} (master frame {mf})")
             fr = cfg["framing"][key]
             stamp = "R" in s["source"] and key == s["id"]   # the render stamp, not over a G insert
             head = fr.get("head")
@@ -68,13 +67,12 @@ def main():
         for g in segs:
             lo, hi = max(a, g["from_frame"]), min(b, g["from_frame"] + g["frames"])
             if hi - lo >= 1:
-                caps.append({"from": round(g["out"] + lo - g["from_frame"]), "to": round(g["out"] + hi - g["from_frame"]), "text": c["text"]})
+                caps.append({"from": round(g["out"] + lo - g["from_frame"]), "to": round(g["out"] + hi - g["from_frame"]),
+                             "text": c["text"]})
 
-    # audio: the mix, cut at the segments' frames, crossfaded at each splice
-    mix_path = REPO / tl["mix"]
-    x, sr = sf.read(mix_path, always_2d=True, dtype="float32")
+    # audio: the mix, cut at the segments' frames, crossfaded at any splice
     spf = sr / fps
-    xf, edge = int(XFADE_S * sr), int(EDGE_S * sr)
+    xf = int(XFADE_S * sr)
     pieces = []
     for g in segs:
         a, b = round(g["from_frame"] * spf), round((g["from_frame"] + g["frames"]) * spf)
@@ -82,24 +80,30 @@ def main():
     y = pieces[0]
     for p in pieces[1:]:
         t = np.linspace(0, np.pi / 2, xf, dtype=np.float32)[:, None]
-        mixed = y[-xf:] * np.cos(t) + p[:xf] * np.sin(t)
-        y = np.concatenate([y[:-xf], mixed, p[xf:]])
+        y = np.concatenate([y[:-xf], y[-xf:] * np.cos(t) + p[:xf] * np.sin(t), p[xf:]])
     y = y[xf // 2: xf // 2 + round(total * spf)]
-    ramp = np.linspace(0, 1, edge, dtype=np.float32)[:, None]
-    y[:edge] *= ramp
-    y[-edge:] *= ramp[::-1]
-    audio_rel = f"audio/{cfg['id']}.wav"
+    fi, fo = int(FADE_IN_S * sr), int(FADE_OUT_S * sr)
+    y[:fi] *= np.linspace(0, 1, fi, dtype=np.float32)[:, None]
+    y[-fo:] *= np.linspace(1, 0, fo, dtype=np.float32)[:, None]
+    audio_rel = f"audio/short_{sh['id']}.wav"
     sf.write(REPO / "video/public" / audio_rel, y, sr, subtype="PCM_24")
+    return {"id": sh["id"], "what": sh["what"], "frames": total, "seconds": round(total / fps, 3), "segments": segs,
+            "framing": framing, "captions": caps, "audio": audio_rel}
 
-    data = {"_doc": "Built by scripts/build_short.py from config/short.json and timeline.json (production log 162).",
-            "id": cfg["id"], "fps": fps, "width": 1080, "height": 1920, "frames": total, "seconds": round(total / fps, 3),
-            "segments": segs, "framing": framing, "captions": caps, "audio": audio_rel, "mix": tl["mix"],
-            "frame": cfg["frame"], "caption_style": cfg["captions"], "stamp": cfg["stamp"]}
-    (REPO / "video/src/data/short.json").write_text(json.dumps(data, indent=1, ensure_ascii=False))
-    print(f"{cfg['id']}: {total} frames ({total / fps:.2f} s), {len(framing)} framing runs, {len(caps)} captions; "
-          f"audio {audio_rel} ({len(y) / sr:.3f} s)")
-    for fr in framing:
-        print(f"  out {fr['out']:5d}  {fr['key']:5s} {fr['mode']:4s} stamp={fr['stamp']}")
+
+def main():
+    cfg = json.loads((REPO / "config/shorts.json").read_text())
+    tl = json.loads((REPO / "video/src/data/timeline.json").read_text())
+    x, sr = sf.read(REPO / tl["mix"], always_2d=True, dtype="float32")
+    shorts = [build(sh, cfg, tl, x, sr) for sh in cfg["shorts"]]
+    data = {"_doc": "Built by scripts/build_short.py from config/shorts.json and timeline.json (production log 162, 166).",
+            "fps": tl["fps"], "width": 1080, "height": 1920, "mix": tl["mix"], "frame": cfg["frame"],
+            "caption_style": cfg["captions"], "stamp": cfg["stamp"], "shorts": shorts}
+    (REPO / "video/src/data/shorts.json").write_text(json.dumps(data, indent=1, ensure_ascii=False))
+    for s in shorts:
+        print(f"{s['id']}: {s['frames']} frames ({s['seconds']:.2f} s), {len(s['captions'])} captions, audio {s['audio']}")
+        for fr in s["framing"]:
+            print(f"  out {fr['out']:5d}  {fr['key']:8s} {fr['mode']:4s} stamp={fr['stamp']}")
 
 
 if __name__ == "__main__":

@@ -64,34 +64,21 @@ const Card = ({shot, fps}) => {
   );
 };
 
-// S03: a newsreel leader counting 5 to 1 on the fanfare's beats, then the title card. Under it plays S01: the probe
-// band before the posters (user, Nov 27; a Blender render, scenes/blender/shots/s01.py), seen through the leader: a
-// light scrim inside the circle and a sweep round it on each count keep the numbers readable, and the title sits on a
-// dark band.
+// S03, the opening over the fanfare: S01's probe band before the posters (user, Nov 27; a Blender render,
+// scenes/blender/shots/s01.py), then the title card on a dark band from the fanfare's fifth beat (title_at). The
+// leader that counted 5 to 1 over the band is gone (user, Nov 28: "remove the countdown from the intro entirely";
+// production log 166), and with it the line naming the shots.
 const Countdown = ({shot, fps}) => {
   const frame = useCurrentFrame();
-  const s = frame / fps, {beat_s, title_at} = shot.countdown;
-  const n = 5 - Math.floor(s / beat_s);
+  const s = frame / fps, {title_at} = shot.countdown;
   const under = shot.underlay && shot.underlay.render;
-  const sweep = ((s % beat_s) / beat_s) * 360;
-  const ink = 'drop-shadow(0 0 10px rgba(0,0,0,0.85))';
   return (
     <AbsoluteFill style={{background: C.ink, color: C.cream, alignItems: 'center', justifyContent: 'center', filter: 'grayscale(1)'}}>
       {under && <RenderClip render={under} />}
-      {s < title_at ? (<>
-        {under && <div style={{position: 'absolute', width: 720, height: 720, borderRadius: '50%',
-          background: `conic-gradient(rgba(0,0,0,0.38) ${sweep}deg, rgba(0,0,0,0.18) ${sweep}deg)`}} />}
-        <div style={{position: 'absolute', width: 720, height: 720, borderRadius: '50%', border: `10px solid ${C.cream}`, filter: ink}} />
-        <div style={{position: 'absolute', width: 2, height: 1080, background: C.cream, filter: ink}} />
-        <div style={{position: 'absolute', width: W, height: 2, background: C.cream, filter: ink}} />
-        <div style={{fontFamily: HEAD, fontWeight: 700, fontSize: 420, lineHeight: 1, filter: ink}}>{n}</div>
-      </>) : (<div style={{position: 'relative', textAlign: 'center', padding: '34px 80px', background: under ? 'rgba(0,0,0,0.62)' : undefined}}>
+      {s >= title_at && (<div style={{position: 'relative', textAlign: 'center', padding: '34px 80px', background: under ? 'rgba(0,0,0,0.62)' : undefined}}>
         <div style={{fontFamily: HEAD, fontWeight: 700, fontSize: 150, letterSpacing: '0.04em'}}>RATION YOUR RAM</div>
         <div style={{fontFamily: TYPE, fontSize: 48, marginTop: 10}}>A Public Service Message</div>
       </div>)}
-      <div style={{position: 'absolute', left: 72, bottom: 190, fontFamily: TYPE, fontSize: 22, color: C.buff,
-        textShadow: '0 0 6px #000'}}>
-        S03 over {shot.underlay.id}{under ? ` (rendered): ${under.note}` : `: ${shot.underlay.picture}`}</div>
     </AbsoluteFill>
   );
 };
@@ -111,8 +98,8 @@ const Panel = ({shot, fps}) => {
   return (
     <div style={{position: 'absolute', left: 30 + out, top: 135, width: 750, height: 810, background: '#0d0c0a',
       border: `2px solid ${C.buff}`, borderRadius: 10, padding: 16, overflow: 'hidden'}}>
-      <div style={{fontFamily: HEAD, fontSize: 22, color: C.buff, letterSpacing: '0.1em', marginBottom: 8}}>
-        S05 · REAL TERMINAL · {cast.source.split('/').slice(1, 4).join('/')}</div>
+      {useShow('labels') && <div style={{fontFamily: HEAD, fontSize: 22, color: C.buff, letterSpacing: '0.1em', marginBottom: 8}}>
+        S05 · REAL TERMINAL · {cast.source.split('/').slice(1, 4).join('/')}</div>}
       <pre style={{margin: 0, fontFamily: TYPE, fontSize: 15, lineHeight: 1.3, color: '#e9e2cf', whiteSpace: 'pre-wrap', wordBreak: 'break-all'}}>
         {lines.join('\n')}</pre>
     </div>

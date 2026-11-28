@@ -2559,3 +2559,34 @@ On the user's instruction to get it running at all (not an Act 1 decision). Brin
   - The vertical cut: 48.8 s, S11's hook and the one splice, the framing, captions and stamps.
   - The open lines: SINCE approved on Nov 28.
   - The acceptance criteria: the period monitors carry GENERATED LOCALLY as their maker's badge.
+
+## 166. 2026-11-28 — No countdown in the opening; stray animatic text gone; two Shorts; the finals re-rendered
+
+- User: "Hm remove the countdown from the intro entirely (and also stray animatic text). Let's go with two shorts: the first chorus, then "so I'm singing you..." into the current short. Give me clickbait-adjacent options for titles and thumbnails, noting that the release will be on or before Cyber Monday".
+- **The opening** (S03, `Animatic.jsx` `Countdown`):
+  - The leader that counted 5 to 1 over S01's probe band is gone: the numbers, the circle, the crosshair and the sweep.
+  - The band plays from frame 0, and the title card (RATION YOUR RAM, "A Public Service Message") comes in on the fanfare's fifth beat (2.9 s) as before.
+- **Stray text:**
+  - The master still drew one working line: "S03 over S01 (rendered): a probe band…" at the bottom left of the opening. It's removed.
+  - The unused S05 panel's "S05 · REAL TERMINAL" line now sits behind the labels switch.
+  - Checked on a half-size render of the song (82 s), a frame every 2 s. What's left is meant for viewers: the source tags on the graphics, "REAL RECEIPT · REDACTED" on the receipt, and the real terminals' own output.
+- **Two Shorts** (`config/short.json` → `config/shorts.json`, a list; `scripts/build_short.py` builds each; `video/src/Short.jsx` takes the Short's id; compositions `Short-chorus` and `Short-bridge`; `video/src/data/shorts.json`):
+  1. **"chorus":** master frames 697–1178, 20.08 s, the first chorus whole. The newspaper over S11's first 48 frames, the full book (S11, cropped on its stamps), the browser's tabs closing (S12, whole at 1.0×, its edges trimmed; at 0.75 the tabs were too small), WHO'S IT SERVING? (S13, whole) and the emptied book (S14, cropped as S11).
+  2. **"bridge":** master frames 2908–3961, 43.92 s. The first Short's second segment, unchanged: "So I'm singing you…" to the end of the tag.
+  - Neither has a splice. Fades: 5 ms in; 60 ms out, since the chorus Short ends on Verse 2's downbeat.
+  - The first Short (short_s11: S11's hook spliced to the bridge, entry 162) is superseded. Its config is kept under `superseded` in `config/shorts.json`; its files (the renders, the review copy, the audio, the SRT, its data) are in `archive/short_s11_v1/`.
+- **Captions files** (`scripts/captions_srt.py`, one per Short):
+  - `deliverables/ration_your_ram_short_chorus.en.srt`, 5 cues.
+  - `deliverables/ration_your_ram_short_bridge.en.srt`, 10 cues.
+  - The master's, 35 cues, unchanged.
+- **Renders** (CPU; the human intervention logged first this time, so the credits read 158), then muxed with the −0.4 dB trim of entry 163:
+
+| file | frames | length | size | loudness | true peak | render |
+| --- | --- | --- | --- | --- | --- | --- |
+| `deliverables/ration_your_ram.mp4` | 8,551 | 5:56.3 | 308 MB | −16.4 LUFS | −1.1 dBTP | 2 min 41 s, audio 39 s |
+| `deliverables/ration_your_ram_short_chorus.mp4` | 482 | 20.08 s | 35 MB | −14.9 LUFS | −1.4 dBTP | 24 s |
+| `deliverables/ration_your_ram_short_bridge.mp4` | 1,054 | 43.92 s | 60 MB | −13.9 LUFS | −1.3 dBTP | 29 s |
+
+- The master's audio is the Nov 27d mix at 0 ms lag, −0.41 dB.
+- Checked frames: the master's 10 (the band alone) and 75 (the title over it) and 8200 (credits: 158); the chorus Short's 5, 200 and 470.
+- A render started before the intervention was logged was stopped: the TaskStop, then its orphaned process killed by its id.

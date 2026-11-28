@@ -1,0 +1,118 @@
+{
+ "_doc": "The Shorts (9:16, 1080 x 1920; production log 162, two Shorts since 166). Each is a stretch of the master: its picture the animatic's own frames without labels, captions, stamps or audio (video/src/Bare.jsx), placed in the tall frame shot by shot by the shared framing below; its captions, stamps and audio drawn here. scripts/build_short.py checks them against the timeline and writes video/src/data/shorts.json and each Short's audio. User, Nov 28: \"Let's go with two shorts: the first chorus, then \\\"so I'm singing you...\\\" into the current short.\" The first Short, short_s11 (S11's hook spliced to the bridge, entry 162), is superseded: its files are in archive/short_s11_v1/.",
+ "shorts": [
+  {
+   "id": "chorus",
+   "what": "The first chorus, whole: the S10 newspaper over S11's first frames, the full ration book (S11), the browser's tabs closing (S12), WHO'S IT SERVING? (S13), and the book with its stamps gone, the black slow one torn away last (S14)",
+   "segments": [
+    {
+     "from_frame": 697,
+     "to_frame": 1179
+    }
+   ]
+  },
+  {
+   "id": "bridge",
+   "what": "\"So I'm singing you this rationing song from a well-stocked place\" to the end of the tag: the price card (S31), the UPS overload (S32), the drawer (S38), the household (S39), the tag's cards and jokes (S40). The first Short's second segment, unchanged",
+   "segments": [
+    {
+     "from_frame": 2908,
+     "to_frame": 3962
+    }
+   ]
+  }
+ ],
+ "frame": {
+  "backdrop": "#141210",
+  "fit_scale": 0.75,
+  "fit_cy": 840
+ },
+ "framing": {
+  "_doc": "By shot (or insert window): 'crop' fills the height (x 1.778) with the 4:3 frame's point cx at the centre; 'fit' shows the whole 4:3 frame (scale, centred at cx; default 0.75, the full width) on the backdrop. Cards and S32 fit: a crop would cut S32's display or the RAM's RGB (the user's framing, Nov 27). A 'head' frames the first frames of a shot differently.",
+  "S11": {
+   "mode": "crop",
+   "cx": 900,
+   "why": "the book's stamps, the black slow one at the bottom right",
+   "head": {
+    "frames": 48,
+    "mode": "fit",
+    "scale": 1.0,
+    "cx": 700,
+    "stamp": false,
+    "why": "the S10 newspaper holds over S11's first 48 frames (the animatic's PAPER_HOLD): its headline and the Altman quote whole; no stamp over it, as in the video"
+   }
+  },
+  "S31": {
+   "mode": "fit",
+   "why": "a card"
+  },
+  "S32": {
+   "mode": "fit",
+   "scale": 1.08,
+   "cx": 600,
+   "why": "the display (x 120-510) and the RAM's RGB (x 1050) both in"
+  },
+  "S38": {
+   "mode": "crop",
+   "cx": 650,
+   "why": "the book and the drawer, then the scrap bin and the stamp falling into it"
+  },
+  "S38i": {
+   "mode": "fit",
+   "why": "the memory-bar card"
+  },
+  "S39": {
+   "mode": "crop",
+   "cx": 810,
+   "why": "the family round the new box"
+  },
+  "S40": {
+   "mode": "fit",
+   "why": "the two price cards and the typed lines"
+  },
+  "S12": {
+   "mode": "fit",
+   "scale": 1.0,
+   "why": "the screen recording at 1.0x (its edges trimmed) so the tabs read on a phone; at 0.75 it was too small"
+  },
+  "S13": {
+   "mode": "fit",
+   "why": "a poster card; its title would be cut"
+  },
+  "S14": {
+   "mode": "crop",
+   "cx": 900,
+   "why": "the book's stamps, as S11; the black slow one torn away"
+  }
+ },
+ "captions": {
+  "_doc": "Sung lines only, as in the video. Above the bottom of the frame that YouTube's Shorts player covers, and clear of its buttons on the right.",
+  "bottom": 470,
+  "left": 60,
+  "width": 860,
+  "font_px": 42
+ },
+ "stamp": {
+  "_doc": "The RENDERED LOCALLY stamp on the R shots (S11, S38 outside its insert, S39), at the animatic's size x 0.75, its 4:3 box's top right at the tall frame's top right, below the player's top bar.",
+  "top": 150,
+  "scale": 0.75
+ },
+ "superseded": {
+  "short_s11": {
+   "segments": [
+    {
+     "what": "The hook: the first chorus's first line, \"Ration your RAM, darling, ration your RAM,\", over the full ration book (S11), from its first frame",
+     "from_frame": 697,
+     "to_frame": 813
+    },
+    {
+     "what": "\"So I'm singing you this rationing song from a well-stocked place\" to the end of the tag: the price card (S31), the UPS overload (S32), the drawer (S38), the household (S39) and the tag's cards (S40), unbroken",
+     "from_frame": 2908,
+     "to_frame": 3962
+    }
+   ],
+   "splice": "One cut, between the chorus's first line and the bridge's last: master 33.875 s (S11's last frame) -> 121.167 s, 2,095 frames on. The bridge's last line has the harmony the chorus's second line would bring (chroma of the Instrumental stem, 1.7 s after each point: 0.982; the chorus's own repeat at 131.18 s scores 0.977). Both points are line starts on the beat grid, 73 and 64 ms before the beats at 33.948 and 121.231 s (103.4 BPM), where the Sung stem is quiet (-30 and -36 dB). A 10 ms equal-power crossfade.",
+   "why": "two Shorts instead (user, Nov 28); production log 166"
+  }
+ }
+}

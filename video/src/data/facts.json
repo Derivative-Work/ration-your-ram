@@ -785,7 +785,10 @@
    "159. 2026-11-27 \u2014 The sources, cleaned up for the user's review (a Claude Doc)",
    "160. 2026-11-28 \u2014 Sources approved; the cleaned-up list is the public `docs/sources.md`",
    "161. 2026-11-28 \u2014 M5 passed; the monitors' GENERATED LOCALLY badge; decisions; music-deslop's branch pushed",
-   "162. 2026-11-28 \u2014 The Short, v1: S11's hook, then the UPS overload, the drawer and the tag (48.75 s, 9:16)"
+   "162. 2026-11-28 \u2014 The Short, v1: S11's hook, then the UPS overload, the drawer and the tag (48.75 s, 9:16)",
+   "163. 2026-11-28 \u2014 The final master and the Short for upload; the captions files; the true peak under \u22121 dBTP",
+   "164. 2026-11-28 \u2014 README, the licence files and METADATA.md (the upload text), as the sibling songs have them",
+   "165. 2026-11-28 \u2014 The brief updated (rev 172 \u2192 182): M5 and M6 passed, M7 under way, the Short, the monitors' badge"
   ],
   "old_box": {
    "runs": 3,
@@ -1288,7 +1291,7 @@
       ],
       [
        "Human interventions",
-       "157, each logged"
+       "158, each logged"
       ],
       [
        "Full production log",
@@ -1325,7 +1328,7 @@
    },
    "fill": {
     "repo": "github.com/Derivative-Work/ration-your-ram",
-    "interventions": 157,
+    "interventions": 158,
     "act2a_takes": 73,
     "kwh": "5.9",
     "btu": "20,100",

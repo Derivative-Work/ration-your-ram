@@ -1,0 +1,199 @@
+{
+ "_doc": "Built by scripts/build_short.py from config/shorts.json and timeline.json (production log 162, 166).",
+ "fps": 24,
+ "width": 1080,
+ "height": 1920,
+ "mix": "audio/mix/mix_2026-11-27d/ration-your-ram.wav",
+ "frame": {
+  "backdrop": "#141210",
+  "fit_scale": 0.75,
+  "fit_cy": 840
+ },
+ "caption_style": {
+  "_doc": "Sung lines only, as in the video. Above the bottom of the frame that YouTube's Shorts player covers, and clear of its buttons on the right.",
+  "bottom": 470,
+  "left": 60,
+  "width": 860,
+  "font_px": 42
+ },
+ "stamp": {
+  "_doc": "The RENDERED LOCALLY stamp on the R shots (S11, S38 outside its insert, S39), at the animatic's size x 0.75, its 4:3 box's top right at the tall frame's top right, below the player's top bar.",
+  "top": 150,
+  "scale": 0.75
+ },
+ "shorts": [
+  {
+   "id": "chorus",
+   "what": "The first chorus, whole: the S10 newspaper over S11's first frames, the full ration book (S11), the browser's tabs closing (S12), WHO'S IT SERVING? (S13), and the book with its stamps gone, the black slow one torn away last (S14)",
+   "frames": 482,
+   "seconds": 20.083,
+   "segments": [
+    {
+     "out": 0,
+     "from_frame": 697,
+     "frames": 482
+    }
+   ],
+   "framing": [
+    {
+     "out": 0,
+     "key": "S11.head",
+     "stamp": false,
+     "mode": "fit",
+     "scale": 1.0,
+     "cx": 700
+    },
+    {
+     "out": 48,
+     "key": "S11",
+     "stamp": true,
+     "mode": "crop",
+     "cx": 900
+    },
+    {
+     "out": 116,
+     "key": "S12",
+     "stamp": false,
+     "mode": "fit",
+     "scale": 1.0
+    },
+    {
+     "out": 286,
+     "key": "S13",
+     "stamp": false,
+     "mode": "fit"
+    },
+    {
+     "out": 343,
+     "key": "S14",
+     "stamp": true,
+     "mode": "crop",
+     "cx": 900
+    }
+   ],
+   "captions": [
+    {
+     "from": 0,
+     "to": 103,
+     "text": "Ration your RAM, darling, ration your RAM,"
+    },
+    {
+     "from": 116,
+     "to": 231,
+     "text": "Close all your tabs like a good citizen can."
+    },
+    {
+     "from": 231,
+     "to": 291,
+     "text": "The server needs it more than you —"
+    },
+    {
+     "from": 291,
+     "to": 343,
+     "text": "Who's it serving? No one knew —"
+    },
+    {
+     "from": 350,
+     "to": 441,
+     "text": "So ration your RAM, darling, ration your RAM."
+    }
+   ],
+   "audio": "audio/short_chorus.wav"
+  },
+  {
+   "id": "bridge",
+   "what": "\"So I'm singing you this rationing song from a well-stocked place\" to the end of the tag: the price card (S31), the UPS overload (S32), the drawer (S38), the household (S39), the tag's cards and jokes (S40). The first Short's second segment, unchanged",
+   "frames": 1054,
+   "seconds": 43.917,
+   "segments": [
+    {
+     "out": 0,
+     "from_frame": 2908,
+     "frames": 1054
+    }
+   ],
+   "framing": [
+    {
+     "out": 0,
+     "key": "S31",
+     "stamp": false,
+     "mode": "fit"
+    },
+    {
+     "out": 64,
+     "key": "S32",
+     "stamp": false,
+     "mode": "fit",
+     "scale": 1.08,
+     "cx": 600
+    },
+    {
+     "out": 168,
+     "key": "S38",
+     "stamp": true,
+     "mode": "crop",
+     "cx": 650
+    },
+    {
+     "out": 240,
+     "key": "S38i",
+     "stamp": false,
+     "mode": "fit"
+    },
+    {
+     "out": 300,
+     "key": "S38",
+     "stamp": true,
+     "mode": "crop",
+     "cx": 650
+    },
+    {
+     "out": 401,
+     "key": "S39",
+     "stamp": true,
+     "mode": "crop",
+     "cx": 810
+    },
+    {
+     "out": 607,
+     "key": "S40",
+     "stamp": false,
+     "mode": "fit"
+    }
+   ],
+   "captions": [
+    {
+     "from": 1,
+     "to": 108,
+     "text": "So I'm singing you this rationing song from a well-stocked place."
+    },
+    {
+     "from": 128,
+     "to": 210,
+     "text": "Ration your RAM, darling, ration your RAM,"
+    },
+    {
+     "from": 240,
+     "to": 331,
+     "text": "I've got plenty, but I'm doing the best that I can."
+    },
+    {
+     "from": 335,
+     "to": 398,
+     "text": "The server needs it more than you,"
+    },
+    {
+     "from": 401,
+     "to": 454,
+     "text": "And my machine is helping too —"
+    },
+    {
+     "from": 454,
+     "to": 545,
+     "text": "So ration your RAM, darling, ration your RAM."
+    }
+   ],
+   "audio": "audio/short_bridge.wav"
+  }
+ ]
+}
