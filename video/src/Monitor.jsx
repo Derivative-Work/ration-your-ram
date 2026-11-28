@@ -1,6 +1,6 @@
 import {Img, random, staticFile, useCurrentFrame} from 'remotion';
 import cutouts from './data/monitor_cutouts.json';
-import {TYPE} from './theme.js';
+import {HEAD, TYPE} from './theme.js';
 
 // The worn screen's text: a ghost a little to the right, then the text.
 const Screen = ({text, pre, tw, th}) => (<>
@@ -19,6 +19,29 @@ const Screen = ({text, pre, tw, th}) => (<>
 // screen, flicker, snow, heavier scanlines, more bloom and a darker edge. Each frame's artifacts come from the frame
 // number (seeded), so every render repeats. The text itself is the same.
 const HUM_FRAMES = 70;     // the hum bar's roll: once down the screen every 70 frames (2.9 s)
+
+// The maker's badge: the cabinets are generated stills, so each carries GENERATED LOCALLY as its brand, a brass
+// nameplate where a period set's maker put its name (user, Nov 28: "Put GENERATED LOCALLY as a brand icon on the
+// monitor"; production log 161). Centre and width in the cabinet image's own pixels: on 1101 the wood panel between the
+// knobs, on 1103 the grille between the knobs.
+const BADGE = {monitor_cabinet_s1101: {x: 451, y: 926, w: 270}, monitor_cabinet_s1103: {x: 460, y: 783, w: 290}};
+const Badge = ({asset, k}) => {
+  const b = BADGE[asset];
+  if (!b) return null;
+  const w = b.w * k, h = w * 0.27;
+  return (
+    <div style={{position: 'absolute', left: b.x * k - w / 2, top: b.y * k - h / 2, width: w, height: h, borderRadius: h / 2,
+      background: 'linear-gradient(180deg, #f4e2a8 0%, #d8b260 38%, #a9812f 62%, #e3c47c 100%)',
+      border: `${Math.max(1, h * 0.05)}px solid #6e5220`,
+      boxShadow: `0 ${h * 0.06}px ${h * 0.12}px rgba(0,0,0,0.55), inset 0 ${h * 0.05}px ${h * 0.05}px rgba(255,248,220,0.7)`,
+      display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', lineHeight: 1}}>
+      <div style={{fontFamily: HEAD, fontWeight: 700, fontSize: h * 0.42, letterSpacing: '0.06em', color: '#3a2a10',
+        textShadow: `0 ${h * 0.02}px 0 rgba(255,240,200,0.6)`}}>GENERATED</div>
+      <div style={{fontFamily: HEAD, fontWeight: 500, fontSize: h * 0.28, letterSpacing: '0.34em', marginLeft: '0.34em',
+        marginTop: h * 0.03, color: '#3a2a10', textShadow: `0 ${h * 0.02}px 0 rgba(255,240,200,0.6)`}}>LOCALLY</div>
+    </div>
+  );
+};
 export const CabinetMonitor = ({asset, text, height = 790, cols = 0, children, worn = false}) => {
   const frame = useCurrentFrame();
   const c = cutouts[asset];
@@ -40,6 +63,7 @@ export const CabinetMonitor = ({asset, text, height = 790, cols = 0, children, w
   return (
     <div style={{position: 'relative', width: w, height}}>
       <Img src={staticFile(`gen/${asset}_cabinet.png`)} style={{position: 'absolute', inset: 0, width: w, height}} />
+      <Badge asset={asset} k={k} />
       <div style={{position: 'absolute', inset: 0, WebkitMaskImage: mask, maskImage: mask, WebkitMaskSize: '100% 100%',
         maskSize: '100% 100%'}}>
         <div style={{position: 'absolute', inset: 0, background: '#0b0e0b'}} />

@@ -2434,3 +2434,26 @@ On the user's instruction to get it running at all (not an Act 1 decision). Brin
 - **`config/song.toml`:** the notes on "twenty-thirty", "six times its low" and SINCE now say approved, Nov 28. Notes only, no values changed. The `git pull` on kepler failed: "No route to host" (kepler is off). It's owed when kepler is next up; gen.py checks the config's hash before any old-box run.
 - `facts.json` rebuilt: only the credits' interventions count changes (151 → 155: entries 158–160). The timeline and the end card's length (191.2 s) are unchanged. Not re-rendered: v44's only difference from now is that count.
 - **Gate M6** ("Facts checked; end card and sources file complete, including the YuE2 license"): met by this entry. The brief's M6 row and its open-lines note on SINCE are unchanged until the user says to update the brief.
+
+## 161. 2026-11-28 — M5 passed; the monitors' GENERATED LOCALLY badge; decisions; music-deslop's branch pushed
+
+- User: "Full cut is good. Short makes sense -- go with S11. Put GENERATED LOCALLY as a brand icon on the monitor. Credits wording is good. Piano ending is good. Loudness: isn't the main song already at -14 LUFS? I'll handle Tuna Fish's README separately. Push up the music-deslop branch."
+- **Gate M5 passed** ("Full cut is good"; the review of v44).
+- **Settled:**
+  - The credits' wording, including "Words: Claude (Anthropic)" and the "AI-generated satire" label.
+  - The piano's ending, with the fade on the title as it is.
+  - Tuna Fish's README licence is left to the user.
+- **The monitors' badge** (`video/src/Monitor.jsx` `Badge`): the period cabinets are FLUX.2 [dev] stills, which had no mark (entry 143's disclosure names them).
+  - Each now carries GENERATED LOCALLY as its maker's badge: a brass pill-shaped nameplate, "GENERATED" over a letter-spaced "LOCALLY" in Oswald, drawn in Remotion over the still and scaled with the cabinet.
+  - It sits where a period set's maker put its name: on 1101 (the new box's) the wood panel between the knobs, at (451, 926) and 270 px wide in the image's pixels; on 1103 (the old box's) the grille between the knobs, at (460, 783) and 290 px wide.
+  - Checked with stills: S05 (frame 150), S10 (680) and S27a (2350); S18b's terminal fills the frame. At S05's size, the smallest, "LOCALLY" reads at full resolution and was enlarged slightly (0.24 → 0.28 of the badge's height).
+- **music-deslop:** pushed at the user's word, lifting the standing "Don't update the `music-deslop` remote".
+  - `git push -u origin ryr-yue2` to https://github.com/Derivative-Work/music-deslop : a new branch at `bb374a4`, now tracking `origin/ryr-yue2`.
+  - It carries 8 commits over `origin/main`: the two `m1-data-pipeline` notes it was built on, then the YuE2 adapter, data and fine-tune configs, the audition labels and the M8y/M8y2/M8ym notes.
+  - 11 files, 564 lines. Checked first: no home paths, LAN addresses or large files added; the author line is the user's.
+  - Kepler's local `kepler-maxwell` branch wasn't pushed (kepler is off); its change is `patches/kepler-music-deslop-01-maxwell-streaming.patch` here.
+- **Loudness, the user's question** (measured in entry 158):
+  - The song is close: the Nov 27d mix alone is −14.8 LUFS integrated, true peak −1.0 dBTP.
+  - The video as a whole is −16.0 LUFS because the 3:11 end card, with the piano under it, is −17.4 LUFS.
+  - YouTube measures the whole file and only turns loud uploads down, so nothing here is turned down and the song plays at its own −14.8.
+  - The one thing to fix is the encode: the animatic's AAC lifted the true peak to −0.7 dBTP, above the brief's −1.
