@@ -1,0 +1,42 @@
+{
+  "label": "piano-postfilter-m6f",
+  "box": "new",
+  "command": "cd ~/Code/music-deslop && .venv/bin/python -m postfilter.infer --in ~/Projects/ration-your-ram/runs/new/credits_piano/20261127-190922-render/take-3_seed-8982643.flac --out ~/Projects/ration-your-ram/analysis/piano_postfilter/20261127-213937/take-3_seed-8982643_m6f.flac --ckpt ~/Code/music-deslop-data/release/m6f_10k.safetensors --source other",
+  "note": "User: \"try running the postfilter on this (released model, m6f) and send it to me to see how it sounds\" (the chosen piano cover, take 3)",
+  "created_at": "2026-11-27T21:39:37.824-05:00",
+  "started_at": "2026-11-27T21:39:40.826-05:00",
+  "ended_at": "2026-11-27T21:40:22.034-05:00",
+  "exit_code": 0,
+  "wall_s": 41.21,
+  "energy": {
+    "window": [
+      "2026-11-27T21:39:40.826-05:00",
+      "2026-11-27T21:40:22.034-05:00"
+    ],
+    "gpu_old": {
+      "energy_wh": 0.0,
+      "samples": 0,
+      "peak_power_w": null,
+      "peak_mem_mib": null,
+      "peak_util_pct": null
+    },
+    "gpu_new": {
+      "energy_wh": 1.845,
+      "samples": 42,
+      "peak_power_w": 558.78,
+      "peak_mem_mib": 4109.0,
+      "peak_util_pct": 100.0
+    },
+    "ups": {
+      "energy_wh": 4.482,
+      "samples": 26,
+      "failed_samples": 0,
+      "peak_power_w": 990.0,
+      "statuses": [
+        "ONLINE",
+        "ONLINE LOWBATT",
+        "ONLINE OVERLOAD LOWBATT"
+      ]
+    }
+  }
+}

@@ -2192,3 +2192,18 @@ On the user's instruction to get it running at all (not an Act 1 decision). Brin
   - The fade: −17.3 dBFS 168 s into the card, −34.1 dBFS at 173.5 s, −74 dBFS at its last frame.
 - `video/out/animatic_v41_1440x1080.mp4` (1440 × 1080, CRF 23): 339.3 s, 119.9 MB, 4 min 34 s on the CPU.
 - The piano's own ending, the score's closing interlude from about 187 s, isn't heard. Alternatives for the user: start the take later so its ending lands on the title card, or slow the cards to the take's 212 s (about 128 words a minute for the prose against 160).
+
+## 151. 2026-11-27 — The released postfilter (M6f) on the piano cover's take 3, for the user to hear
+
+- User: "try running the postfilter on this (released model, m6f) and send it to me to see how it sounds" (the chosen piano take).
+- `scripts/logged.py` → `runs_aux/piano-postfilter-m6f/20261127-213937`: music-deslop's release chain, `postfilter.infer --source other` with its defaults, M6f (`music-deslop-data/release/m6f_10k.safetensors`), on `runs/new/credits_piano/20261127-190922-render/take-3_seed-8982643.flac`. music-deslop is on local branch `ryr-yue2` @ `bb374a4`; `postfilter/infer.py` and the model code are unchanged from `m1-data-pipeline` (the branch adds only configs, data scripts and the audition page).
+  - Exit 0. Wall 41.2 s; GPU (new) 1.845 Wh, peak 558.78 W, 4,109 MiB; UPS 4.482 Wh, no failed readings.
+  - The UPS read 945–990 W (105–110% of its 900 W rating) for about 9 s, from 21:39:45 to 21:39:51, while the model loaded and ran. Its status went to ONLINE LOWBATT, then ONLINE OVERLOAD LOWBATT. The battery stayed at 100%; the LOWBATT flag followed the runtime estimate at that load (1.6 min). It read 396 W before the run started, with the GPU idle at 15 W. This peak is the highest logged so far (the training runs peaked at 918–927 W).
+- Output: `analysis/piano_postfilter/20261127-213937/take-3_seed-8982643_m6f.flac` (212.1 s, 48 kHz, 24-bit; sha256 `9866da8b…`). Sent to the user.
+- Measured against the input (CPU):
+  - The change is −38.2 dB below the piano, steady from −37.7 to −38.5 dB in every 20 s stretch. The fallback never passed the input through; no second matches it.
+  - Peak −0.77 → −0.68 dBFS; RMS −19.63 → −19.54 dBFS.
+  - Each band from 0 to 16 kHz moves by 0.00 to +0.11 dB.
+  - Above 16 kHz, where YuE2's decoder leaves almost nothing (16–20 kHz about −96 dB of the total), the model adds a faint layer at about −84 dB of the total.
+  - This matches M6f on take 4 (−36.2 dB, +0.02 dB above 8 kHz; entries 87 and 93).
+- Unheard by me. The end card still plays the raw take.
