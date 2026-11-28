@@ -2325,3 +2325,27 @@ On the user's instruction to get it running at all (not an Act 1 decision). Brin
   - Frame 7520: the credits with the new line.
   - Audio: the Nov 27d mix at 0 ms lag, residual −37.5 to −41.3 dB (123.8–128.2 s: −38.7 dB).
 - v43's credits read 148 interventions. With this round's entry the count is 149; `facts.json` is rebuilt, and the next render shows it.
+
+## 156. 2026-11-27 — The brief updated (rev 150 → 165)
+
+- User: "Update the brief." Claude Doc https://claude.ai/artifact/Gjo7H4ArV5h51aQLwTeiuK; no one had edited it since rev 150. `docs/brief.md` is synced from its markdown export.
+  - Line 162 keeps its old escaping (`\[WATTS\]`); the export's only other difference there is escaping.
+  - The timeline reads the new rows unchanged except S09's, S32's and S38's text.
+- **Changed:**
+  - Deliverable, pipeline step 8, the frame and M7: 4:3 at 1440 × 1080 with no pillarbox (was 16:9, the picture pillarboxed). About 5:41 with the end card.
+  - Timing note: the end card holds each card for its reading time (2:56).
+  - Grade: the gate weave moves by whole pixels (entry 154).
+  - Inputs: the mix's stems include "UPS beep", the UPS's alarm from S32's camera audio (entry 152).
+  - S09: the real footage, cut on the words. The side panel and thumb screw replace the taped panel, at the user's word.
+  - S32: the display synced to its own beep; it runs to "darling", framed to keep the RAM's RGB.
+  - S38: its cue is "darling", and its render skips its first 40 frames.
+  - The end card, in its current order:
+    1. power;
+    2. the disclosure;
+    3. sources;
+    4. the Altman quote's source (unchanged);
+    5. credits;
+    6. the series title.
+    The reading-pace rule and the piano under the cards follow the list. Dropped: the scrolling logs, the totals-only item and the old disclosure wording.
+  - M3: passed on Nov 27.
+- Not changed: the vertical cut, the other gates and the acceptance criteria. One criterion still names "the review-page still" in the end card, which the current end card doesn't have; that's for M6.

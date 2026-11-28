@@ -14,7 +14,7 @@ A cheerful 1940s home-front jingle telling ordinary people to ration their memor
 
 **Deliverables**
 
-- A 16:9 master at 1080p or 4K, about 3:00 (the song runs 2:45 since the Act 3 cut).
+- A 4:3 master at 1440 × 1080 (user, Nov 27: "I want a 4:3 1080p video"), about 5:41 with the end card (the song runs 2:45 since the Act 3 cut).
 - A 9:16 vertical cut of 45–60 s (see Bookends).
 - A captions file matching the master as sung.
 - A sources file listing every on-screen number with its origin.
@@ -65,7 +65,7 @@ The old box's struggle is the honesty of the piece, so nothing about it may be s
 | Input | From | Used for |
 | --- | --- | --- |
 | Chosen takes and `takes.json` | Claude Code, with the user's choices | The master |
-| The mix and its stems (Instrumental, Sung, Sung harmonies, Ooohs, Spoken) | The user, from the chosen take's stems and the chosen voice-overs | The master's audio; timing frozen Nov 25 (203.4 s); Verse 4A cut Nov 26 (165.1 s); harmonies and oohs added Nov 27 (Demucs's output is the harmonies' input); the tag re-voiced Nov 27 to say "November twenty twenty-six" |
+| The mix and its stems (Instrumental, Sung, Sung harmonies, Ooohs, Spoken, UPS beep) | The user, from the chosen take's stems and the chosen voice-overs | The master's audio; timing frozen Nov 25 (203.4 s); Verse 4A cut Nov 26 (165.1 s); harmonies and oohs added Nov 27 (Demucs's output is the harmonies' input); the tag re-voiced Nov 27 to say "November twenty twenty-six"; the UPS's alarm added Nov 27 as its own stem, from S32's camera audio |
 | Voice-overs for the intro and tag (Qwen3-TTS) | Claude Code, chosen by the user | The announcer |
 | Old-box output, exactly as generated | Claude Code | Not in the video since the Act 1 interlude was cut (Nov 25); kept in the run folders |
 | Run folders and `nvidia-smi` CSVs | Claude Code | Gauges, counters and end-card totals |
@@ -85,14 +85,14 @@ The old box's struggle is the honesty of the piece, so nothing about it may be s
 5. Build the timing map: each lyric cue in the shot list resolves to a frame range on the master.
 6. Build the **G** scenes in Remotion, reading every number from the CSVs, run folders and sources file, never hard-coded.
 7. Assemble **S**, **C** and **V** footage against the timing map, then apply the newsreel grade to the whole cut.
-8. Render the 16:9 master and the 9:16 cut.
+8. Render the 4:3 master (1440 × 1080) and the 9:16 cut.
 
-**Timing note.** The music starts on frame 0 and plays straight through: the user's mix, its timing frozen on Nov 25 (203.4 s), then Verse 4A cut on Nov 26 (bars 109–141, 38.3 s), leaving 165.1 s. The opening shots play over the intro's 10.7 s fanfare. Every lyric cue resolves on the mix (`scripts/build_timeline.py` → `video/src/data/timeline.json`); with a 15 s end card the video runs about 3:00.
+**Timing note.** The music starts on frame 0 and plays straight through: the user's mix, its timing frozen on Nov 25 (203.4 s), then Verse 4A cut on Nov 26 (bars 109–141, 38.3 s), leaving 165.1 s. The opening shots play over the intro's 10.7 s fanfare. Every lyric cue resolves on the mix (`scripts/build_timeline.py` → `video/src/data/timeline.json`); the end card holds each card for its reading time (2:56), so the video runs 5:41.
 
 ## Visual system: the newsreel look
 
-- **Frame:** 4:3 picture pillarboxed inside 16:9, with a thin rounded-corner gate.
-- **Grade, applied to everything:** black-and-white for Act 1. Act 2 switches to faded two-strip Technicolor when the full band arrives, as if the new box can afford color, and holds it to the end (Act 3, which returned to black-and-white, was cut on Nov 26). Film grain, slight gate weave and occasional dust on all of it, so real and generated footage sit together.
+- **Frame:** 4:3 at 1440 × 1080, the whole frame with no pillarbox (Nov 27), with a thin rounded-corner gate.
+- **Grade, applied to everything:** black-and-white for Act 1. Act 2 switches to faded two-strip Technicolor when the full band arrives, as if the new box can afford color, and holds it to the end (Act 3, which returned to black-and-white, was cut on Nov 26). Film grain, slight gate weave (in whole pixels, so text doesn't flicker; Nov 27) and occasional dust on all of it, so real and generated footage sit together.
 - **Type:** a condensed poster sans for headlines (all caps) and a typewriter face for data, logs and captions. No modern UI fonts on graphics.
 - **Graphics style:** flat two-tone poster art: bold shapes, halftone dots and strong diagonals, in cream, black, ration-book buff and a single red. Gauges and counters are drawn as period instruments (dial needles, thermometers, mechanical counters), fed from the logs.
 - **Censor stamp:** a red, slightly rotated round rubber stamp after the period "Passed by Censor" stamps: "GENERATED LOCALLY" in circular lettering around a seal of a GPU chip (its die, pins and cores), in the top-right of every **V** shot, held for the whole shot. Its twin, "RENDERED LOCALLY" around a seal of Blender's default cube, triangulated, sits on every rendered (R) shot while the render is on screen.
@@ -182,7 +182,7 @@ Cues are lyric lines or real events; the timing map resolves them to frames. Bla
 | S06 | "Your memory is needed at the front" | Newsreel: a dockside crane swings a cargo net of crates full of memory sticks aboard a cargo freighter as dockworkers guide it with ropes (changed Nov 26 from chips marching into a freight car, which read Holocaust-adjacent) | V |
 | S07 | "The foundries work the whole night through" | Newsreel: a generic fab at night, no logos | V |
 | S08 | "stacking memory to the sky for servers by the score" | Poster graphic: memory chips stacking into a skyscraper with a server-rack crown; a caption gives the server share of DRAM demand, 57% (Counterpoint Research, Memory Tracker, June 29, 2026, named in its tag) | G |
-| S09 | "Mother's patching up the case and Father's dusting fans" | Hands dust the old box with compressed air; a strip of tape patches a case panel | C |
+| S09 | "Mother's patching up the case and Father's dusting fans" | Real footage of the old box, cut on the words: its windowed side panel set in place on "Mother's patching up the case", a duster at its fans on "Father's dusting fans", a thumb screw tightened on "We'll all make do". The panel and the thumb screw replace the taped panel (user, Nov 27: "use these two in place of taping the case") | C |
 | S10 | "it's part of someone's plans" | The real progress bar crawling; a period thermometer graphic of memory use, needle pinned at the top, fed from the CSV | S + G |
 
 ### Chorus
@@ -243,7 +243,7 @@ Act 2 switches to faded Technicolor when the full band arrives (S28) and holds i
 | S29 | "I stocked it 'fore the rush" | The real Micro Center receipt, redacted, with the date (Aug 20, 2025) and the 5090, RAM and SSD lines left legible. Redact the name, serial numbers, card digits, reference number, barcode, staff names and the game voucher code | G |
 | S30 | "I keep it hush-hush" | Rendered: outside at night, a taped window in a brick wall. The new box's RGB glows through a gap in the blackout curtain and round its edges; the gap is pulled shut as an air-raid warden's flashlight sweeps the wall | R |
 | S31 | "It's worth more now than what I paid" | Card: each receipt line against today's lowest price, from the sources file. As of Nov 27 (user: "Use today's prices"): RTX 5090 $2,299.99 paid, $5,799.99 now (PCPartPicker); 64GB DDR5-6000 CL30 $223.26 paid, $1,049.99 now (pgrid.app); 4TB 9100 Pro $389.99 paid, $975 now (Tom's Hardware). The sources are named under the table | G |
-| S32 | "from a well-stocked place" | The real UPS display climbs to overload; its alarm beep lands on the beat | C + A |
+| S32 | "from a well-stocked place" | The real UPS display, filmed through the overload: dark, then lit by the alarm at 993 W, then past 1.00 kW. The beep in the mix is the camera's own audio, so the picture is synced to it. S32 runs into the final chorus as far as "darling" (user, Nov 27: "S32 can eat into S38 a little so more of the UPS is visible"), framed wide enough to keep the new box's RAM RGB behind the display | C + A |
 
 ### Verse 4 (cut Nov 26)
 
@@ -253,7 +253,7 @@ Verse 4A (the mender: S33–S37) and Verse 4B (the reader: S33B–S37B) went wit
 
 | ID | Cue | Picture | Source |
 | --- | --- | --- | --- |
-| S38 | "Ration your RAM, darling" (final chorus) | Rendered: the hoarder's drawer. On "Ration your RAM", S14's emptied ration book lies open on a desk, then the desk's drawer slides open, packed with full ration books: the new box's 64 GB of RAM and 32 GB graphics card, as 24 books the size of the 970's. On "I've got plenty", a 2–3 s insert: S16's memory bar for the 5090, filled to the song render's logged peak (10,292 MiB, production log 56). Under the insert, the top book of one pile opens; on "but I'm doing the best that I can", one stamp peels up, sags back, then tears free: reluctantly, with no hand. On "The server needs it more than you", the stamp flutters down into S18's scrap bin. Props: deliverables/props_hoard_2026-11-26 | R + G |
+| S38 | "darling" (S32 takes "Ration your RAM"; final chorus) | Rendered: the hoarder's drawer. On "Ration your RAM", S14's emptied ration book lies open on a desk (seen from "darling": the render skips its first 40 frames to stay on the words), then the desk's drawer slides open, packed with full ration books: the new box's 64 GB of RAM and 32 GB graphics card, as 24 books the size of the 970's. On "I've got plenty", a 2–3 s insert: S16's memory bar for the 5090, filled to the song render's logged peak (10,292 MiB, production log 56). Under the insert, the top book of one pile opens; on "but I'm doing the best that I can", one stamp peels up, sags back, then tears free: reluctantly, with no hand. On "The server needs it more than you", the stamp flutters down into S18's scrap bin. Props: deliverables/props\_hoard\_2026-11-26 | R + G |
 | S39 | "And my machine is helping too" | Rendered: a household of four (people from the Ever Present / All Systems Operational figure library) warms their hands at the new box instead of the cold coal stove beside it, silhouetted against its RGB, which lights the room round the colour wheel | R |
 | S40 | Tag patter (voice-over on the tag bed) | Two price cards: what each box costs to build today, from PCPartPicker on Nov 27 (named on the cards): the new box $9,894, its parts list priced with an Asus RTX 5090 in place of its MSI, which its card says; the old box $1,012 without the list's mail-in rebate, a representative list (equivalents for parts not sold today; the motherboard has no price), which its card says. The patter's numbers (828 W, November 2026, fall 2025) appear as typed lines, from the logs and the sources file | G |
 
@@ -273,14 +273,16 @@ Default is a straight cut on the beat. These are the exceptions.
 
 **Bookends.** The video opens on a band of probes playing before the posters (S01), under the leader countdown with the music already playing, and closes on the hoarder's drawer of full ration books (S38) and a household warming their hands at the new box beside a cold coal stove (S39). No talking head and no narration beyond the announcer.
 
-**End card (about 15 s), in order:**
+**End card (2:56), in order:**
 
-1. The full generation and training logs for both machines, scrolling as typewriter text.
-2. Totals from the logs: time and energy for each box's generation; plus Act 2a's 73 takes, none chosen, and 56.3 Wh.
-3. The disclosure: "Song and newsreel generated locally; everything else is real." Add "Generation driven by Claude Code; every take chosen by hand," a still of the review page, the new box's take and score counts, the score edit made at the user's request (version A of score 1), that the announcer's voice is generated (Qwen3-TTS, a designed voice, no real person's), and the YuE2 license with its carve-out for generated content (in the sources).
-4. Sources: every price, date and claim used on screen, with links, in small type.
-5. The Altman quote's source, since the quote is on the S10 → S11 newspaper (Nov 26): Cheeky Pint, "Why Sam Altman is against a single superintelligence", John Collison with Sam Altman, Oct 29, 2026, with a link to the transcript. The paper quotes him exactly: "…from a global allocation perspective, actually, it’s quite terrible to have everybody have a bunch of the world’s limited supply of DRAM sitting in their own computer." ("But", the sentence's first word, is left out.)
+1. Power, "What it took": every logged run on both boxes as runs, time and energy, by what it was for, totalled as "[x] kWh of wind energy = [y] BTU not heated via natural gas" (1 kWh = 3,412 BTU, EIA; user, Nov 27). The logs themselves are no longer shown (user, Nov 27: "let's drop the logs from the video"); the repository has them.
+2. The disclosure: what was generated by AI on the two machines (the song, and the piano cover with Claude Code's reharmonization and fills; the announcer, Qwen3-TTS, a designed voice, no real person's; three moving shots and their stills; the period monitors), what was rendered in Blender from scenes Claude Code wrote, what was drawn in code, and what is real (the creator's screen recording, receipt, live shots and the UPS's alarm; both machines' terminals and logs; the review page). Every score and take was chosen by hand, with the counts; Claude Code drove the generation.
+3. Sources: each claim on screen in plain words with its source, without shot numbers. The links are in the repository's sources file, with the YuE2 license and its carve-out for generated content.
+4. The Altman quote's source, since the quote is on the S10 → S11 newspaper (Nov 26): Cheeky Pint, "Why Sam Altman is against a single superintelligence", John Collison with Sam Altman, Oct 29, 2026, with a link to the transcript. The paper quotes him exactly: "…from a global allocation perspective, actually, it’s quite terrible to have everybody have a bunch of the world’s limited supply of DRAM sitting in their own computer." ("But", the sentence's first word, is left out.)
+5. Credits: who and what made each part, the human interventions count, the repository's link (public on release) and the licenses (video and assets CC BY-NC-SA 4.0, code MIT).
 6. The series title: Derivative Work.
+
+Each card holds for its reading time, the siblings' rule: 160 words a minute for prose and 260 for lists, plus 2 s, at least 4 s (`config/credits.json`). Under the cards, take 3 of the YuE2 piano cover (the reharmonized score) plays at its own level and fades over the last 5 s.
 
 **Vertical cut (9:16, 45–60 s).** Built from S11 and S32, a ration-book chorus and the UPS overload, plus a closer to choose: S37's before/after snare went with Act 3 on Nov 26, and S38's drawer is the candidate. S19–S21 (the real failure and the settlement check) and the hook on S19's error frame went with the Act 1 interlude on Nov 25, so the hook needs choosing again; the UPS overload (S32) and the ration-book chorus (S11) are the candidates. Crop to the center of the 4:3 frame; captions move above the bottom safe area.
 
@@ -295,11 +297,11 @@ The user reviews at each gate before work continues.
 | M1b | New box, YuE2 test: Verse 1 and the Chorus, 4 score seeds, plus one score from a hand-written chord chart; transposed to F# major if needed | **Skipped** Nov 25: the user went straight to the whole song |
 | M1c | The whole song on YuE2 | **Done** Nov 25: score 1 of the whole-song batch approved, edited at the user's request into version A, take 4 of its render chosen; voice-overs chosen; the user's mix, timing frozen (production log 50–64) |
 | M2 | Raw master; round-trip check of YuE2's decoder (log-spectral distance and onset error against clean audio, plus a listen) | **Done** Nov 26: branch A chosen and the restoration model retrained three ways (production log 77–96). By the user's listen none beat the released model, whose change is too subtle to survive streaming, so Act 3 was cut (production log 97–99) |
-| M3 | All footage in; transcription diff; timing map | **In progress:** transcription and timing map on the rough mix, animatic (production log 64–66). Gate: captions match the master as sung |
+| M3 | All footage in; transcription diff; timing map | **Passed** Nov 27: all footage in (S09, S32 and the UPS's alarm; production log 152–153), and the user confirmed the captions match the master as sung ("The captions are correct") |
 | M4 | Every **G** scene built in Remotion, reading from the logs and the sources file | No hard-coded numbers |
 | M5 | Rough cut of the full video in the newsreel grade | **Review:** pacing, the turn from 2a to 2b and the Technicolor switch |
 | M6 | Facts checked; end card and sources file complete, including the YuE2 license | **Review:** every number traced, and the newspaper's quote checked against the transcript |
-| M7 | Final 16:9 master, 9:16 cut and captions | Acceptance criteria below |
+| M7 | Final 4:3 master (1440 × 1080), 9:16 cut and captions | Acceptance criteria below |
 
 **Acceptance criteria**
 
