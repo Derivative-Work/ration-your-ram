@@ -170,3 +170,4 @@ Append-only. Every action the human takes, in their words where possible.
 - **No countdown; two Shorts; titles and thumbnails:** "Hm remove the countdown from the intro entirely (and also stray animatic text). Let's go with two shorts: the first chorus, then "so I'm singing you..." into the current short. Give me clickbait-adjacent options for titles and thumbnails, noting that the release will be on or before Cyber Monday" (production log 166).
 - **The brief; the release:** "update the brief, then create the GitHub release" (production log 168–169).
 - **The end cards a third as long:** "hm, the end cards section is way too long -- just cut the duration for everything there to a third of its current duration. if folks want to read it in detail without skimming, they can pause the video" (production log 170).
+- **Move v1.0:** asked to choose how to update the release with the shorter end card: "Yes, move 1.0" (production log 171).

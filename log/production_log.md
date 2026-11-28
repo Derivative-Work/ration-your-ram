@@ -2674,3 +2674,12 @@ On the user's instruction to get it running at all (not an Act 1 decision). Brin
   - Moving the `v1.0` tag to this commit (a force-push of the tag) and replacing the release's video and `SHA256SUMS` (`gh release upload --clobber`) was refused by the session's permission check as destructive.
   - Left for the user to choose: move v1.0 and replace its video; replace only the video and keep v1.0's tag where it is (`507a649`, the code with the long end card); or publish v1.1 alongside.
 
+
+## 171. 2026-11-28 — The v1.0 release moved to the 3:49 master
+
+- User, on entry 170's choice: "Yes, move 1.0".
+- The tag `v1.0` moved from `507a649` to `194e2cf` (`git tag -f`, `git push -f origin refs/tags/v1.0`), the commit whose code renders the 3:49 master.
+- `gh release upload v1.0 release/ration_your_ram.mp4 release/SHA256SUMS --clobber` (70 s): the 3:49 master (255.7 MB, `ed5501dc…`) and the new `SHA256SUMS` replace the 5:56 master and its checksums.
+- `gh release edit --notes-file docs/release_notes.md`: the notes say 3:49.
+- **Checked:** 16 files, each the size of its staged copy, and GitHub's digests for all 15 data files match `SHA256SUMS`. The other 14 files are unchanged from entry 169; the re-made tars are byte-identical.
+- The video's credits read 160 interventions. This entry's choice is the 161st; the master isn't re-rendered for it.
