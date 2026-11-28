@@ -770,7 +770,8 @@
    "144. 2026-11-27 \u2014 4:3, not 16:9: the video is the 1440 \u00d7 1080 picture with no pillarbox; the 4:3 renders back; the credits' mix line; animatic v40",
    "145. 2026-11-27 \u2014 A piano cover for the end card: YuE2's instrumental recipe on score 1, version A; 4 takes on the review page",
    "146. 2026-11-27 \u2014 The piano cover again, asked in words for harmony and fills; 4 more takes",
-   "147. 2026-11-27 \u2014 The piano cover's score with fills composed into it (option 4), for the user to approve"
+   "147. 2026-11-27 \u2014 The piano cover's score with fills composed into it (option 4), for the user to approve",
+   "148. 2026-11-27 \u2014 The piano cover's score reharmonized (option 3) under recomposed fills, for the user to approve"
   ],
   "old_box": {
    "runs": 3,
@@ -794,6 +795,7 @@
     "runs/new/credits_piano/20261127-184220-render",
     "runs/new/credits_piano/20261127-184848-render",
     "runs/new/credits_piano/20261127-185938-edit",
+    "runs/new/credits_piano/20261127-190531-edit",
     "runs/new/song/20261125-101103",
     "runs/new/song/20261125-132337-render",
     "runs/new/song/20261125-135443-edit",
@@ -1207,7 +1209,7 @@
       ],
       [
        "Human interventions",
-       "142, each logged"
+       "143, each logged"
       ],
       [
        "Full production log",
@@ -1240,7 +1242,7 @@
    },
    "fill": {
     "repo": "github.com/Derivative-Work/ration-your-ram",
-    "interventions": 142,
+    "interventions": 143,
     "act2a_takes": 73,
     "kwh": "5.8",
     "btu": "20,000",

@@ -1,0 +1,783 @@
+{
+ "parent_notes": 572,
+ "edit_notes": 708,
+ "fill_notes": 136,
+ "fills": 35,
+ "missing_parent_notes": [],
+ "shortened_holds": [
+  [
+   "71/4",
+   67,
+   "2",
+   "1"
+  ],
+  [
+   "318",
+   76,
+   "4",
+   "2"
+  ],
+  [
+   "322",
+   80,
+   "4",
+   "2"
+  ],
+  [
+   "326",
+   81,
+   "4",
+   "2"
+  ],
+  [
+   "330",
+   82,
+   "2",
+   "1"
+  ],
+  [
+   "334",
+   77,
+   "4",
+   "2"
+  ]
+ ],
+ "added_outside_fills": [],
+ "chords_identical": true,
+ "chords_parent": 183,
+ "chords_edit": 218,
+ "reharm": [
+  {
+   "at": "4",
+   "was": "F",
+   "now": "F6",
+   "approach": [
+    "7",
+    "G7"
+   ],
+   "into": "C"
+  },
+  {
+   "at": "8",
+   "was": "C",
+   "now": "C6",
+   "approach": [
+    "11",
+    "C#dim7"
+   ],
+   "into": "Dm7"
+  },
+  {
+   "at": "14",
+   "was": "F#m7b5",
+   "now": "F#m7b5",
+   "approach": [
+    "15",
+    "D7"
+   ],
+   "into": "G"
+  },
+  {
+   "at": "16",
+   "was": "G",
+   "now": "G7",
+   "approach": null,
+   "into": "C"
+  },
+  {
+   "at": "20",
+   "was": "C",
+   "now": "C6",
+   "approach": null,
+   "into": "E7"
+  },
+  {
+   "at": "28",
+   "was": "Am",
+   "now": "Am7",
+   "approach": [
+    "31",
+    "D7"
+   ],
+   "into": "Gm7"
+  },
+  {
+   "at": "36",
+   "was": "F",
+   "now": "F6",
+   "approach": null,
+   "into": "Fm"
+  },
+  {
+   "at": "38",
+   "was": "Fm",
+   "now": "Fm6",
+   "approach": null,
+   "into": "C"
+  },
+  {
+   "at": "40",
+   "was": "C",
+   "now": "C6",
+   "approach": null,
+   "into": "Cmaj7/B"
+  },
+  {
+   "at": "42",
+   "was": "Am",
+   "now": "Am7",
+   "approach": [
+    "43",
+    "A7"
+   ],
+   "into": "Dm7"
+  },
+  {
+   "at": "44",
+   "was": "Dm7",
+   "now": "Dm7",
+   "approach": [
+    "47",
+    "D7"
+   ],
+   "into": "G"
+  },
+  {
+   "at": "48",
+   "was": "G",
+   "now": "G7",
+   "approach": null,
+   "into": "C"
+  },
+  {
+   "at": "52",
+   "was": "C",
+   "now": "C6",
+   "approach": null,
+   "into": "E7"
+  },
+  {
+   "at": "60",
+   "was": "Am",
+   "now": "Am7",
+   "approach": [
+    "63",
+    "D7"
+   ],
+   "into": "Gm7"
+  },
+  {
+   "at": "68",
+   "was": "F",
+   "now": "F6",
+   "approach": null,
+   "into": "Fm"
+  },
+  {
+   "at": "70",
+   "was": "Fm",
+   "now": "Fm6",
+   "approach": [
+    "71",
+    "G7"
+   ],
+   "into": "C"
+  },
+  {
+   "at": "72",
+   "was": "C",
+   "now": "C6",
+   "approach": null,
+   "into": "Cmaj7/B"
+  },
+  {
+   "at": "80",
+   "was": "G",
+   "now": "G7",
+   "approach": null,
+   "into": "C"
+  },
+  {
+   "at": "82",
+   "was": "C",
+   "now": "C6",
+   "approach": null,
+   "into": "E7"
+  },
+  {
+   "at": "94",
+   "was": "Am",
+   "now": "Am7",
+   "approach": [
+    "97",
+    "D7"
+   ],
+   "into": "Gm7"
+  },
+  {
+   "at": "102",
+   "was": "F",
+   "now": "F6",
+   "approach": null,
+   "into": "Fm"
+  },
+  {
+   "at": "104",
+   "was": "Fm",
+   "now": "Fm6",
+   "approach": null,
+   "into": "C"
+  },
+  {
+   "at": "106",
+   "was": "C",
+   "now": "C6",
+   "approach": null,
+   "into": "Cmaj7/B"
+  },
+  {
+   "at": "108",
+   "was": "Am",
+   "now": "Am7",
+   "approach": [
+    "109",
+    "A7"
+   ],
+   "into": "Dm7"
+  },
+  {
+   "at": "110",
+   "was": "Dm7",
+   "now": "Dm7",
+   "approach": [
+    "113",
+    "D7"
+   ],
+   "into": "G"
+  },
+  {
+   "at": "114",
+   "was": "G",
+   "now": "G7",
+   "approach": [
+    "117",
+    "C7"
+   ],
+   "into": "F"
+  },
+  {
+   "at": "118",
+   "was": "F",
+   "now": "F6",
+   "approach": [
+    "121",
+    "G7"
+   ],
+   "into": "C"
+  },
+  {
+   "at": "122",
+   "was": "C",
+   "now": "C6",
+   "approach": [
+    "125",
+    "C#dim7"
+   ],
+   "into": "Dm"
+  },
+  {
+   "at": "126",
+   "was": "Dm",
+   "now": "Dm7",
+   "approach": [
+    "129",
+    "D7"
+   ],
+   "into": "G"
+  },
+  {
+   "at": "130",
+   "was": "G",
+   "now": "G7",
+   "approach": null,
+   "into": "C"
+  },
+  {
+   "at": "132",
+   "was": "C",
+   "now": "C6",
+   "approach": null,
+   "into": "E7"
+  },
+  {
+   "at": "144",
+   "was": "Am",
+   "now": "Am7",
+   "approach": [
+    "147",
+    "D7"
+   ],
+   "into": "Gm"
+  },
+  {
+   "at": "148",
+   "was": "Gm",
+   "now": "Gm7",
+   "approach": null,
+   "into": "C7"
+  },
+  {
+   "at": "152",
+   "was": "F",
+   "now": "F6",
+   "approach": null,
+   "into": "Fm"
+  },
+  {
+   "at": "154",
+   "was": "Fm",
+   "now": "Fm6",
+   "approach": null,
+   "into": "C"
+  },
+  {
+   "at": "156",
+   "was": "C",
+   "now": "C6",
+   "approach": null,
+   "into": "Cmaj7/B"
+  },
+  {
+   "at": "158",
+   "was": "Am",
+   "now": "Am7",
+   "approach": [
+    "159",
+    "A7"
+   ],
+   "into": "Dm"
+  },
+  {
+   "at": "160",
+   "was": "Dm",
+   "now": "Dm7",
+   "approach": [
+    "163",
+    "D7"
+   ],
+   "into": "G"
+  },
+  {
+   "at": "164",
+   "was": "G",
+   "now": "G7",
+   "approach": null,
+   "into": "C"
+  },
+  {
+   "at": "166",
+   "was": "C",
+   "now": "C6",
+   "approach": null,
+   "into": "F"
+  },
+  {
+   "at": "168",
+   "was": "F",
+   "now": "F6",
+   "approach": null,
+   "into": "Fm"
+  },
+  {
+   "at": "170",
+   "was": "Fm",
+   "now": "Fm6",
+   "approach": [
+    "171",
+    "G7"
+   ],
+   "into": "C"
+  },
+  {
+   "at": "172",
+   "was": "C",
+   "now": "C6",
+   "approach": [
+    "175",
+    "C#dim7"
+   ],
+   "into": "Dm"
+  },
+  {
+   "at": "176",
+   "was": "Dm",
+   "now": "Dm7",
+   "approach": [
+    "179",
+    "D7"
+   ],
+   "into": "G"
+  },
+  {
+   "at": "180",
+   "was": "G",
+   "now": "G7",
+   "approach": null,
+   "into": "C"
+  },
+  {
+   "at": "182",
+   "was": "C",
+   "now": "C6",
+   "approach": null,
+   "into": "E7"
+  },
+  {
+   "at": "194",
+   "was": "Am",
+   "now": "Am7",
+   "approach": [
+    "197",
+    "D7"
+   ],
+   "into": "Gm"
+  },
+  {
+   "at": "198",
+   "was": "Gm",
+   "now": "Gm7",
+   "approach": null,
+   "into": "C7"
+  },
+  {
+   "at": "202",
+   "was": "F",
+   "now": "F6",
+   "approach": null,
+   "into": "Fm"
+  },
+  {
+   "at": "204",
+   "was": "Fm",
+   "now": "Fm6",
+   "approach": null,
+   "into": "C"
+  },
+  {
+   "at": "206",
+   "was": "C",
+   "now": "C6",
+   "approach": null,
+   "into": "Cmaj7/B"
+  },
+  {
+   "at": "208",
+   "was": "Am",
+   "now": "Am7",
+   "approach": [
+    "209",
+    "A7"
+   ],
+   "into": "Dm"
+  },
+  {
+   "at": "210",
+   "was": "Dm",
+   "now": "Dm7",
+   "approach": [
+    "213",
+    "D7"
+   ],
+   "into": "G"
+  },
+  {
+   "at": "214",
+   "was": "G",
+   "now": "G7",
+   "approach": null,
+   "into": "C"
+  },
+  {
+   "at": "216",
+   "was": "C",
+   "now": "C6",
+   "approach": null,
+   "into": "E7"
+  },
+  {
+   "at": "226",
+   "was": "Am",
+   "now": "Am7",
+   "approach": [
+    "229",
+    "D7"
+   ],
+   "into": "Gm"
+  },
+  {
+   "at": "230",
+   "was": "Gm",
+   "now": "Gm7",
+   "approach": null,
+   "into": "C7"
+  },
+  {
+   "at": "234",
+   "was": "F",
+   "now": "F6",
+   "approach": null,
+   "into": "Fm"
+  },
+  {
+   "at": "236",
+   "was": "Fm",
+   "now": "Fm6",
+   "approach": null,
+   "into": "C"
+  },
+  {
+   "at": "238",
+   "was": "C",
+   "now": "C6",
+   "approach": null,
+   "into": "Cmaj7/B"
+  },
+  {
+   "at": "240",
+   "was": "Am",
+   "now": "Am7",
+   "approach": [
+    "241",
+    "A7"
+   ],
+   "into": "Dm"
+  },
+  {
+   "at": "242",
+   "was": "Dm",
+   "now": "Dm7",
+   "approach": [
+    "245",
+    "D7"
+   ],
+   "into": "G"
+  },
+  {
+   "at": "246",
+   "was": "G",
+   "now": "G7",
+   "approach": null,
+   "into": "C"
+  },
+  {
+   "at": "248",
+   "was": "C",
+   "now": "C6",
+   "approach": null,
+   "into": "E7"
+  },
+  {
+   "at": "260",
+   "was": "Am",
+   "now": "Am7",
+   "approach": [
+    "263",
+    "D7"
+   ],
+   "into": "Gm"
+  },
+  {
+   "at": "264",
+   "was": "Gm",
+   "now": "Gm7",
+   "approach": null,
+   "into": "C7"
+  },
+  {
+   "at": "268",
+   "was": "F",
+   "now": "F6",
+   "approach": null,
+   "into": "Fm"
+  },
+  {
+   "at": "270",
+   "was": "Fm",
+   "now": "Fm6",
+   "approach": null,
+   "into": "C"
+  },
+  {
+   "at": "272",
+   "was": "C",
+   "now": "C6",
+   "approach": null,
+   "into": "Cmaj7/B"
+  },
+  {
+   "at": "274",
+   "was": "Am",
+   "now": "Am7",
+   "approach": [
+    "275",
+    "A7"
+   ],
+   "into": "Dm"
+  },
+  {
+   "at": "276",
+   "was": "Dm",
+   "now": "Dm7",
+   "approach": [
+    "279",
+    "D7"
+   ],
+   "into": "G"
+  },
+  {
+   "at": "280",
+   "was": "G",
+   "now": "G7",
+   "approach": null,
+   "into": "C"
+  },
+  {
+   "at": "282",
+   "was": "C",
+   "now": "C6",
+   "approach": null,
+   "into": "E7"
+  },
+  {
+   "at": "292",
+   "was": "Am",
+   "now": "Am7",
+   "approach": [
+    "295",
+    "D7"
+   ],
+   "into": "Gm"
+  },
+  {
+   "at": "296",
+   "was": "Gm",
+   "now": "Gm7",
+   "approach": null,
+   "into": "C7"
+  },
+  {
+   "at": "300",
+   "was": "F",
+   "now": "F6",
+   "approach": null,
+   "into": "Fm"
+  },
+  {
+   "at": "302",
+   "was": "Fm",
+   "now": "Fm6",
+   "approach": null,
+   "into": "C"
+  },
+  {
+   "at": "304",
+   "was": "C",
+   "now": "C6",
+   "approach": null,
+   "into": "Cmaj7/B"
+  },
+  {
+   "at": "308",
+   "was": "Dm",
+   "now": "Dm7",
+   "approach": null,
+   "into": "G"
+  },
+  {
+   "at": "312",
+   "was": "G",
+   "now": "G7",
+   "approach": null,
+   "into": "C"
+  },
+  {
+   "at": "314",
+   "was": "C",
+   "now": "C6",
+   "approach": [
+    "321",
+    "Bm7b5"
+   ],
+   "into": "E7"
+  },
+  {
+   "at": "326",
+   "was": "Am",
+   "now": "Am7",
+   "approach": [
+    "329",
+    "D7"
+   ],
+   "into": "Gm7"
+  },
+  {
+   "at": "334",
+   "was": "Fm",
+   "now": "Fm6",
+   "approach": [
+    "337",
+    "G7"
+   ],
+   "into": "C"
+  },
+  {
+   "at": "338",
+   "was": "C",
+   "now": "C6",
+   "approach": null,
+   "into": "Cmaj7/B"
+  },
+  {
+   "at": "342",
+   "was": "Dm",
+   "now": "Dm7",
+   "approach": [
+    "345",
+    "D7"
+   ],
+   "into": "G"
+  },
+  {
+   "at": "346",
+   "was": "G",
+   "now": "G7",
+   "approach": null,
+   "into": "C"
+  },
+  {
+   "at": "348",
+   "was": "C",
+   "now": "C6",
+   "approach": null,
+   "into": null
+  }
+ ],
+ "parent_chord_times_kept": true,
+ "bars_identical": true,
+ "vocal_notes": 0,
+ "total_quarters": "350",
+ "conversion": {
+  "vocal_notes_before": 495,
+  "vocal_notes_after": 0,
+  "original_ins_notes": 77,
+  "unaltered_ins_notes": 77,
+  "output_ins_notes": 572,
+  "vocal_pitch_onset_duration_preserved": true,
+  "meter_and_tempo_preserved": true,
+  "chords": "preserved",
+  "overlap_policy": "vocal",
+  "nominal_seconds": 205.88235294117646
+ },
+ "ok": true,
+ "abc_tokens": 3718
+}

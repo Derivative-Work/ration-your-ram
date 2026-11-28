@@ -1,0 +1,13 @@
+{
+  "request": {
+    "style": null,
+    "lyrics": "[Intro]\n\n[Verse]\n\n[Chorus]\n\n[Verse]\n\n[Chorus]\n\n[Verse]\n\n[Chorus]\n\n[Interlude]\n",
+    "cot": "full",
+    "cfg_scale": null,
+    "seed": 435847401,
+    "abc": null,
+    "id": "fills-of-score-435847401",
+    "note": "rendered by worker_yue2.py --stage instrumental, which takes the style from the section"
+  },
+  "edit_of": "new/song/20261125-135443-edit/score-1_seed-435847401"
+}

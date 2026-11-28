@@ -52,8 +52,9 @@ LO, HI = 52, 91
 STEP = F(1, 4)
 PC = {"C": 0, "D": 2, "E": 4, "F": 5, "G": 7, "A": 9, "B": 11}
 QUALITIES = [("m7b5", (0, 3, 6, 10)), ("maj7", (0, 4, 7, 11)), ("m7", (0, 3, 7, 10)), ("m6", (0, 3, 7, 9)),
-             ("dim", (0, 3, 6)), ("aug", (0, 4, 8)), ("sus4", (0, 5, 7)), ("7", (0, 4, 7, 10)), ("6", (0, 4, 7, 9)),
-             ("m", (0, 3, 7)), ("", (0, 4, 7))]
+             ("dim7", (0, 3, 6, 9)), ("dim", (0, 3, 6)), ("aug", (0, 4, 8)), ("sus4", (0, 5, 7)), ("sus2", (0, 2, 7)),
+             ("7sus4", (0, 5, 7, 10)), ("m(maj7)", (0, 3, 7, 11)), ("7", (0, 4, 7, 10)), ("6", (0, 4, 7, 9)),
+             ("m", (0, 3, 7)), ("", (0, 4, 7))]   # YuE2's native chord vocabulary (abc_tools.QUALITIES)
 
 
 def chord_map(name):
@@ -134,12 +135,131 @@ def compose(t0, t1, target, prev, cmap):
     return out
 
 
+# ---- Reharmonization (--reharm; production log 148). User, Nov 27, of the fills: "again, it's *fine*, but does YuE2 not
+# accept chords in there?"; then "okay, add option 3 on top". YuE2 takes harmony only as chord symbols in its native
+# vocabulary and voices them itself (its abc-editing.md: both lines "are monophonic melody lines … not a piano
+# chord-voicing staff. Harmony is represented by quoted symbols"); its docs' own harmony edit keeps every note and
+# changes the symbols. Swing-era moves, by rule, on the melody before the fills (the fills are then composed on the
+# new chords):
+#   colour: C and F (I, IV) take the sixth, or the major seventh where the melody leans on it; G (V) and major chords
+#           on D, E, A, B take the dominant seventh; Dm, Em, Am, Gm take the minor seventh; Fm (iv) takes the sixth;
+#   approach: a chord lasting two bars or more gives its last beat to a chord leading into the next one: a passing
+#           diminished seventh when the bass climbs a whole step (C - C#dim7 - Dm), else that chord's dominant seventh
+#           (G7 into C, A7 into Dm, E7 into Am), or, when the next chord is itself a dominant, its ii (Bm7b5 into E7,
+#           Gm7 into C7).
+# Every change must fit the melody: counting the notes that land on a beat or last half a beat or more, a new chord is
+# kept only if no more of them fall outside it (its tones, its ninth and sixth, a minor chord's eleventh, a
+# diminished chord's whole steps) than under the chord it replaces.
+NAMES = {0: "C", 1: "Db", 2: "D", 3: "Eb", 4: "E", 5: "F", 6: "F#", 7: "G", 8: "Ab", 9: "A", 10: "Bb", 11: "B"}
+SHARPS = {1: "C#", 3: "D#", 6: "F#", 8: "G#", 10: "A#"}
+FAMILY = {"": "maj", "6": "maj", "maj7": "maj", "sus2": "maj", "7": "dom", "7sus4": "dom", "m": "min", "m7": "min",
+          "m6": "min", "m(maj7)": "min", "m7b5": "hdim", "dim": "dim", "dim7": "dim", "aug": "aug", "sus4": "sus"}
+
+
+def split_chord(name):
+    m = re.fullmatch(r"([A-G][#b]?)([^/]*)(/.*)?", name)
+    root = (PC[m.group(1)[0]] + {"#": 1, "b": -1}.get(m.group(1)[1:], 0)) % 12
+    return root, m.group(2), m.group(3) or ""
+
+
+def allowed(name):
+    cm = chord_map(name)
+    root, q, _ = split_chord(name)
+    fam = FAMILY[q]
+    ok = set(cm)
+    if fam in ("maj", "dom"):
+        ok |= {(root + 2) % 12, (root + 9) % 12}
+    elif fam == "min":
+        ok |= {(root + 2) % 12, (root + 5) % 12}
+    elif fam == "hdim":
+        ok |= {(root + 5) % 12}
+    elif fam == "dim":
+        ok |= {(pc + 2) % 12 for pc in cm}
+    return ok
+
+
+def outside(name, notes, t0, t1):
+    """Melody notes over [t0, t1) that land on a beat or last half a beat or more there, outside the chord."""
+    n = 0
+    for on, p, d in notes:
+        s, e = max(on, t0), min(on + d, t1)
+        if e <= s:
+            continue
+        strong = (s == on and on.denominator == 1) or (e - s) >= F(1, 2)
+        if strong and p % 12 not in allowed(name):
+            n += 1
+    return n
+
+
+def colour(name):
+    root, q, slash = split_chord(name)
+    if slash:
+        return []
+    if q == "" and root in (0, 5):
+        return [NAMES[root] + "6", NAMES[root] + "maj7"]
+    if q == "" and root in (2, 4, 7, 9, 11):
+        return [NAMES[root] + "7"]
+    if q == "m" and root in (2, 4, 7, 9):
+        return [NAMES[root] + "m7"]
+    if q == "m" and root == 5:
+        return [NAMES[root] + "m6"]
+    return []
+
+
+def approaches(x, y):
+    rx, qx, _ = split_chord(x)
+    ry, qy, sy = split_chord(y)
+    if sy or FAMILY[qy] in ("dim", "aug", "hdim"):
+        return []
+    out = []
+    if (ry - rx) % 12 == 2 and FAMILY[qy] in ("maj", "min"):
+        out.append(SHARPS.get((rx + 1) % 12, NAMES[(rx + 1) % 12]) + "dim7")
+    five = (ry + 7) % 12
+    if FAMILY[qy] == "dom":
+        out.append(NAMES[five] + ("m7b5" if ry in (4, 9, 11) else "m7"))
+    elif not (rx == five and FAMILY[qx] in ("dom", "maj")):
+        out.append(NAMES[five] + "7")
+    return [c for c in out if c != x]
+
+
+def reharmonize(chords, notes, total, min_beats=4):
+    spans = []
+    for t, n in chords:
+        if spans and spans[-1]["name"] == n:
+            spans[-1]["events"].append(t)
+        else:
+            spans.append({"name": n, "events": [t]})
+    for j, sp in enumerate(spans):
+        sp["start"], sp["end"] = sp["events"][0], (spans[j + 1]["events"][0] if j + 1 < len(spans) else total)
+    new, changes = [], []
+    for j, sp in enumerate(spans):
+        name, t0, t1 = sp["name"], sp["start"], sp["end"]
+        base = outside(name, notes, t0, t1)
+        col = next((c for c in colour(name) if outside(c, notes, t0, t1) <= base), name)
+        app, at = None, t1 - 1
+        if j + 1 < len(spans) and t1 - t0 >= min_beats:
+            here = outside(col, notes, at, t1)
+            app = next((c for c in approaches(col, spans[j + 1]["name"]) if outside(c, notes, at, t1) <= here), None)
+        for t in sp["events"]:
+            new.append((t, col))
+        if app:
+            new.append((at, app))
+        if col != name or app:
+            changes.append({"at": str(t0), "was": name, "now": col, "approach": [str(at), app] if app else None,
+                            "into": spans[j + 1]["name"] if j + 1 < len(spans) else None})
+    return sorted(new), changes
+
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--parent", required=True, help="score id, e.g. new/song/<run>/score-1_seed-<s>")
     ap.add_argument("--section", required=True, help="the config section the edit is for (its review-page section)")
     ap.add_argument("--user", required=True, help="the user's words asking for it")
     ap.add_argument("--check-only", metavar="DIR", help="write score.abc, fills.json and compare.json here and stop")
+    ap.add_argument("--reharm", action="store_true", help="reharmonize the chord symbols first (production log 148)")
+    ap.add_argument("--approach-min-beats", type=int, default=4,
+                    help="--reharm: a chord this long (beats) or longer gives its last beat to an approach chord")
     args = ap.parse_args()
 
     runs = REPO / "runs"
@@ -150,6 +270,10 @@ def main():
     chords = list(s.voices["Vocal"].chords)
     bars = s.voices["Ins"].bars                                 # (start, length, meter)
     total = sum(b[1] for b in bars)
+    parent_chords = list(chords)
+    reharm_changes = []
+    if args.reharm:
+        chords, reharm_changes = reharmonize(chords, notes, total, args.approach_min_beats)
 
     fills, out = [], []
     first = notes[0]
@@ -214,10 +338,14 @@ def main():
            "missing_parent_notes": [[str(a), b] for a, b in missing], "shortened_holds": shortened,
            "added_outside_fills": [[str(a), b] for a, b in added if (a, b) not in fill_set],
            "chords_identical": list(e.voices["Vocal"].chords) == chords,
+           "chords_parent": len(parent_chords), "chords_edit": len(e.voices["Vocal"].chords),
+           "reharm": reharm_changes,
+           "parent_chord_times_kept": {t for t, _ in parent_chords} <= {t for t, _ in e.voices["Vocal"].chords},
            "bars_identical": [tuple(b[:2]) for b in e.voices["Ins"].bars] == [tuple(b[:2]) for b in bars],
            "vocal_notes": len(e.voices["Vocal"].notes), "total_quarters": str(total),
            "conversion": {k: v for k, v in conversion.items() if not isinstance(v, list)}}
-    rep["ok"] = (not missing and not rep["added_outside_fills"] and rep["chords_identical"] and rep["bars_identical"]
+    rep["ok"] = (not missing and not rep["added_outside_fills"] and rep["chords_identical"] and rep["parent_chord_times_kept"]
+                 and rep["bars_identical"]
                  and rep["vocal_notes"] == 0 and len(en) == len(notes) + len(fill_set))
     from yue2.tokenization_yue2 import YuE2TextTokenizer
     rep["abc_tokens"] = len(YuE2TextTokenizer(TOKENIZER).encode(text))
@@ -247,8 +375,10 @@ def main():
                "note": "rendered by worker_yue2.py --stage instrumental, which takes the style from the section"}
     (d / "plan.json").write_text(json.dumps({"request": request, "edit_of": args.parent}, indent=2))
     edit = {"parent": args.parent, "operations": [{"instrumental": "convert_score(overlap=vocal, keep_chords=True)"},
+                                                  *([{"reharm": len(reharm_changes)}] if args.reharm else []),
                                                   {"fills": len(fills), "fill_notes": len(fill_set), "shortened_holds": len(shortened)}],
-            "note": "fills composed by rule into the rests and under the held notes (scripts/score_fills.py)",
+            "note": ("chord symbols reharmonized by rule, then " if args.reharm else "")
+                    + "fills composed by rule into the rests and under the held notes (scripts/score_fills.py)",
             "user": args.user, "made_by": "scripts/score_fills.py (Claude Code), on the user's request",
             "made_at": dt.datetime.now().astimezone().isoformat(timespec="seconds")}
     (d / "edit.json").write_text(json.dumps(edit, indent=2))

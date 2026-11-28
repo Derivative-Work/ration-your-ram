@@ -2131,3 +2131,24 @@ On the user's instruction to get it running at all (not an Act 1 decision). Brin
   - The worker's dry run of the instrumental stage on it passes the score through unchanged.
 - In the edit folder: `score.abc`, `fills.json`, `compare.json`, `edit.json` (with the user's words), `plan.json`, `score_inspect.json` and `preview.flac` (plain synth, 206.9 s). It's on the review page (credits_piano) as a score to approve; nothing is rendered until it's approved.
 - Then: `cover_of` → this score, and `gen.py cover credits_piano --again` on the user's words.
+
+## 148. 2026-11-27 — The piano cover's score reharmonized (option 3) under recomposed fills, for the user to approve
+
+- User, on entry 147's score: "again, it's *fine*, but does YuE2 not accept chords in there?"
+  - Claude, from YuE2's own docs: chords only as chord symbols, which it voices itself ("Both parts are monophonic melody lines. The `Ins` part can carry an instrumental theme or solo; it is not a piano chord-voicing staff. Harmony is represented by quoted symbols", `skills/yue2-music/references/abc-editing.md`).
+  - The vocabulary: major, m, dim, aug, 7, maj7, m7, dim7, m7b5, sus4, sus2, 6, m6, 7sus4 and m(maj7), with slash basses. A third voice gives no independent part (`docs/generation.md`). Its documented harmony edit keeps every note and changes the symbols (`docs/editing.md`).
+  - User: "okay, add option 3 on top".
+- **`scripts/score_fills.py --reharm`** (new; `--approach-min-beats`, 2 here). It reharmonizes by rule from the same parent, the approved score 1, version A, converted as before. Then it composes the fills on the new chords (the same rule as entry 147), so each run fits the harmony under it.
+  - **Colour:** C and F take the sixth, or the major seventh where the melody leans on it. G and the major chords on D, E, A and B take the dominant seventh. Dm, Em, Am and Gm take the minor seventh, and Fm the sixth.
+  - **Approach:** a chord of two beats or more gives its last beat to a chord leading into the next one. That's a passing diminished seventh when the bass climbs a whole step (C, C♯dim7, Dm), else the next chord's dominant seventh, or its ii when the next chord is itself a dominant.
+  - **Fit:** counting the melody notes that land on a beat or last half a beat or more, a new chord is kept only if no more of them fall outside it than under the chord it replaces. Outside means not a chord tone, not its ninth or sixth, not a minor chord's eleventh, and not a whole step above a diminished chord's tones.
+- **Result:** `runs/new/credits_piano/20261127-190531-edit/score-1_seed-435847401/`.
+  - 87 chord spans changed; chords 183 → 218.
+  - 35 approach chords: D7 19, A7 6, G7 5, C♯dim7 3, C7 1, Bm7b5 1. Every change is listed in `compare.json` `reharm`.
+  - With the approach limited to chords of two bars or more, it would have been 26 (209 chords). The other candidates were refused by the fit check, where a melody note on that beat would have clashed.
+  - The same 35 fills (136 notes) and the same six shortened holds.
+- **Checked:**
+  - The melody is the parent's to the note, apart from the holds and the fills. Every parent chord time still has a chord, the bars are identical, and the vocal line has no notes.
+  - It passes `validate_score`, and YuE2's parser accepted every new symbol. It's 3,718 tokens (budget 4,096).
+  - The worker's dry run of the instrumental stage passes it through unchanged. Its `preview.flac` plays the chords as a pad and bass, so the new harmony can be heard.
+- On the review page (credits_piano) beside entry 147's fills-only score, for approval; nothing rendered.

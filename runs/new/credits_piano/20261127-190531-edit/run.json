@@ -1,0 +1,73 @@
+{
+  "run_id": "new/credits_piano/20261127-190531-edit",
+  "box": "new",
+  "section": "credits_piano",
+  "kind": "score-edit",
+  "generator": "yue2",
+  "model_label": "YuE2-3B",
+  "status": "ok",
+  "guard": "score edit, user asked: okay, add option 3 on top",
+  "scores": [
+    {
+      "n": 1,
+      "seed": 435847401,
+      "dir": "score-1_seed-435847401",
+      "score": {
+        "key": "C",
+        "keys": [
+          "C"
+        ],
+        "tempo": "1/4=102",
+        "meter": "2/4",
+        "chord_count": 218,
+        "chords": [
+          "F6",
+          "G7",
+          "C6",
+          "C#dim7",
+          "Dm7",
+          "F#m7b5",
+          "D7",
+          "E7",
+          "Am7",
+          "Gm7",
+          "C7",
+          "Fm6",
+          "Cmaj7/B",
+          "A7",
+          "Bm7b5"
+        ]
+      },
+      "truncated": false,
+      "nominal_seconds": 205.88,
+      "measures": 175,
+      "preview": "score-1_seed-435847401/preview.flac",
+      "preview_info": {
+        "preview": "/home/antiai-aiclub/Projects/ration-your-ram/runs/new/credits_piano/20261127-190531-edit/score-1_seed-435847401/preview.flac",
+        "seconds": 206.88,
+        "bpm": 102,
+        "vocal_notes": 0,
+        "ins_notes": 708,
+        "chords": 218
+      },
+      "parent": "new/song/20261125-135443-edit/score-1_seed-435847401",
+      "edit_note": "chord symbols reharmonized by rule, then fills composed by rule into the rests and under the held notes (scripts/score_fills.py)"
+    }
+  ],
+  "takes": [],
+  "src_score": "new/song/20261125-135443-edit/score-1_seed-435847401",
+  "created_at": "2026-11-27T19:05:31-05:00",
+  "command": [
+    "/home/antiai-aiclub/Projects/ration-your-ram/scripts/score_fills.py",
+    "--parent",
+    "new/song/20261125-135443-edit/score-1_seed-435847401",
+    "--section",
+    "credits_piano",
+    "--user",
+    "okay, add option 3 on top",
+    "--reharm",
+    "--approach-min-beats",
+    "2"
+  ],
+  "gpu": "none (text edit, CPU parser, tokenizer and synth)"
+}
