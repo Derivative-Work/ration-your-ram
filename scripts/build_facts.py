@@ -207,7 +207,7 @@ def main():
 # runs_aux/; not the dry runs or the harness tests), by what it was for. Energy over each run is what the meters saw:
 # the new box at the wall (its UPS; it covers the new box only) plus the old box's GPU (nvidia-smi; it has no meter).
 BTU_PER_KWH = 3412   # EIA, "Electricity: 1 kilowatthour=3,412 Btu" (docs/sources.md, END, the power slide)
-ACT3 = ("m2-", "m8y", "audition-sweeps", "postfilter", "nvidia-smi-training")
+ACT3 = ("m2-", "m8y", "audition-sweeps", "postfilter", "piano-postfilter", "nvidia-smi-training")
 
 
 def _power_row(path, run):
@@ -231,7 +231,9 @@ def _power_row(path, run):
 
 
 def power_slide():
-    rows = {}
+    invalid = {k: v for k, v in json.loads((REPO / "config/credits.json").read_text())["power"].get("invalid_energy", {}).items()
+               if not k.startswith("_")}
+    rows, skipped = {}, []
     for pat in ("runs/*/*/*/run.json", "runs_bringup/**/run.json", "runs_aux/*/*/run.json"):
         for f in sorted(REPO.glob(pat)):
             run = json.loads(f.read_text())
@@ -243,6 +245,9 @@ def power_slide():
             r = rows.setdefault(key, {"runs": 0, "wall_s": 0.0, "ups_wh": 0.0, "gpu_old_wh": 0.0, "ups_failed": 0})
             r["runs"] += 1
             r["wall_s"] += run.get("wall_s") or 0
+            if str(f.parent.relative_to(REPO)) in invalid:
+                skipped.append({"run": str(f.parent.relative_to(REPO)), "row": key, "why": invalid[str(f.parent.relative_to(REPO))]})
+                continue   # its readings don't measure the run (config/credits.json, power.invalid_energy)
             ups = e.get("ups") or {}
             r["ups_wh"] += ups.get("energy_wh") or 0
             r["ups_failed"] += ups.get("failed_samples") or 0
@@ -255,7 +260,7 @@ def power_slide():
     tot["runs"] = int(tot["runs"])
     kwh = tot["wh"] / 1000
     return {"rows": rows, "total": tot, "kwh": round(kwh, 1), "btu": int(round(kwh * BTU_PER_KWH, -2)),
-            "btu_per_kwh": BTU_PER_KWH,
+            "btu_per_kwh": BTU_PER_KWH, "energy_not_counted": skipped,
             "source": "every run.json under runs/, runs_bringup/ and runs_aux/ (energy_worker or energy: ups + gpu_old); "
                       "EIA, https://www.eia.gov/energyexplained/units-and-calculators/british-thermal-units.php"}
 

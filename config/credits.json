@@ -51,7 +51,11 @@
   ],
   "total_label": "Every logged run",
   "headline": "{kwh} kWh of wind energy = {btu} BTU not heated via natural gas",
-  "note": "Energy over each run: the new box at the wall (its UPS; a few readings missed, so a floor) and the old box's GPU (nvidia-smi; the old box has no meter). Wall-clock time. 1 kWh = 3,412 BTU (EIA)."
+  "note": "Energy over each run: the new box at the wall (its UPS; a few readings missed, so a floor) and the old box's GPU (nvidia-smi; the old box has no meter). Wall-clock time. 1 kWh = 3,412 BTU (EIA).",
+  "invalid_energy": {
+   "_doc": "Runs whose meter readings don't measure the run: they still count as runs and time, not energy (production log 151).",
+   "runs_aux/piano-postfilter-m6f/20261127-213937": "the creator was loading the UPS to capture its overload alarm for the shot (user, Nov 27: \"measurements from that run are invalid: I was trying to capture the overload for the shot\")"
+  }
  },
  "disclosure": {
   "title": "WHAT'S GENERATED, RENDERED, DRAWN AND REAL",

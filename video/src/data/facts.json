@@ -773,7 +773,8 @@
    "147. 2026-11-27 \u2014 The piano cover's score with fills composed into it (option 4), for the user to approve",
    "148. 2026-11-27 \u2014 The piano cover's score reharmonized (option 3) under recomposed fills, for the user to approve",
    "149. 2026-11-27 \u2014 The piano cover from the reharmonized score: 4 takes",
-   "150. 2026-11-27 \u2014 Take 3 of the piano cover under the end card; Claude Code credited for the reharmonization and fills; animatic v41"
+   "150. 2026-11-27 \u2014 Take 3 of the piano cover under the end card; Claude Code credited for the reharmonization and fills; animatic v41",
+   "151. 2026-11-27 \u2014 The released postfilter (M6f) on the piano cover's take 3, for the user to hear"
   ],
   "old_box": {
    "runs": 3,
@@ -976,8 +977,8 @@
      "wh": 317.5
     },
     "act3": {
-     "runs": 23,
-     "wall_s": 27731.8,
+     "runs": 24,
+     "wall_s": 27773.0,
      "ups_wh": 4590.2,
      "gpu_old_wh": 151.2,
      "ups_failed": 347,
@@ -1009,8 +1010,8 @@
     }
    },
    "total": {
-    "runs": 198,
-    "wall_s": 38999.5,
+    "runs": 199,
+    "wall_s": 39040.7,
     "ups_wh": 5601.1,
     "gpu_old_wh": 276.1,
     "wh": 5877.1
@@ -1018,6 +1019,13 @@
    "kwh": 5.9,
    "btu": 20100,
    "btu_per_kwh": 3412,
+   "energy_not_counted": [
+    {
+     "run": "runs_aux/piano-postfilter-m6f/20261127-213937",
+     "row": "act3",
+     "why": "the creator was loading the UPS to capture its overload alarm for the shot (user, Nov 27: \"measurements from that run are invalid: I was trying to capture the overload for the shot\")"
+    }
+   ],
    "source": "every run.json under runs/, runs_bringup/ and runs_aux/ (energy_worker or energy: ups + gpu_old); EIA, https://www.eia.gov/energyexplained/units-and-calculators/british-thermal-units.php"
   },
   "cards": {
@@ -1220,7 +1228,7 @@
       ],
       [
        "Human interventions",
-       "145, each logged"
+       "146, each logged"
       ],
       [
        "Full production log",
@@ -1253,7 +1261,7 @@
    },
    "fill": {
     "repo": "github.com/Derivative-Work/ration-your-ram",
-    "interventions": 145,
+    "interventions": 146,
     "act2a_takes": 73,
     "kwh": "5.9",
     "btu": "20,100",
