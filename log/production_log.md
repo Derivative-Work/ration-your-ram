@@ -2590,3 +2590,23 @@ On the user's instruction to get it running at all (not an Act 1 decision). Brin
 - The master's audio is the Nov 27d mix at 0 ms lag, −0.41 dB.
 - Checked frames: the master's 10 (the band alone) and 75 (the title over it) and 8200 (credits: 158); the chorus Short's 5, 200 and 470.
 - A render started before the intervention was logged was stopped: the TaskStop, then its orphaned process killed by its id.
+
+## 167. 2026-11-28 — Thumbnail options and clickbait-adjacent titles for a release by Cyber Monday
+
+- User (entry 166): "Give me clickbait-adjacent options for titles and thumbnails, noting that the release will be on or before Cyber Monday".
+- **The dates:** Thanksgiving was Nov 26, 2026, so Black Friday was Nov 27, the day every price on screen was read, and Cyber Monday is Nov 30 (computed, not looked up).
+- **Thumbnails** (`video/src/Thumbnail.jsx`, compositions `Thumb-A` to `Thumb-D`, 1280 × 720) in `deliverables/thumbnails/ration_your_ram_thumbnail_{A,B,C,D}.png`. Every number is from `facts.json`.
+  - A: the newspaper from the video, then "RAM IS / RATIONED / NOW".
+  - B: "BLACK FRIDAY PRICE · RAM: 6.1× ITS LOW", two bars, $72 and $439, with the source.
+  - C: "RTX 5090 · WORTH MORE THAN I PAID", "$2,300 → $5,800" (rounded to the dollar from $2,299.99 and $5,799.99).
+  - D: the full ration book from S11, with the title.
+  - A and D show the master's own frames (720, 768). Remotion's `<Freeze>` left the animatic's shots on frame 0 (the first renders showed the opening's posters), so each thumbnail composition runs as long as the master and is rendered at its frame.
+  - Fixed after a first look: A's "RATIONED" ran off the right edge (132 px type, a wider column); B's source line ran into a bar label (two lines); D's subtitle ran onto the book (two lines). D's cut-off stamp was taken off: the thumbnails draw no stamps.
+- **`METADATA.md`, rewritten for two Shorts and the release:**
+  - **Checklist:** release by Cyber Monday; the prices read on Black Friday; the count of 158; pick a thumbnail; switch to an evergreen title after release week.
+  - **Five titles for the main video,** each with its length, a thumbnail to pair it with, and why it's true: for Cyber Monday "This Cyber Monday, Ration Your RAM: a 1940s PSA for the AI memory shortage"; the evergreen one after.
+  - **A note on what to avoid:** "AI ate all the RAM" (57% goes to data centers, and not all of that is AI).
+  - **A thumbnail table:** B recommended for release week, D evergreen.
+  - **Each Short's section:** its frames, file, captions and three titles; for the bridge, "Black Friday: my RAM costs 4.7× what I paid for it" ($223.26 → $1,049.99).
+  - **Lengths checked by script:** title counts corrected to their measured lengths; the description at 3,603 characters; the Shorts' at 222 and 331.
+- `LICENSE-media.md` covers the two Shorts and the thumbnails.

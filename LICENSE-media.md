@@ -10,7 +10,7 @@ The code is under the MIT licence instead: see [LICENSE](LICENSE).
 
 ## What this covers
 
-- The video and its Short, with their captions files.
+- The video and its two Shorts, with their captions files, and the thumbnails.
 - The music: the YuE2 scores and takes (the song and the piano cover) and their stems, the ACE-Step takes (Act 2a and
   the old box's intro), the human's mix and its stems, and the announcer's takes (Qwen3-TTS).
 - The generated stills and clips, as picked and as the edit uses them; the Blender renders; the printable props in
