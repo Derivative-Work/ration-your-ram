@@ -2523,3 +2523,28 @@ On the user's instruction to get it running at all (not an Act 1 decision). Brin
   - A line over 42 characters breaks in two at the space nearest its middle. A cue over two lines (the tag) splits at its sentences, its time shared by their lengths.
   - `deliverables/ration_your_ram.en.srt`: 35 cues.
   - `deliverables/ration_your_ram_short_s11.en.srt`: 11 cues, mapped through the Short's segments.
+
+## 164. 2026-11-28 — README, the licence files and METADATA.md (the upload text), as the sibling songs have them
+
+- Following the siblings' layout (read only; Effective Immediately the most recent):
+  - `README.md`: what it is; who made it and who has a stake; how it was made; the real footage and records; sources; where things are; reproducing it; licences; credits.
+  - `LICENSE`: MIT, "Copyright (c) 2026 Albert Armea", copied from Effective Immediately's, the same author and year.
+  - `LICENSE-media.md`: CC BY-NC-SA 4.0, with what it covers and what it doesn't.
+  - `LICENSES/CC-BY-NC-SA-4.0.txt`: the legal code, copied unchanged (sha256 matches Effective Immediately's).
+  - `METADATA.md`: the YouTube text, with a checklist before upload.
+- **`LICENSE-media.md` doesn't cover:**
+  - the code (MIT) and Remotion 4.0.547 (its own licence);
+  - the generative models, whose terms are listed in `docs/sources.md`: YuE2's weights CC BY-NC 4.0, ACE-Step MIT, Qwen3-TTS Apache 2.0, FLUX.2 [dev] non-commercial, LTX-2 Community, MelBand MIT, Demucs's weights CC BY-NC;
+  - Tuna Fish's training data, three of its four datasets CC BY-NC 4.0 by their own records;
+  - the vendored kits in `scenes/blender/vendor/` (MIT, each with its `LICENSE`), with the figure library from MakeHuman's CC0 assets;
+  - the ComfyUI template (MIT, Comfy Org) and the patches, under ACE-Step's MIT and music-deslop's Apache 2.0;
+  - the fonts (OFL, not in the repository);
+  - the real records and the third-party pages in the screen recording;
+  - the sources, including Sam Altman's words.
+- **`METADATA.md`:**
+  - **Checklist before upload:** recheck "six times its low" the day before; make the repository public; keep the intervention count (157) current; no thumbnail yet; after upload, the links.
+  - **The main video:** a recommended title (70 characters) and three alternatives. The description, 3,589 of 5,000 characters: what it is, the two machines, who made it and the 157 logged interventions, twelve chapters (each 10 s or more; Verse 3b's 9 s joined to the bridge), what's real, the numbers as of Nov 27 with the sources link, the credits, the licence.
+  - **Tags and settings:** Music; not made for kids; altered or synthetic content: yes; the SRT; Standard YouTube License (its only Creative Commons option is CC BY); the end screen over the last 5 s.
+  - **The Short:** its file, captions and what it shows, a title (68 characters), a description (678 characters) with a footer that links the main video after upload, and tags.
+- Every relative link and path in the three files resolves (checked by script: 53, 26 and 11).
+- Not done: a thumbnail (options named in the checklist), and the release archive of the large files that the siblings make (`scripts/release.sh` there).
