@@ -2152,3 +2152,25 @@ On the user's instruction to get it running at all (not an Act 1 decision). Brin
   - It passes `validate_score`, and YuE2's parser accepted every new symbol. It's 3,718 tokens (budget 4,096).
   - The worker's dry run of the instrumental stage passes it through unchanged. Its `preview.flac` plays the chords as a pad and bass, so the new harmony can be heard.
 - On the review page (credits_piano) beside entry 147's fills-only score, for approval; nothing rendered.
+
+## 149. 2026-11-27 — The piano cover from the reharmonized score: 4 takes
+
+- The user approved entry 148's score on the review page (`takes.json`: credits_piano, scores approved) and wrote: "viable jazz reharmonization, go ahead and generate".
+- `config/song.toml` `credits_piano.cover_of` → `new/credits_piano/20261127-190531-edit/score-1_seed-435847401` (it was score 1, version A itself, for batches 1–2). The style text is batch 2's, unchanged. `git pull` on kepler.
+- `scripts/gen.py cover credits_piano --again --user-approved "viable jazz reharmonization, go ahead and generate"` → `runs/new/credits_piano/20261127-190922-render`.
+  - Seeds 1119548040, 1272671681, 8982643, 452210134. Wall 197.12 s, generate 190.34 s.
+  - Over the worker: GPU (new) 20.2 Wh, peak 576 W; UPS 27.8 Wh, peak 756 W, 3 readings failed.
+  - None truncated; each take's score is the approved one.
+- **Measured** (CPU, librosa 1.0.0; rough proxies, not a listen):
+
+  | Take | Length | Pitch classes at once | Onsets/s | RMS | Samples at full scale |
+  | --- | --- | --- | --- | --- | --- |
+  | 1 | 203.1 s | 1.65 | 4.31 | −18.1 dBFS | 45 |
+  | 2 | 221.9 s | 2.11 | 4.60 | −24.8 dBFS | 0 |
+  | 3 | 212.1 s | 1.85 | 4.05 | −20.3 dBFS | 0 |
+  | 4 | 223.0 s | 1.86 | 4.61 | −17.7 dBFS | 0 |
+
+  - Batches 1–2 measured 1.54–1.74 pitch classes at once, so takes 2–4 sound more notes together.
+  - Takes 2–4 run 6–17 s past the score's 205.9 s at the same detected tempo (103; take 3 108). The measures don't say where the extra time is.
+  - Take 2 is about 7 dB quieter than the rest. No gap over 2 s in any take.
+- On the review page (credits_piano); none chosen.

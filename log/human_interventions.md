@@ -153,3 +153,4 @@ Append-only. Every action the human takes, in their words where possible.
 - **The piano cover, again:** on the first batch, "None of these are *bad*, but they're all lacking in some way. Is there a way to get it to add more harmony in the melodic lines, like someone actually riffing would do"; then "yes" to asking for it in the style text (production log 146).
 - **Fills (option 4):** on the second batch, "it didn't make any difference at all in the melody at all, try option 4" (production log 147).
 - **Reharmonization (option 3):** "again, it's *fine*, but does YuE2 not accept chords in there?"; then "okay, add option 3 on top" (production log 148).
+- **The reharmonized score approved; render:** approved entry 148's score on the review page; "viable jazz reharmonization, go ahead and generate" (production log 149).

@@ -1,0 +1,20 @@
+Generate a chord-annotated ABC transcription, then generate music with codec tokens from the given conditions.
+[Tags]
+Instrumental, 1940s solo stride piano, warm upright piano, bright swing tempo, an improvising pianist embellishing a cheerful wartime tune: the melody in the right hand in octaves and thirds with block-chord voicings, swing fills and runs between phrases, over a stride left hand, 132 BPM, F# major, 4/4 time, no vocals, no singing, no choir, no spoken words.
+[Lyrics]
+[Intro]
+
+[Verse]
+
+[Chorus]
+
+[Verse]
+
+[Chorus]
+
+[Verse]
+
+[Chorus]
+
+[Interlude]
+

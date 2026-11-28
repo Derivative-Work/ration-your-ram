@@ -390,7 +390,9 @@ delivery = "Unhurried, natural delivery with relaxed pauses between sentences; w
 id = "credits_piano"
 tag = "[Instrumental] score 1, version A, on solo piano"
 boxes = ["new"]
-cover_of = "new/song/20261125-135443-edit/score-1_seed-435847401"
+# Was score 1, version A itself (batches 1-2, production log 145-146). Now its reharmonized edit with fills (entry
+# 148), approved on the review page; user: "viable jazz reharmonization, go ahead and generate" (production log 149).
+cover_of = "new/credits_piano/20261127-190531-edit/score-1_seed-435847401"
 caption = "piano"
 style = "{caption}, {bpm} BPM, {keyscale}, {timesignature}/4 time"   # the song's template without "English": no words
 lyrics = ""

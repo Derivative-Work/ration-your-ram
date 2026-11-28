@@ -1,0 +1,237 @@
+{
+  "status": "ok",
+  "generator": "yue2",
+  "stage": "instrumental",
+  "box": "new",
+  "section": "credits_piano",
+  "started_at": "2026-11-27T19:09:25.440-05:00",
+  "pid": 1824802,
+  "src_score": "/home/antiai-aiclub/Projects/ration-your-ram/runs/new/credits_piano/20261127-190531-edit/score-1_seed-435847401",
+  "src_score_request": {
+    "style": null,
+    "lyrics": "[Intro]\n\n[Verse]\n\n[Chorus]\n\n[Verse]\n\n[Chorus]\n\n[Verse]\n\n[Chorus]\n\n[Interlude]\n",
+    "cot": "full",
+    "cfg_scale": null,
+    "seed": 435847401,
+    "abc": null,
+    "id": "fills-of-score-435847401",
+    "note": "rendered by worker_yue2.py --stage instrumental, which takes the style from the section"
+  },
+  "recipe": {
+    "skill": "skills/yue2-music/instrumental",
+    "convert_score": {
+      "overlap": "vocal",
+      "keep_chords": true
+    },
+    "affected_ins_notes": 0,
+    "nominal_seconds": 205.88235294117646
+  },
+  "seeds": [
+    1119548040,
+    1272671681,
+    8982643,
+    452210134
+  ],
+  "request": {
+    "style": "Instrumental, 1940s solo stride piano, warm upright piano, bright swing tempo, an improvising pianist embellishing a cheerful wartime tune: the melody in the right hand in octaves and thirds with block-chord voicings, swing fills and runs between phrases, over a stride left hand, 132 BPM, F# major, 4/4 time, no vocals, no singing, no choir, no spoken words.",
+    "lyrics": "[Intro]\n\n[Verse]\n\n[Chorus]\n\n[Verse]\n\n[Chorus]\n\n[Verse]\n\n[Chorus]\n\n[Interlude]\n",
+    "cot": "full"
+  },
+  "source_lyrics": "[Instrumental] score 1, version A, on solo piano\n",
+  "param_overrides": null,
+  "model": "m-a-p/YuE2-3B",
+  "model_revision": "8f24312f187763b9854adeec87e437e2b03bbff1",
+  "vae": "m-a-p/YuE2-Vae",
+  "vae_revision": "152733a19ad43aa67e367f9b5503ef8075bb5126",
+  "not_used": {
+    "duration": null,
+    "why": "YuE2 has no duration, reference-audio or repaint input"
+  },
+  "runtime": {
+    "dit_model": "YuE2-3B @ 8f24312"
+  },
+  "versions": {
+    "python": "3.12.15",
+    "hostname": "antiai-aiclub",
+    "yue_code": "/home/antiai-aiclub/Code/YuE",
+    "yue_commit": "1116bea76032bee5668e5f097294d082fa0b84f0",
+    "torch": "2.10.0+cu128",
+    "cuda": "12.8",
+    "yue2": "0.1.6",
+    "gpu": "NVIDIA GeForce RTX 5090"
+  },
+  "load_s": 4.47,
+  "load_timing": {
+    "resolve_and_integrity_seconds": 4.471325793070719,
+    "mot_load_seconds": 0.16173895983956754
+  },
+  "generate_started_at": "2026-11-27T19:09:31.078-05:00",
+  "abc_tokens": 3718,
+  "takes": [
+    {
+      "n": 1,
+      "seed": 1119548040,
+      "file": "take-1_seed-1119548040.flac",
+      "artifacts": "take-1_seed-1119548040",
+      "status": "complete",
+      "truncated": {
+        "abc": false,
+        "semantic": false
+      },
+      "audio_seconds": 203.08,
+      "sample_rate": 48000,
+      "e2e_s": 46.39,
+      "score": {
+        "key": "C",
+        "keys": [
+          "C"
+        ],
+        "tempo": "1/4=102",
+        "meter": "2/4",
+        "chord_count": 218,
+        "chords": [
+          "F6",
+          "G7",
+          "C6",
+          "C#dim7",
+          "Dm7",
+          "F#m7b5",
+          "D7",
+          "E7",
+          "Am7",
+          "Gm7",
+          "C7",
+          "Fm6",
+          "Cmaj7/B",
+          "A7",
+          "Bm7b5"
+        ]
+      }
+    },
+    {
+      "n": 2,
+      "seed": 1272671681,
+      "file": "take-2_seed-1272671681.flac",
+      "artifacts": "take-2_seed-1272671681",
+      "status": "complete",
+      "truncated": {
+        "abc": false,
+        "semantic": false
+      },
+      "audio_seconds": 221.88,
+      "sample_rate": 48000,
+      "e2e_s": 49.56,
+      "score": {
+        "key": "C",
+        "keys": [
+          "C"
+        ],
+        "tempo": "1/4=102",
+        "meter": "2/4",
+        "chord_count": 218,
+        "chords": [
+          "F6",
+          "G7",
+          "C6",
+          "C#dim7",
+          "Dm7",
+          "F#m7b5",
+          "D7",
+          "E7",
+          "Am7",
+          "Gm7",
+          "C7",
+          "Fm6",
+          "Cmaj7/B",
+          "A7",
+          "Bm7b5"
+        ]
+      }
+    },
+    {
+      "n": 3,
+      "seed": 8982643,
+      "file": "take-3_seed-8982643.flac",
+      "artifacts": "take-3_seed-8982643",
+      "status": "complete",
+      "truncated": {
+        "abc": false,
+        "semantic": false
+      },
+      "audio_seconds": 212.08,
+      "sample_rate": 48000,
+      "e2e_s": 45.04,
+      "score": {
+        "key": "C",
+        "keys": [
+          "C"
+        ],
+        "tempo": "1/4=102",
+        "meter": "2/4",
+        "chord_count": 218,
+        "chords": [
+          "F6",
+          "G7",
+          "C6",
+          "C#dim7",
+          "Dm7",
+          "F#m7b5",
+          "D7",
+          "E7",
+          "Am7",
+          "Gm7",
+          "C7",
+          "Fm6",
+          "Cmaj7/B",
+          "A7",
+          "Bm7b5"
+        ]
+      }
+    },
+    {
+      "n": 4,
+      "seed": 452210134,
+      "file": "take-4_seed-452210134.flac",
+      "artifacts": "take-4_seed-452210134",
+      "status": "complete",
+      "truncated": {
+        "abc": false,
+        "semantic": false
+      },
+      "audio_seconds": 223.0,
+      "sample_rate": 48000,
+      "e2e_s": 49.32,
+      "score": {
+        "key": "C",
+        "keys": [
+          "C"
+        ],
+        "tempo": "1/4=102",
+        "meter": "2/4",
+        "chord_count": 218,
+        "chords": [
+          "F6",
+          "G7",
+          "C6",
+          "C#dim7",
+          "Dm7",
+          "F#m7b5",
+          "D7",
+          "E7",
+          "Am7",
+          "Gm7",
+          "C7",
+          "Fm6",
+          "Cmaj7/B",
+          "A7",
+          "Bm7b5"
+        ]
+      }
+    }
+  ],
+  "generate_ended_at": "2026-11-27T19:12:41.417-05:00",
+  "generate_s": 190.34,
+  "max_memory_allocated_mib": 8881.2,
+  "max_memory_reserved_mib": 9458.0,
+  "ended_at": "2026-11-27T19:12:41.417-05:00"
+}

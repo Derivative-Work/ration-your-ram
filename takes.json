@@ -164,6 +164,22 @@
       },
       "more_takes": null,
       "repaints": []
+    },
+    "credits_piano": {
+      "chosen": null,
+      "rejected": [],
+      "notes": {},
+      "more_takes": null,
+      "repaints": [],
+      "scores": {
+        "approved": [
+          "new/credits_piano/20261127-190531-edit/score-1_seed-435847401"
+        ],
+        "rejected": [],
+        "notes": {}
+      },
+      "edits": [],
+      "renders": []
     }
   },
   "history": [
@@ -879,7 +895,13 @@
       "action": "choose",
       "section": "vo_tag",
       "take": "new/vo_tag/20261127-155733/take-2_seed-121669358.wav"
+    },
+    {
+      "at": "2026-11-27T19:08:37-05:00",
+      "action": "approve_score",
+      "section": "credits_piano",
+      "score": "new/credits_piano/20261127-190531-edit/score-1_seed-435847401"
     }
   ],
-  "updated_at": "2026-11-27T16:03:22-05:00"
+  "updated_at": "2026-11-27T19:08:37-05:00"
 }
