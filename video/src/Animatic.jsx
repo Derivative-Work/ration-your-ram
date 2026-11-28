@@ -580,7 +580,9 @@ export const Animatic = ({timeline, monitorAsset}) => {
       <Strip timeline={timeline} />
       {timeline.audio.map((a, i) => (
         <Sequence key={`a${i}`} from={Math.round(a.at * fps)} durationInFrames={Math.round((a.to - a.from) * fps)} name={a.what}>
-          <Audio src={staticFile(a.src)} trimBefore={Math.round(a.from * fps)} durationInFrames={Math.round((a.to - a.from) * fps)} />
+          <Audio src={staticFile(a.src)} trimBefore={Math.round(a.from * fps)} durationInFrames={Math.round((a.to - a.from) * fps)}
+            volume={a.gain == null && !a.fade_out_s ? undefined : (fr) => (a.gain ?? 1) * (a.fade_out_s
+              ? interpolate(fr, [Math.round((a.to - a.from - a.fade_out_s) * fps), Math.round((a.to - a.from) * fps)], [1, 0], clamp) : 1)} />
         </Sequence>
       ))}
     </AbsoluteFill>

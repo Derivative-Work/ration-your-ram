@@ -166,9 +166,15 @@
       "repaints": []
     },
     "credits_piano": {
-      "chosen": null,
-      "rejected": [],
-      "notes": {},
+      "chosen": "new/credits_piano/20261127-190922-render/take-3_seed-8982643.flac",
+      "rejected": [
+        "new/credits_piano/20261127-190922-render/take-2_seed-1272671681.flac",
+        "new/credits_piano/20261127-190922-render/take-1_seed-1119548040.flac"
+      ],
+      "notes": {
+        "new/credits_piano/20261127-190922-render/take-2_seed-1272671681.flac": "harmony chords overlapping with melody is not period-appropriate",
+        "new/credits_piano/20261127-190922-render/take-1_seed-1119548040.flac": "not solo piano"
+      },
       "more_takes": null,
       "repaints": [],
       "scores": {
@@ -901,7 +907,39 @@
       "action": "approve_score",
       "section": "credits_piano",
       "score": "new/credits_piano/20261127-190531-edit/score-1_seed-435847401"
+    },
+    {
+      "at": "2026-11-27T19:16:07-05:00",
+      "action": "note",
+      "section": "credits_piano",
+      "take": "new/credits_piano/20261127-190922-render/take-2_seed-1272671681.flac",
+      "note": "harmony chords overlapping with melody is not period-appropriate"
+    },
+    {
+      "at": "2026-11-27T19:16:08-05:00",
+      "action": "reject",
+      "section": "credits_piano",
+      "take": "new/credits_piano/20261127-190922-render/take-2_seed-1272671681.flac"
+    },
+    {
+      "at": "2026-11-27T19:17:02-05:00",
+      "action": "note",
+      "section": "credits_piano",
+      "take": "new/credits_piano/20261127-190922-render/take-1_seed-1119548040.flac",
+      "note": "not solo piano"
+    },
+    {
+      "at": "2026-11-27T19:17:05-05:00",
+      "action": "reject",
+      "section": "credits_piano",
+      "take": "new/credits_piano/20261127-190922-render/take-1_seed-1119548040.flac"
+    },
+    {
+      "at": "2026-11-27T19:19:01-05:00",
+      "action": "choose",
+      "section": "credits_piano",
+      "take": "new/credits_piano/20261127-190922-render/take-3_seed-8982643.flac"
     }
   ],
-  "updated_at": "2026-11-27T19:08:37-05:00"
+  "updated_at": "2026-11-27T19:19:01-05:00"
 }

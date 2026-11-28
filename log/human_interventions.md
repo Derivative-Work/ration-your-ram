@@ -154,3 +154,4 @@ Append-only. Every action the human takes, in their words where possible.
 - **Fills (option 4):** on the second batch, "it didn't make any difference at all in the melody at all, try option 4" (production log 147).
 - **Reharmonization (option 3):** "again, it's *fine*, but does YuE2 not accept chords in there?"; then "okay, add option 3 on top" (production log 148).
 - **The reharmonized score approved; render:** approved entry 148's score on the review page; "viable jazz reharmonization, go ahead and generate" (production log 149).
+- **Piano take chosen; credit:** chose take 3 of the reharmonized cover on the review page (rejected take 1, "not solo piano", and take 2, "harmony chords overlapping with melody is not period-appropriate"); "Chose a take. Make sure to credit yourself for the reharm" (production log 150).

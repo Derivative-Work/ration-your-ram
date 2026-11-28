@@ -2174,3 +2174,21 @@ On the user's instruction to get it running at all (not an Act 1 decision). Brin
   - Takes 2–4 run 6–17 s past the score's 205.9 s at the same detected tempo (103; take 3 108). The measures don't say where the extra time is.
   - Take 2 is about 7 dB quieter than the rest. No gap over 2 s in any take.
 - On the review page (credits_piano); none chosen.
+
+## 150. 2026-11-27 — Take 3 of the piano cover under the end card; Claude Code credited for the reharmonization and fills; animatic v41
+
+- The user chose take 3 of `runs/new/credits_piano/20261127-190922-render` (seed 8982643) on the review page. They rejected take 1 ("not solo piano") and take 2 ("harmony chords overlapping with melody is not period-appropriate"); take 4 is unmarked. User: "Chose a take. Make sure to credit yourself for the reharm".
+- **The end card's music** (`scripts/build_timeline.py`): the take `takes.json` names, hard-linked as `video/public/audio/credits_piano_20261127-190922-render_take-3_seed-8982643.flac`.
+  - It starts on the end card's first frame (frame 3962, 165.083 s) at the take's own level: peak −0.77 dBFS, RMS −19.6 dBFS, about 3 dB under the mix.
+  - It runs the card's length and fades over the last 5 s (`fade_out_s`): the take is 212.1 s and the cards 174.2 s.
+  - `Animatic.jsx` plays an audio entry's `gain` and `fade_out_s`.
+- **Credits** (`config/credits.json`): "Piano cover: YuE2 on the RTX 5090" and "Reharmonization and fills: Claude Code (Opus 5.5)".
+  - The disclosure's first line: "the song and this piano (YuE2; the piano's reharmonization and fills composed by Claude Code)". Its count is now "4 of 123 takes".
+  - The power slide's song row: "The new box: YuE2, the song, its stems and the piano". The four cover batches are counted there.
+  - The cards: power 37.8 s, disclosure 58.2 s, sources 39.2 s, credits 35.0 s, title 4 s. That's 174.2 s, and the video runs 5:39. The interventions count is 144.
+- **Checked:**
+  - The disclosure and credits cards fit (stills).
+  - In v41's audio, the song is the Nov 27c mix (residual −38 to −40 dB). The piano is take 3 at 0 ms lag and −0.01 dB (residual −42 to −43 dB at 20, 100 and 160 s into the card).
+  - The fade: −17.3 dBFS 168 s into the card, −34.1 dBFS at 173.5 s, −74 dBFS at its last frame.
+- `video/out/animatic_v41_1440x1080.mp4` (1440 × 1080, CRF 23): 339.3 s, 119.9 MB, 4 min 34 s on the CPU.
+- The piano's own ending, the score's closing interlude from about 187 s, isn't heard. Alternatives for the user: start the take later so its ending lands on the title card, or slow the cards to the take's 212 s (about 128 words a minute for the prose against 160).

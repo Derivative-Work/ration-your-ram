@@ -32,6 +32,7 @@ Non-song shots have no footage yet: they get PLACEHOLDER lengths (marked "placeh
 real footage's length. The song's timing is the user's frozen mix and is never changed here.
 """
 import argparse
+import os
 import difflib
 import json
 import re
@@ -276,6 +277,23 @@ def main():
     add_shot("END", now, end_len, "end card", placeholder=not end_s)
     segments.append({"name": "end card" if end_s else "end card (placeholder length)", "start": now, "end": now + end_len})
     total = now + end_len
+    # The end card's music: the piano cover the user chose on the review page (takes.json credits_piano; user, Nov 27:
+    # "Chose a take"; production log 150), from the card's first frame, at the take's own level (about 3 dB under the
+    # mix), faded out over the last 5 s if the take runs longer than the cards. Hard-linked under video/public/audio/.
+    tk = REPO / "takes.json"
+    piano = ((json.loads(tk.read_text()).get("sections", {}).get("credits_piano") or {}).get("chosen")
+             if tk.exists() else None)
+    if piano and end_s:
+        src_path = REPO / "runs" / piano
+        rel = f"audio/credits_piano_{Path(piano).parent.name}_{Path(piano).stem}.flac"
+        link = REPO / "video/public" / rel
+        if not link.exists() or link.stat().st_ino != src_path.stat().st_ino:
+            link.unlink(missing_ok=True)
+            os.link(src_path, link)
+        plen = sf.info(src_path).duration
+        audio.append({"src": rel, "at": round(now, 3), "from": 0.0, "to": round(min(end_len, plen), 3),
+                      "what": f"the end card's piano: {piano}", "gain": 1.0,
+                      "fade_out_s": 5.0 if plen > end_len else 0.0})
 
     # Captions: the lyric lines as written, at their heard times (scripts/transcribe_master.py lines.json).
     lines = ([ln for ln in json.loads((tr / "lines.json").read_text()) if ln["stem"] != "Spoken"]

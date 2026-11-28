@@ -2,8 +2,8 @@
  "fps": 24,
  "width": 1440,
  "height": 1080,
- "duration_s": 331.191,
- "duration_frames": 7949,
+ "duration_s": 339.291,
+ "duration_frames": 8143,
  "mix": "audio/mix/mix_2026-11-27c/ration-your-ram.wav",
  "mix_end_s": 165.091,
  "interlude": false,
@@ -19,7 +19,7 @@
   {
    "name": "end card",
    "start": 165.091,
-   "end": 331.191
+   "end": 339.291
   }
  ],
  "shots": [
@@ -714,12 +714,12 @@
    "picture": "",
    "source": "",
    "start": 165.091,
-   "end": 331.191,
+   "end": 339.291,
    "segment": "end card",
    "placeholder": false,
    "mix_start": null,
    "from_frame": 3962,
-   "to_frame": 7949,
+   "to_frame": 8143,
    "grade": "bw"
   }
  ],
@@ -730,6 +730,15 @@
    "from": 0.0,
    "to": 165.091,
    "what": "the song, mix 0 s to the end"
+  },
+  {
+   "src": "audio/credits_piano_20261127-190922-render_take-3_seed-8982643.flac",
+   "at": 165.091,
+   "from": 0.0,
+   "to": 174.2,
+   "what": "the end card's piano: new/credits_piano/20261127-190922-render/take-3_seed-8982643.flac",
+   "gain": 1.0,
+   "fade_out_s": 5.0
   }
  ],
  "captions": [
