@@ -2457,3 +2457,43 @@ On the user's instruction to get it running at all (not an Act 1 decision). Brin
   - The video as a whole is −16.0 LUFS because the 3:11 end card, with the piano under it, is −17.4 LUFS.
   - YouTube measures the whole file and only turns loud uploads down, so nothing here is turned down and the song plays at its own −14.8.
   - The one thing to fix is the encode: the animatic's AAC lifted the true peak to −0.7 dBTP, above the brief's −1.
+
+## 162. 2026-11-28 — The Short, v1: S11's hook, then the UPS overload, the drawer and the tag (48.75 s, 9:16)
+
+- User: "Short makes sense -- go with S11." The brief's vertical cut: "Built from S11 and S32, a ration-book chorus and the UPS overload, plus a closer … S38's drawer is the candidate", 45–60 s, the hook to choose between S32 and S11.
+- **The cut** (`config/short.json`): two segments of the master, one splice.
+  1. **The hook:** master frames 697–812, S11 from its first frame. The S10 newspaper (THE DAILY ALLOCATION, "RATIONING BEGINS", the Altman quote) holds for 48 frames, then the full ration book under "Ration your RAM, darling, ration your RAM,". 4.83 s.
+  2. **Frames 2908–3961, unbroken:** "So I'm singing you this rationing song from a well-stocked place" over the price card (S31), the UPS overload with its beep (S32), the final chorus over the drawer and its memory-bar insert (S38), the household (S39), and the tag's two price cards and its jokes (S40), to the mix's last sound at 165.091 s. 43.92 s.
+  - Total: 1,170 frames, 48.75 s.
+- **The splice** (master 33.875 s → 121.167 s, 2,095 frames on, so picture and sound move together), chosen from the stems (CPU, librosa 1.0.0):
+  - The bridge's last line brings the harmony the chorus's second line would. Chroma of the Instrumental stem over the 1.7 s after each point: 0.982 (the chorus's own repeat at 131.18 s: 0.977).
+  - Both points are line starts on the beat grid (103.4 BPM), 73 and 64 ms before the beats at 33.948 and 121.231 s, where the Sung stem is quiet (−30 and −36 dB).
+  - A 10 ms equal-power crossfade. Checked: no click (the largest sample step within ±50 ms of the cut is 0.089, below the whole file's 99.9th percentile, 0.151), and the level runs on (−17.8, −17.2, −16.1 dBFS at −20, 0 and +20 ms).
+- **The picture** (`video/src/Short.jsx`, composition "Short", 1080 × 1920, 24 fps): the animatic's own frames, rendered inside it without labels, captions, stamps or audio (new `video/src/Bare.jsx`: what a composition built on the animatic leaves out; the animatic itself is unchanged), placed shot by shot (`scripts/build_short.py` → `video/src/data/short.json`).
+  - **Filling the height (×1.778, about 608 px of the 4:3 frame across):**
+    - S11's book, centred on its stamps (x 900);
+    - S38, the drawer, then the scrap bin (x 650);
+    - S39, the family (x 810).
+  - **The whole 4:3 frame on a dark ground (#141210):**
+    - the newspaper over S11's first 48 frames (×1.0);
+    - the cards: S31, S38's memory-bar insert and S40 (×0.75, full width);
+    - S32 (×1.08 from x 100 to 1100). A crop there would cut the display or the RAM's RGB, and the user framed it for both (Nov 27).
+  - The film grain, weave and gate stay inside the 4:3 frame.
+- **Captions:** the sung lines only, as in the video, in their master timing.
+  - Placed above the strip that YouTube's Shorts player covers: bottom edge 470 px up, x 60–920, clear of its buttons on the right. 42 px typewriter type on ink.
+- **Stamps:** RENDERED LOCALLY on the R shots (S11 after the newspaper, S38 outside its insert, S39), drawn in the tall frame at 0.75 of the animatic's size, top right, below the player's top bar. None on the cards or on S32 (camera).
+- **Audio:** `video/public/audio/short_s11.wav` (`build_short.py`, from the Nov 27d mix: the same frames, the splice crossfade, 5 ms fades at the ends). −13.5 LUFS integrated, −1.0 dBTP.
+- `video/out/short_s11_v1_1080x1920.mp4` (Remotion, CRF 20, AAC 320 kb/s): 1,170 frames, 48.8 s, 33.8 MB, 33 s on the CPU.
+  - −13.5 LUFS, −0.9 dBTP after the AAC encode, 0.1 dB over the brief's −1. The final encode will keep it under.
+  - A copy at CRF 24 (13.4 MB, `…_send.mp4`) was sent to the user; the 30 MiB limit.
+- **Checked** (frames of the render):
+  - 5 and 47: the newspaper, whole.
+  - 48: the book, cropped on its stamps, with the stamp.
+  - 115: S11's last frame, the stamps close and the black "SLOW AS TAR" one.
+  - 116: the price card.
+  - 250: S32 at 993 W, display and RGB both in.
+  - 330: the drawer's books.
+  - 700: the family.
+  - 1160: the tag's cards and lines.
+- The animatic is unchanged by `Bare.jsx`: its default shows everything (a still of S10 rendered as before).
+- Not done: a final master (the animatic without its working labels and strip, through the same `Bare` switch), its encode, the captions file, the README and LICENSE files.

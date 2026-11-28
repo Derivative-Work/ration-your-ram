@@ -4,6 +4,7 @@ import castS18b from './data/cast_s18b.json';
 import defaultCube from './data/default_cube.json';
 import cutouts from './data/monitor_cutouts.json';
 import {SCENES} from './scenes/Scenes.jsx';
+import {useShow} from './Bare.jsx';
 import {Newspaper} from './scenes/Scenes3.jsx';
 import {CabinetMonitor} from './Monitor.jsx';
 import {ShotDuration} from './shot.js';
@@ -156,6 +157,7 @@ const splitAmount = (shot, frame) => {   // 1: the monitor is in and the picture
 };
 const MonitorSplit = ({shot, fps, asset, children}) => {
   const frame = useCurrentFrame();
+  const showLabels = useShow('labels');
   const dur = shot.to_frame - shot.from_frame, n = shot.panel.slide_out_frames;
   const p = Math.min(1, frame / Math.max(1, dur - n));
   const m = splitAmount(shot, frame);
@@ -166,8 +168,8 @@ const MonitorSplit = ({shot, fps, asset, children}) => {
         <Iris shot={shot} which="in">{children}</Iris></div>
       <div style={{position: 'absolute', left: 48 - 760 * (1 - m), top: 145, filter: 'grayscale(1) contrast(1.08)'}}>
         {asset ? <CabinetMonitor asset={asset} text={text} /> : <Monitor text={text} />}
-        <div style={{fontFamily: TYPE, fontSize: 20, color: C.cream, marginTop: 10, textShadow: '0 1px 2px #000'}}>
-          S05 · real terminal · {cast.source.split('/').slice(1, 4).join('/')}</div>
+        {showLabels && <div style={{fontFamily: TYPE, fontSize: 20, color: C.cream, marginTop: 10, textShadow: '0 1px 2px #000'}}>
+          S05 · real terminal · {cast.source.split('/').slice(1, 4).join('/')}</div>}
       </div>
     </AbsoluteFill>
   );
@@ -216,6 +218,7 @@ const along = (path, f) => {
 // The user's camera footage takes the same path (kind "camera"): S09's three clips in one encode, S32's UPS display.
 const CaptureShot = ({shot, cap}) => {
   const f = useCurrentFrame();
+  const showLabels = useShow('labels');
   const k = cap.keys;
   const i = Math.max(0, k.findIndex((x, j) => j + 1 < k.length && f >= x.f && f < k[j + 1].f));
   const a = k[Math.min(i, k.length - 1)], b = k[Math.min(i + 1, k.length - 1)];
@@ -252,14 +255,15 @@ const CaptureShot = ({shot, cap}) => {
           <div key={j} style={{position: 'absolute', left: r.box[0], top: r.box[1], width: r.box[2], height: r.box[3],
             background: '#141210'}} />))}
       </div>
-      <div style={{position: 'absolute', left: 30, top: 20, fontFamily: TYPE, fontSize: 20, color: C.cream,
-        textShadow: '0 0 6px #000'}}>{shot.id} · {cap.kind === 'camera' ? 'real footage' : 'real screen capture'} · {cap.recording.split('/')[1]}</div>
+      {showLabels && <div style={{position: 'absolute', left: 30, top: 20, fontFamily: TYPE, fontSize: 20, color: C.cream,
+        textShadow: '0 0 6px #000'}}>{shot.id} · {cap.kind === 'camera' ? 'real footage' : 'real screen capture'} · {cap.recording.split('/')[1]}</div>}
     </AbsoluteFill>
   );
 };
 
 const TerminalShot = ({shot, term: {rec, box, play, upTo, cols, above}, asset}) => {
   const frame = useCurrentFrame();
+  const showLabels = useShow('labels');
   const dur = shot.to_frame - shot.from_frame;
   const last = upTo ? rec.events.findIndex((e) => upTo.test(e.text)) : -1;
   const events = last >= 0 ? rec.events.slice(0, last + 1) : rec.events;
@@ -279,14 +283,15 @@ const TerminalShot = ({shot, term: {rec, box, play, upTo, cols, above}, asset}) 
     <AbsoluteFill style={{background: '#1b1812', alignItems: 'center', justifyContent: 'center', filter: 'grayscale(1) contrast(1.08)'}}>
       <div style={{transform: `translate(${-ox * sc * push}px, ${(ty - oy * sc) * push}px) scale(${sc})`}}>
         <CabinetMonitor asset={asset} text={text} height={H} cols={cols} worn={box === 'old'} /></div>
-      <div style={{position: 'absolute', left: 30, top: 20, fontFamily: TYPE, fontSize: 20, color: C.cream}}>
-        {shot.id} · real terminal · {rec.source.split('/').slice(1, -1).join('/')}</div>
+      {showLabels && <div style={{position: 'absolute', left: 30, top: 20, fontFamily: TYPE, fontSize: 20, color: C.cream}}>
+        {shot.id} · real terminal · {rec.source.split('/').slice(1, -1).join('/')}</div>}
     </AbsoluteFill>
   );
 };
 
 // A built scene's tag: its ID, and anything it still waits for (an insert to be filmed).
 const SceneTag = ({shot}) => {
+  if (!useShow('labels')) return null;
   const toCome = (shot.inserts || []).filter((x) => !(shot.insert_windows || []).some((w) => w.id === x.id && w.render));
   return (
     <div style={{position: 'absolute', left: 18, top: 16, fontFamily: TYPE, fontSize: 20, color: '#fff', background: 'rgba(0,0,0,0.55)',
@@ -389,6 +394,7 @@ const Stamp = ({size = 290, top = 'GENERATED', bottom = 'LOCALLY', seal = 'chip'
 };
 // The stamp sits on the picture: in S06 it follows the picture as it docks beside the monitor and opens with its iris.
 const StampLayer = ({shot}) => {
+  if (!useShow('stamps')) return null;
   const f = useCurrentFrame();
   const m = shot.panel && shot.panel.style === 'monitor' ? splitAmount(shot, f) : 0;
   return (
@@ -400,8 +406,9 @@ const StampLayer = ({shot}) => {
 
 // The "RENDERED LOCALLY" stamp on every rendered shot and rendered insert (user: "Make a 'RENDERED LOCALLY' censor
 // stamp for these"), the generated stamp's twin, held while the render is on screen: not over a G insert cut into it.
-const RenderStamp = () => <Stamp top="RENDERED" bottom="LOCALLY" seal="cube" rotate={8} id="ren" />;
+export const RenderStamp = () => <Stamp top="RENDERED" bottom="LOCALLY" seal="cube" rotate={8} id="ren" />;
 const RenderStampLayer = ({shot}) => {
+  if (!useShow('stamps')) return null;
   const f = useCurrentFrame();
   const covered = (shot.insert_windows || []).some((w) => !w.render && f >= w.from && f < w.from + w.frames)
     || ((TRANSITIONS[shot.id] || {}).in === 'newspaper' && f < PAPER_HOLD);   // S11: not over the S10 newspaper
@@ -417,6 +424,7 @@ const Caption = ({text}) => (
 
 const Strip = ({timeline}) => {
   const frame = useCurrentFrame();
+  if (!useShow('strip')) return null;
   const total = timeline.duration_s;
   const now = frame / timeline.fps;
   return (
@@ -526,6 +534,7 @@ export const Animatic = ({timeline, monitorAsset}) => {
   const frame = useCurrentFrame();
   const d = gateDock(timeline, frame);   // 1: docked right at 75% beside a panel; 0: full frame
   const panelShot = timeline.shots.find((x) => x.panel && x.panel.style !== 'monitor');   // an ungraded side panel
+  const show = {captions: useShow('captions'), stamps: useShow('stamps'), audio: useShow('audio')};   // Bare.jsx
   return (
     <AbsoluteFill style={{background: '#000'}}>
       {panelShot && (
@@ -564,7 +573,7 @@ export const Animatic = ({timeline, monitorAsset}) => {
               </Iris></Graded>
               {shot.source.includes('V') && <StampLayer shot={shot} />}
               {(shot.render || (shot.underlay && shot.underlay.render)) && <RenderStampLayer shot={shot} />}
-              {(shot.insert_windows || []).filter((w) => w.render).map((w) => (
+              {show.stamps && (shot.insert_windows || []).filter((w) => w.render).map((w) => (
                 <Sequence key={`stamp${w.id}`} from={w.from} durationInFrames={w.frames} name={`stamp ${w.id}`}><AbsoluteFill><RenderStamp /></AbsoluteFill></Sequence>))}
               </ShotDuration.Provider>
             </Sequence>
@@ -577,14 +586,14 @@ export const Animatic = ({timeline, monitorAsset}) => {
         <FilmTexture />
         {/* burned in for the sung lines only (user, Nov 27: "remove the burned-in captions from the spoken parts"); the
             announcer's intro and tag stay in the timeline's captions, for the captions file */}
-        {timeline.captions.map((c, i) => c.stem === 'Spoken' ? null : (
+        {show.captions && timeline.captions.map((c, i) => c.stem === 'Spoken' ? null : (
           <Sequence key={`c${i}`} from={Math.round(c.start * fps)} durationInFrames={Math.max(1, Math.round((c.end - c.start) * fps))} name={`caption ${c.section}`}>
             <Caption text={c.text} />
           </Sequence>
         ))}
       </div>
       <Strip timeline={timeline} />
-      {timeline.audio.map((a, i) => (
+      {show.audio && timeline.audio.map((a, i) => (
         <Sequence key={`a${i}`} from={Math.round(a.at * fps)} durationInFrames={Math.round((a.to - a.from) * fps)} name={a.what}>
           <Audio src={staticFile(a.src)} trimBefore={Math.round(a.from * fps)} durationInFrames={Math.round((a.to - a.from) * fps)}
             volume={a.gain == null && !a.fade_out_s ? undefined : (fr) => (a.gain ?? 1) * (a.fade_out_s

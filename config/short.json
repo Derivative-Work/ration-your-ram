@@ -1,0 +1,78 @@
+{
+ "_doc": "The Short (9:16, 1080 x 1920): the brief's vertical cut, built from S11 and S32 with S38's drawer to close (user, Nov 28: \"Short makes sense -- go with S11\"; production log 162). Its picture is the animatic's own frames, without labels, captions, stamps or audio (video/src/Bare.jsx), placed in the tall frame shot by shot; its captions, stamps and audio are drawn here. scripts/build_short.py checks these against the timeline and writes video/src/data/short.json and the spliced audio.",
+ "id": "short_s11",
+ "segments": [
+  {
+   "what": "The hook: the first chorus's first line, \"Ration your RAM, darling, ration your RAM,\", over the full ration book (S11), from its first frame",
+   "from_frame": 697,
+   "to_frame": 813
+  },
+  {
+   "what": "\"So I'm singing you this rationing song from a well-stocked place\" to the end of the tag: the price card (S31), the UPS overload (S32), the drawer (S38), the household (S39) and the tag's cards (S40), unbroken",
+   "from_frame": 2908,
+   "to_frame": 3962
+  }
+ ],
+ "splice": "One cut, between the chorus's first line and the bridge's last: master 33.875 s (S11's last frame) -> 121.167 s, 2,095 frames on. The bridge's last line has the harmony the chorus's second line would bring (chroma of the Instrumental stem, 1.7 s after each point: 0.982; the chorus's own repeat at 131.18 s scores 0.977). Both points are line starts on the beat grid, 73 and 64 ms before the beats at 33.948 and 121.231 s (103.4 BPM), where the Sung stem is quiet (-30 and -36 dB). A 10 ms equal-power crossfade.",
+ "frame": {
+  "backdrop": "#141210",
+  "fit_scale": 0.75,
+  "fit_cy": 840
+ },
+ "framing": {
+  "_doc": "By shot (or insert window): 'crop' fills the height (x 1.778) with the 4:3 frame's point cx at the centre; 'fit' shows the whole 4:3 frame (scale, centred at cx; default 0.75, the full width) on the backdrop. Cards and S32 fit: a crop would cut S32's display or the RAM's RGB (the user's framing, Nov 27). A 'head' frames the first frames of a shot differently.",
+  "S11": {
+   "mode": "crop",
+   "cx": 900,
+   "why": "the book's stamps, the black slow one at the bottom right",
+   "head": {
+    "frames": 48,
+    "mode": "fit",
+    "scale": 1.0,
+    "cx": 700,
+    "stamp": false,
+    "why": "the S10 newspaper holds over S11's first 48 frames (the animatic's PAPER_HOLD): its headline and the Altman quote whole; no stamp over it, as in the video"
+   }
+  },
+  "S31": {
+   "mode": "fit",
+   "why": "a card"
+  },
+  "S32": {
+   "mode": "fit",
+   "scale": 1.08,
+   "cx": 600,
+   "why": "the display (x 120-510) and the RAM's RGB (x 1050) both in"
+  },
+  "S38": {
+   "mode": "crop",
+   "cx": 650,
+   "why": "the book and the drawer, then the scrap bin and the stamp falling into it"
+  },
+  "S38i": {
+   "mode": "fit",
+   "why": "the memory-bar card"
+  },
+  "S39": {
+   "mode": "crop",
+   "cx": 810,
+   "why": "the family round the new box"
+  },
+  "S40": {
+   "mode": "fit",
+   "why": "the two price cards and the typed lines"
+  }
+ },
+ "captions": {
+  "_doc": "Sung lines only, as in the video. Above the bottom of the frame that YouTube's Shorts player covers, and clear of its buttons on the right.",
+  "bottom": 470,
+  "left": 60,
+  "width": 860,
+  "font_px": 42
+ },
+ "stamp": {
+  "_doc": "The RENDERED LOCALLY stamp on the R shots (S11, S38 outside its insert, S39), at the animatic's size x 0.75, its 4:3 box's top right at the tall frame's top right, below the player's top bar.",
+  "top": 150,
+  "scale": 0.75
+ }
+}

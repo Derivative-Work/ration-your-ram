@@ -1,0 +1,143 @@
+{
+ "_doc": "Built by scripts/build_short.py from config/short.json and timeline.json (production log 162).",
+ "id": "short_s11",
+ "fps": 24,
+ "width": 1080,
+ "height": 1920,
+ "frames": 1170,
+ "seconds": 48.75,
+ "segments": [
+  {
+   "out": 0,
+   "from_frame": 697,
+   "frames": 116,
+   "what": "The hook: the first chorus's first line, \"Ration your RAM, darling, ration your RAM,\", over the full ration book (S11), from its first frame"
+  },
+  {
+   "out": 116,
+   "from_frame": 2908,
+   "frames": 1054,
+   "what": "\"So I'm singing you this rationing song from a well-stocked place\" to the end of the tag: the price card (S31), the UPS overload (S32), the drawer (S38), the household (S39) and the tag's cards (S40), unbroken"
+  }
+ ],
+ "framing": [
+  {
+   "out": 0,
+   "key": "S11.head",
+   "stamp": false,
+   "mode": "fit",
+   "scale": 1.0,
+   "cx": 700
+  },
+  {
+   "out": 48,
+   "key": "S11",
+   "stamp": true,
+   "mode": "crop",
+   "cx": 900
+  },
+  {
+   "out": 116,
+   "key": "S31",
+   "stamp": false,
+   "mode": "fit"
+  },
+  {
+   "out": 180,
+   "key": "S32",
+   "stamp": false,
+   "mode": "fit",
+   "scale": 1.08,
+   "cx": 600
+  },
+  {
+   "out": 284,
+   "key": "S38",
+   "stamp": true,
+   "mode": "crop",
+   "cx": 650
+  },
+  {
+   "out": 356,
+   "key": "S38i",
+   "stamp": false,
+   "mode": "fit"
+  },
+  {
+   "out": 416,
+   "key": "S38",
+   "stamp": true,
+   "mode": "crop",
+   "cx": 650
+  },
+  {
+   "out": 517,
+   "key": "S39",
+   "stamp": true,
+   "mode": "crop",
+   "cx": 810
+  },
+  {
+   "out": 723,
+   "key": "S40",
+   "stamp": false,
+   "mode": "fit"
+  }
+ ],
+ "captions": [
+  {
+   "from": 0,
+   "to": 103,
+   "text": "Ration your RAM, darling, ration your RAM,"
+  },
+  {
+   "from": 117,
+   "to": 224,
+   "text": "So I'm singing you this rationing song from a well-stocked place."
+  },
+  {
+   "from": 244,
+   "to": 326,
+   "text": "Ration your RAM, darling, ration your RAM,"
+  },
+  {
+   "from": 356,
+   "to": 447,
+   "text": "I've got plenty, but I'm doing the best that I can."
+  },
+  {
+   "from": 451,
+   "to": 514,
+   "text": "The server needs it more than you,"
+  },
+  {
+   "from": 517,
+   "to": 570,
+   "text": "And my machine is helping too —"
+  },
+  {
+   "from": 570,
+   "to": 661,
+   "text": "So ration your RAM, darling, ration your RAM."
+  }
+ ],
+ "audio": "audio/short_s11.wav",
+ "mix": "audio/mix/mix_2026-11-27d/ration-your-ram.wav",
+ "frame": {
+  "backdrop": "#141210",
+  "fit_scale": 0.75,
+  "fit_cy": 840
+ },
+ "caption_style": {
+  "_doc": "Sung lines only, as in the video. Above the bottom of the frame that YouTube's Shorts player covers, and clear of its buttons on the right.",
+  "bottom": 470,
+  "left": 60,
+  "width": 860,
+  "font_px": 42
+ },
+ "stamp": {
+  "_doc": "The RENDERED LOCALLY stamp on the R shots (S11, S38 outside its insert, S39), at the animatic's size x 0.75, its 4:3 box's top right at the tall frame's top right, below the player's top bar.",
+  "top": 150,
+  "scale": 0.75
+ }
+}

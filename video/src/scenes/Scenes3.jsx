@@ -2,6 +2,7 @@ import {AbsoluteFill, Audio, Img, Sequence, interpolate, staticFile, useCurrentF
 import {ShotDuration, useShotDuration} from '../shot.js';
 import {C, HEAD, Halftone, Stage, TYPE, W} from '../theme.js';
 import {CabinetMonitor, castAt} from '../Monitor.jsx';
+import {useShow} from '../Bare.jsx';
 import facts from '../data/facts.json';
 import timeline from '../data/timeline.json';
 import castS10 from '../data/cast_s10.json';
@@ -18,9 +19,9 @@ const ease = (f, a, b) => interpolate(f, [a, b], [0, 1], {extrapolateLeft: 'clam
 const smooth = (x) => x * x * (3 - 2 * x);
 const clock = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
 const CABINETS = timeline.cabinets;   // by box, the user's picks: the new box's 1101, the old box's 1103 (worn)
-const Label = ({children, dark = true}) => (
-  <div style={{position: 'absolute', left: 30, top: 52, fontFamily: TYPE, fontSize: 20, color: dark ? C.cream : C.ink}}>{children}</div>
-);
+const Label = ({children, dark = true}) => (useShow('labels')
+  ? <div style={{position: 'absolute', left: 30, top: 52, fontFamily: TYPE, fontSize: 20, color: dark ? C.cream : C.ink}}>{children}</div>
+  : null);
 
 // The longest stretch a recording printed nothing, from its own timestamps.
 const longestSilence = (rec) => {
